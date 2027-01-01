@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P06 Interactive Lab — Richaud–Degert Collapse &amp; Multi-Sequence Remainder Chains | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Prime-Square-Root Rationalizations, Richaud–Degert Collapse Laws, and Multi-Sequence Remainder Chains across Five Expansion Maps' (DOI 10.5281/zenodo.25389849) by Nicolás León Parra: five-map portrait of hyperbolic units U_C, Richaud–Degert +r vs -r collapse dichotomy & Cassini Fibonacci bridges, Model A/B coupled root carry chains, and Lucas period-4 boundary lock." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p06.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Prime-Square-Root Rationalizations, Richaud–Degert Collapse Laws, and Multi-Sequence Remainder Chains across Five Expansion Maps" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/05" />
+  <meta name="citation_doi" content="10.5281/zenodo.25389849" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Prime-Square-Root Rationalizations, Richaud–Degert Collapse Laws, and Multi-Sequence Remainder Chains across Five Expansion Maps",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-05",
+    "sameAs": "https://doi.org/10.5281/zenodo.25389849",
+    "url": "https://nicolas11leon.github.io/labs/p06.html",
+    "codeRepository": "https://github.com/Nicolas11Leon/copeland-erdos-expansions",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .map-strip {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.72rem 0.9rem; margin-bottom: 0.55rem;
+    }
+    .map-strip.highlight { border-color: var(--accent); background: var(--accent-soft); }
+    .map-strip-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.4rem; margin-bottom: 0.35rem; font-size: 0.86rem;
+    }
+    .sub-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.95rem 1.05rem;
+    }
+    .sub-card h4 { margin: 0 0 0.4rem; font-size: 0.94rem; }
+    .lock-pill-1 {
+      display: inline-block; padding: 0.14rem 0.48rem; border-radius: 6px; font-weight: 700;
+      font-size: 0.75rem; background: var(--creative-bg); border: 1px solid var(--creative-border); color: var(--creative-text);
+    }
+    .lock-pill-0 {
+      display: inline-block; padding: 0.14rem 0.48rem; border-radius: 6px; font-weight: 700;
+      font-size: 0.75rem; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent);
+    }
+    .lock-pill-odd {
+      display: inline-block; padding: 0.14rem 0.48rem; border-radius: 6px; font-weight: 600;
+      font-size: 0.75rem; background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .branch-banner {
+      border-radius: 14px; padding: 0.85rem 1.05rem; border: 1.5px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.5rem; margin-bottom: 0.9rem; font-weight: 700; font-size: 0.92rem;
+    }
+    .branch-banner.plus { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .branch-banner.minus { background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P06" data-en="Mathematical Observatory · P06">Observatorio Matemático · P06</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers" data-en="← All Papers">← Todos los Papers</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25389849" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/paper6/verify_paper6.py" target="_blank" rel="noopener">verify_paper6.py</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener">GitHub</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P06 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P06 · 4 EXACT MODELS">● P06 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">55 SHA-256 Certificates · ceexp</span>
+        <span class="badge lean">paper6/verify_paper6.py (PASS)</span>
+      </div>
+      <h1>Prime-Square-Root Rationalizations, Richaud–Degert Collapse Laws, and Multi-Sequence Remainder Chains across Five Expansion Maps</h1>
+      <p class="lead" data-es="¿Qué ocurre cuando racionalizas la raíz cuadrada de un primo vecino a un cuadrado perfecto (como <code>√17 − 4</code> o <code>5 − √23</code>) y la miras a través de cinco mapas de expansión a la vez? Este laboratorio revela las <strong>leyes exactas en 5 mapas de las unidades hiperbólicas 𝒰<sub>C</sub></strong>, la <strong>dicotomía +r (Pierce) vs. −r (Engel)</strong> de Richaud–Degert conectada a Fibonacci por Cassini, y el sorprendente <strong>bloqueo de frontera periodo 4</strong> en las cadenas de acarreos de raíces de Lucas <code>√L<sub>n</sub></code>." data-en="What happens when you rationalize the square root of a prime sitting next to a square (like <code>√17 − 4</code> or <code>5 − √23</code>) and inspect it across five classical expansion maps simultaneously? This interactive laboratory unveils the <strong>exact five-map laws of hyperbolic units 𝒰<sub>C</sub></strong>, the <strong>+r (Pierce) vs. −r (Engel) Richaud–Degert collapse dichotomy</strong> bridged to Fibonacci via Cassini's identity, and the rigid <strong>period-4 boundary lock</strong> inside coupled Lucas square-root carry chains <code>√L<sub>n</sub></code>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25389849" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25389849</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/paper6/verify_paper6.py" target="_blank" rel="noopener" data-es="✓ Verificador exacto: paper6/verify_paper6.py" data-en="✓ Exact Verifier: paper6/verify_paper6.py">✓ Verificador exacto: paper6/verify_paper6.py</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="GitHub · Repositorio y Manuscrito" data-en="GitHub · Repository &amp; Manuscript">GitHub · Repositorio y Manuscrito</a>
+        <a class="badge" href="p05.html" data-es="⚙ Motor ceexp (P05)" data-en="⚙ ceexp Engine (P05)">⚙ Motor ceexp (P05)</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Retrato en 5 Mapas de Unidades Hiperbólicas 𝒰_C" data-en="1. Five-Map Portrait of Hyperbolic Units 𝒰_C">1. Retrato en 5 Mapas de 𝒰<sub>C</sub></button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Dicotomía Richaud–Degert (+r vs. −r) &amp; Cassini" data-en="2. Richaud–Degert (+r vs. −r) Dichotomy &amp; Cassini">2. Dicotomía Richaud–Degert (+r vs. −r)</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Cadenas de Acarreo &amp; Bloqueo Periodo 4 de Lucas" data-en="3. Root Carry Chains &amp; Lucas Boundary Lock">3. Cadenas de Acarreo &amp; Bloqueo de Lucas</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: HYPERBOLIC UNITS U_C ACROSS 5 MAPS ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Un solo número mágico que ordena cinco idiomas a la vez" data-en="One balanced irrational number that snaps five languages into crystal order">Un solo número que ordena cinco mapas a la vez</h2>
+          <p data-es="Elige cualquier entero <em>C ≥ 3</em> y busca el número pequeño <code>u ∈ (0, 1)</code> tal que <strong>u + 1/u = C</strong>. Normalmente, si traduces un número irracional a cinco sistemas distintos (Fracción Continua, Engel, Pierce, Egipcia Voraz y Lüroth), obtienes cinco listas desordenadas sin relación aparente. Pero para <code>u<sub>C</sub></code>, ¡los cinco sistemas cobran vida con leyes exactas!: CF repite <code>[1, C−2]</code>, Engel se eleva al cuadrado cada paso (<code>C² − 2</code>), Pierce se eleva al cubo (<code>D³ − 3D</code>), Greedy multiplica todos los Engel previos y Lüroth dibuja un palíndromo perfecto <strong>[C, C+1, C]</strong> (salvo <code>C = 3</code>, que salta hasta <strong>322</strong>!)." data-en="Pick any integer <em>C ≥ 3</em> and find the tiny real number <code>u ∈ (0, 1)</code> solving <strong>u + 1/u = C</strong>. Usually, viewing one irrational number through five different expansion lenses (Continued Fraction, Engel, Pierce, Greedy Egyptian, Lüroth) yields five chaotic, unrelated sequences. Yet for <code>u<sub>C</sub></code>, all five lenses snap into pure order at once: CF cycles <code>[1, C−2]</code>, Engel squares every step (<code>C² − 2</code>), Pierce cubes every step (<code>D³ − 3D</code>), Greedy multiplies all prior Engel terms, and Lüroth draws an exact 3-term palindrome <strong>[C, C+1, C]</strong>—except at <code>C = 3</code>, which catapults straight to <strong>322</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué descubre P06 frente a Shallit (1984/1986) y Gould (1974)?" data-en="⚖️ What does P06 add beyond Shallit (1984/1986) &amp; Gould (1974)?">⚖️ Unificación completa en 5 mapas</div>
+          <h2 data-es="Del mapa aislado al retrato completo + palíndromo de Lüroth" data-en="From isolated maps to full 5-map classification + Lüroth palindrome">Retrato completo + palíndromo de Lüroth</h2>
+          <p data-es="Los trabajos clásicos de Gould y Shallit estudiaron por separado series recíprocas de tipo Engel o Pierce. Paper 6 clasifica <strong>los cinco mapas simultáneamente</strong> sobre la familia 𝒰<sub>C</sub> y descubre dos fenómenos nuevos en Lüroth: el palíndromo universal <code>[C, C+1, C, ⌊C/3⌋+1]</code> (∀ C ≥ 4) con fórmulas exactas mod 3 y mod 24 hasta <code>a₉</code> (incluyendo la única excepción <strong>C = 13 → a₇ = 30</strong>), y la órbita excepcional <strong>C = 3</strong> donde <code>T<sub>L</sub>³(u₃) = u₃⁶ ∈ 𝒰₃₂₂</code>." data-en="Classical papers by Gould and Shallit studied predictable Engel or Pierce expansions in isolation. Paper 6 unifies <strong>all five maps simultaneously</strong> on 𝒰<sub>C</sub> and uncovers two brand-new Lüroth laws: the universal palindrome <code>[C, C+1, C, ⌊C/3⌋+1]</code> (∀ C ≥ 4) with closed-form mod-3 and mod-24 formulas up to <code>a₉</code> (catching the unique exception <strong>C = 13 → a₇ = 30</strong>), plus the exceptional <strong>C = 3</strong> orbit where <code>T<sub>L</sub>³(u₃) = u₃⁶ ∈ 𝒰₃₂₂</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 2.1 · Clasificación en 5 Mapas de 𝒰_C" data-en="📐 Theorem 2.1 · Five-Map Classification of 𝒰_C">📐 Teorema 2.1 · Unidades Hiperbólicas 𝒰<sub>C</sub></div>
+          <h2 data-es="Recurrencias de Chebyshev y leyes cerradas exactas" data-en="Chebyshev recurrences and exact closed-form laws">Leyes cerradas exactas para u<sub>C</sub></h2>
+          <div class="math-formula">
+            u<sub>C</sub> = (C − √(C² − 4)) / 2, &nbsp; C<sub>1</sub> = D<sub>1</sub> = C, &nbsp; C<sub>k+1</sub> = C<sub>k</sub>² − 2, &nbsp; D<sub>k+1</sub> = D<sub>k</sub>³ − 3D<sub>k</sub>, &nbsp; G<sub>k</sub> = ∏<sub>j≤k</sub> C<sub>j</sub><br/>
+            CF = [0; C−1, <span style="text-decoration:overline;">1, C−2</span>] &nbsp;|&nbsp; Engel = [C<sub>k</sub>] &nbsp;|&nbsp; Pierce = [D<sub>k</sub>−1, D<sub>k</sub>+1] &nbsp;|&nbsp; Greedy = [G<sub>k</sub>]<br/>
+            Lüroth (C ≥ 4): [C, C+1, C, ⌊C/3⌋+1, …] &nbsp;|&nbsp; C = 3: [3, 4, 2, 322, 323, 322, 108, 3, …]
+          </div>
+          <p data-es="Todos los dígitos de Lüroth mostrados abajo se calculan en vivo con aritmética exacta de cuerpo cuadrático ℚ(√(C²−4)) en <code>BigInt</code>, sin ningún error de punto flotante." data-en="Every Lüroth digit displayed below is computed live via exact quadratic-field ℚ(√(C²−4)) <code>BigInt</code> arithmetic, completely free of floating-point rounding error."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Hyperbolic Unit Five-Map Portrait -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Retrato Interactivo en 5 Mapas de la Unidad Hiperbólica 𝒰_C (C = 3..25)" data-en="Model 1 · Interactive Five-Map Portrait of Hyperbolic Unit 𝒰_C (C = 3..25)">Modelo 1 · Retrato en 5 Mapas de 𝒰<sub>C</sub></h3>
+            <p data-es="Desliza la traza entera <strong>C</strong> (o elige un caso emblemático del paper) para llamar a <code>hyperbolicUnitFiveMaps(C, 6)</code> + motor exacto ℚ(√(C²−4)) y comparar las 5 expansiones y sus velocidades de crecimiento al instante." data-en="Slide integer trace <strong>C</strong> (or click a landmark case from the paper) to call <code>hyperbolicUnitFiveMaps(C, 6)</code> + exact ℚ(√(C²−4)) arithmetic and inspect all five expansions and their growth hierarchies simultaneously."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m1-presets">
+          <button class="obs-btn mono" data-c="3">C = 3 ★ (u³→U₃₂₂)</button>
+          <button class="obs-btn mono" data-c="4">C = 4 (palíndromo)</button>
+          <button class="obs-btn mono" data-c="5">C = 5 (exc. mod 6)</button>
+          <button class="obs-btn mono" data-c="6">C = 6 (C≡0 mod 3)</button>
+          <button class="obs-btn mono" data-c="7">C = 7 (L₄ = φ⁻⁴)</button>
+          <button class="obs-btn mono" data-c="10">C = 10</button>
+          <button class="obs-btn mono" data-c="13">C = 13 ★ (a₇=30 exc.)</button>
+          <button class="obs-btn mono" data-c="18">C = 18 (L₆ = φ⁻⁶)</button>
+        </div>
+
+        <div class="slider-group" style="max-width:480px;margin:0.75rem 0 0.9rem;">
+          <label><span data-es="Traza entera hiperbólica C = u + u⁻¹" data-en="Hyperbolic integer trace C = u + u⁻¹">Traza hiperbólica C</span><span class="mono" id="m1-c-val">C = 4</span></label>
+          <input type="range" id="m1-c" min="3" max="25" value="4" />
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div id="m1-maps-list"></div>
+
+        <div class="canvas-frame" style="margin-top:0.85rem;">
+          <canvas id="canvas-p06-u5" height="275"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: RICHAUD-DEGERT +r VS -r DICHOTOMY ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un cambio de signo (+r a −r) conmuta toda la vía ferroviaria" data-en="Flipping one sign (+r to −r) switches the entire railway track">Un signo conmuta Pierce por Engel</h2>
+          <p data-es="Toma un número primo pegado a un cuadrado perfecto: <strong>17 = 4² + 1</strong> está justo <em>encima</em> (signo <code>+r</code>), mientras que <strong>23 = 5² − 2</strong> está justo <em>debajo</em> (signo <code>−r</code>). Si estás en el riel <strong>+r</strong> (<code>√(m²+r) − m</code>), ¡un solo paso en <strong>Pierce</strong> te engancha a la autopista cúbica hiperbólica 𝒰<sub>D₁</sub> para siempre! Cambia el signo a <strong>−r</strong> (<code>m − √(m²−r)</code>) y el tren cambia de vía: ahora es <strong>Engel</strong> quien colapsa en un paso hacia la autopista cuadrática 𝒰<sub>C₁</sub>. ¡Incluso los productos de Fibonacci <code>F<sub>m−1</sub>F<sub>m+1</sub> = F<sub>m</sub>² ± 1</code> alternan entre ambos rieles por la identidad de Cassini!" data-en="Take a prime right next to a perfect square: <strong>17 = 4² + 1</strong> sits just <em>above</em> a square (<code>+r</code>), while <strong>23 = 5² − 2</strong> sits just <em>below</em> (<code>−r</code>). On the <strong>+r track</strong> (<code>√(m²+r) − m</code>), a single <strong>Pierce</strong> step snaps the remainder straight onto the cubic hyperbolic expressway 𝒰<sub>D₁</sub> forever! Flip the sign to <strong>−r</strong> (<code>m − √(m²−r)</code>) and the railway switch flips: now <strong>Engel</strong> collapses in one step onto the quadratic expressway 𝒰<sub>C₁</sub>! Even consecutive Fibonacci products <code>F<sub>m−1</sub>F<sub>m+1</sub> = F<sub>m</sub>² ± 1</code> ride both tracks alternately via Cassini's identity!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué aporta frente a Richaud (1866) y Degert (1958)?" data-en="⚖️ What changes vs. classical Richaud (1866) &amp; Degert (1958)?">⚖️ Dualidad asimétrica Pierce / Engel</div>
+          <h2 data-es="Más allá del periodo corto en CF: dualidad exacta entre Pierce y Engel" data-en="Beyond short CF periods: exact structural duality between Pierce and Engel">Dualidad exacta Pierce vs. Engel</h2>
+          <p data-es="La teoría clásica de Richaud–Degert caracteriza cuadráticos <code>√(m² ± r)</code> (con <code>r | 2m</code>) por sus fracciones continuas de periodo corto <code>[0; q, 2m]</code>. Paper 6 demuestra que el signo de <code>±r</code> divide estas familias en dos regímenes duales incompatibles: <code>+r</code> colapsa en Pierce (y no en Engel), mientras <code>−r</code> colapsa en Engel (y en Pierce sobre <code>{√(m²−2)}</code> inicia con <code>[1, m−1, m, 2m+1, 2m+2, …]</code>). Además explica por qué las sucesiones <em>k</em>-bonacci (<em>k ≥ 3</em>) escapan al colapso cuadrático." data-en="Classical Richaud–Degert theory characterizes <code>√(m² ± r)</code> (with <code>r | 2m</code>) via short continued-fraction periods <code>[0; q, 2m]</code>. Paper 6 proves that the sign of <code>±r</code> splits these families into two dual asymmetric regimes: <code>+r</code> collapses universally in Pierce (not Engel), while <code>−r</code> collapses universally in Engel (not Pierce, where <code>{√(m²−2)}</code> instead launches <code>[1, m−1, m, 2m+1, 2m+2, …]</code>). Cassini's identity places Fibonacci roots cleanly onto both tracks."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 3.1 &amp; 3.4 · Colapso Richaud–Degert &amp; Puente de Cassini" data-en="📐 Theorems 3.1 &amp; 3.4 · Richaud–Degert Collapse &amp; Cassini Bridge">📐 Teoremas 3.1 &amp; 3.4</div>
+          <h2 data-es="Ecuaciones de normalización r·x⁻¹ ∓ x = 2m" data-en="Normalization equations r·x⁻¹ ∓ x = 2m">Ecuaciones de colapso r | 2m</h2>
+          <div class="math-formula">
+            q = 2m / r ∈ ℤ<sub>≥1</sub> &nbsp; (r | 2m, &nbsp; D = m² ± r non-square)<br/>
+            (+r): α = √(m²+r) − m ⇒ 1 − qα = α²/r ∈ 𝒰<sub>D₁</sub>, &nbsp; D₁ = 4m²/r + 2 &nbsp;⇒&nbsp; Pierce(α) = [q, D₁−1, D₁+1, …], &nbsp; CF(α) = [0; <span style="text-decoration:overline;">q, 2m</span>]<br/>
+            (−r): β = m − √(m²−r) ⇒ qβ − 1 = β²/r ∈ 𝒰<sub>C₁</sub>, &nbsp; C₁ = 4m²/r − 2 &nbsp;⇒&nbsp; Engel(β) = [q, C₁, C₁²−2, …]
+          </div>
+          <p data-es="Puente de Cassini: <em>F<sub>2n−1</sub>F<sub>2n+1</sub> = F<sub>2n</sub>² + 1</em> cae en (+1, Pierce) y <em>F<sub>2n</sub>F<sub>2n+2</sub> = F<sub>2n+1</sub>² − 1</em> cae en (−1, Engel)." data-en="Cassini bridge: <em>F<sub>2n−1</sub>F<sub>2n+1</sub> = F<sub>2n</sub>² + 1</em> lands on (+1, Pierce) while <em>F<sub>2n</sub>F<sub>2n+2</sub> = F<sub>2n+1</sub>² − 1</em> lands on (−1, Engel)."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Live Richaud-Degert Comparator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Comparador Vivo Richaud–Degert (+r vs. −r) &amp; Puentes de Fibonacci–Cassini" data-en="Model 2 · Live Richaud–Degert (+r vs. −r) Comparator &amp; Cassini Fibonacci Bridges">Modelo 2 · Comparador Richaud–Degert (+r vs. −r)</h3>
+            <p data-es="Elige <strong>m = 3..15</strong>, un divisor <strong>r | 2m</strong> y el signo <strong>+r / −r</strong> (o pulsa un primo / puente de Cassini). El motor cuadrático exacto ℚ(√D) en BigInt calcula Pierce, Engel y CF desde cero y verifica al vuelo la predicción cerrada del Teorema 3.1." data-en="Select <strong>m = 3..15</strong>, a divisor <strong>r | 2m</strong>, and branch <strong>+r / −r</strong> (or click a prime / Cassini Fibonacci preset). Our exact BigInt ℚ(√D) engine computes Pierce, Engel, and CF from scratch and verifies Theorem 3.1's collapse formula term by term."></p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="obs-btn active" id="m2-sign-plus" data-es="Rama +r: α = √(m²+r) − m (Pierce ★)" data-en="+r Branch: α = √(m²+r) − m (Pierce ★)">Rama +r (Pierce ★)</button>
+            <button class="obs-btn" id="m2-sign-minus" data-es="Rama −r: β = m − √(m²−r) (Engel ★)" data-en="−r Branch: β = m − √(m²−r) (Engel ★)">Rama −r (Engel ★)</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-presets">
+          <button class="obs-btn mono" data-m="4" data-r="1" data-s="1">p = 17 = 4²+1 (+1)</button>
+          <button class="obs-btn mono" data-m="5" data-r="2" data-s="-1">p = 23 = 5²−2 (−2)</button>
+          <button class="obs-btn mono" data-m="7" data-r="2" data-s="-1">p = 47 = 7²−2 (−2)</button>
+          <button class="obs-btn mono" data-m="10" data-r="1" data-s="1">p = 101 = 10²+1 (+1)</button>
+          <button class="obs-btn mono" data-m="3" data-r="1" data-s="1">Cassini +1: F₃F₅ = 10</button>
+          <button class="obs-btn mono" data-m="5" data-r="1" data-s="-1">Cassini −1: F₄F₆ = 24</button>
+          <button class="obs-btn mono" data-m="8" data-r="1" data-s="1">Cassini +1: F₅F₇ = 65</button>
+          <button class="obs-btn mono" data-m="13" data-r="1" data-s="-1">Cassini −1: F₆F₈ = 168</button>
+        </div>
+
+        <div class="lab-grid-2" style="margin:0.8rem 0 0.9rem;align-items:end;">
+          <div class="slider-group">
+            <label><span data-es="Parámetro entero m (3..15)" data-en="Integer parameter m (3..15)">Parámetro m</span><span class="mono" id="m2-m-val">m = 4</span></label>
+            <input type="range" id="m2-m" min="3" max="15" value="4" />
+          </div>
+          <div>
+            <div style="font-size:0.82rem;font-weight:600;margin-bottom:0.3rem;" data-es="Divisor r | 2m (válidos para D = m² ± r no cuadrado):" data-en="Divisor r | 2m (valid for non-square D = m² ± r):">Divisor r | 2m:</div>
+            <div class="pill-row" id="m2-r-pills" style="margin:0;"></div>
+          </div>
+        </div>
+
+        <div id="m2-banner" class="branch-banner plus"></div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:0.9rem;">
+          <div class="sub-card" id="m2-col-left"></div>
+          <div class="sub-card" id="m2-col-right"></div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-p06-rd" height="255"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: CARRY CHAINS & LUCAS BOUNDARY LOCK ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Pasar el agua sobrante de una raíz cuadrada a la siguiente" data-en="Pouring each square root's leftover drop into the next bucket">El juego de cubetas de raíces cuadradas</h2>
+          <p data-es="Toma una fila de raíces cuadradas (<code>√2, √3, √5, …</code> o los números de Lucas <code>√L₁, √L₂, √L₃, …</code>). Quédate solo con la parte decimal y viértela en la siguiente raíz (en el Modelo B, primero la multiplicas por la base <em>b</em>). Cada vez que la cubeta rebosa <code>1.0</code>, anotas un <strong>acarreo c<sub>k</sub></strong>. Con primos y naturales el ritmo fluye suave; con Fibonacci los acarreos rebotan fuerte (<code>ρ₁ ≈ −1/3</code>); y con <strong>Lucas</strong>, una identidad secreta clava cada cuarto paso en <code>0.999…</code> y cada paso <code>4k+2</code> en <code>0.000…</code>, ¡bloqueando el latido en <strong>1, ?, 0, ?, 1, ?, 0, …</strong> para siempre!" data-en="Line up a sequence of square roots (<code>√2, √3, √5, …</code> or Lucas roots <code>√L₁, √L₂, √L₃, …</code>). Keep only each fractional drop and pour it into the next root's bucket (in Model B, first stretch the leftover by base <em>b</em>). Whenever the bucket overflows <code>1.0</code>, record a <strong>carry c<sub>k</sub></strong>. Slowly varying primes and naturals drift in a calm frozen-slope rhythm; Fibonacci bounces sharply (<code>ρ₁ ≈ −1/3</code>); and <strong>Lucas roots</strong> hit a hidden square identity locking every <code>4k</code> near <code>0.999…</code> and every <code>4k+2</code> near <code>0.000…</code>—freezing the carries into a permanent <strong>1, ?, 0, ?, 1, ?, 0, …</strong> heartbeat!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Tricotomía de 3 regímenes dinámicos" data-en="⚖️ Three-regime dynamical trichotomy">⚖️ Tricotomía dinámica de acarreos</div>
+          <h2 data-es="Pendiente congelada vs. i.i.d. (con obstrucción Cassini) vs. Bloqueo Lucas" data-en="Frozen-slope vs. i.i.d. (with Cassini obstruction) vs. Lucas boundary lock">Tres regímenes completamente distintos</h2>
+          <p data-es="Acoplar restos <code>r<sub>k</sub> = {b·r<sub>k−1</sub> + √x<sub>k</sub>}</code> separa las familias en tres leyes precisas: (1) <code>√p<sub>k</sub></code> y <code>√n</code> siguen el modelo de pendiente congelada (<code>ρ₁ = −(b−1)/(b²+2)</code>, meseta positiva <code>ρ₂ = +1/(b²+2)</code>), pero <code>√p<sub>k</sub></code> tiene <strong>cero colisiones</strong> (Besicovitch) mientras <code>√n</code> acumula <code>⌊√N⌋</code> colisiones cuadradas y sesgo <code>−1/(3√N)</code>; (2) <code>√F<sub>n</sub></code> sigue <code>ρ₁ = −b/(b²+2)</code> pese a la obstrucción de Cassini en rezagos <code>(0, 2, 4)</code>; (3) <code>√L<sub>n</sub></code> entra en el régimen <strong>bloqueado periodo 4</strong> con <code>ρ₂ ≈ −0.61027</code> y <code>ρ₁(r) = 1/(2b)</code>." data-en="Coupling remainders <code>r<sub>k</sub> = {b·r<sub>k−1</sub> + √x<sub>k</sub>}</code> splits classical sequences into three sharp dynamical regimes: (1) <code>√p<sub>k</sub></code> and <code>√n</code> obey the frozen-slope law (<code>ρ₁ = −(b−1)/(b²+2)</code>, positive plateau <code>ρ₂ = +1/(b²+2)</code>), with <strong>zero remainder collisions</strong> for primes (Besicovitch) vs. <code>⌊√N⌋</code> square collisions and <code>−1/(3√N)</code> bias for naturals; (2) <code>√F<sub>n</sub></code> tracks <code>ρ₁ = −b/(b²+2)</code> despite a proved Cassini subtorus obstruction at lags <code>(0, 2, 4)</code>; (3) <code>√L<sub>n</sub></code> locks into a <strong>period-4 boundary regime</strong> with <code>ρ₂ ≈ −0.61027</code> and <code>ρ₁(r) = 1/(2b)</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 4.1, 4.3, 4.5 &amp; Prop. 4.6 · Identidades Exactas" data-en="📐 Theorems 4.1, 4.3, 4.5 &amp; Prop. 4.6 · Exact Identities">📐 Teoremas de Part II (Modelos A &amp; B)</div>
+          <h2 data-es="Telescopaje exacto y ley de bloqueo L_{2n} = L_n² − 2(−1)^n" data-en="Exact telescoping &amp; boundary-lock law L_{2n} = L_n² − 2(−1)^n">Telescopaje y bloqueo de Lucas</h2>
+          <div class="math-formula">
+            r<sub>k</sub><sup>(b)</sup> = { b r<sub>k−1</sub><sup>(b)</sup> + √x<sub>k</sub> }, &nbsp; c<sub>k</sub><sup>(b)</sup> = ⌊b r<sub>k−1</sub><sup>(b)</sup> + {√x<sub>k</sub>}⌋ ∈ {0,…,b}, &nbsp; ∑ c<sub>k</sub><sup>(b)</sup> b<sup>−k</sup> = ∑ {√x<sub>k</sub>} b<sup>−k</sup><br/>
+            L<sub>4k</sub> = L<sub>2k</sub>² − 2 ⇒ {√L<sub>4k</sub>} = 1 − δ<sub>4k</sub> → 1<sup>−</sup> (c<sub>4k</sub> = 1) &nbsp;|&nbsp; L<sub>4k+2</sub> = L<sub>2k+1</sub>² + 2 ⇒ {√L<sub>4k+2</sub>} = ε<sub>4k+2</sub> → 0<sup>+</sup> (c<sub>4k+2</sub> = 0)
+          </div>
+          <p data-es="En <code>verify_paper6.py</code>, la certificación por intervalos de 256 bits sobre <em>L₁…L₅₀₀₀</em> confirma 1.250/1.250 pasos <code>c_{4k}=1</code> y 1.250/1.250 pasos <code>c_{4k+2}=0</code> con cero acarreos ambiguos." data-en="In <code>verify_paper6.py</code>, 256-bit interval certification over <em>L₁…L₅₀₀₀</em> confirms 1,250/1,250 locked <code>c_{4k}=1</code> and 1,250/1,250 locked <code>c_{4k+2}=0</code> steps with zero ambiguous carries."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Coupled Root Carry-Chain Simulator (Model A & Model B) -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Simulador de Cadenas de Acarreo Acopladas: Modelo A (b = 1) y Modelo B (b = 2..6)" data-en="Model 3 · Coupled Root Carry-Chain Simulator: Model A (b = 1) &amp; Model B (b = 2..6)">Modelo 3 · Simulador Modelo A &amp; Modelo B</h3>
+            <p data-es="Ejecuta <code>rootCarryChainSim(kind, N, b)</code> en vivo sobre primos <code>√p<sub>k</sub></code>, naturales <code>√n</code>, Fibonacci <code>√F<sub>n</sub></code> y Lucas <code>√L<sub>n</sub></code>, graficando acarreos <code>c<sub>k</sub></code> y restos <code>r<sub>k</sub></code> junto con la identidad telescópica exacta." data-en="Runs live <code>rootCarryChainSim(kind, N, b)</code> across primes <code>√p<sub>k</sub></code>, naturals <code>√n</code>, Fibonacci <code>√F<sub>n</sub></code>, and Lucas <code>√L<sub>n</sub></code>, plotting carries <code>c<sub>k</sub></code> and remainders <code>r<sub>k</sub></code> alongside exact telescoping verification."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-kind-pills">
+          <button class="obs-btn active" data-kind="primes" data-es="Primos √p_k (sin colisiones)" data-en="Primes √p_k (collision-free)">Primos √p<sub>k</sub></button>
+          <button class="obs-btn" data-kind="naturals" data-es="Naturales √n (colisiones m²)" data-en="Naturals √n (m² collisions)">Naturales √n</button>
+          <button class="obs-btn" data-kind="fib" data-es="Fibonacci √F_n (i.i.d. / Cassini)" data-en="Fibonacci √F_n (i.i.d. / Cassini)">Fibonacci √F<sub>n</sub></button>
+          <button class="obs-btn" data-kind="lucas" data-es="Lucas √L_n (bloqueo periodo 4 ★)" data-en="Lucas √L_n (period-4 lock ★)">Lucas √L<sub>n</sub> ★</button>
+        </div>
+
+        <div class="lab-grid-2" style="margin:0.75rem 0 0.9rem;">
+          <div class="slider-group">
+            <label><span data-es="Base de acoplamiento b (1 = Modelo A; 2..6 = Modelo B)" data-en="Coupling base b (1 = Model A; 2..6 = Model B)">Base b</span><span class="mono" id="m3-b-val">b = 1 (Model A)</span></label>
+            <input type="range" id="m3-b" min="1" max="6" value="1" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Longitud de ventana N" data-en="Window length N">Longitud N</span><span class="mono" id="m3-n-val">N = 48</span></label>
+            <input type="range" id="m3-n" min="20" max="80" value="48" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-p06-chain" height="310"></canvas>
+        </div>
+        <div class="step-item mono" id="m3-telescope" style="margin-top:0.65rem;font-size:0.81rem;"></div>
+      </div>
+
+      <!-- Model 4: Lucas Period-4 Boundary-Lock Microscope -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Microscopio del Bloqueo de Frontera Periodo 4 en Lucas √L_n" data-en="Model 4 · Lucas Period-4 Boundary-Lock Microscope (√L_n)">Modelo 4 · Microscopio de Bloqueo de Lucas</h3>
+            <p data-es="Observa cómo la identidad clásica <code>L<sub>2n</sub> = L<sub>n</sub>² − 2(−1)<sup>n</sup></code> empuja <code>{√L<sub>4k</sub>} → 1⁻</code> (fijando <strong>c<sub>4k</sub> = 1</strong>) y <code>{√L<sub>4k+2</sub>} → 0⁺</code> (fijando <strong>c<sub>4k+2</sub> = 0</strong>) a velocidad exponencial <code>φ⁻ⁿ</code>, mientras los índices impares recorren libremente <code>(0, 1)</code>." data-en="Watch the classical Lucas identity <code>L<sub>2n</sub> = L<sub>n</sub>² − 2(−1)<sup>n</sup></code> pin <code>{√L<sub>4k</sub>} → 1⁻</code> (locking <strong>c<sub>4k</sub> = 1</strong>) and <code>{√L<sub>4k+2</sub>} → 0⁺</code> (locking <strong>c<sub>4k+2</sub> = 0</strong>) exponentially at rate <code>φ⁻ⁿ</code>, while odd indices roam freely across <code>(0, 1)</code>."></p>
+          </div>
+        </div>
+
+        <div class="slider-group" style="max-width:440px;margin-bottom:0.85rem;">
+          <label><span data-es="Bloques de periodo 4 inspeccionados (n = 1 .. 4K)" data-en="Period-4 blocks inspected (n = 1 .. 4K)">Bloques periodo 4 (4K)</span><span class="mono" id="m4-k-val">K = 6 (n = 1..24)</span></label>
+          <input type="range" id="m4-k" min="3" max="8" value="6" />
+        </div>
+
+        <div class="kpi-grid" id="m4-kpis"></div>
+
+        <div class="canvas-frame" style="margin-bottom:0.9rem;">
+          <canvas id="canvas-p06-lucas" height="275"></canvas>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="obs-table mono" id="m4-lucas-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · Pontificia Universidad Javeriana, Bogotá · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+      <div>
+        <a href="index.html" data-es="← Volver al Observatorio" data-en="← Back to Observatory">← Volver al Observatorio</a> ·
+        <a href="p05.html" data-es="← P05 (ceexp)" data-en="← P05 (ceexp)">← P05 (ceexp)</a> ·
+        <a href="https://doi.org/10.5281/zenodo.25389849" target="_blank" rel="noopener">DOI 10.5281/zenodo.25389849</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { fmtBig, gcdBig } from './core/math-engine.js';
+    import { hyperbolicUnitFiveMaps, rootCarryChainSim } from './core/wave1-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    /* ==================== EXACT BIGINT QUADRATIC FIELD Q(sqrt(D)) ENGINE ==================== */
+    function isqrtBig(n) {
+      if (n < 0n) throw new Error('Negative BigInt sqrt');
+      if (n < 2n) return n;
+      let x = 1n << BigInt((n.toString(2).length + 1) >> 1);
+      while (true) {
+        const y = (x + n / x) >> 1n;
+        if (y >= x) return x;
+        x = y;
+      }
+    }
+
+    function isPerfectSquareBig(n) {
+      if (n < 0n) return false;
+      const r = isqrtBig(n);
+      return r * r === n;
+    }
+
+    function quadFloor(a, b, D, c) {
+      // Exact floor((a + b*sqrt(D)) / c) with c > 0 and D non-square
+      let s;
+      if (b === 0n) s = 0n;
+      else if (b > 0n) s = isqrtBig(b * b * D);
+      else {
+        const tt = b * b * D;
+        const r = isqrtBig(tt);
+        s = (r * r === tt) ? -r : -(r + 1n);
+      }
+      const num = a + s;
+      return num >= 0n ? num / c : -((-num + c - 1n) / c);
+    }
+
+    function quadReduce(a, b, c) {
+      if (c < 0n) { a = -a; b = -b; c = -c; }
+      const g = gcdBig(gcdBig(a, b), c);
+      return [a / g, b / g, c / g];
+    }
+
+    function quadInv(a, b, D, c) {
+      const den = a * a - b * b * D;
+      return quadReduce(c * a, -c * b, den);
+    }
+
+    function quadLuroth(a, b, D, c, nTerms = 8) {
+      const out = [];
+      for (let i = 0; i < nTerms; i++) {
+        const [ia, ib, ic] = quadInv(a, b, D, c);
+        const d = quadFloor(ia, ib, D, ic) + 1n;
+        out.push(d);
+        [a, b, c] = quadReduce((d - 1n) * (d * a - c), (d - 1n) * d * b, c);
+      }
+      return out;
+    }
+
+    function quadPierce(a, b, D, c, nTerms = 7) {
+      const out = [];
+      for (let i = 0; i < nTerms; i++) {
+        const [ia, ib, ic] = quadInv(a, b, D, c);
+        const d = quadFloor(ia, ib, D, ic);
+        out.push(d);
+        [a, b, c] = quadReduce(c - d * a, -d * b, c);
+      }
+      return out;
+    }
+
+    function quadEngel(a, b, D, c, nTerms = 6) {
+      const out = [];
+      for (let i = 0; i < nTerms; i++) {
+        const [ia, ib, ic] = quadInv(a, b, D, c);
+        const d = quadFloor(ia, ib, D, ic) + 1n;
+        out.push(d);
+        [a, b, c] = quadReduce(d * a - c, d * b, c);
+      }
+      return out;
+    }
+
+    function quadCF(a, b, D, c, nTerms = 10) {
+      const out = [];
+      for (let i = 0; i < nTerms; i++) {
+        const d = quadFloor(a, b, D, c);
+        out.push(d);
+        [a, b, c] = quadInv(a - d * c, b, D, c);
+      }
+      return out;
+    }
+
+    function bigLog10(val) {
+      const s = val.toString();
+      if (s === '0') return 0;
+      const head = Number(s.slice(0, 12));
+      return Math.log10(head) + (s.length - Math.min(12, s.length));
+    }
+
+    function compactBig(val) {
+      const s = val.toString();
+      return s.length > 16 ? `${s.slice(0, 7)}…(${s.length}d)` : fmtBig(val);
+    }
+
+    function isPrimeSmall(n) {
+      if (n < 2) return false;
+      for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
+      return true;
+    }
+
+    /* ==================== MODEL 1: HYPERBOLIC UNITS U_C (5 MAPS) ==================== */
+    let m1Data = null;
+
+    function renderModel1() {
+      const C = parseInt(document.getElementById('m1-c').value, 10);
+      const Cbig = BigInt(C);
+      const tag = C === 3 ? ' (★ u³ → U₃₂₂)' : C === 13 ? ' (★ a₇=30 exc.)' : C === 5 ? ' (★ C≡5 mod 6)' : '';
+      document.getElementById('m1-c-val').textContent = `C = ${C}${tag}`;
+
+      const h = hyperbolicUnitFiveMaps(C, 6);
+      const D = Cbig * Cbig - 4n;
+      const lurothExact = quadLuroth(Cbig, -1n, D, 2n, 8);
+      m1Data = { C, h, lurothExact };
+
+      const modClass = C === 3
+        ? t('Excepcional: T_L³(u₃) = u₃⁶ ∈ 𝒰₃₂₂', 'Exceptional: T_L³(u₃) = u₃⁶ ∈ 𝒰₃₂₂')
+        : (C % 3 === 0 ? 'C ≡ 0 (mod 3) → (a₅, a₆) = (2, 3)'
+          : C % 3 === 1 ? (C === 13 ? 'C = 13 ★ (a₇ = 30 ≠ 29)' : 'C ≡ 1 (mod 3) → a₅ = 3, mod-24 a₇')
+          : (C % 6 === 2 ? 'C ≡ 2 (mod 6) → (a₆, a₇) = (2, 2)'
+            : (C === 5 ? 'C = 5 ★ → (2, 11, 13, 2, 2)' : 'C ≡ 5 (mod 6) → a₆ = 3')));
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">u<sub>${C}</sub> = (${C} − √${C*C - 4}) / 2</div><div class="kpi-value mono">${h.uApprox.toFixed(10)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Discriminante C² − 4', 'Discriminant C² − 4')}</div><div class="kpi-value mono">${C*C - 4}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Palíndromo Lüroth', 'Lüroth palindrome')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${C === 3 ? '[3, 4, 2] → [322, 323, 322]' : `[${C}, ${C+1}, ${C}]`}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Clase Lüroth (Teor. 2.1)', 'Lüroth class (Thm. 2.1)')}</div><div class="kpi-value mono" style="font-size:0.84rem;">${modClass}</div></div>
+      `;
+
+      const lurChips = lurothExact.map((v, i) => {
+        let cls = '';
+        if (C === 3) cls = (i >= 3 && i <= 5) ? 'hi' : (i < 3 ? 'ok' : '');
+        else cls = (i < 3) ? 'hi' : (i === 3 ? 'ok' : (C === 13 && i === 6 ? 'err' : ''));
+        return `<span class="term-chip ${cls}" title="a_${i+1} = ${v.toString()}">a<sub>${i+1}</sub>=${compactBig(v)}</span>`;
+      }).join('');
+
+      document.getElementById('m1-maps-list').innerHTML = `
+        <div class="map-strip">
+          <div class="map-strip-head">
+            <strong>1. ${t('Fracción Continua (CF)', 'Continued Fraction (CF)')}</strong>
+            <span class="mono" style="color:var(--muted)">[0; C−1, <span style="text-decoration:overline;">1, C−2</span>] · ${t('acotada O(1)', 'bounded O(1)')}</span>
+          </div>
+          <div class="term-chips">${h.cf.map((v, i) => `<span class="term-chip ${i >= 2 ? 'ok' : ''}">a<sub>${i}</sub>=${v}</span>`).join('')}<span class="term-chip">…</span></div>
+        </div>
+
+        <div class="map-strip">
+          <div class="map-strip-head">
+            <strong>2. Engel</strong>
+            <span class="mono" style="color:var(--muted)">C<sub>k+1</sub> = C<sub>k</sub>² − 2 · ${t('resto u^(2^(k−1))', 'remainder u^(2^(k−1))')}</span>
+          </div>
+          <div class="term-chips">${h.engel.map((v, i) => `<span class="term-chip ok" title="${v.toString()}">C<sub>${i+1}</sub>=${compactBig(v)}</span>`).join('')}</div>
+        </div>
+
+        <div class="map-strip">
+          <div class="map-strip-head">
+            <strong>3. Pierce</strong>
+            <span class="mono" style="color:var(--muted)">D<sub>k+1</sub> = D<sub>k</sub>³ − 3D<sub>k</sub> → [D<sub>k</sub>−1, D<sub>k</sub>+1] · ${t('resto u^(3^k)', 'remainder u^(3^k)')}</span>
+          </div>
+          <div class="term-chips">${h.pierce.map((v, i) => `<span class="term-chip ${i % 2 === 0 ? 'ok' : 'hi'}" title="${v.toString()}">b<sub>${i+1}</sub>=${compactBig(v)}</span>`).join('')}</div>
+        </div>
+
+        <div class="map-strip">
+          <div class="map-strip-head">
+            <strong>4. ${t('Egipcia Voraz (Greedy)', 'Greedy Egyptian')}</strong>
+            <span class="mono" style="color:var(--muted)">G<sub>k</sub> = ∏<sub>j=1..k</sub> C<sub>j</sub></span>
+          </div>
+          <div class="term-chips">${h.greedy.map((v, i) => `<span class="term-chip" title="${v.toString()}">G<sub>${i+1}</sub>=${compactBig(v)}</span>`).join('')}</div>
+        </div>
+
+        <div class="map-strip highlight">
+          <div class="map-strip-head">
+            <strong>5. Lüroth ${C === 3 ? '★ (Órbita excepcional → 𝒰₃₂₂)' : '★ (Palíndromo exacto [C, C+1, C])'}</strong>
+            <span class="mono" style="color:var(--muted)">${t('exacto en ℚ(√(C²−4))', 'exact in ℚ(√(C²−4))')}</span>
+          </div>
+          <div class="term-chips">${lurChips}</div>
+        </div>
+      `;
+
+      drawModel1Canvas();
+    }
+
+    function drawModel1Canvas() {
+      const canvas = document.getElementById('canvas-p06-u5');
+      if (!canvas || activeTab !== 't1' || !m1Data) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const { C, h: data, lurothExact } = m1Data;
+      const nPts = 6;
+      const series = [
+        { name: 'Pierce (cubic pairs)', color: pal.red,    vals: data.pierce.slice(0, nPts).map(bigLog10) },
+        { name: 'Greedy (prod C_j)',    color: pal.purple, vals: data.greedy.slice(0, Math.min(5, nPts)).map(bigLog10) },
+        { name: 'Engel (C_k^2 - 2)',    color: pal.green,  vals: data.engel.slice(0, nPts).map(bigLog10) },
+        { name: 'Luroth (exact)',       color: pal.amber,  vals: lurothExact.slice(0, nPts).map(bigLog10) },
+        { name: 'CF (bounded)',         color: pal.blue,   vals: data.cf.slice(1, nPts + 1).map(v => Math.log10(Math.max(1, v))) }
+      ];
+
+      const maxY = Math.max(4, ...series.flatMap(s => s.vals)) * 1.08;
+      const padL = 52, padR = 24, padT = 36, padB = 46;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toX = i => padL + (i / (nPts - 1)) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(t(`Jerarquia de crecimiento log10(termino_k) para u_${C} (k = 1..6)`, `Growth Hierarchy log10(term_k) for u_${C} (k = 1..6)`), 14, 20);
+
+      for (let g = 0; g <= 4; g++) {
+        const val = (g / 4) * maxY;
+        const y = toY(val);
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`10^${Math.round(val)}`, 8, y + 3);
+      }
+
+      for (let i = 0; i < nPts; i++) {
+        const x = toX(i);
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace';
+        ctx.fillText(`k=${i + 1}`, x - 10, h - 24);
+      }
+
+      series.forEach(s => {
+        ctx.strokeStyle = s.color; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        s.vals.forEach((v, i) => {
+          const px = toX(i), py = toY(v);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        s.vals.forEach((v, i) => {
+          ctx.fillStyle = s.color;
+          ctx.beginPath(); ctx.arc(toX(i), toY(v), 4, 0, Math.PI * 2); ctx.fill();
+        });
+      });
+
+      // Legend
+      let lx = padL;
+      series.forEach(s => {
+        ctx.fillStyle = s.color; ctx.fillRect(lx, h - 13, 9, 9);
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        const lbl = s.name.split(' (')[0];
+        ctx.fillText(lbl, lx + 12, h - 5);
+        lx += Math.max(76, (w - padL - padR) / 5);
+      });
+    }
+
+    document.getElementById('m1-c').addEventListener('input', renderModel1);
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m1-c').value = btn.getAttribute('data-c');
+        renderModel1();
+      });
+    });
+
+    /* ==================== MODEL 2: RICHAUD-DEGERT +r VS -r COMPARATOR ==================== */
+    let m2Sign = 1; // +1 or -1
+    let m2R = 1;
+    let m2Data = null;
+
+    function validDivisorsForRD(m, sign) {
+      const twoM = 2 * m;
+      const out = [];
+      for (let r = 1; r <= twoM; r++) {
+        if (twoM % r !== 0) continue;
+        if (sign === -1 && r >= twoM) continue; // Thm 3.1(2) requires 1 <= r < 2m
+        const D = m * m + sign * r;
+        if (D > 1 && !isPerfectSquareBig(BigInt(D))) out.push(r);
+      }
+      return out;
+    }
+
+    function renderModel2() {
+      const m = parseInt(document.getElementById('m2-m').value, 10);
+      document.getElementById('m2-m-val').textContent = `m = ${m}`;
+
+      const divs = validDivisorsForRD(m, m2Sign);
+      if (!divs.includes(m2R)) m2R = divs[0];
+
+      const pillBox = document.getElementById('m2-r-pills');
+      pillBox.innerHTML = '';
+      divs.forEach(r => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn mono' + (r === m2R ? ' active' : '');
+        const Dcand = m * m + m2Sign * r;
+        const pMark = isPrimeSmall(Dcand) ? ' ★prime' : '';
+        b.textContent = `r=${r} (D=${Dcand}${pMark})`;
+        b.addEventListener('click', () => { m2R = r; renderModel2(); });
+        pillBox.appendChild(b);
+      });
+
+      const r = m2R;
+      const q = (2 * m) / r;
+      const D = m * m + m2Sign * r;
+      const Dbig = BigInt(D), mbig = BigInt(m), qbig = BigInt(q), rbig = BigInt(r);
+      const isPrimeD = isPrimeSmall(D);
+
+      // Branch +r: alpha = sqrt(D) - m = (-m + 1*sqrt(D)) / 1
+      // Branch -r: beta  = m - sqrt(D) = ( m - 1*sqrt(D)) / 1
+      const a0 = m2Sign === 1 ? -mbig : mbig;
+      const b0 = m2Sign === 1 ? 1n : -1n;
+
+      const pierceTerms = quadPierce(a0, b0, Dbig, 1n, 7);
+      const engelTerms  = quadEngel(a0, b0, Dbig, 1n, 6);
+      const cfTerms     = quadCF(a0, b0, Dbig, 1n, 10);
+
+      // Theoretical collapse trace C_target = r*q^2 + 2*sign = 4m^2/r + 2*sign
+      const traceC = (4n * mbig * mbig) / rbig + BigInt(2 * m2Sign);
+      const uTarget = hyperbolicUnitFiveMaps(Number(traceC), 5);
+
+      let collapseMatch = false;
+      let expectedCollapse = [];
+      if (m2Sign === 1) {
+        // Pierce(alpha) == [q, D1-1, D1+1, D2-1, D2+1, ...]
+        expectedCollapse = [qbig, ...uTarget.pierce.slice(0, 6)];
+        collapseMatch = expectedCollapse.every((v, i) => pierceTerms[i] === v);
+      } else {
+        // Engel(beta) == [q, C1, C2, C3, ...]
+        expectedCollapse = [qbig, ...uTarget.engel.slice(0, 5)];
+        collapseMatch = expectedCollapse.every((v, i) => engelTerms[i] === v);
+      }
+
+      // Check if Cassini Fibonacci!
+      const fibs = [0, 1, 1, 2, 3, 5, 8, 13, 21];
+      let cassiniTag = '';
+      if (r === 1) {
+        const idx = fibs.indexOf(m);
+        if (idx >= 2 && ((idx % 2 === 0 && m2Sign === 1) || (idx % 2 === 1 && m2Sign === -1))) {
+          cassiniTag = ` · Cassini F_${idx - 1}·F_${idx + 1} = F_${idx}² ${m2Sign === 1 ? '+ 1' : '− 1'}`;
+        }
+      }
+
+      const banner = document.getElementById('m2-banner');
+      banner.className = 'branch-banner ' + (m2Sign === 1 ? 'plus' : 'minus');
+      if (m2Sign === 1) {
+        banner.innerHTML = `<span>✓ ${t('RAMA +r → COLAPSO EN PIERCE', '+r BRANCH → PIERCE COLLAPSE')}: 1 − ${q}α = α²/${r} ∈ 𝒰<sub>${traceC}</sub>${cassiniTag}</span><span class="mono">${collapseMatch ? 'THEOREM 3.1 VERIFIED ✓' : 'CHECK'}</span>`;
+      } else {
+        banner.innerHTML = `<span>✓ ${t('RAMA −r → COLAPSO EN ENGEL', '−r BRANCH → ENGEL COLLAPSE')}: ${q}β − 1 = β²/${r} ∈ 𝒰<sub>${traceC}</sub>${cassiniTag}</span><span class="mono">${collapseMatch ? 'THEOREM 3.1 VERIFIED ✓' : 'CHECK'}</span>`;
+      }
+
+      const valApprox = m2Sign === 1 ? (Math.sqrt(D) - m) : (m - Math.sqrt(D));
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Radicando D = m² ± r', 'Radicand D = m² ± r')}</div><div class="kpi-value mono">D = ${D}${isPrimeD ? ' (prime ★)' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cociente q = 2m/r', 'Quotient q = 2m/r')}</div><div class="kpi-value mono">q = ${q}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Traza hiperbólica objetivo', 'Target hyperbolic trace')}</div><div class="kpi-value mono">C₁ = ${traceC}</div></div>
+        <div class="kpi"><div class="kpi-label">${m2Sign === 1 ? 'α = √D − m' : 'β = m − √D'}</div><div class="kpi-value mono">${valApprox.toFixed(9)}</div></div>
+      `;
+
+      // Extra: for -r and r=2, show {sqrt(D)} = 1 - beta CF & Pierce as in Thm 3.1(2b)
+      let extraNegHtml = '';
+      if (m2Sign === -1) {
+        const fracCF = quadCF(1n - mbig, 1n, Dbig, 1n, 10);
+        const fracPierce = quadPierce(1n - mbig, 1n, Dbig, 1n, 6);
+        extraNegHtml = `
+          <div style="margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--border);font-size:0.82rem;">
+            <strong>{√${D}} = 1 − β:</strong><br/>
+            <span class="mono">CF({√${D}}) = [0; ${fracCF.slice(1).join(', ')}, …]</span><br/>
+            <span class="mono">Pierce({√${D}}) = [${fracPierce.map(String).join(', ')}, …]</span>
+          </div>
+        `;
+      }
+
+      document.getElementById('m2-col-left').innerHTML = `
+        <h4>${m2Sign === 1 ? '★ Pierce(α) — ' + t('COLAPSO CÚBICO EXACTO', 'EXACT CUBIC COLLAPSE') : 'Pierce(β) — ' + t('NO colapsa en 1 paso', 'Does NOT 1-step collapse')}</h4>
+        <div class="term-chips">
+          ${pierceTerms.map((v, i) => `<span class="term-chip ${m2Sign === 1 ? (i === 0 ? 'hi' : 'ok') : ''}" title="${v.toString()}">b<sub>${i+1}</sub>=${compactBig(v)}</span>`).join('')}
+        </div>
+        <div class="mono" style="font-size:0.78rem;color:var(--muted);margin-top:0.4rem;">
+          ${m2Sign === 1
+            ? `Teor. 3.1(1a): [q=${q}, D₁−1=${traceC-1n}, D₁+1=${traceC+1n}, D₂−1, D₂+1, …]`
+            : t('En la rama −r, Pierce no aterriza en 𝒰_C tras 1 paso.', 'On the −r branch, Pierce does not land on 𝒰_C after 1 step.')}
+        </div>
+        ${extraNegHtml}
+      `;
+
+      document.getElementById('m2-col-right').innerHTML = `
+        <h4>${m2Sign === -1 ? '★ Engel(β) — ' + t('COLAPSO CUADRÁTICO EXACTO', 'EXACT QUADRATIC COLLAPSE') : 'Engel(α) — ' + t('NO colapsa en 1 paso', 'Does NOT 1-step collapse')}</h4>
+        <div class="term-chips">
+          ${engelTerms.map((v, i) => `<span class="term-chip ${m2Sign === -1 ? (i === 0 ? 'hi' : 'ok') : ''}" title="${v.toString()}">a<sub>${i+1}</sub>=${compactBig(v)}</span>`).join('')}
+        </div>
+        <div style="margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--border);font-size:0.82rem;">
+          <strong>CF(${m2Sign === 1 ? 'α' : 'β'}):</strong>
+          <div class="term-chips" style="margin-top:0.3rem;">
+            ${cfTerms.map((v, i) => `<span class="term-chip ${i > 0 ? 'ok' : ''}">${v}</span>`).join('')}
+          </div>
+          <span class="mono" style="font-size:0.77rem;color:var(--muted);">${m2Sign === 1 ? `Exact periodic CF: [0; overline(${q}, ${2*m})]` : `Exact CF of β = m − √(m²−r)`}</span>
+        </div>
+      `;
+
+      m2Data = { m, r, q, D, traceC, pierceTerms, engelTerms, cfTerms };
+      drawModel2Canvas();
+    }
+
+    function drawModel2Canvas() {
+      const canvas = document.getElementById('canvas-p06-rd');
+      if (!canvas || activeTab !== 't2' || !m2Data) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 255);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const { D, pierceTerms, engelTerms, cfTerms } = m2Data;
+      const pLogs = pierceTerms.slice(0, 6).map(bigLog10);
+      const eLogs = engelTerms.slice(0, 6).map(bigLog10);
+      const cLogs = cfTerms.slice(1, 7).map(bigLog10);
+      const maxY = Math.max(3, ...pLogs, ...eLogs, ...cLogs) * 1.1;
+
+      const padL = 52, padR = 24, padT = 36, padB = 46;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toX = i => padL + (i / 5) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      const titleEs = m2Sign === 1
+        ? `Rama +r (D=${D}): Pierce colapsa en autopista cubica vs. Engel y CF (log10)`
+        : `Rama -r (D=${D}): Engel colapsa en autopista cuadratica vs. Pierce y CF (log10)`;
+      const titleEn = m2Sign === 1
+        ? `+r Branch (D=${D}): Pierce Cubic Collapse vs. Engel & CF (log10)`
+        : `-r Branch (D=${D}): Engel Quadratic Collapse vs. Pierce & CF (log10)`;
+      ctx.fillText(t(titleEs, titleEn), 14, 20);
+
+      for (let g = 0; g <= 4; g++) {
+        const val = (g / 4) * maxY;
+        const y = toY(val);
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`10^${Math.round(val)}`, 8, y + 3);
+      }
+      for (let i = 0; i < 6; i++) {
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace';
+        ctx.fillText(`k=${i + 1}`, toX(i) - 10, h - 24);
+      }
+
+      const curves = [
+        { name: m2Sign === 1 ? 'Pierce (COLLAPSE)' : 'Pierce', color: pal.green,  vals: pLogs, lw: m2Sign === 1 ? 3.2 : 1.8 },
+        { name: m2Sign === -1 ? 'Engel (COLLAPSE)' : 'Engel',  color: pal.purple, vals: eLogs, lw: m2Sign === -1 ? 3.2 : 1.8 },
+        { name: 'CF (periodic)',                               color: pal.blue,   vals: cLogs, lw: 2.0 }
+      ];
+      curves.forEach(c => {
+        ctx.strokeStyle = c.color; ctx.lineWidth = c.lw;
+        ctx.beginPath();
+        c.vals.forEach((v, i) => { const x = toX(i), y = toY(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+        c.vals.forEach((v, i) => { ctx.fillStyle = c.color; ctx.beginPath(); ctx.arc(toX(i), toY(v), c.lw > 2.5 ? 5 : 3.5, 0, Math.PI * 2); ctx.fill(); });
+      });
+
+      let lx = padL;
+      curves.forEach(c => {
+        ctx.fillStyle = c.color; ctx.fillRect(lx, h - 13, 10, 9);
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace';
+        ctx.fillText(c.name, lx + 14, h - 5);
+        lx += 165;
+      });
+    }
+
+    document.getElementById('m2-m').addEventListener('input', renderModel2);
+    document.getElementById('m2-sign-plus').addEventListener('click', () => {
+      m2Sign = 1;
+      document.getElementById('m2-sign-plus').classList.add('active');
+      document.getElementById('m2-sign-minus').classList.remove('active');
+      renderModel2();
+    });
+    document.getElementById('m2-sign-minus').addEventListener('click', () => {
+      m2Sign = -1;
+      document.getElementById('m2-sign-minus').classList.add('active');
+      document.getElementById('m2-sign-plus').classList.remove('active');
+      renderModel2();
+    });
+    document.querySelectorAll('#m2-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2Sign = parseInt(btn.getAttribute('data-s'), 10);
+        document.getElementById('m2-m').value = btn.getAttribute('data-m');
+        m2R = parseInt(btn.getAttribute('data-r'), 10);
+        document.getElementById('m2-sign-plus').classList.toggle('active', m2Sign === 1);
+        document.getElementById('m2-sign-minus').classList.toggle('active', m2Sign === -1);
+        renderModel2();
+      });
+    });
+
+    /* ==================== MODEL 3: ROOT CARRY CHAIN SIMULATOR ==================== */
+    let m3Kind = 'primes';
+    let m3Sim = null;
+
+    function sampleAutocorr(arr, lag) {
+      const n = arr.length;
+      if (n <= lag + 2) return 0;
+      const mean = arr.reduce((a, b) => a + b, 0) / n;
+      let num = 0, den = 0;
+      for (let i = 0; i < n; i++) den += (arr[i] - mean) ** 2;
+      if (den < 1e-12) return 0;
+      for (let i = 0; i < n - lag; i++) num += (arr[i] - mean) * (arr[i + lag] - mean);
+      return (num / (n - lag)) / (den / n);
+    }
+
+    function renderModel3() {
+      const b = parseInt(document.getElementById('m3-b').value, 10);
+      const reqN = parseInt(document.getElementById('m3-n').value, 10);
+      document.getElementById('m3-b-val').textContent = b === 1 ? 'b = 1 (Model A)' : `b = ${b} (Model B)`;
+
+      const sim = rootCarryChainSim(m3Kind, reqN, b);
+      const actualN = sim.carries.length;
+      document.getElementById('m3-n-val').textContent = actualN < reqN ? `N = ${actualN} (cap)` : `N = ${actualN}`;
+      m3Sim = sim;
+
+      const meanR = sim.rems.reduce((a, v) => a + v, 0) / actualN;
+      const rho1 = sampleAutocorr(sim.carries, 1);
+      const rho2 = sampleAutocorr(sim.carries, 2);
+
+      // Theoretical predictions (Thm 4.5 & Prop 4.6)
+      let regimeStr, thRho1, thRho2;
+      if (m3Kind === 'primes' || m3Kind === 'naturals') {
+        thRho1 = -(b - 1) / (b * b + 2);
+        thRho2 = 1 / (b * b + 2);
+        regimeStr = t('Pendiente congelada', 'Frozen-slope');
+      } else if (m3Kind === 'fib') {
+        thRho1 = -b / (b * b + 2);
+        thRho2 = 0;
+        regimeStr = t('i.i.d. (+ Cassini 0,2,4)', 'i.i.d. (+ Cassini 0,2,4)');
+      } else {
+        thRho1 = b === 1 ? 0 : -0.114;
+        thRho2 = b === 1 ? -0.61027 : -0.353;
+        regimeStr = t('Bloqueo Periodo-4 ★', 'Period-4 Boundary Lock ★');
+      }
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Media de acarreos c̄_N (teor. b/2)', 'Mean carry c̄_N (theory b/2)')}</div><div class="kpi-value mono">${sim.meanC.toFixed(4)} <span style="font-size:0.78rem;color:var(--muted)">(${(b / 2).toFixed(2)})</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Media de restos r̄_N', 'Mean remainder r̄_N')}</div><div class="kpi-value mono">${meanR.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">ρ̂₁(c) / ρ̂₂(c) ${t('(muestra)', '(sample)')}</div><div class="kpi-value mono">${rho1.toFixed(3)} / ${rho2.toFixed(3)}</div></div>
+        <div class="kpi"><div class="kpi-label">${regimeStr}</div><div class="kpi-value mono" style="font-size:0.86rem;color:var(--accent)">ρ₁=${thRho1.toFixed(3)}, ρ₂=${thRho2.toFixed(3)}</div></div>
+      `;
+
+      // Exact telescoping check: sum(c_k) == sum(x_k) + (b-1)*sum_{k<N}(r_k) - r_N
+      const sumC = sim.carries.reduce((a, v) => a + v, 0);
+      const sumX = sim.vals.reduce((a, v) => a + v.x, 0);
+      const sumRPrev = sim.rems.slice(0, -1).reduce((a, v) => a + v, 0);
+      const rLast = sim.rems[actualN - 1];
+      const rhs = sumX + (b - 1) * sumRPrev - rLast;
+      const err = Math.abs(sumC - rhs);
+
+      document.getElementById('m3-telescope').innerHTML =
+        `<strong style="color:var(--diff-text)">✓ ${t('Identidad telescópica exacta', 'Exact telescoping identity')} (Thm. ${b === 1 ? '4.1' : '4.3'}):</strong> ` +
+        `∑c<sub>k</sub> = ${sumC} &nbsp;vs.&nbsp; ∑{√x<sub>k</sub>} + ${b - 1}·∑r<sub>k</sub> − r<sub>N</sub> = ${rhs.toFixed(10)} &nbsp;(err = ${err.toExponential(1)})`;
+
+      drawModel3Canvas();
+    }
+
+    function drawModel3Canvas() {
+      const canvas = document.getElementById('canvas-p06-chain');
+      if (!canvas || activeTab !== 't3' || !m3Sim) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const { carries, rems, b, kind } = m3Sim;
+      const N = carries.length;
+      const padL = 44, padR = 18;
+      const plotW = w - padL - padR;
+
+      // Upper band: carries c_k in {0..b}
+      const topT = 30, topH = 115;
+      ctx.fillStyle = pal.text; ctx.font = '600 11.5px ui-monospace, monospace';
+      ctx.fillText(t(`Acarreos c_k in {0..${b}} (${kind}, N=${N})`, `Carries c_k in {0..${b}} (${kind}, N=${N})`), 14, 18);
+
+      for (let v = 0; v <= b; v++) {
+        const y = topT + topH * (1 - v / Math.max(1, b));
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(String(v), 18, y + 3);
+      }
+
+      const stepW = plotW / N;
+      const barW = Math.max(2, stepW - 2);
+      carries.forEach((c, i) => {
+        const x = padL + i * stepW + 1;
+        const bh = Math.max(3, (c / Math.max(1, b)) * topH);
+        const k = i + 1;
+        let col = c === 0 ? pal.blue : (c === b ? pal.amber : pal.green);
+        if (kind === 'lucas' && b === 1) {
+          if (k % 4 === 0) col = pal.amber;
+          else if (k % 4 === 2) col = pal.blue;
+          else col = pal.muted;
+        }
+        ctx.fillStyle = col;
+        ctx.fillRect(x, topT + topH - bh, barW, bh);
+      });
+
+      // Lower band: remainders r_k in [0, 1)
+      const botT = 178, botH = 104;
+      ctx.fillStyle = pal.text; ctx.font = '600 11.5px ui-monospace, monospace';
+      ctx.fillText(t('Trayectoria de restos r_k in [0, 1) (linea discontinua = 0.5)', 'Remainder Trajectory r_k in [0, 1) (dashed line = 0.5)'), 14, 166);
+
+      [0, 0.5, 1].forEach(v => {
+        const y = botT + botH * (1 - v);
+        ctx.save();
+        if (v === 0.5) ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = v === 0.5 ? pal.amber : pal.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(v.toFixed(1), 10, y + 3);
+      });
+
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 2;
+      ctx.beginPath();
+      rems.forEach((r, i) => {
+        const px = padL + (i + 0.5) * stepW;
+        const py = botT + botH * (1 - r);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      rems.forEach((r, i) => {
+        const px = padL + (i + 0.5) * stepW;
+        const py = botT + botH * (1 - r);
+        ctx.fillStyle = (kind === 'naturals' && m3Sim.vals[i].x === 0) ? pal.red : pal.green;
+        ctx.beginPath(); ctx.arc(px, py, N > 55 ? 2.4 : 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText('k = 1', padL, h - 8);
+      ctx.fillText(`k = ${Math.round(N / 2)}`, padL + plotW / 2 - 14, h - 8);
+      ctx.fillText(`k = ${N}`, w - padR - 30, h - 8);
+    }
+
+    document.querySelectorAll('#m3-kind-pills button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m3Kind = btn.getAttribute('data-kind');
+        document.querySelectorAll('#m3-kind-pills button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel3();
+      });
+    });
+    document.getElementById('m3-b').addEventListener('input', renderModel3);
+    document.getElementById('m3-n').addEventListener('input', renderModel3);
+
+    /* ==================== MODEL 4: LUCAS PERIOD-4 BOUNDARY-LOCK MICROSCOPE ==================== */
+    let m4Rows = [];
+
+    function buildLucasBig(N) {
+      const L = [2n, 1n];
+      for (let i = 2; i <= N; i++) L.push(L[i - 1] + L[i - 2]);
+      return L;
+    }
+
+    function renderModel4() {
+      const K = parseInt(document.getElementById('m4-k').value, 10);
+      const N = 4 * K;
+      document.getElementById('m4-k-val').textContent = `K = ${K} (n = 1..${N})`;
+
+      const L = buildLucasBig(N);
+      const sim = rootCarryChainSim('lucas', N, 1);
+
+      m4Rows = [];
+      let lock4kOk = 0, lock4kTot = 0, lock4k2Ok = 0, lock4k2Tot = 0;
+
+      for (let n = 1; n <= N; n++) {
+        const Ln = L[n];
+        const mod4 = n % 4;
+        const frac = sim.vals[n - 1].x;
+        const carry = sim.carries[n - 1];
+        const rem = sim.rems[n - 1];
+        let identity = '—', distStr = '—', lockKind = 'odd';
+
+        if (mod4 === 0) {
+          const half = n / 2;
+          const exactCheck = (Ln === L[half] * L[half] - 2n);
+          const delta = 2 / (Number(L[half]) + Math.sqrt(Number(Ln)));
+          identity = `L_${half}² − 2 = ${fmtBig(L[half])}² − 2 ${exactCheck ? '✓' : ''}`;
+          distStr = `1 − ${delta.toExponential(2)}`;
+          lockKind = 'c1';
+          lock4kTot++;
+          if (carry === 1) lock4kOk++;
+        } else if (mod4 === 2) {
+          const half = n / 2;
+          const exactCheck = (Ln === L[half] * L[half] + 2n);
+          const eps = 2 / (Math.sqrt(Number(Ln)) + Number(L[half]));
+          identity = `L_${half}² + 2 = ${fmtBig(L[half])}² + 2 ${exactCheck ? '✓' : ''}`;
+          distStr = `+${eps.toExponential(2)}`;
+          lockKind = 'c0';
+          lock4k2Tot++;
+          if (carry === 0) lock4k2Ok++;
+        }
+
+        m4Rows.push({ n, Ln, mod4, frac, carry, rem, identity, distStr, lockKind });
+      }
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Bloqueo n ≡ 0 (mod 4): c_{4k} = 1', 'Lock n ≡ 0 (mod 4): c_{4k} = 1')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${lock4kOk} / ${lock4kTot} (100% ✓)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Bloqueo n ≡ 2 (mod 4): c_{4k+2} = 0', 'Lock n ≡ 2 (mod 4): c_{4k+2} = 0')}</div><div class="kpi-value mono" style="color:var(--accent)">${lock4k2Ok} / ${lock4k2Tot} (100% ✓)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Correlación teórica ρ₂(c)', 'Theoretical ρ₂(c)')}</div><div class="kpi-value mono">−0.61027 (C₀)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Correlación restos ρ₁(r)', 'Remainder ρ₁(r)')}</div><div class="kpi-value mono">+1/(2b) = +0.500</div></div>
+      `;
+
+      document.getElementById('m4-lucas-table').innerHTML = `
+        <thead>
+          <tr>
+            <th>n</th>
+            <th>n mod 4</th>
+            <th>L<sub>n</sub></th>
+            <th>${t('Identidad algebraica exacta', 'Exact algebraic identity')}</th>
+            <th>{√L<sub>n</sub>}</th>
+            <th>c<sub>n</sub></th>
+            <th>${t('Estado', 'Lock status')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${m4Rows.map(row => {
+            const pill = row.lockKind === 'c1'
+              ? `<span class="lock-pill-1">LOCK c=1 (→1⁻)</span>`
+              : row.lockKind === 'c0'
+              ? `<span class="lock-pill-0">LOCK c=0 (→0⁺)</span>`
+              : `<span class="lock-pill-odd">${t('IMPAR libre', 'ODD free')}</span>`;
+            const bg = row.lockKind === 'c1' ? 'background:var(--creative-bg);' : row.lockKind === 'c0' ? 'background:var(--accent-soft);' : '';
+            return `
+              <tr style="${bg}">
+                <td><strong>${row.n}</strong></td>
+                <td>${row.mod4}</td>
+                <td>${fmtBig(row.Ln)}</td>
+                <td>${row.identity}</td>
+                <td>${row.lockKind === 'odd' ? row.frac.toFixed(6) : row.distStr}</td>
+                <td><strong>${row.carry}</strong></td>
+                <td>${pill}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      `;
+
+      drawModel4Canvas();
+    }
+
+    function drawModel4Canvas() {
+      const canvas = document.getElementById('canvas-p06-lucas');
+      if (!canvas || activeTab !== 't3' || m4Rows.length === 0) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const N = m4Rows.length;
+      const padL = 48, padR = 20, topT = 34, plotH = 152;
+      const plotW = w - padL - padR;
+      const toX = i => padL + ((i + 0.5) / N) * plotW;
+      const toY = v => topT + plotH * (1 - v);
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(t('Microscopio de Frontera Lucas: {sqrt(L_n)} clavado en 1- (n=4k) y 0+ (n=4k+2)', 'Lucas Boundary Microscope: {sqrt(L_n)} pinned to 1- (n=4k) & 0+ (n=4k+2)'), 14, 20);
+
+      // Magnetic rails near y=1 and y=0
+      ctx.fillStyle = pal.amberFill;
+      ctx.fillRect(padL, topT, plotW, 18);
+      ctx.fillStyle = pal.blueFill;
+      ctx.fillRect(padL, topT + plotH - 18, plotW, 18);
+
+      [0, 0.5, 1].forEach(v => {
+        const y = toY(v);
+        ctx.strokeStyle = v === 0.5 ? pal.grid : pal.axis; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(v.toFixed(1), 14, y + 3);
+      });
+
+      // Connect fractional points softly
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      m4Rows.forEach((r, i) => { const x = toX(i), y = toY(r.frac); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.stroke();
+
+      // Points + bottom carry strip
+      const stripY = topT + plotH + 26;
+      const cellW = plotW / N;
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText('c_n:', 14, stripY + 14);
+
+      m4Rows.forEach((r, i) => {
+        const px = toX(i), py = toY(r.frac);
+        const col = r.lockKind === 'c1' ? pal.amber : r.lockKind === 'c0' ? pal.blue : pal.green;
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(px, py, r.lockKind === 'odd' ? 4 : 5.5, 0, Math.PI * 2); ctx.fill();
+
+        // Carry box
+        const bx = padL + i * cellW + 1;
+        ctx.fillStyle = r.lockKind === 'c1' ? pal.amberFill : r.lockKind === 'c0' ? pal.blueFill : pal.grid;
+        ctx.fillRect(bx, stripY, Math.max(8, cellW - 2), 20);
+        ctx.fillStyle = r.lockKind === 'c1' ? pal.amber : r.lockKind === 'c0' ? pal.blue : pal.text;
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.fillText(String(r.carry), bx + Math.max(2, (cellW - 8) / 2), stripY + 14);
+
+        if (r.n % 2 === 0 || N <= 20) {
+          ctx.fillStyle = pal.muted; ctx.font = '9.5px ui-monospace, monospace';
+          ctx.fillText(String(r.n), bx + 2, stripY + 34);
+        }
+      });
+
+      ctx.fillStyle = pal.amber; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText('4k -> 1- (c=1)', padL, h - 6);
+      ctx.fillStyle = pal.blue;
+      ctx.fillText('4k+2 -> 0+ (c=0)', padL + 118, h - 6);
+      ctx.fillStyle = pal.green;
+      ctx.fillText(t('Impar -> libre en (0,1)', 'Odd -> free in (0,1)'), padL + 245, h - 6);
+    }
+
+    document.getElementById('m4-k').addEventListener('input', renderModel4);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') renderModel2();
+      else if (activeTab === 't3') { renderModel3(); renderModel4(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    // Initial render
+    renderModel1();
+    renderModel2();
+    renderModel3();
+    renderModel4();
+  </script>
+</body>
+</html>

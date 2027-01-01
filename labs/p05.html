@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P05 Interactive Lab — ceexp: Interval-Certified Expansions &amp; Benchmarks | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'ceexp: Interval-Certified Expansions and Precision Benchmarks of Concatenation-Normal Constants' (Concept DOI 10.5281/zenodo.24693622, OEIS A403095) by Nicolás León Parra: live 5-map race vs float64 divergence, 44.1→48 kHz audio clock & CODATA 2022 metrology certifier, SHA-256 JSON certificate tamper-detector, and multi-backend verification matrix." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p05.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="ceexp: Interval-Certified Expansions and Precision Benchmarks of Concatenation-Normal Constants" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/11" />
+  <meta name="citation_doi" content="10.5281/zenodo.24693622" />
+  <meta name="citation_abstract_html_url" content="https://nicolas11leon.github.io/papers/ceexp.html" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "ceexp: Interval-Certified Expansions and Precision Benchmarks of Concatenation-Normal Constants",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-11",
+    "sameAs": "https://doi.org/10.5281/zenodo.24693622",
+    "url": "https://nicolas11leon.github.io/labs/p05.html",
+    "codeRepository": "https://github.com/Nicolas11Leon/copeland-erdos-expansions",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .status-banner {
+      border-radius: 14px; padding: 0.9rem 1.1rem; border: 1.5px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.65rem; margin-bottom: 1rem; font-weight: 700; font-size: 0.95rem;
+    }
+    .status-banner.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .status-banner.err { background: rgba(220, 38, 38, 0.13); border-color: rgba(220, 38, 38, 0.45); color: #ef4444; }
+    .status-banner.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+
+    .cert-textarea {
+      width: 100%; min-height: 255px; padding: 0.85rem; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--surface-alt);
+      color: var(--text); font-size: 0.8rem; line-height: 1.5; resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .hash-box {
+      padding: 0.65rem 0.85rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-alt); font-size: 0.78rem; word-break: break-all;
+      line-height: 1.45; margin-bottom: 0.6rem;
+    }
+    .hash-diff-bad { background: rgba(220, 38, 38, 0.25); color: #ef4444; border-radius: 3px; padding: 0 1px; font-weight: 700; }
+    .clickable-chip { cursor: pointer; transition: transform 0.1s ease, border-color 0.15s ease; user-select: none; }
+    .clickable-chip:hover { transform: translateY(-1px); border-color: var(--accent); }
+
+    .race-row {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.75rem 0.9rem; margin-bottom: 0.6rem;
+    }
+    .race-row.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .race-row-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.45rem; margin-bottom: 0.4rem;
+    }
+    .backend-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem; margin: 0.85rem 0;
+    }
+    .backend-card {
+      background: var(--surface-alt); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 0.9rem 1rem; cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .backend-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .backend-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .backend-card h4 { margin: 0 0 0.25rem; font-size: 0.92rem; }
+    .backend-card p { margin: 0; font-size: 0.81rem; color: var(--muted); }
+    .sub-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem 1.1rem;
+    }
+    .sub-card h4 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.78rem; color: var(--muted); margin-top: 0.55rem; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P05 (ceexp)" data-en="Mathematical Observatory · P05 (ceexp)">Observatorio Matemático · P05 (ceexp)</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers" data-en="← All Papers">← Todos los Papers</a>
+        <a class="obs-btn" href="../papers/ceexp.html" data-es="Ficha Académica" data-en="Citation Page">Ficha Académica</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.24693622" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://pypi.org/project/ceexp/" target="_blank" rel="noopener">PyPI</a>
+        <a class="obs-btn" href="https://oeis.org/A403095" target="_blank" rel="noopener">OEIS A403095</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P05 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P05 · 4 EXACT MODELS">● P05 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">ceexp v4.2.1 · Rust + ASM + Python</span>
+        <span class="badge oeis">OEIS A403095 (Published)</span>
+      </div>
+      <h1><code>ceexp</code>: Interval-Certified Expansions and Precision Benchmarks of Concatenation-Normal Constants</h1>
+      <p class="lead" data-es="Si solo conoces los primeros <em>N</em> dígitos decimales de una constante real, ¿cuántos términos de su expansión de Engel, Pierce, Lüroth, fracción continua o egipcia voraz puedes publicar con <strong>certeza matemática absoluta</strong>? Este laboratorio muestra en vivo dónde mienten en silencio <code>float64</code>, <code>Decimal(1000)</code> y <code>mpmath(1000)</code>, certifica relojes de audio digital <code>44.1 → 48 kHz</code> e intervalos <strong>CODATA 2022</strong>, y verifica certificados <strong>SHA-256</strong> a prueba de manipulación." data-en="Given only the first <em>N</em> decimal digits of a real constant, how many Engel, Pierce, Lüroth, continued-fraction, or greedy Egyptian terms can you publish with <strong>absolute mathematical certainty</strong>? This interactive laboratory exposes where <code>float64</code>, <code>Decimal(1000)</code>, and <code>mpmath(1000)</code> silently lie, certifies <code>44.1 → 48 kHz</code> audio clock tolerances and <strong>CODATA 2022</strong> metrology intervals, and runs live tamper-evident <strong>SHA-256</strong> certificate verification."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.24693622" target="_blank" rel="noopener">Concept DOI: 10.5281/zenodo.24693622</a>
+        <a class="badge oeis" href="https://oeis.org/A403095" target="_blank" rel="noopener" data-es="✓ OEIS A403095 (Publicado)" data-en="✓ OEIS A403095 (Published)">✓ OEIS A403095 (Publicado)</a>
+        <a class="badge" href="https://pypi.org/project/ceexp/" target="_blank" rel="noopener">PyPI: ceexp</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="GitHub · Código y Benchmarks" data-en="GitHub · Code &amp; Benchmarks">GitHub · Código y Benchmarks</a>
+        <a class="badge" href="../papers/ceexp.html" data-es="🔖 Ficha &amp; Metadatos" data-en="🔖 Summary &amp; Citation">🔖 Ficha &amp; Metadatos</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Teorema del Cilindro vs. Float64 Mentiroso" data-en="1. Interval Cylinder Theorem vs. Floating-Point Liar">1. Teorema del Cilindro vs. Float64 Mentiroso</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Audio Digital 44.1→48 kHz &amp; CODATA 2022" data-en="2. Digital Audio &amp; CODATA 2022 Metrology">2. Audio Digital 44.1→48 kHz &amp; CODATA 2022</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Verificador SHA-256 de Certificados .ceexp" data-en="3. Tamper-Evident SHA-256 Certificate Verifier">3. Verificador SHA-256 de Certificados .ceexp</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Arquitectura Multi-Backend &amp; Benchmarks" data-en="4. Multi-Backend Architecture &amp; Matrix">4. Arquitectura Multi-Backend &amp; Benchmarks</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: INTERVAL CYLINDER VS FLOAT64 LIAR ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué una calculadora normal inventa números falsos sin avisarte?" data-en="Why does a normal calculator invent fake digits without warning you?">¿Por qué una calculadora normal inventa números falsos sin avisarte?</h2>
+          <p data-es="Imagina medir un líquido en una jarra que solo tiene marcas de milímetros (<code>0.23571113…</code>). Cada paso de las expansiones de Engel o Pierce multiplica lo que sobra por un número enorme, ¡como mirar una gota bajo un microscopio cada vez más potente! Muy pronto, la pequeña zona borrosa entre dos marcas se agranda hasta tragarse toda la verdad. Un número <code>float64</code> <strong>nunca se detiene</strong>: sigue escupiendo enteros aparentemente serios que son puro ruido. <code>ceexp</code> vigila <strong>ambas paredes del túnel <code>[L, U]</code></strong> y frena en seco en el instante exacto en que la pared izquierda y la derecha no coinciden." data-en="Imagine measuring water in a cup whose markings stop at millimeters (<code>0.23571113…</code>). Every step of an Engel or Pierce expansion multiplies the leftover drop by a huge integer—like zooming a microscope deeper each round! Soon the tiny blur between two ruler marks explodes until it swallows the entire number. Standard <code>float64</code> arithmetic <strong>never warns you</strong>: it keeps printing crisp-looking integers that are pure fiction. <code>ceexp</code> tracks <strong>both walls of the tunnel <code>[L, U]</code></strong> and halts the very instant the left wall and right wall disagree."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a float64, Decimal y mpmath?" data-en="⚖️ What changes vs. float64, Decimal, and mpmath?">⚖️ Contraste frente a aritmética flotante</div>
+          <h2 data-es="Parada honesta en frontera vs. divergencia silenciosa" data-en="Honest boundary stop vs. silent heuristic divergence">Parada honesta en frontera vs. divergencia silenciosa</h2>
+          <p data-es="Sobre la constante de Copeland–Erdős <strong>𝒞 = 0.235711131719…</strong>, <code>float64</code> diverge en silencio en el término <strong>k = 7</strong> (Pierce), <strong>k = 9</strong> (Engel), <strong>k = 16</strong> (fracción continua) y <strong>k = 21</strong> (Lüroth). Incluso con 1.000 dígitos, <code>Decimal</code> y <code>mpmath</code> fallan en silencio en <strong>k = 73–74</strong> (Pierce/Engel), <strong>947/948</strong> (CF) y <strong>1.186</strong> (Lüroth). En lugar de adivinar cuántos dígitos extra «deberían bastar», <code>ceexp</code> demuestra cada término para <em>todo</em> real en el intervalo racional exacto." data-en="On the Copeland–Erdős constant <strong>𝒞 = 0.235711131719…</strong>, <code>float64</code> silently diverges at term <strong>k = 7</strong> (Pierce), <strong>k = 9</strong> (Engel), <strong>k = 16</strong> (continued fraction), and <strong>k = 21</strong> (Lüroth). Even at 1,000 digits, fixed-precision <code>Decimal</code> and <code>mpmath</code> fail silently at <strong>k = 73–74</strong> (Pierce/Engel), <strong>947/948</strong> (CF), and <strong>1,186</strong> (Lüroth). Rather than guessing guard digits, <code>ceexp</code> proves every emitted term holds for <em>every</em> real inside the exact rational enclosure."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema del Cilindro de Intervalo · Monotonicidad Estricta" data-en="📐 Interval Cylinder Theorem · Piecewise Strict Monotonicity">📐 Teorema del Cilindro de Intervalo</div>
+          <h2 data-es="Certificación exacta por extremos racionales [L, U]" data-en="Exact endpoint certification over rational enclosures [L, U]">Certificación exacta sobre [L, U]</h2>
+          <div class="math-formula">
+            [L<sub>0</sub>, U<sub>0</sub>] = [ m / b<sup>N</sup>, (m + 1) / b<sup>N</sup> ], &nbsp; d(L<sub>k</sub>) = d(U<sub>k</sub>) ⇒ ∀ x ∈ [L<sub>k</sub>, U<sub>k</sub>]: d(x) = a<sub>k+1</sub><br/>
+            Engel / Lüroth / Greedy (crecientes): [T(L), T(U)] &nbsp;|&nbsp; Pierce / CF (decrecientes): [T(U), T(L)]
+          </div>
+          <p data-es="Como cada rama cilíndrica <em>I<sub>a</sub></em> de los 5 mapas es estrictamente monótona, la imagen de un intervalo conexo es un intervalo cuyos extremos son exactamente <em>T(L)</em> y <em>T(U)</em> (intercambiados si <em>T</em> es decreciente). Al primer índice donde <em>d(L) ≠ d(U)</em>, el motor reporta la frontera exacta." data-en="Because each cylinder branch <em>I<sub>a</sub></em> of all five maps is strictly monotone, the image of a connected interval stays an interval bounded exactly by <em>T(L)</em> and <em>T(U)</em> (swapped whenever <em>T</em> is decreasing). At the first step where <em>d(L) ≠ d(U)</em>, the engine halts with an exact boundary witness."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live 5-Map Race -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Carrera Viva de 5 Mapas: Intervalo Certificado vs. Float64" data-en="Model 1 · Live 5-Map Race: Certified Interval vs. Float64">Modelo 1 · Carrera Viva de 5 Mapas</h3>
+            <p data-es="Ejecuta en tiempo real <code>buildConcatInterval</code> + <code>certifyIntervalExpansion</code> en BigInt exacto frente a <code>float64Expansion</code>. Ajusta los dígitos de entrada <em>N</em> y observa crecer el prefijo certificado mientras <code>float64</code> choca siempre contra los mismos índices de divergencia silenciosa." data-en="Runs exact BigInt <code>buildConcatInterval</code> + <code>certifyIntervalExpansion</code> live side-by-side against <code>float64Expansion</code>. Slide input precision <em>N</em> to watch certified depth expand while <code>float64</code> crashes silently at the exact same divergence indices."></p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="obs-btn active" id="m1-const-ce" data-es="Copeland–Erdős 𝒞 (primos)" data-en="Copeland–Erdős 𝒞 (primes)">Copeland–Erdős 𝒞 (primos)</button>
+            <button class="obs-btn" id="m1-const-champ" data-es="Champernowne C₁₀ (enteros)" data-en="Champernowne C₁₀ (integers)">Champernowne C₁₀ (enteros)</button>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-bottom:0.9rem;align-items:end;">
+          <div class="slider-group">
+            <label><span data-es="Precisión de entrada N (dígitos decimales)" data-en="Input precision N (decimal digits)">Precisión de entrada N</span><span class="mono" id="m1-digits-val">N = 60</span></label>
+            <input type="range" id="m1-digits" min="20" max="90" value="60" />
+          </div>
+          <div class="step-item mono" id="m1-interval-preview" style="font-size:0.78rem;overflow-x:auto;"></div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="canvas-frame" style="margin-bottom:1rem;">
+          <canvas id="canvas-p05-race" height="270"></canvas>
+        </div>
+
+        <div class="pill-row" id="m1-map-pills"></div>
+        <div id="m1-detail-box" style="margin-top:0.65rem;"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: AUDIO CLOCK & CODATA 2022 METROLOGY ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Cuando un reloj de cuarzo tiembla, ¿sigue ganando 160/147?" data-en="When a quartz studio clock jitters, does 160/147 still win?">Cuando un reloj de cuarzo tiembla, ¿sigue ganando 160/147?</h2>
+          <p data-es="Al convertir audio de CD (<code>44.1 kHz</code>) a video profesional (<code>48 kHz</code>), la razón nominal exacta es <strong>160/147</strong>. Pero ningún oscilador físico es perfecto: oscila unas cuantas <em>partes por millón</em> (<code>ppm</code>). Mientras el temblor sea pequeño, <strong>160/147</strong> sigue siendo la única fracción óptima (con denominador ≤ 160) en todo el rango. Pero si cruza <strong>27.66 ppm</strong> (un reloj) o <strong>13.83 ppm</strong> (dos relojes independientes), ¡la fracción vecina <strong>123/113</strong> invade el intervalo y rompe la unicidad!" data-en="Converting CD audio (<code>44.1 kHz</code>) to studio video audio (<code>48 kHz</code>) uses the nominal ratio <strong>160/147</strong>. Real quartz crystals are never exact—they drift by a few <em>parts per million</em> (<code>ppm</code>). For small drift, <strong>160/147</strong> remains the strictly unique closest fraction (with denominator ≤ 160) everywhere inside the tolerance band. Cross <strong>27.66 ppm</strong> (single ratio) or <strong>13.83 ppm</strong> (two independent clocks), and rival fraction <strong>123/113</strong> crosses the Voronoi wall—splitting the certificate!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Metrología con incertidumbre finita vs. centro nominal" data-en="⚖️ Finite-tolerance metrology vs. nominal point evaluation">⚖️ Metrología certificada vs. punto central</div>
+          <h2 data-es="No publiques cocientes parciales nacidos del ruido experimental" data-en="Stop publishing continued-fraction digits born from measurement noise">Cero cocientes parciales fabricados por ruido</h2>
+          <p data-es="En DSP y física experimental suele expandirse únicamente el valor central (por ejemplo <code>137.035999177</code> para 1/α), generando decenas de términos que cambian por completo dentro de la barra de error 1σ (<code>±0.000000021</code>). El certificador por intervalos <code>certify_rational_interval</code> de <code>ceexp</code> procesa el intervalo exacto <code>[val − σ, val + σ]</code> y se detiene justo donde termina la certeza física." data-en="Conventional tools expand only the central reported value (e.g. <code>137.035999177</code> for 1/α), emitting dozens of partial quotients that flip wildly within the 1σ error bar (<code>±0.000000021</code>). <code>ceexp</code>'s <code>certify_rational_interval</code> operates directly on the exact rational enclosure <code>[val − σ, val + σ]</code> and halts cleanly where physical certainty ends."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Vecinos de Farey en ℱ₁₆₀ &amp; Metrología CODATA 2022" data-en="📐 Farey Neighbors in ℱ₁₆₀ &amp; CODATA 2022 Metrology">📐 Vecinos de Farey &amp; CODATA 2022</div>
+          <h2 data-es="Umbrales exactos de Voronoi y fracciones continuas 1σ" data-en="Exact Voronoi thresholds and 1σ continued fractions">Umbrales exactos y fracciones continuas 1σ</h2>
+          <div class="math-formula">
+            r = 48000/44100 = 160/147, &nbsp; ℱ<sub>160</sub> neighbors: c<sub>L</sub> = 37/34, &nbsp; c<sub>R</sub> = 123/113<br/>
+            Single-ratio wall: ε &lt; 3125/113 ppm ≈ 27.6549 ppm &nbsp;|&nbsp; Two-clock wall: p &lt; 10<sup>6</sup>/72321 ≈ 13.8272 ppm<br/>
+            CODATA 2022: 1/α − 137 → [0; 27, 1, 3, 1, 1] (18 vs 19) &nbsp;|&nbsp; m<sub>p</sub>/m<sub>e</sub> − 1836 → [0; 6, 1, 1, 4, 1, 1] (33 vs 35)
+          </div>
+          <p data-es="Los vecinos inmediatos satisfacen |160·34 − 37·147| = 1 y |123·147 − 160·113| = 1. El muro derecho (punto medio entre 160/147 y 123/113) gobierna ambos umbrales exactos." data-en="Immediate Farey neighbors satisfy |160·34 − 37·147| = 1 and |123·147 − 160·113| = 1. The tighter right midpoint wall between 160/147 and 123/113 governs both exact thresholds."></p>
+        </article>
+      </div>
+
+      <!-- Model 2A: Audio 44.1 -> 48 kHz Clock Tolerance Simulator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2A · Simulador de Tolerancia de Reloj de Audio Digital (44.1 → 48 kHz, Q ≤ 160)" data-en="Model 2A · 44.1 → 48 kHz Digital Audio Clock Tolerance Simulator (Q ≤ 160)">Modelo 2A · Simulador de Audio 44.1 → 48 kHz</h3>
+            <p data-es="Desliza la tolerancia en <strong>ppm</strong> y alterna entre el modelo de razón única y el de dos relojes independientes. Observa en tiempo real tanto el certificador óptimo de Farey–Voronoi (<code>160/147</code> vs. <code>123/113</code>) como el prefijo certificado por <code>certifyIntervalCF</code>." data-en="Slide clock tolerance in <strong>ppm</strong> and toggle single-ratio versus independent two-clock drift. Watch both the exact Farey–Voronoi optimal rational certifier (<code>160/147</code> vs. <code>123/113</code>) and exact <code>certifyIntervalCF</code> update live."></p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="obs-btn active" id="m2-mode-single" data-es="Razón única [r(1−ε), r(1+ε)]" data-en="Single-ratio [r(1−ε), r(1+ε)]">Razón única</button>
+            <button class="obs-btn" id="m2-mode-two" data-es="Dos relojes [r(1−p)/(1+p), r(1+p)/(1−p)]" data-en="Two-clock [r(1−p)/(1+p), r(1+p)/(1−p)]">Dos relojes</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-ppm-presets">
+          <button class="obs-btn mono" data-ppm="0">0 ppm (exact)</button>
+          <button class="obs-btn mono" data-ppm="5">±5 ppm (TCXO)</button>
+          <button class="obs-btn mono" data-ppm="13.8">±13.8 ppm</button>
+          <button class="obs-btn mono" data-ppm="13.9">±13.9 ppm (2-clk split ★)</button>
+          <button class="obs-btn mono" data-ppm="20">±20 ppm (paper case)</button>
+          <button class="obs-btn mono" data-ppm="27.6">±27.6 ppm</button>
+          <button class="obs-btn mono" data-ppm="27.7">±27.7 ppm (1-clk split ★)</button>
+          <button class="obs-btn mono" data-ppm="50">±50 ppm (crystal)</button>
+        </div>
+
+        <div class="slider-group" style="max-width:520px;margin:0.7rem 0 0.9rem;">
+          <label><span data-es="Tolerancia de reloj (± ppm)" data-en="Clock tolerance (± ppm)">Tolerancia de reloj (± ppm)</span><span class="mono" id="m2-ppm-val">±20.0 ppm</span></label>
+          <input type="range" id="m2-ppm" min="0" max="60" step="0.1" value="20" />
+        </div>
+
+        <div id="m2-audio-banner" class="status-banner ok"></div>
+        <div class="kpi-grid" id="m2-audio-kpis"></div>
+
+        <div class="canvas-frame" style="margin-bottom:0.85rem;">
+          <canvas id="canvas-p05-audio" height="235"></canvas>
+        </div>
+
+        <div class="lab-grid-2">
+          <div class="sub-card">
+            <h4 data-es="Fracción Continua Certificada del Intervalo (certifyIntervalCF)" data-en="Certified Interval Continued Fraction (certifyIntervalCF)">Fracción Continua Certificada</h4>
+            <div id="m2-audio-cf"></div>
+          </div>
+          <div class="sub-card">
+            <h4 data-es="Extremos Racionales Exactos (BigInt)" data-en="Exact Rational Endpoints (BigInt)">Extremos Racionales Exactos</h4>
+            <div id="m2-audio-endpoints" class="mono" style="font-size:0.8rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model 2B: CODATA 2022 Metrology Presets -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2B · Certificador de Fracciones Continuas CODATA 2022 (Intervalos 1σ)" data-en="Model 2B · CODATA 2022 1σ Continued-Fraction Certifier">Modelo 2B · Metrología CODATA 2022</h3>
+            <p data-es="Aplica <code>certifyIntervalCF</code> con aritmética racional exacta sobre los intervalos 1σ publicados por CODATA 2022 para <code>1/α − 137</code> y <code>m_p/m_e − 1836</code> (o prueba tu propia constante con incertidumbre)." data-en="Applies exact rational <code>certifyIntervalCF</code> directly to official CODATA 2022 1σ intervals for <code>1/α − 137</code> and <code>m_p/m_e − 1836</code> (or test your own measurement ± uncertainty)."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-codata-presets">
+          <button class="obs-btn active" data-codata="alpha" data-es="1/α − 137 (CODATA 2022)" data-en="1/α − 137 (CODATA 2022)">1/α − 137 (CODATA 2022)</button>
+          <button class="obs-btn" data-codata="mpe" data-es="m_p/m_e − 1836 (CODATA 2022)" data-en="m_p/m_e − 1836 (CODATA 2022)">m_p/m_e − 1836 (CODATA 2022)</button>
+          <button class="obs-btn" data-codata="alpha3" data-es="1/α − 137 (3σ conservador)" data-en="1/α − 137 (3σ conservative)">1/α − 137 (3σ)</button>
+          <button class="obs-btn" data-codata="mpe3" data-es="m_p/m_e − 1836 (3σ conservador)" data-en="m_p/m_e − 1836 (3σ conservative)">m_p/m_e − 1836 (3σ)</button>
+        </div>
+
+        <div class="kpi-grid" id="m2-codata-kpis" style="margin-top:0.75rem;"></div>
+        <div id="m2-codata-detail"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: SHA-256 CERTIFICATE TAMPER-DETECTOR ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un pasaporte matemático con sello de lacre criptográfico" data-en="A mathematical passport with a cryptographic wax seal">Un pasaporte matemático con sello criptográfico</h2>
+          <p data-es="Cuando publicas una nueva secuencia en OEIS o en un artículo, ¿cómo demuestra un lector dentro de 10 años que ningún dígito fue alterado por error al copiar y pegar? Un certificado <code>.ceexp</code> guarda juntos el intervalo de entrada, los términos probados (como <strong>OEIS A403095</strong>) y su huella digital <strong>SHA-256</strong> de 64 caracteres hexadecimales. Cambia un solo dígito —por ejemplo <code>807 → 808</code>— y la huella estalla por completo en una alarma <strong>TAMPERED / MISMATCH</strong>." data-en="When you publish a new sequence in OEIS or a journal paper, how can a reader ten years later verify no digit was silently corrupted in transit? A <code>.ceexp</code> certificate seals the exact input interval, the proven expansion terms (such as <strong>OEIS A403095</strong>), and their 64-character <strong>SHA-256</strong> fingerprint together. Flip even a single digit—say <code>807 → 808</code>—and the digest scrambles completely, triggering an instant <strong>TAMPERED / MISMATCH</strong> alarm."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué aporta frente a Arb / mpmath.iv?" data-en="⚖️ What does this add beyond Arb / mpmath.iv?">⚖️ Auditoría offline vs. objetos efímeros</div>
+          <h2 data-es="Verificación sin estado + re-certificación matemática independiente" data-en="Stateless verification + independent mathematical re-certification">Verificación sin estado en dos capas</h2>
+          <p data-es="Las bibliotecas de intervalos tradicionales devuelven números efímeros en memoria RAM sin formato de archivo ni huella verificable. <code>ceexp</code> exporta certificados JSON <code>schema_version = 2</code> (y contenedores binarios Merkle <code>.ceexp</code> v3 con solo <code>2.90 bits/término</code> en Lüroth) auditables sin estado: primero comprueba el hash <strong>SHA-256</strong> y luego vuelve a certificar el intervalo de entrada desde cero." data-en="General interval libraries return transient in-memory objects with no archival proof schema or digest. <code>ceexp</code> emits portable <code>schema_version = 2</code> JSON certificates (plus Merkle-checkpointed binary <code>.ceexp</code> v3 containers down to <code>2.90 bits/term</code> for Lüroth) verifiable offline in two layers: first checking the <strong>SHA-256</strong> digest, then independently re-certifying the rational interval from scratch."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Esquema Canónico schema_version = 2 &amp; Paridad SHA-256" data-en="📐 Canonical schema_version = 2 &amp; SHA-256 Parity">📐 Contrato de Certificados .ceexp</div>
+          <h2 data-es="Doble compuerta: Integridad Criptográfica + Recertificación Exacta" data-en="Dual-gate verification: Cryptographic Integrity + Exact Re-Certification">Doble compuerta de verificación</h2>
+          <div class="math-formula">
+            terms_sha256 = SHA-256( canonical_csv(terms) )<br/>
+            interval_sha256 = SHA-256( lo_num + "/" + den + ".." + hi_num + "/" + den )<br/>
+            Status ∈ { VERIFIED_OK, TAMPERED_SHA256_MISMATCH, MATH_MISMATCH, PARTIAL_PREFIX }
+          </div>
+          <p data-es="Aquí el navegador calcula SHA-256 real mediante <code>crypto.subtle.digest('SHA-256')</code> (con respaldo síncrono FIPS 180-4 idéntico bit a bit) y re-ejecuta <code>certifyIntervalExpansion</code> en BigInt sobre el intervalo declarado." data-en="This lab computes genuine SHA-256 digests via <code>crypto.subtle.digest('SHA-256')</code> (with a bit-identical synchronous FIPS 180-4 fallback) and independently re-runs BigInt <code>certifyIntervalExpansion</code> on the declared interval."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Interactive .ceexp JSON Certificate Tamper-Detector -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Detector Interactivo de Manipulación SHA-256 (OEIS A403095)" data-en="Model 3 · Interactive SHA-256 Certificate Tamper-Detector (OEIS A403095)">Modelo 3 · Detector de Manipulación SHA-256</h3>
+            <p data-es="Haz clic en cualquier término certificado abajo (o edita directamente el JSON) para simular una alteración y observar la detección instantánea de hash SHA-256 + re-certificación matemática." data-en="Click any certified term chip below (or directly edit the JSON payload) to simulate tampering and watch instant SHA-256 mismatch detection plus exact BigInt mathematical re-certification."></p>
+          </div>
+          <button class="obs-btn primary" id="m3-restore" data-es="↺ Restaurar Certificado Auténtico ✓" data-en="↺ Restore Authentic Certificate ✓">↺ Restaurar Auténtico ✓</button>
+        </div>
+
+        <div class="pill-row">
+          <button class="obs-btn" id="m3-attack-bit" data-es="⚡ Alterar a₈ (807 → 808)" data-en="⚡ Flip a₈ (807 → 808)">⚡ Alterar a₈ (807 → 808)</button>
+          <button class="obs-btn" id="m3-attack-float" data-es="⚡ Simular mentira float64 (a₉: 1508 → 947)" data-en="⚡ Simulate float64 lie (a₉: 1508 → 947)">⚡ Simular float64 (a₉ → 947)</button>
+          <button class="obs-btn" id="m3-attack-forge" data-es="⚡ Falsificar término Y recalcular hash (trampa matemática)" data-en="⚡ Forge term AND recompute hash (math trap)">⚡ Falsificar término + hash</button>
+          <button class="obs-btn" id="m3-attack-trunc" data-es="✂ Truncar prefijo (PARTIAL)" data-en="✂ Truncate prefix (PARTIAL)">✂ Truncar prefijo</button>
+        </div>
+
+        <div id="m3-status-banner" class="status-banner ok" style="margin-top:0.75rem;"></div>
+
+        <div style="margin-bottom:0.85rem;">
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.3rem;" data-es="Prefijo certificado de OEIS A403095 (haz clic en cualquier chip para alterar +1 ese término):" data-en="Certified OEIS A403095 prefix (click any chip to tamper with that term by +1):">Prefijo certificado de OEIS A403095 (clic para alterar):</div>
+          <div class="term-chips" id="m3-chips"></div>
+        </div>
+
+        <div class="lab-grid-2">
+          <div>
+            <label for="m3-json" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.35rem;" data-es="Certificado JSON editable (schema_version = 2)" data-en="Editable JSON Certificate (schema_version = 2)">Certificado JSON editable (schema_version = 2)</label>
+            <textarea id="m3-json" class="cert-textarea" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <div style="font-size:0.82rem;font-weight:700;margin-bottom:0.35rem;" data-es="Auditoría Criptográfica y Matemática en Vivo" data-en="Live Cryptographic &amp; Mathematical Audit">Auditoría Criptográfica y Matemática</div>
+            <div class="hash-box mono">
+              <div style="font-size:0.72rem;color:var(--muted);" data-es="terms_sha256 sellado en el certificado:" data-en="Sealed terms_sha256 in certificate:">terms_sha256 sellado:</div>
+              <div id="m3-hash-sealed"></div>
+            </div>
+            <div class="hash-box mono">
+              <div style="font-size:0.72rem;color:var(--muted);" data-es="SHA-256 real recalculado (caracteres en rojo = divergencia):" data-en="Live recomputed SHA-256 (red characters = mismatch):">SHA-256 real recalculado:</div>
+              <div id="m3-hash-actual"></div>
+            </div>
+            <div class="hash-box mono">
+              <div style="font-size:0.72rem;color:var(--muted);" data-es="interval_sha256 (sello del intervalo [lo, hi]):" data-en="interval_sha256 (input interval [lo, hi] seal):">interval_sha256:</div>
+              <div id="m3-hash-iv"></div>
+            </div>
+            <div class="step-item" id="m3-math-audit" style="font-size:0.84rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: MULTI-BACKEND ARCHITECTURE & BENCHMARKS ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Cuatro motores distintos, un solo veredicto bit a bit" data-en="Four independent engines, one single bit-identical verdict">Cuatro motores distintos, una sola verdad</h2>
+          <p data-es="Imagina construir cuatro calculadoras independientes: una con piezas puras de Python (cero dependencias), otra acelerada en C (<code>gmpy2</code>), otra escrita desde cero en Rust escalar y una cuarta con ensamblador nativo <code>x86_64/aarch64</code>. Luego exiges que las cuatro procesen <strong>10 millones de dígitos</strong> y produzcan exactamente la <strong>misma huella SHA-256 de 64 caracteres</strong>. Si difieren en un solo bit, el pipeline CI falla al instante." data-en="Imagine building four independent mathematical engines: zero-dependency pure Python (<code>stdlib</code>), C-accelerated <code>gmpy2</code>, a zero-dependency scalar Rust core, and hand-tuned <code>x86_64/aarch64</code> assembly—then forcing all four to process <strong>10 million digits</strong> and emit the <strong>exact same 64-character SHA-256 digest</strong>. If even one bit differs, CI rejects the build immediately."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Divide y vencerás vs. bucles iterativos O(N²)" data-en="⚖️ Divide-and-conquer blocks vs. O(N²) iterative stepping">⚖️ Rendimiento frente a Arb y mpmath</div>
+          <h2 data-es="Hasta 60.8× más rápido que el paso iterativo de flint.arb" data-en="Up to 60.8× faster than iterative flint.arb stepping">Hasta 60.8× más rápido que el paso iterativo</h2>
+          <p data-es="Al certificar expansiones de fracciones unitarias paso a paso en <code>mpmath.iv</code> o <code>flint.arb</code>, cada iteración re-opera sobre enteros de <em>N</em> dígitos en tiempo <em>O(N²)</em>. <code>ceexp</code> usa <strong>composición afín en árbol balanceado</strong> (Engel, Pierce, Lüroth) y <strong>half-GCD unimodular 2×2</strong> (fracciones continuas): a <code>N = 10⁵</code> dígitos de Pierce sobre 𝒞, tarda <strong>111.7 ms</strong> en Python puro y <strong>17.6 ms</strong> con <code>gmpy2</code> frente a <strong>1,072.6 ms</strong> en <code>flint.arb</code>." data-en="Stepping unit-fraction maps iteratively in <code>mpmath.iv</code> or <code>flint.arb</code> pays <em>O(N²)</em> big-integer overhead. <code>ceexp</code> combines <strong>balanced-tree affine block composition</strong> (Engel, Pierce, Lüroth) with <strong>2×2 unimodular half-GCD</strong> (continued fractions): on <code>N = 10⁵</code> Pierce digits of 𝒞, it takes <strong>111.7 ms</strong> in pure Python and <strong>17.6 ms</strong> with <code>gmpy2</code> versus <strong>1,072.6 ms</strong> in <code>flint.arb</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Matriz de Estrés a 10⁷ Dígitos &amp; Paridad de 4 Backends" data-en="📐 10⁷-Digit Stress Matrix &amp; 4-Backend Bit-Parity">📐 Benchmarks Reproducibles v4.2.1</div>
+          <h2 data-es="Escalamiento real hasta 11.25 millones de términos certificados" data-en="Real scaling up to 11.25 million certified terms">Escalamiento real a 10 millones de dígitos</h2>
+          <div class="math-formula">
+            N = 10<sup>7</sup> digits of 𝒞: &nbsp; Engel = 6,799 (6.65 s) &nbsp;|&nbsp; Pierce = 6,787 (6.55 s)<br/>
+            CF = 9,701,394 (31.29 s, 259.6 MiB) &nbsp;|&nbsp; Lüroth = 11,254,679 (31.12 s, 207.6 MiB)
+          </div>
+          <p data-es="Todos los conteos, tiempos de referencia y digests SHA-256 están fijados en <code>expected_joss_results.json</code> y verificados por <code>reproduce_joss_table.py --verify</code> y <code>stress_10m_and_wheel.py --full-all</code>." data-en="Every certified count, reference benchmark, and SHA-256 digest is pinned in <code>expected_joss_results.json</code> and independently reproducible via <code>reproduce_joss_table.py --verify</code> and <code>stress_10m_and_wheel.py --full-all</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Multi-Backend & Divergence Benchmark Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Matriz Visual de Divergencia Silenciosa, Backends y Estrés a 10⁷ Dígitos" data-en="Model 4 · Silent-Failure Index Chart, Backend Parity &amp; 10⁷-Digit Stress Matrix">Modelo 4 · Matriz Visual de Benchmarks</h3>
+            <p data-es="Alterna la vista del gráfico para comparar en escala logarítmica los índices de fallo silencioso (<code>float64</code>, <code>Decimal(1000)</code>, <code>mpmath(1000)</code>) frente a la profundidad certificada por <code>ceexp v4.2.1</code> a 10⁶ y 10⁷ dígitos, y compara los tiempos por backend." data-en="Switch chart views to compare log-scale silent failure indices (<code>float64</code>, <code>Decimal(1000)</code>, <code>mpmath(1000)</code>) against certified depths achieved by <code>ceexp v4.2.1</code> at 10⁶ and 10⁷ digits, plus head-to-head backend speedups."></p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="obs-btn active" id="m4-view-div" data-es="Índice de Fallo vs. Certificado (log₁₀)" data-en="Failure Index vs. Certified Depth (log₁₀)">Fallo vs. Certificado</button>
+            <button class="obs-btn" id="m4-view-speed" data-es="Tiempos: stdlib vs. gmpy2 vs. Arb" data-en="Runtimes: stdlib vs. gmpy2 vs. Arb">Tiempos por Backend</button>
+            <button class="obs-btn" id="m4-view-10m" data-es="Estrés 10⁷ Dígitos (Tiempo &amp; RSS)" data-en="10⁷-Digit Stress (Time &amp; RSS)">Estrés 10⁷ Dígitos</button>
+          </div>
+        </div>
+
+        <div class="canvas-frame" style="margin-bottom:1rem;">
+          <canvas id="canvas-p05-bench" height="305"></canvas>
+        </div>
+
+        <h4 style="margin:0.2rem 0 0.4rem;" data-es="Inspector de los 4 Backends de ceexp v4.2.1 (paridad SHA-256 bit a bit)" data-en="ceexp v4.2.1 Four-Backend Architecture Inspector (bit-for-bit SHA-256 parity)">Inspector de los 4 Backends (paridad SHA-256)</h4>
+        <div class="backend-grid" id="m4-backends"></div>
+        <div class="step-item" id="m4-backend-detail" style="margin-bottom:1rem;font-size:0.86rem;"></div>
+
+        <div style="overflow-x:auto;">
+          <table class="obs-table mono" id="m4-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · Pontificia Universidad Javeriana, Bogotá · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+      <div>
+        <a href="index.html" data-es="← Volver al Observatorio" data-en="← Back to Observatory">← Volver al Observatorio</a> ·
+        <a href="../papers/ceexp.html" data-es="Ficha P05" data-en="P05 Citation Page">Ficha P05</a> ·
+        <a href="https://doi.org/10.5281/zenodo.24693622" target="_blank" rel="noopener">DOI 10.5281/zenodo.24693622</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig } from './core/math-engine.js';
+    import {
+      buildConcatInterval, certifyIntervalExpansion,
+      certifyIntervalCF, float64Expansion, cfExactRational
+    } from './core/wave1-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    /* ==================== SYNCHRONOUS FIPS 180-4 SHA-256 + WEBCRYPTO ==================== */
+    const SHA256_K = new Uint32Array([
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ]);
+
+    function sha256Sync(str) {
+      const bytes = new TextEncoder().encode(str);
+      const bitLen = bytes.length * 8;
+      const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
+      const buf = new Uint8Array(padLen);
+      buf.set(bytes);
+      buf[bytes.length] = 0x80;
+      const dv = new DataView(buf.buffer);
+      dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+      dv.setUint32(padLen - 4, bitLen >>> 0, false);
+
+      let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+      let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+      const w = new Uint32Array(64);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+      for (let off = 0; off < padLen; off += 64) {
+        for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+          const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + temp1) >>> 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+        }
+        h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+      }
+      return [h0, h1, h2, h3, h4, h5, h6, h7].map(v => v.toString(16).padStart(8, '0')).join('');
+    }
+
+    async function sha256Hex(str) {
+      if (typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+        try {
+          const data = new TextEncoder().encode(str);
+          const hashBuf = await crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch {
+          return sha256Sync(str);
+        }
+      }
+      return sha256Sync(str);
+    }
+
+    /* ==================== MODEL 1: LIVE 5-MAP RACE ==================== */
+    const MAPS_META = [
+      { id: 'pierce', nameEs: 'Pierce', nameEn: 'Pierce', maxTerms: 28, maxFloat: 22 },
+      { id: 'engel',  nameEs: 'Engel',  nameEn: 'Engel',  maxTerms: 28, maxFloat: 22 },
+      { id: 'cf',     nameEs: 'Fracción Continua (CF)', nameEn: 'Continued Fraction (CF)', maxTerms: 55, maxFloat: 30 },
+      { id: 'luroth', nameEs: 'Lüroth', nameEn: 'Lüroth', maxTerms: 55, maxFloat: 32 },
+      { id: 'greedy', nameEs: 'Egipcia Voraz (Greedy)', nameEn: 'Greedy Egyptian', maxTerms: 8, maxFloat: 8 }
+    ];
+
+    let m1Const = 'ce';
+    let m1SelectedMap = 'engel';
+    let m1Results = [];
+
+    function float64Greedy(x, maxTerms = 8) {
+      const out = [];
+      let cur = x;
+      for (let i = 0; i < maxTerms; i++) {
+        if (!Number.isFinite(cur) || cur <= 1e-15) break;
+        const a = Math.ceil(1 / cur);
+        out.push(a);
+        cur = cur - 1 / a;
+      }
+      return out;
+    }
+
+    function runModel1() {
+      const N = parseInt(document.getElementById('m1-digits').value, 10);
+      document.getElementById('m1-digits-val').textContent = `N = ${N}`;
+
+      const iv = buildConcatInterval(m1Const, 10, N);
+      const xFloat = Number('0.' + iv.digits.slice(0, 17));
+      const sym = m1Const === 'ce' ? '𝒞' : 'C₁₀';
+      document.getElementById('m1-interval-preview').innerHTML =
+        `<strong>${sym}</strong> ∈ [ 0.${iv.digits.slice(0, 22)}…${iv.digits.slice(-4)}, &nbsp;+10<sup>−${N}</sup> ] &nbsp;·&nbsp; float64 ≈ ${xFloat.toPrecision(17)}`;
+
+      // Reference interval at 90 digits to detect float64 divergence even when N is small
+      const refIv = N >= 70 ? iv : buildConcatInterval(m1Const, 10, 80);
+
+      m1Results = MAPS_META.map(m => {
+        const cert = certifyIntervalExpansion(m.id, iv.loNum, iv.hiNum, iv.den, m.maxTerms);
+        const refCert = refIv === iv ? cert : certifyIntervalExpansion(m.id, refIv.loNum, refIv.hiNum, refIv.den, m.maxTerms);
+        const fl = m.id === 'greedy' ? float64Greedy(xFloat, m.maxFloat) : float64Expansion(m.id, xFloat, m.maxFloat);
+        let divIdx = -1; // 1-based first divergence
+        const cmpLen = Math.min(refCert.terms.length, fl.length);
+        for (let i = 0; i < cmpLen; i++) {
+          if (refCert.terms[i].toString() !== String(fl[i])) { divIdx = i + 1; break; }
+        }
+        if (divIdx === -1 && fl.length < refCert.terms.length) divIdx = fl.length + 1;
+        return { ...m, cert, refCert, fl, divIdx };
+      });
+
+      const pierceR = m1Results.find(r => r.id === 'pierce');
+      const engelR  = m1Results.find(r => r.id === 'engel');
+      const cfR     = m1Results.find(r => r.id === 'cf');
+      const lurR    = m1Results.find(r => r.id === 'luroth');
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Pierce: cert. / fallo float64', 'Pierce: cert. / float64 fail')}</div><div class="kpi-value mono"><span style="color:var(--diff-text)">${pierceR.cert.terms.length}</span> / <span style="color:#ef4444">k=${pierceR.divIdx}</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Engel: cert. / fallo float64', 'Engel: cert. / float64 fail')}</div><div class="kpi-value mono"><span style="color:var(--diff-text)">${engelR.cert.terms.length}</span> / <span style="color:#ef4444">k=${engelR.divIdx}</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('CF: cert. / fallo float64', 'CF: cert. / float64 fail')}</div><div class="kpi-value mono"><span style="color:var(--diff-text)">${cfR.cert.terms.length}</span> / <span style="color:#ef4444">k=${cfR.divIdx}</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Lüroth: cert. / fallo float64', 'Lüroth: cert. / float64 fail')}</div><div class="kpi-value mono"><span style="color:var(--diff-text)">${lurR.cert.terms.length}</span> / <span style="color:#ef4444">k=${lurR.divIdx}</span></div></div>
+      `;
+
+      renderMapPills();
+      renderMapDetail();
+      drawModel1Canvas(N);
+    }
+
+    function renderMapPills() {
+      const box = document.getElementById('m1-map-pills');
+      box.innerHTML = '';
+      m1Results.forEach(r => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn' + (r.id === m1SelectedMap ? ' active' : '');
+        b.textContent = `${t(r.nameEs, r.nameEn)} (${r.cert.terms.length} ✓ · f64 ✗ k=${r.divIdx})`;
+        b.addEventListener('click', () => { m1SelectedMap = r.id; renderMapPills(); renderMapDetail(); drawModel1Canvas(parseInt(document.getElementById('m1-digits').value, 10)); });
+        box.appendChild(b);
+      });
+    }
+
+    function shortBigStr(val) {
+      const s = val.toString();
+      if (s.length > 14) return `${s.slice(0, 6)}…(${s.length}d)`;
+      return typeof val === 'bigint' ? fmtBig(val) : s;
+    }
+
+    function renderMapDetail() {
+      const r = m1Results.find(x => x.id === m1SelectedMap) || m1Results[0];
+      const certChips = r.cert.terms.map((v, i) =>
+        `<span class="term-chip ok" title="a_${i+1} = ${v.toString()}">a<sub>${i+1}</sub>=${shortBigStr(v)}</span>`
+      ).join('') + `<span class="term-chip hi">STOP: ${r.cert.haltedReason}</span>`;
+
+      const flChips = r.fl.map((v, i) => {
+        const k = i + 1;
+        const bad = (r.divIdx !== -1 && k >= r.divIdx);
+        const cls = bad ? 'err' : 'ok';
+        const marker = (k === r.divIdx) ? ' ✗' : '';
+        return `<span class="term-chip ${cls}" title="float64 a_${k} = ${v}">a<sub>${k}</sub>=${v}${marker}</span>`;
+      }).join('');
+
+      const divTruth = (r.divIdx > 0 && r.refCert.terms[r.divIdx - 1] !== undefined)
+        ? r.refCert.terms[r.divIdx - 1].toString() : '—';
+      const divLie = (r.divIdx > 0 && r.fl[r.divIdx - 1] !== undefined)
+        ? String(r.fl[r.divIdx - 1]) : t('(agotado)', '(underflow)');
+
+      document.getElementById('m1-detail-box').innerHTML = `
+        <div class="race-row selected">
+          <div class="race-row-head">
+            <strong>${t('Inspección término a término:', 'Term-by-term inspection:')} ${t(r.nameEs, r.nameEn)}</strong>
+            <span class="badge oeis mono">${t('Primera mentira float64', 'First float64 lie')}: k = ${r.divIdx} (${t('verdad', 'truth')}: ${shortBigStr(divTruth)} vs. float64: ${divLie})</span>
+          </div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--diff-text);margin-bottom:0.25rem;">✓ ceexp (${r.cert.terms.length} ${t('términos probados + parada honesta en frontera', 'proved terms + honest boundary stop')}):</div>
+          <div class="term-chips">${certChips}</div>
+          <div style="font-size:0.78rem;font-weight:700;color:#ef4444;margin:0.55rem 0 0.25rem;">✗ float64 (${t('verde = coincide por azar / precisión inicial; rojo = términos falsos sin advertencia', 'green = matches initial bits; red = silent bogus terms')}):</div>
+          <div class="term-chips">${flChips}</div>
+        </div>
+      `;
+    }
+
+    function drawModel1Canvas(N) {
+      const canvas = document.getElementById('canvas-p05-race');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 135, padR = 95, padT = 36, padB = 34;
+      const plotW = Math.max(80, w - padL - padR);
+      const plotH = h - padT - padB;
+      const maxVal = Math.max(25, ...m1Results.map(r => Math.max(r.cert.terms.length, r.fl.length)));
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      const constName = m1Const === 'ce' ? 'Copeland-Erdos C' : 'Champernowne C_10';
+      ctx.fillText(t(`Carrera 5 Mapas sobre ${constName} (N = ${N} digitos)`, `5-Map Race on ${constName} (N = ${N} digits)`), 14, 20);
+
+      // Grid lines
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let g = 0; g <= 5; g++) {
+        const gx = padL + (g / 5) * plotW;
+        ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, h - padB); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(String(Math.round((g / 5) * maxVal)), gx - 6, h - 14);
+      }
+
+      const rowH = plotH / m1Results.length;
+      m1Results.forEach((r, idx) => {
+        const y0 = padT + idx * rowH;
+        const barH = Math.max(7, rowH * 0.28);
+
+        if (r.id === m1SelectedMap) {
+          ctx.fillStyle = pal.blueFill;
+          ctx.fillRect(6, y0 + 2, w - 12, rowH - 4);
+        }
+
+        // Row Label
+        ctx.fillStyle = pal.text; ctx.font = '600 11.5px -apple-system, sans-serif';
+        ctx.fillText(t(r.nameEs, r.nameEn).split(' (')[0], 14, y0 + rowH * 0.56);
+
+        // Bar 1: ceexp certified
+        const cw = (r.cert.terms.length / maxVal) * plotW;
+        ctx.fillStyle = pal.green;
+        ctx.fillRect(padL, y0 + rowH * 0.16, Math.max(3, cw), barH);
+        ctx.fillStyle = pal.green; ctx.font = '600 10.5px ui-monospace, monospace';
+        ctx.fillText(`${r.cert.terms.length} cert`, padL + cw + 6, y0 + rowH * 0.16 + barH - 1);
+
+        // Bar 2: float64 (green valid prefix, red silent lies)
+        const okCount = r.divIdx > 0 ? Math.min(r.divIdx - 1, r.fl.length) : r.fl.length;
+        const badCount = Math.max(0, r.fl.length - okCount);
+        const okW = (okCount / maxVal) * plotW;
+        const badW = (badCount / maxVal) * plotW;
+        const y2 = y0 + rowH * 0.54;
+        ctx.fillStyle = pal.blue;
+        ctx.fillRect(padL, y2, Math.max(2, okW), barH);
+        if (badW > 0) {
+          ctx.fillStyle = pal.red;
+          ctx.fillRect(padL + okW, y2, badW, barH);
+        }
+        ctx.fillStyle = pal.red; ctx.font = '600 10.5px ui-monospace, monospace';
+        ctx.fillText(`f64 fail k=${r.divIdx}`, padL + okW + badW + 6, y2 + barH - 1);
+      });
+
+      // Bottom legend
+      ctx.font = '10.5px -apple-system, sans-serif';
+      ctx.fillStyle = pal.green; ctx.fillText(t('Verde: ceexp certificado', 'Green: ceexp certified'), padL, h - 2);
+      ctx.fillStyle = pal.blue;  ctx.fillText(t('Azul: float64 valido', 'Blue: float64 valid'), padL + 145, h - 2);
+      ctx.fillStyle = pal.red;   ctx.fillText(t('Rojo: mentira silenciosa float64', 'Red: silent float64 lies'), padL + 275, h - 2);
+    }
+
+    document.getElementById('m1-digits').addEventListener('input', runModel1);
+    document.getElementById('m1-const-ce').addEventListener('click', () => {
+      m1Const = 'ce';
+      document.getElementById('m1-const-ce').classList.add('active');
+      document.getElementById('m1-const-champ').classList.remove('active');
+      runModel1();
+    });
+    document.getElementById('m1-const-champ').addEventListener('click', () => {
+      m1Const = 'champ';
+      document.getElementById('m1-const-champ').classList.add('active');
+      document.getElementById('m1-const-ce').classList.remove('active');
+      runModel1();
+    });
+
+    /* ==================== MODEL 2: AUDIO 44.1 -> 48 KHZ & CODATA 2022 ==================== */
+    let m2Mode = 'single'; // 'single' | 'two'
+    let m2CodataKey = 'alpha';
+
+    // Exact BigInt best rational approximation with denominator <= maxDen (Farey-Voronoi)
+    function bestRationalExact(pNum, pDen, maxDen = 160) {
+      // Find closest rational a/b (1 <= b <= maxDen) to pNum/pDen using exact BigInt distance
+      let bestA = 0n, bestB = 1n;
+      let bestDistNum = pNum, bestDistDen = pDen; // |pNum/pDen - 0/1|
+      let tie = false;
+
+      for (let q = 1; q <= maxDen; q++) {
+        const qb = BigInt(q);
+        const aFl = (pNum * qb) / pDen;
+        for (const a of [aFl, aFl + 1n]) {
+          if (a < 0n) continue;
+          const diff = pNum * qb - a * pDen;
+          const absDiff = diff < 0n ? -diff : diff;
+          const dDen = pDen * qb;
+          // Compare absDiff / dDen vs bestDistNum / bestDistDen
+          const lhs = absDiff * bestDistDen;
+          const rhs = bestDistNum * dDen;
+          if (lhs < rhs) {
+            const g = gcdBig(a, qb);
+            bestA = a / g; bestB = qb / g;
+            bestDistNum = absDiff; bestDistDen = dDen;
+            tie = false;
+          } else if (lhs === rhs) {
+            const g = gcdBig(a, qb);
+            if (a / g !== bestA || qb / g !== bestB) tie = true;
+          }
+        }
+      }
+      return tie ? null : { p: bestA, q: bestB };
+    }
+
+    // Immediate Farey neighbors of 160/147 in F_160: cL = 37/34, cR = 123/113
+    // Midpoint left = (37/34 + 160/147)/2 = 10879 / 9996
+    // Midpoint right = (160/147 + 123/113)/2 = 36161 / 33222
+    function certifyResampleInterval(loNum, loDen, hiNum, hiDen) {
+      const bLo = bestRationalExact(loNum, loDen, 160);
+      const bHi = bestRationalExact(hiNum, hiDen, 160);
+      // Strictly inside Voronoi cell of 160/147 iff lo > 10879/9996 and hi < 36161/33222
+      const strictlyLeftOk  = loNum * 9996n > 10879n * loDen;
+      const strictlyRightOk = hiNum * 33222n < 36161n * hiDen;
+      const certified160 = strictlyLeftOk && strictlyRightOk;
+      return { bLo, bHi, certified160, strictlyLeftOk, strictlyRightOk };
+    }
+
+    function renderModel2Audio() {
+      const ppm = parseFloat(document.getElementById('m2-ppm').value);
+      document.getElementById('m2-ppm-val').textContent = `±${ppm.toFixed(1)} ppm`;
+
+      // Exact BigInt tolerance: ppm = ppmInt / 10, eps = ppmInt / 10^7
+      const scale = 10000000n;
+      const d = BigInt(Math.round(ppm * 10));
+      let loNum, loDen, hiNum, hiDen, commonLo, commonHi, commonDen;
+
+      if (m2Mode === 'single') {
+        // [160/147 * (1 - d/scale), 160/147 * (1 + d/scale)]
+        loNum = 160n * (scale - d); loDen = 147n * scale;
+        hiNum = 160n * (scale + d); hiDen = 147n * scale;
+        commonLo = loNum; commonHi = hiNum; commonDen = loDen;
+      } else {
+        // [160/147 * (scale-d)/(scale+d), 160/147 * (scale+d)/(scale-d)]
+        loNum = 160n * (scale - d); loDen = 147n * (scale + d);
+        hiNum = 160n * (scale + d); hiDen = 147n * (scale - d);
+        commonLo = 160n * (scale - d) * (scale - d);
+        commonHi = 160n * (scale + d) * (scale + d);
+        commonDen = 147n * (scale - d) * (scale + d);
+      }
+
+      const gL = gcdBig(loNum, loDen);
+      const gH = gcdBig(hiNum, hiDen);
+      const rLoN = loNum / gL, rLoD = loDen / gL;
+      const rHiN = hiNum / gH, rHiD = hiDen / gH;
+
+      const res = certifyResampleInterval(rLoN, rLoD, rHiN, rHiD);
+      const cfIv = certifyIntervalCF(commonLo, commonHi, commonDen, 16);
+      const cfL = cfExactRational(rLoN, rLoD, 10);
+      const cfH = cfExactRational(rHiN, rHiD, 10);
+
+      const thresholdPpm = m2Mode === 'single' ? (3125 / 113) : (1e6 / 72321);
+      const banner = document.getElementById('m2-audio-banner');
+      if (res.certified160) {
+        banner.className = 'status-banner ok';
+        banner.innerHTML = `<span>✓ ${t('CERTIFICADO: 160/147 es la única razón óptima (Q ≤ 160) en todo el intervalo', 'CERTIFIED: 160/147 is the unique optimal ratio (Q ≤ 160) across the entire interval')}</span><span class="mono">terms = (160, 147)</span>`;
+      } else {
+        banner.className = 'status-banner err';
+        const loStr = res.bLo ? `${res.bLo.p}/${res.bLo.q}` : 'TIE';
+        const hiStr = res.bHi ? `${res.bHi.p}/${res.bHi.q}` : 'TIE';
+        banner.innerHTML = `<span>✗ ${t('RUPTURA DE VORONOI: el intervalo cruza hacia', 'VORONOI SPLIT: interval crosses into')} ${hiStr} (${t('extremos', 'endpoints')}: ${loStr} vs ${hiStr})</span><span class="mono">terms = ()</span>`;
+      }
+
+      document.getElementById('m2-audio-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Umbral exacto del modelo', 'Exact model threshold')}</div><div class="kpi-value mono">${thresholdPpm.toFixed(4)} ppm</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Óptimo extremo inferior (lo)', 'Lower endpoint optimum (lo)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${res.bLo ? `${res.bLo.p}/${res.bLo.q}` : 'MIDPOINT TIE'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Óptimo extremo superior (hi)', 'Upper endpoint optimum (hi)')}</div><div class="kpi-value mono" style="color:${res.certified160 ? 'var(--diff-text)' : '#ef4444'}">${res.bHi ? `${res.bHi.p}/${res.bHi.q}` : 'MIDPOINT TIE'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Prefijo CF certificado', 'Certified CF prefix')}</div><div class="kpi-value mono">[${cfIv.terms.join('; ')}]</div></div>
+      `;
+
+      document.getElementById('m2-audio-cf').innerHTML = `
+        <div class="term-chips">
+          ${cfIv.terms.map((v, i) => `<span class="term-chip ok">a<sub>${i}</sub>=${v}</span>`).join('')}
+          <span class="term-chip hi">${cfIv.haltedReason}</span>
+        </div>
+        <div class="mono" style="font-size:0.78rem;color:var(--muted);margin-top:0.4rem;">
+          CF(lo) = [${cfL.slice(0, 7).join(', ')}…]<br/>
+          CF(hi) = [${cfH.slice(0, 7).join(', ')}…]
+        </div>
+      `;
+
+      const loVal = Number(rLoN) / Number(rLoD);
+      const hiVal = Number(rHiN) / Number(rHiD);
+      const relLoPpm = ((loVal / (160 / 147)) - 1) * 1e6;
+      const relHiPpm = ((hiVal / (160 / 147)) - 1) * 1e6;
+      document.getElementById('m2-audio-endpoints').innerHTML = `
+        lo = ${loVal.toFixed(10)} (${relLoPpm.toFixed(2)} ppm)<br/>
+        r₀ = ${(160 / 147).toFixed(10)} (160/147 exact)<br/>
+        hi = ${hiVal.toFixed(10)} (+${relHiPpm.toFixed(2)} ppm)<br/>
+        <span style="color:var(--muted)">Voronoi wall R: 36161/33222 (+27.6549 ppm)</span>
+      `;
+
+      drawAudioCanvas(relLoPpm, relHiPpm, res.certified160);
+    }
+
+    function drawAudioCanvas(relLoPpm, relHiPpm, ok) {
+      const canvas = document.getElementById('canvas-p05-audio');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 235);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      // Horizontal axis in ppm relative to 160/147 from -120 ppm to +120 ppm
+      const minP = -125, maxP = 125;
+      const padL = 24, padR = 24;
+      const toX = p => padL + ((Math.max(minP, Math.min(maxP, p)) - minP) / (maxP - minP)) * (w - padL - padR);
+      const midY = 125;
+
+      // Voronoi cell of 160/147: [-91.91 ppm, +27.655 ppm]
+      const xWallL = toX(-91.9118);
+      const xWallR = toX(27.6549);
+      const x123   = toX(55.3097);
+      const x37    = toX(-125); // actual -183.82 ppm is off-left
+
+      ctx.fillStyle = pal.greenFill;
+      ctx.fillRect(xWallL, 48, xWallR - xWallL, 126);
+      ctx.fillStyle = pal.redFill;
+      ctx.fillRect(xWallR, 48, w - padR - xWallR, 126);
+      ctx.fillRect(padL, 48, xWallL - padL, 126);
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(t('Celda de Voronoi de 160/147 en F_160 (eje en ppm relativos a 160/147)', 'Voronoi Cell of 160/147 in F_160 (axis in ppm relative to 160/147)'), 16, 22);
+
+      // Cell labels
+      ctx.fillStyle = pal.green; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText('160/147', toX(0) - 24, 66);
+      ctx.fillStyle = pal.red;
+      ctx.fillText('123/113 (+55.3 ppm)', Math.min(w - 148, xWallR + 8), 66);
+      ctx.fillText('37/34', padL + 4, 66);
+
+      // Voronoi walls
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.8;
+      [xWallL, xWallR].forEach(xw => {
+        ctx.beginPath(); ctx.moveTo(xw, 44); ctx.lineTo(xw, 184); ctx.stroke();
+      });
+      ctx.restore();
+
+      // Axis line
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(w - padR, midY); ctx.stroke();
+
+      // Ticks
+      [-100, -50, 0, 27.65, 55.31, 100].forEach(p => {
+        const tx = toX(p);
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(tx, midY - 5); ctx.lineTo(tx, midY + 5); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        const lbl = p === 27.65 ? '+27.66' : p === 55.31 ? '+55.3' : (p > 0 ? `+${p}` : `${p}`);
+        ctx.fillText(lbl, tx - 16, 198);
+      });
+
+      // Rival fraction dot 123/113 and nominal dot 160/147
+      ctx.fillStyle = pal.red;
+      ctx.beginPath(); ctx.arc(x123, midY, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.green;
+      ctx.beginPath(); ctx.arc(toX(0), midY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      // Live tolerance interval bar [relLoPpm, relHiPpm]
+      const xLo = toX(relLoPpm), xHi = toX(relHiPpm);
+      ctx.fillStyle = ok ? pal.green : pal.red;
+      ctx.fillRect(xLo, midY - 12, Math.max(4, xHi - xLo), 24);
+      ctx.strokeStyle = pal.text; ctx.lineWidth = 1.5;
+      ctx.strokeRect(xLo, midY - 12, Math.max(4, xHi - xLo), 24);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      const statusTxt = ok
+        ? t('DENTRO DE CELDA: 160/147 CERTIFICADO', 'INSIDE CELL: 160/147 CERTIFIED')
+        : t('CRUZA MURO +27.66 ppm: CONFLICTO CON 123/113', 'CROSSES +27.66 ppm WALL: CONFLICT WITH 123/113');
+      ctx.fillText(statusTxt, 16, h - 10);
+    }
+
+    document.getElementById('m2-ppm').addEventListener('input', renderModel2Audio);
+    document.getElementById('m2-mode-single').addEventListener('click', () => {
+      m2Mode = 'single';
+      document.getElementById('m2-mode-single').classList.add('active');
+      document.getElementById('m2-mode-two').classList.remove('active');
+      renderModel2Audio();
+    });
+    document.getElementById('m2-mode-two').addEventListener('click', () => {
+      m2Mode = 'two';
+      document.getElementById('m2-mode-two').classList.add('active');
+      document.getElementById('m2-mode-single').classList.remove('active');
+      renderModel2Audio();
+    });
+    document.querySelectorAll('#m2-ppm-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m2-ppm').value = btn.getAttribute('data-ppm');
+        renderModel2Audio();
+      });
+    });
+
+    // Model 2B: CODATA 2022
+    const CODATA_DATA = {
+      alpha:  { nameEs: 'Inversa de la constante de estructura fina (1/α − 137, 1σ)', nameEn: 'Inverse fine-structure constant (1/α − 137, 1σ)', intPart: 137, fracNum: 35999177n, sigma: 21n, den: 1000000000n, str: '137.035999177 ± 0.000000021' },
+      mpe:    { nameEs: 'Razón masa protón–electrón (m_p/m_e − 1836, 1σ)', nameEn: 'Proton–electron mass ratio (m_p/m_e − 1836, 1σ)', intPart: 1836, fracNum: 152673426n, sigma: 32n, den: 1000000000n, str: '1836.152673426 ± 0.000000032' },
+      alpha3: { nameEs: 'Inversa de la constante de estructura fina (1/α − 137, 3σ)', nameEn: 'Inverse fine-structure constant (1/α − 137, 3σ)', intPart: 137, fracNum: 35999177n, sigma: 63n, den: 1000000000n, str: '137.035999177 ± 0.000000063 (3σ)' },
+      mpe3:   { nameEs: 'Razón masa protón–electrón (m_p/m_e − 1836, 3σ)', nameEn: 'Proton–electron mass ratio (m_p/m_e − 1836, 3σ)', intPart: 1836, fracNum: 152673426n, sigma: 96n, den: 1000000000n, str: '1836.152673426 ± 0.000000096 (3σ)' }
+    };
+
+    function renderModel2Codata() {
+      const c = CODATA_DATA[m2CodataKey];
+      const lo = c.fracNum - c.sigma;
+      const hi = c.fracNum + c.sigma;
+      const cert = certifyIntervalCF(lo, hi, c.den, 30);
+      const cfL = cfExactRational(lo, c.den, 12);
+      const cfH = cfExactRational(hi, c.den, 12);
+      const cfMid = cfExactRational(c.fracNum, c.den, 12);
+
+      document.getElementById('m2-codata-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Medición CODATA 2022', 'CODATA 2022 value')}</div><div class="kpi-value mono">${c.str}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Términos CF certificados (con a₀=0)', 'Certified CF terms (incl. a₀=0)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${cert.terms.length} (${cert.terms.length - 1} ${t('cocientes pos.', 'pos. quotients')})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Frontera de incertidumbre', 'Uncertainty boundary')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${cert.haltedReason}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('CF del valor completo', 'Full constant CF')}</div><div class="kpi-value mono">[${c.intPart}; ${cert.terms.slice(1).join(', ')}]</div></div>
+      `;
+
+      document.getElementById('m2-codata-detail').innerHTML = `
+        <div class="sub-card">
+          <h4>${t(c.nameEs, c.nameEn)}</h4>
+          <div style="font-size:0.8rem;font-weight:700;color:var(--diff-text);margin-bottom:0.25rem;">✓ ${t('Certificado para TODO x ∈ [lo, hi]:', 'Certified for EVERY x ∈ [lo, hi]:')}</div>
+          <div class="term-chips">
+            ${cert.terms.map((v, i) => `<span class="term-chip ok">a<sub>${i}</sub>=${v}</span>`).join('')}
+            <span class="term-chip hi">STOP: ${cert.haltedReason}</span>
+          </div>
+          <div class="mono" style="font-size:0.79rem;color:var(--muted);margin-top:0.55rem;line-height:1.6;">
+            CF(lo)     = [${cfL.slice(0, 10).join(', ')}…]<br/>
+            CF(center) = [${cfMid.slice(0, 10).join(', ')}…] <span style="color:#ef4444">(${t('los términos tras k=' + cert.terms.length + ' dependen del ruido', 'terms past k=' + cert.terms.length + ' depend on noise')})</span><br/>
+            CF(hi)     = [${cfH.slice(0, 10).join(', ')}…]
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('#m2-codata-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2CodataKey = btn.getAttribute('data-codata');
+        document.querySelectorAll('#m2-codata-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel2Codata();
+      });
+    });
+
+    /* ==================== MODEL 3: SHA-256 CERTIFICATE TAMPER-DETECTOR ==================== */
+    const AUTH_IV = buildConcatInterval('ce', 10, 80);
+    const AUTH_CERT_RUN = certifyIntervalExpansion('engel', AUTH_IV.loNum, AUTH_IV.hiNum, AUTH_IV.den, 25);
+    const AUTH_TERMS = AUTH_CERT_RUN.terms.map(Number); // Exact 20 terms matching OEIS_A403095!
+
+    function buildCanonicalCertObj(termsArr, digitsStr = AUTH_IV.digits, overrideTermsHash = null) {
+      const ivCanon = `${digitsStr}/10^${digitsStr.length}`;
+      const termsCanon = termsArr.join(',');
+      return {
+        schema_version: 2,
+        engine: 'ceexp v4.2.1',
+        constant: 'copeland_erdos_10',
+        oeis_reference: 'A403095',
+        expansion: 'engel',
+        base: 10,
+        n_digits: digitsStr.length,
+        prefix_digits: digitsStr,
+        guarantee_level: 'EXACT_INTERVAL_CYLINDER',
+        halted_reason: AUTH_CERT_RUN.haltedReason,
+        terms: termsArr.slice(),
+        interval_sha256: sha256Sync(ivCanon),
+        terms_sha256: overrideTermsHash !== null ? overrideTermsHash : sha256Sync(termsCanon)
+      };
+    }
+
+    const AUTH_CERT_OBJ = buildCanonicalCertObj(AUTH_TERMS);
+    let m3VerifyToken = 0;
+
+    function loadCertIntoEditor(obj) {
+      document.getElementById('m3-json').value = JSON.stringify(obj, null, 2);
+      verifyCertEditor();
+    }
+
+    function highlightHexDiff(sealed, actual) {
+      if (!sealed || typeof sealed !== 'string') return `<span class="hash-diff-bad">${actual}</span>`;
+      let html = '';
+      for (let i = 0; i < actual.length; i++) {
+        const ch = actual[i];
+        html += (sealed[i] === ch) ? ch : `<span class="hash-diff-bad">${ch}</span>`;
+      }
+      return html;
+    }
+
+    async function verifyCertEditor() {
+      const token = ++m3VerifyToken;
+      const raw = document.getElementById('m3-json').value;
+      const banner = document.getElementById('m3-status-banner');
+      const chipsBox = document.getElementById('m3-chips');
+
+      let parsed;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (e) {
+        banner.className = 'status-banner err';
+        banner.innerHTML = `<span>✗ ${t('JSON INVÁLIDO / CORRUPTO:', 'INVALID / CORRUPTED JSON:')} ${e.message}</span><span class="mono">PARSE_ERROR</span>`;
+        document.getElementById('m3-hash-sealed').textContent = '—';
+        document.getElementById('m3-hash-actual').textContent = '—';
+        document.getElementById('m3-hash-iv').textContent = '—';
+        document.getElementById('m3-math-audit').textContent = t('Corrige la sintaxis JSON o restaura el certificado auténtico.', 'Fix JSON syntax or restore the authentic certificate.');
+        return;
+      }
+
+      const termsArr = Array.isArray(parsed.terms) ? parsed.terms : [];
+      const digitsStr = typeof parsed.prefix_digits === 'string' && /^[0-9]+$/.test(parsed.prefix_digits)
+        ? parsed.prefix_digits : '';
+
+      const actualTermsHash = await sha256Hex(termsArr.join(','));
+      const actualIvHash = await sha256Hex(`${digitsStr}/10^${digitsStr.length}`);
+      if (token !== m3VerifyToken) return;
+
+      const shaTermsOk = (parsed.terms_sha256 === actualTermsHash);
+      const shaIvOk    = (parsed.interval_sha256 === actualIvHash);
+
+      // Independent mathematical re-certification from prefix_digits!
+      let recert = { terms: [], haltedReason: 'invalid_digits' };
+      if (digitsStr.length >= 10 && digitsStr.length <= 120) {
+        const mBig = BigInt(digitsStr);
+        const denBig = 10n ** BigInt(digitsStr.length);
+        recert = certifyIntervalExpansion('engel', mBig, mBig + 1n, denBig, 30);
+      }
+      const trueStrs = recert.terms.map(v => v.toString());
+      let firstMathDiff = -1;
+      for (let i = 0; i < termsArr.length; i++) {
+        if (i >= trueStrs.length || String(termsArr[i]) !== trueStrs[i]) {
+          firstMathDiff = i + 1; break;
+        }
+      }
+      const mathPrefixOk = (firstMathDiff === -1 && termsArr.length > 0 && termsArr.length <= trueStrs.length);
+      const isMaximal = mathPrefixOk && (termsArr.length === trueStrs.length);
+
+      // Render clickable chips
+      chipsBox.innerHTML = '';
+      termsArr.forEach((v, idx) => {
+        const bad = (idx >= trueStrs.length || String(v) !== trueStrs[idx]);
+        const sp = document.createElement('span');
+        sp.className = `term-chip clickable-chip ${bad ? 'err' : 'ok'}`;
+        sp.title = t('Haz clic para alterar este término (+1)', 'Click to tamper with this term (+1)');
+        sp.innerHTML = `a<sub>${idx + 1}</sub>=${v}${bad ? ' ✗' : ''}`;
+        sp.addEventListener('click', () => {
+          parsed.terms[idx] = Number(parsed.terms[idx]) + 1;
+          loadCertIntoEditor(parsed);
+        });
+        chipsBox.appendChild(sp);
+      });
+
+      // Status banner
+      if (shaTermsOk && shaIvOk && isMaximal) {
+        banner.className = 'status-banner ok';
+        banner.innerHTML = `<span>✓ ${t('VERIFIED OK · Firma SHA-256 auténtica y prefijo maximal matemáticamente recertificado', 'VERIFIED OK · Authentic SHA-256 digest & maximal prefix independently re-certified')}</span><span class="mono">OK (${termsArr.length}/${trueStrs.length})</span>`;
+      } else if (!shaTermsOk || !shaIvOk) {
+        banner.className = 'status-banner err';
+        const which = !shaTermsOk && !shaIvOk ? 'terms_sha256 + interval_sha256' : (!shaTermsOk ? 'terms_sha256' : 'interval_sha256');
+        banner.innerHTML = `<span>✗ ${t('TAMPERED / MISMATCH · Alteración detectada en', 'TAMPERED / MISMATCH · Tampering detected in')} ${which}!</span><span class="mono">SHA256_MISMATCH</span>`;
+      } else if (!mathPrefixOk) {
+        banner.className = 'status-banner err';
+        banner.innerHTML = `<span>✗ ${t('FALSIFICACIÓN MATEMÁTICA · El hash coincide pero falla la recertificación exacta en k =', 'MATHEMATICAL FORGERY · Hash matches yet exact re-certification fails at k =')} ${firstMathDiff}!</span><span class="mono">MATH_MISMATCH</span>`;
+      } else {
+        banner.className = 'status-banner warn';
+        banner.innerHTML = `<span>⚠ ${t('PREFIJO PARCIAL (NO MAXIMAL) · Hash válido, pero el intervalo certifica', 'PARTIAL PREFIX (NON-MAXIMAL) · Hash valid, but interval certifies')} ${trueStrs.length} ${t('términos (solo hay', 'terms (only')} ${termsArr.length})</span><span class="mono">NON_MAXIMAL_PREFIX</span>`;
+      }
+
+      document.getElementById('m3-hash-sealed').textContent = String(parsed.terms_sha256 || '—');
+      document.getElementById('m3-hash-actual').innerHTML = shaTermsOk
+        ? `<span style="color:var(--diff-text);font-weight:700;">${actualTermsHash} ✓</span>`
+        : highlightHexDiff(String(parsed.terms_sha256 || ''), actualTermsHash);
+      document.getElementById('m3-hash-iv').innerHTML = shaIvOk
+        ? `<span style="color:var(--diff-text);">${actualIvHash} ✓</span>`
+        : highlightHexDiff(String(parsed.interval_sha256 || ''), actualIvHash);
+
+      document.getElementById('m3-math-audit').innerHTML = mathPrefixOk
+        ? `<strong style="color:var(--diff-text)">✓ ${t('Recertificación independiente BigInt:', 'Independent BigInt re-certification:')}</strong> ${termsArr.length}/${trueStrs.length} ${t('términos coinciden 100% con el intervalo', 'terms match the interval 100%')} (${recert.haltedReason}).`
+        : `<strong style="color:#ef4444">✗ ${t('Divergencia matemática en k =', 'Mathematical mismatch at k =')} ${firstMathDiff}:</strong> ${t('certificado declara', 'certificate claims')} <code>${termsArr[firstMathDiff - 1]}</code>, ${t('pero la recertificación exacta demuestra', 'but exact re-certification proves')} <code>${trueStrs[firstMathDiff - 1] ?? 'OUT_OF_RANGE'}</code>.`;
+    }
+
+    document.getElementById('m3-json').addEventListener('input', verifyCertEditor);
+    document.getElementById('m3-restore').addEventListener('click', () => loadCertIntoEditor(buildCanonicalCertObj(AUTH_TERMS)));
+    document.getElementById('m3-attack-bit').addEventListener('click', () => {
+      const obj = buildCanonicalCertObj(AUTH_TERMS);
+      obj.terms[7] = 808; // 807 -> 808 without updating hash
+      loadCertIntoEditor(obj);
+    });
+    document.getElementById('m3-attack-float').addEventListener('click', () => {
+      const obj = buildCanonicalCertObj(AUTH_TERMS);
+      obj.terms[8] = 947; // float64 lie at k=9 (true = 1508)
+      loadCertIntoEditor(obj);
+    });
+    document.getElementById('m3-attack-forge').addEventListener('click', () => {
+      const forged = AUTH_TERMS.slice();
+      forged[8] = 947;
+      // Attacker also recomputes SHA-256 — caught by independent math re-certification!
+      loadCertIntoEditor(buildCanonicalCertObj(forged));
+    });
+    document.getElementById('m3-attack-trunc').addEventListener('click', () => {
+      loadCertIntoEditor(buildCanonicalCertObj(AUTH_TERMS.slice(0, 12)));
+    });
+
+    /* ==================== MODEL 4: MULTI-BACKEND ARCHITECTURE & BENCHMARKS ==================== */
+    const BENCH_ROWS = [
+      { map: 'Pierce', mapEs: 'Pierce', f64: 7, dec1k: 73, mp1k: 73, cert1M: 2155, cert10M: 6787, stdlib1M_s: 4.903, gmpy1M_s: 0.38, stress10M_s: 6.55, rss10M: 106.1, sha1M: '7b1a05b4bfb7b5c3', arb100k_ms: 1072.6, std100k_ms: 111.7, gmp100k_ms: 17.6 },
+      { map: 'Engel', mapEs: 'Engel', f64: 9, dec1k: 74, mp1k: 74, cert1M: 2136, cert10M: 6799, stdlib1M_s: 4.630, gmpy1M_s: 0.36, stress10M_s: 6.65, rss10M: 107.2, sha1M: 'ef6ac93dc5af850b', arb100k_ms: 1040.0, std100k_ms: 114.2, gmp100k_ms: 18.1 },
+      { map: 'Continued Frac.', mapEs: 'Fracción Cont.', f64: 16, dec1k: 947, mp1k: 948, cert1M: 969344, cert10M: 9701394, stdlib1M_s: 17.150, gmpy1M_s: 2.25, stress10M_s: 31.29, rss10M: 259.6, sha1M: 'a44cc91f249e1515', arb100k_ms: 347.3, std100k_ms: 20.6, gmp100k_ms: 11.5 },
+      { map: 'Lüroth', mapEs: 'Lüroth', f64: 21, dec1k: 1186, mp1k: 1186, cert1M: 1125611, cert10M: 11254679, stdlib1M_s: 6.580, gmpy1M_s: 2.79, stress10M_s: 31.12, rss10M: 207.6, sha1M: 'd9813403e4b8ad3d', arb100k_ms: 579.3, std100k_ms: 24.0, gmp100k_ms: 19.6 }
+    ];
+
+    const BACKENDS = [
+      {
+        id: 'stdlib', title: 'Python stdlib (0 deps)', tag: 'Oracle / Reference',
+        shortEs: 'Python 3.11+ puro sin dependencias externas; oráculo de paridad.',
+        shortEn: 'Zero-dependency Python 3.11+; canonical parity oracle.',
+        detailEs: 'Implementa composición afín por bloques divide-y-vencerás y half-GCD unimodular 2×2 únicamente con enteros arbitrarios nativos de Python. Cero dependencias de compilación; audita certificados JSON y binarios .ceexp v3 en cualquier entorno.',
+        detailEn: 'Implements divide-and-conquer affine block composition and 2×2 unimodular half-GCD purely on Python built-in arbitrary-precision integers. Zero build dependencies; verifies JSON and binary .ceexp v3 certificates anywhere.'
+      },
+      {
+        id: 'rust-scalar', title: 'ceexp-core (Rust scalar)', tag: '0 external math deps',
+        shortEs: 'Motor entero propio ceexp-bigint en Rust puro (#![forbid(unsafe_code)] en ball).',
+        shortEn: 'In-house ceexp-bigint engine in pure Rust (zero external math crates).',
+        detailEs: 'Ruedas nativas abi3-py311 con aritmética de bolas sin f64, criba zero-copy via memoryview, y codecs entrópicos nativos Elias-gamma para contenedores .ceexp v3. Paridad SHA-256 bit a bit verificada en 16 llamadas públicas.',
+        detailEn: 'Native abi3-py311 wheels featuring zero-f64 outward-rounded Ball arithmetic, zero-copy memoryview sieves, and native Elias-gamma codecs for .ceexp v3 containers. Bit-for-bit SHA-256 parity enforced across all 16 contract calls.'
+      },
+      {
+        id: 'rust-asm', title: 'ceexp-core (Rust + ASM)', tag: 'x86_64 / aarch64 NEON',
+        shortEs: 'Despacho en tiempo de ejecución con ensamblador x86_64 y NEON aarch64.',
+        shortEn: 'Runtime ISA dispatch with x86_64 and aarch64 NEON assembly kernels.',
+        detailEs: 'Núcleos de multiplicación/reducción en ensamblador calibrados por arquitectura (x86_64 ADX/BMI2 y aarch64 NEON, 3.95×–4.18× en powmod_batch sobre Neoverse-V3). Verifica un bloque de 50.000 términos de un certificado de 10⁷ términos en ≤ 7.0 ms.',
+        detailEn: 'Architecture-calibrated assembly multiply/reduce kernels (x86_64 ADX/BMI2 and aarch64 NEON, 3.95×–4.18× on Neoverse-V3 powmod_batch). Verifies a 50,000-term checkpoint block of a 10⁷-term certificate in ≤ 7.0 ms.'
+      },
+      {
+        id: 'gmpy2', title: 'gmpy2 (ceexp[fast])', tag: '2.4×–12.9× speedup',
+        shortEs: 'Aceleración opcional GMP/MPFR con digest SHA-256 idéntico.',
+        shortEn: 'Optional GMP/MPFR acceleration with bit-identical SHA-256 digests.',
+        detailEs: 'Acelera 12.9× Engel (0.36 s en 10⁶ dígitos) y escala a 10⁷ dígitos completos en 6.55 s (Pierce) a 31.29 s (CF, 9.70M términos) manteniendo exactamente los mismos digests SHA-256 que stdlib y ceexp-core.',
+        detailEn: 'Delivers 12.9× speedup on Engel (0.36 s at 10⁶ digits) and scales to full 10⁷-digit stress runs in 6.55 s (Pierce) to 31.29 s (CF, 9.70M terms) while guaranteeing bit-identical SHA-256 digests against stdlib and ceexp-core.'
+      }
+    ];
+
+    let m4View = 'div'; // 'div' | 'speed' | '10m'
+    let m4ActiveBackend = 'rust-asm';
+
+    function renderModel4() {
+      // Backends grid
+      const bGrid = document.getElementById('m4-backends');
+      bGrid.innerHTML = '';
+      BACKENDS.forEach(b => {
+        const div = document.createElement('div');
+        div.className = 'backend-card' + (b.id === m4ActiveBackend ? ' active' : '');
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.3rem;margin-bottom:0.25rem;">
+            <h4 class="mono" style="margin:0;">${b.title}</h4>
+          </div>
+          <span class="badge live" style="font-size:0.7rem;margin-bottom:0.35rem;">${b.tag}</span>
+          <p>${t(b.shortEs, b.shortEn)}</p>
+        `;
+        div.addEventListener('click', () => { m4ActiveBackend = b.id; renderModel4(); });
+        bGrid.appendChild(div);
+      });
+      const selB = BACKENDS.find(b => b.id === m4ActiveBackend) || BACKENDS[0];
+      document.getElementById('m4-backend-detail').innerHTML = `
+        <strong>${selB.title}</strong> · <span style="color:var(--diff-text);font-weight:700;">SHA-256 parity: 100% IDENTICAL</span><br/>
+        ${t(selB.detailEs, selB.detailEn)}
+      `;
+
+      // Table
+      document.getElementById('m4-table').innerHTML = `
+        <thead>
+          <tr>
+            <th>${t('Expansión (𝒞)', 'Expansion (𝒞)')}</th>
+            <th>float64 ✗</th>
+            <th>Dec/mp(1k) ✗</th>
+            <th>ceexp 10⁶ ✓</th>
+            <th>ceexp 10⁷ ✓</th>
+            <th>10⁷ Time / RSS</th>
+            <th>SHA-256 (1M prefix)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${BENCH_ROWS.map(r => `
+            <tr>
+              <td><strong>${t(r.mapEs, r.map)}</strong></td>
+              <td style="color:#ef4444;font-weight:700;">k = ${r.f64}</td>
+              <td style="color:var(--creative-text);font-weight:700;">k = ${r.dec1k}${r.mp1k !== r.dec1k ? '/' + r.mp1k : ''}</td>
+              <td style="color:var(--diff-text);font-weight:700;">${r.cert1M.toLocaleString('en-US')}</td>
+              <td style="color:var(--accent);font-weight:700;">${r.cert10M.toLocaleString('en-US')}</td>
+              <td>${r.stress10M_s.toFixed(2)} s · ${r.rss10M.toFixed(1)} MiB</td>
+              <td><code>${r.sha1M}…</code></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      drawModel4Canvas();
+    }
+
+    function drawModel4Canvas() {
+      const canvas = document.getElementById('canvas-p05-bench');
+      if (!canvas || activeTab !== 't4') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 305);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 56, padR = 20, padT = 42, padB = 56;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const groupW = plotW / BENCH_ROWS.length;
+
+      if (m4View === 'div') {
+        const maxLog = 7.5; // log10(11.25M) = 7.05
+        ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(t('Fallo silencioso (float64 / Decimal 1000) vs. Profundidad Certificada ceexp (log10)', 'Silent Failure Index (float64 / Decimal 1000) vs. ceexp Certified Depth (log10)'), 14, 20);
+
+        for (let p = 0; p <= 7; p++) {
+          const y = padT + plotH * (1 - p / maxLog);
+          ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`10^${p}`, 12, y + 3);
+        }
+
+        const series = [
+          { key: 'f64',    color: pal.red,   label: 'float64 fail' },
+          { key: 'dec1k',  color: pal.amber, label: 'Dec/mp(1k) fail' },
+          { key: 'cert1M', color: pal.green, label: 'ceexp 10^6 cert' },
+          { key: 'cert10M',color: pal.blue,  label: 'ceexp 10^7 cert' }
+        ];
+        const barW = Math.max(10, (groupW - 22) / series.length);
+
+        BENCH_ROWS.forEach((r, gi) => {
+          const gx = padL + gi * groupW + 10;
+          series.forEach((s, si) => {
+            const val = r[s.key];
+            const lg = Math.log10(Math.max(1, val));
+            const bh = (lg / maxLog) * plotH;
+            const bx = gx + si * (barW + 2);
+            const by = padT + plotH - bh;
+            ctx.fillStyle = s.color;
+            ctx.fillRect(bx, by, barW, bh);
+            ctx.fillStyle = pal.text; ctx.font = '600 9px ui-monospace, monospace';
+            const lbl = val >= 1e6 ? (val / 1e6).toFixed(1) + 'M' : val >= 1e4 ? Math.round(val / 1e3) + 'k' : String(val);
+            ctx.fillText(lbl, bx, Math.max(padT + 9, by - 4));
+          });
+          ctx.fillStyle = pal.text; ctx.font = '600 11px -apple-system, sans-serif';
+          ctx.fillText(t(r.mapEs, r.map), gx + 4, h - 30);
+        });
+
+        series.forEach((s, i) => {
+          ctx.fillStyle = s.color; ctx.fillRect(padL + i * 130, h - 16, 10, 10);
+          ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace';
+          ctx.fillText(s.label, padL + i * 130 + 14, h - 7);
+        });
+
+      } else if (m4View === 'speed') {
+        // N = 10^5 Pierce / 10^4 CF / 10^3 Luroth style comparison: 10^6 stdlib vs gmpy2 + Pierce 10^5 Arb speedup
+        const maxS = 20;
+        ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(t('Tiempo en 1,000,000 digitos de C: Python stdlib vs. gmpy2 (menor es mejor, seg)', 'Wall time on 1,000,000 digits of C: Python stdlib vs. gmpy2 (lower is faster, s)'), 14, 20);
+
+        for (let s = 0; s <= 20; s += 5) {
+          const y = padT + plotH * (1 - s / maxS);
+          ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`${s}s`, 18, y + 3);
+        }
+
+        const barW = Math.max(16, (groupW - 34) / 2);
+        BENCH_ROWS.forEach((r, gi) => {
+          const gx = padL + gi * groupW + 14;
+          const h1 = (r.stdlib1M_s / maxS) * plotH;
+          const h2 = (r.gmpy1M_s / maxS) * plotH;
+          ctx.fillStyle = pal.amber;
+          ctx.fillRect(gx, padT + plotH - h1, barW, h1);
+          ctx.fillStyle = pal.green;
+          ctx.fillRect(gx + barW + 6, padT + plotH - h2, barW, h2);
+
+          ctx.fillStyle = pal.text; ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText(`${r.stdlib1M_s.toFixed(2)}s`, gx, padT + plotH - h1 - 4);
+          ctx.fillText(`${r.gmpy1M_s.toFixed(2)}s`, gx + barW + 6, padT + plotH - h2 - 4);
+          ctx.fillStyle = pal.blue;
+          ctx.fillText(`${(r.stdlib1M_s / r.gmpy1M_s).toFixed(1)}x`, gx + barW * 0.5, padT + 12);
+
+          ctx.fillStyle = pal.text; ctx.font = '600 11px -apple-system, sans-serif';
+          ctx.fillText(t(r.mapEs, r.map), gx, h - 30);
+        });
+
+        ctx.fillStyle = pal.amber; ctx.fillRect(padL, h - 16, 10, 10);
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace';
+        ctx.fillText('ceexp stdlib (0 deps)', padL + 14, h - 7);
+        ctx.fillStyle = pal.green; ctx.fillRect(padL + 180, h - 16, 10, 10);
+        ctx.fillStyle = pal.muted;
+        ctx.fillText('ceexp[fast] gmpy2 (Pierce 10^5: 60.8x vs flint.arb)', padL + 194, h - 7);
+
+      } else {
+        const maxT = 36, maxRss = 300;
+        ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(t('Estres a 10,000,000 digitos de C: Tiempo (s) y Memoria Pico RSS (MiB)', '10,000,000-Digit Stress Run on C: Wall Time (s) & Peak RSS (MiB)'), 14, 20);
+
+        for (let t0 = 0; t0 <= 36; t0 += 9) {
+          const y = padT + plotH * (1 - t0 / maxT);
+          ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`${t0}s`, 18, y + 3);
+        }
+
+        const barW = Math.max(16, (groupW - 34) / 2);
+        BENCH_ROWS.forEach((r, gi) => {
+          const gx = padL + gi * groupW + 14;
+          const h1 = (r.stress10M_s / maxT) * plotH;
+          const h2 = (r.rss10M / maxRss) * plotH;
+          ctx.fillStyle = pal.blue;
+          ctx.fillRect(gx, padT + plotH - h1, barW, h1);
+          ctx.fillStyle = pal.purple;
+          ctx.fillRect(gx + barW + 6, padT + plotH - h2, barW, h2);
+
+          ctx.fillStyle = pal.text; ctx.font = '600 9.5px ui-monospace, monospace';
+          ctx.fillText(`${r.stress10M_s}s`, gx, padT + plotH - h1 - 4);
+          ctx.fillText(`${r.rss10M}M`, gx + barW + 6, padT + plotH - h2 - 4);
+
+          ctx.fillStyle = pal.text; ctx.font = '600 11px -apple-system, sans-serif';
+          ctx.fillText(t(r.mapEs, r.map), gx, h - 30);
+        });
+
+        ctx.fillStyle = pal.blue; ctx.fillRect(padL, h - 16, 10, 10);
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace';
+        ctx.fillText(t('Tiempo pared (s)', 'Wall time (s)'), padL + 14, h - 7);
+        ctx.fillStyle = pal.purple; ctx.fillRect(padL + 150, h - 16, 10, 10);
+        ctx.fillStyle = pal.muted;
+        ctx.fillText(t('Memoria Pico RSS (MiB, escala 0..300)', 'Peak RSS (MiB, 0..300 scale)'), padL + 164, h - 7);
+      }
+    }
+
+    ['div', 'speed', '10m'].forEach(v => {
+      document.getElementById(`m4-view-${v}`).addEventListener('click', () => {
+        m4View = v;
+        ['div', 'speed', '10m'].forEach(k => document.getElementById(`m4-view-${k}`).classList.toggle('active', k === v));
+        drawModel4Canvas();
+      });
+    });
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') runModel1();
+      else if (activeTab === 't2') { renderModel2Audio(); renderModel2Codata(); }
+      else if (activeTab === 't3') verifyCertEditor();
+      else if (activeTab === 't4') renderModel4();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    // Initial render
+    runModel1();
+    renderModel2Audio();
+    renderModel2Codata();
+    loadCertIntoEditor(AUTH_CERT_OBJ);
+    renderModel4();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P03 Interactive Lab — Doubly-Exponential Lüroth Traps, Pierce Reflection &amp; Divisor Menus | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Doubly-exponential Lüroth traps, Pierce reflection, formal Laurent duality, and divisor-spectrum menu densities' (DOI 10.5281/zenodo.25462808) by Nicolás León Parra: doubly-exponential Lüroth trap orbit explorer, 2-adic Chebyshev isometry tester, Pierce x ↔ 1−x reflection lab, and f_h(1/b) divisor-spectrum menu visualizer." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p03.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Doubly-exponential Lüroth traps, Pierce reflection, formal Laurent duality, and divisor-spectrum menu densities" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/07" />
+  <meta name="citation_doi" content="10.5281/zenodo.25462808" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Doubly-exponential Lüroth traps, Pierce reflection, formal Laurent duality, and divisor-spectrum menu densities",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-07",
+    "sameAs": "https://doi.org/10.5281/zenodo.25462808",
+    "url": "https://nicolas11leon.github.io/labs/p03.html",
+    "codeRepository": "https://github.com/Nicolas11Leon/copeland-erdos-expansions",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .inline-controls {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end; margin: 0.75rem 0 1rem;
+    }
+    .field-box {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 110px;
+    }
+    .field-box label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .menu-highlight {
+      border-radius: 14px; padding: 0.95rem 1.1rem; margin-top: 1rem;
+      background: var(--theory-bg); border: 1px solid var(--theory-border);
+    }
+    .menu-highlight h4 { margin: 0 0 0.4rem; font-size: 0.95rem; color: var(--theory-text); }
+    .menu-highlight p { margin: 0.3rem 0; font-size: 0.86rem; }
+    .scroll-table { overflow-x: auto; max-height: 360px; overflow-y: auto; border-radius: 10px; border: 1px solid var(--border); }
+    .scroll-table .obs-table th { position: sticky; top: 0; background: var(--surface-alt); z-index: 2; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .reflect-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; margin-top: 0.75rem;
+    }
+    .reflect-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.85rem 1rem;
+    }
+    .reflect-box.match { background: var(--diff-bg); border-color: var(--diff-border); }
+    .reflect-box h4 { margin: 0 0 0.4rem; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P03" data-en="Mathematical Observatory · P03">Observatorio Matemático · P03</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers" data-en="← All Papers">← Todos los Papers</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25462808" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/paper3/verify_paper3.py" target="_blank" rel="noopener" data-es="Verificador Python" data-en="Python Verifier">Verificador Python</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P03 EN VIVO · 4 MODELOS EXACTOS" data-en="● P03 LIVE · 4 EXACT MODELS">● P03 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">Wave 1 · Expansions &amp; Laurent Duality</span>
+        <span class="badge oeis" data-es="✓ Verificado en exact Fraction (verify_paper3.py)" data-en="✓ Exact Fraction Verified (verify_paper3.py)">✓ Verificado en exact Fraction</span>
+      </div>
+      <h1>Doubly-exponential Lüroth traps, Pierce reflection, formal Laurent duality, and divisor-spectrum menu densities</h1>
+      <p class="lead" data-es="¿Por qué ciertos irracionales cuadráticos caen en una <strong>trampa de Lüroth doblemente exponencial</strong> donde los dígitos duplican su tamaño cada 3 pasos, pero solo si <code>m = 2<sup>r</sup> + 1</code>? ¿Por qué una <strong>isometría 2-ádica</strong> bloquea las trampas de Chebyshev impares en Lüroth pero las deja libres en Pierce? Explora los 4 motores exactos del Paper 3: variedad trampa, isometría 2-ádica, reflexión de Pierce <code>x ↔ 1 − x</code> y menús de divisores con dependencia positiva <code>2<sup>k−1</sup></code>." data-en="Why do special quadratic irrationals fall into a <strong>doubly-exponential Lüroth trap</strong> whose digits double in bit-length every 3 steps, yet only enter directly when <code>m = 2<sup>r</sup> + 1</code>? Why does a <strong>2-adic isometry</strong> block odd Chebyshev traps in Lüroth while leaving Pierce free? Explore all 4 exact engines of Paper 3: trap manifolds, 2-adic isometries, Pierce reflection <code>x ↔ 1 − x</code>, and divisor-spectrum menus with <code>2<sup>k−1</sup></code> positive dependence."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25462808" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25462808</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repo (copeland-erdos-expansions)">📦 Repositorio GitHub</a>
+        <a class="badge live" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/paper3/verify_paper3.py" target="_blank" rel="noopener" data-es="✓ Verificador: paper3/verify_paper3.py" data-en="✓ Verifier: paper3/verify_paper3.py">✓ paper3/verify_paper3.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Variedad Trampa de Lüroth Doblemente Exponencial" data-en="1. Doubly-Exponential Lüroth Trap Manifold">1. Variedad Trampa de Lüroth</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Obstrucción por Isometría 2-ádica de Chebyshev" data-en="2. 2-adic Chebyshev Isometry Obstruction">2. Obstrucción 2-ádica de Chebyshev</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Reflexión Pierce, Dualidad de Laurent &amp; Menús de Divisores" data-en="3. Pierce Reflection, Laurent Duality &amp; Divisor Menus">3. Reflexión Pierce &amp; Menús de Divisores</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: DOUBLY-EXPONENTIAL LUROTH TRAP ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Una montaña rusa de 3 tiempos que duplica tus dígitos sin parar" data-en="A 3-beat rollercoaster that doubles your digits forever">Una montaña rusa de 3 tiempos que duplica dígitos</h2>
+          <p data-es="La expansión de Lüroth parte un número entre 0 y 1 en una lista de enteros. Para casi cualquier número, esa lista parece puro ruido impredecible. Pero existe una pista secreta —los puntos <strong>y(u)</strong>— donde la pelota repite eternamente el mismo ritmo de 3 golpes: <em>dos saltitos suaves</em> <code>(2, 2)</code> y una <em>catapulta gigante</em> <code>2u²</code> que eleva tu velocidad al cuadrado (<code>u → 2u² − 1</code>). ¡Cada 3 pasos la cantidad de cifras se <strong>duplica</strong>! Y un irracional de Pell <code>x<sub>m</sub> = √(m²−1) − (m−1)</code> cae directo en la pista solo si <code>m − 1</code> es potencia exacta de 2 (<code>m = 2, 3, 5, 9, 17, 33…</code>)." data-en="A Lüroth expansion slices a number in (0, 1] into a list of integers. For almost every number, those digits look like pure random noise. Yet there is a secret track — the points <strong>y(u)</strong> — where the marble loops forever in a 3-beat rhythm: <em>two gentle hops</em> <code>(2, 2)</code> followed by a <em>giant catapult</em> <code>2u²</code> that squares its speed (<code>u → 2u² − 1</code>). Every 3 steps, the number of digits <strong>doubles</strong>! And a Pell irrational <code>x<sub>m</sub> = √(m²−1) − (m−1)</code> drops directly onto the track if and only if <code>m − 1</code> is a pure power of 2 (<code>m = 2, 3, 5, 9, 17, 33…</code>)."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ Frente a la teoría clásica</div>
+          <h2 data-es="De caos ergódico genérico a trampa algebraica exacta y filtro binario" data-en="From generic ergodic chaos to an exact algebraic trap and binary gate">De caos ergódico a trampa algebraica exacta</h2>
+          <p data-es="En la teoría ergódica clásica (Galambos, Jager–de Vroedt), el mapa de Lüroth es mezclante con media geométrica <code>≈ 2.199</code> y los irracionales cuadráticos no muestran periodicidad simple como en fracciones continuas. Por su parte, Shallit (1984) descubrió recurrencias cúbicas en expansiones de <em>Pierce</em>. Aquí se demuestra por primera vez la <strong>variedad invariante cuadrática</strong> <code>T<sub>L</sub>³(y(u)) = y(2u²−1)</code> en Lüroth, su semiconjugación exacta a duplicación angular <code>T<sub>2<sup>k−1</sup></sub>(u)</code> y el teorema de <strong>no-entrada tardía</strong>: si <code>m ≠ 2<sup>r</sup> + 1</code>, la órbita de <code>x<sub>m</sub></code> jamás toca <code>y(m)</code>." data-en="In classical ergodic theory (Galambos, Jager–de Vroedt), the Lüroth map is strongly mixing with typical geometric mean <code>≈ 2.199</code>, and quadratic irrationals lack the simple periodicity of continued fractions. Meanwhile, Shallit (1984) found cubic recurrences in <em>Pierce</em> expansions. Paper 3 establishes the exact <strong>quadratic invariant trap manifold</strong> <code>T<sub>L</sub>³(y(u)) = y(2u²−1)</code> inside Lüroth expansions, proves exact semiconjugacy to angle doubling <code>T<sub>2<sup>k−1</sup></sub>(u)</code>, and rules out late entry into <code>y(m)</code> for every <code>m ≠ 2<sup>r</sup> + 1</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 1 &amp; Proposición 2 · Exacto en BigInt" data-en="📐 Theorem 1 &amp; Proposition 2 · Exact BigInt">📐 Teorema 1 &amp; Proposición 2</div>
+          <h2 data-es="Variedad invariante T_L³ y criterio binario m = 2ʳ + 1" data-en="Invariant manifold T_L³ and binary direct-entry criterion">Variedad invariante T<sub>L</sub>³ y criterio binario</h2>
+          <div class="math-formula">
+            y(u) := 1 − (u² − 1)α(u)², &nbsp; α(u) = u − √(u² − 1), &nbsp; T<sub>L</sub>³(y(u)) = y(2u² − 1)<br/>
+            Lüroth(y(u)) = [2, 2, 2u₁², 2, 2, 2u₂², …], &nbsp; u<sub>k+1</sub> = 2u<sub>k</sub>² − 1 = T<sub>2<sup>k</sup></sub>(u₁)<br/>
+            T<sub>L</sub><sup>r+2</sup>(x<sub>m</sub>) = y(m) &nbsp;⟺&nbsp; m = 2<sup>r</sup> + 1 &nbsp; ((m−1) &amp; (m−2) = 0)
+          </div>
+          <p data-es="El crecimiento es doblemente exponencial: <code>2u<sub>k</sub>² ~ ½ (u₁ + √(u₁²−1))<sup>2<sup>k</sup></sup></code>, con detección de entrada en tiempo <code>O(1)</code> por bitmask y aceleración &gt;30× frente a simulación cuadrática directa." data-en="Digit growth is strictly doubly exponential: <code>2u<sub>k</sub>² ~ ½ (u₁ + √(u₁²−1))<sup>2<sup>k</sup></sup></code>, turning trap-entry detection into an <code>O(1)</code> bitmask check and delivering a &gt;30× speedup over direct quadratic iteration."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Doubly-Exponential Lüroth Trap Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador Exacto de la Variedad Trampa de Lüroth (BigInt)" data-en="Model 1 · Exact Doubly-Exponential Lüroth Trap Orbit Explorer (BigInt)">Modelo 1 · Explorador de la Variedad Trampa de Lüroth</h3>
+            <p data-es="Elige un parámetro inicial u₀ ∈ [2, 12] o uno de los presets de entrada directa m = 2ʳ + 1 (2, 3, 5, 9, 17). Observa los bloques exactos [2, 2, 2u_k²] y la duplicación limpia de log₁₀(2u_k²) en cada ciclo." data-en="Pick an initial parameter u₀ ∈ [2, 12] or one of the direct-entry presets m = 2ʳ + 1 (2, 3, 5, 9, 17). Inspect exact BigInt blocks [2, 2, 2u_k²] and the exact doubling of log₁₀(2u_k²) across cycles."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m1-presets">
+          <button class="obs-btn mono" data-u0="2" data-es="m = 2 (2⁰+1) ★" data-en="m = 2 (2⁰+1) ★">m = 2 (2⁰+1) ★</button>
+          <button class="obs-btn mono" data-u0="3" data-es="m = 3 (2¹+1) ★" data-en="m = 3 (2¹+1) ★">m = 3 (2¹+1) ★</button>
+          <button class="obs-btn mono" data-u0="5" data-es="m = 5 (2²+1) ★" data-en="m = 5 (2²+1) ★">m = 5 (2²+1) ★</button>
+          <button class="obs-btn mono" data-u0="9" data-es="m = 9 (2³+1) ★" data-en="m = 9 (2³+1) ★">m = 9 (2³+1) ★</button>
+          <button class="obs-btn mono" data-u0="17" data-es="m = 17 (2⁴+1) ★" data-en="m = 17 (2⁴+1) ★">m = 17 (2⁴+1) ★</button>
+          <button class="obs-btn mono" data-u0="6" data-es="u₀ = 6 (sin entrada directa x₆)" data-en="u₀ = 6 (no direct x₆ entry)">u₀ = 6 (no direct x₆)</button>
+        </div>
+
+        <div class="lab-grid-2" style="margin:0.8rem 0 1rem;">
+          <div class="slider-group">
+            <label><span data-es="Parámetro inicial u₀ (2..12 o preset m = 17)" data-en="Initial parameter u₀ (2..12 or preset m = 17)">Parámetro u₀</span><span class="mono" id="m1-u0-val">u₀ = 2</span></label>
+            <input type="range" id="m1-u0" min="2" max="12" value="2" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Ciclos de trampa K (3K dígitos)" data-en="Trap cycles K (3K digits)">Ciclos K</span><span class="mono" id="m1-blocks-val">K = 5 (15 digits)</span></label>
+            <input type="range" id="m1-blocks" min="3" max="6" value="5" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="step-item" id="m1-entry-banner" style="margin-bottom:0.9rem;"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-trap" height="310"></canvas>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Secuencia exacta de dígitos Lüroth(y(u₀))" data-en="Exact Lüroth(y(u₀)) digit ribbon">Secuencia exacta Lüroth(y(u₀))</h4>
+            <div class="term-chips" id="m1-chips"></div>
+            <div class="scroll-table" style="margin-top:0.7rem;">
+              <table class="obs-table mono" id="m1-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: 2-ADIC CHEBYSHEV ISOMETRY OBSTRUCTION ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="La regla 2-ádica: un ascensor que solo sube no puede dar vueltas en círculo" data-en="The 2-adic ruler: an elevator that only goes up can never ride a merry-go-round">Un ascensor 2-ádico no puede girar en círculo</h2>
+          <p data-es="Imagina medir qué tan cerca están dos números contando <strong>cuántos factores de 2 caben en su resta</strong> (el «zoom 2-ádico» <code>v₂(x − y)</code>). Cada paso del mapa de Lüroth multiplica por <code>a(a − 1)</code>, que <em>siempre es par</em>, así que obliga a subir al menos un piso en el ascensor 2-ádico en cada paso (<code>v₂</code> crece sin fin). Pero los polinomios impares de Chebyshev <code>T₃, T₅, T₇, T₉…</code> son <strong>espejos 2-ádicos rígidos</strong>: conservan exactamente <code>v₂(x − y)</code> y barajan los residuos mod <code>2<sup>M</sup></code> en ciclos cerrados. ¡Imposible subir para siempre dentro de un carrusel cerrado!" data-en="Imagine measuring how close two numbers are by counting <strong>how many powers of 2 divide their difference</strong> (the 2-adic valuation <code>v₂(x − y)</code>). Every Lüroth step multiplies by <code>a(a − 1)</code>, which is <em>always even</em>, forcing an elevator that climbs at least one floor of <code>v₂</code> forever. Yet every odd Chebyshev polynomial <code>T₃, T₅, T₇, T₉…</code> is a <strong>rigid 2-adic mirror</strong>: it preserves <code>v₂(x − y)</code> identically and shuffles residues mod <code>2<sup>M</sup></code> in closed cycles. You can never climb forever while riding a finite merry-go-round!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Lüroth vs Pierce: ¿por qué T₃ vive en Pierce y muere en Lüroth?" data-en="⚖️ Lüroth vs. Pierce: why does T₃ thrive in Pierce yet fail in Lüroth?">⚖️ Lüroth vs Pierce en T₃</div>
+          <h2 data-es="Paridad del multiplicador: a(a−1) par vs (2u−1)(2u+1) impar" data-en="Multiplier parity: even a(a−1) vs. odd (2u−1)(2u+1)">Multiplicador par vs impar</h2>
+          <p data-es="Clásicamente (Shallit 1984), la expansión de Pierce de <code>α(u)</code> obedece sin esfuerzo la trampa cúbica <code>T<sub>P</sub>²(α(u)) = α(T₃(u))</code> con dígitos <code>(2u−1, 2u+1)</code>. ¿Cómo escapa Pierce de la obstrucción 2-ádica? Porque el producto de sus dos dígitos es <code>(2u−1)(2u+1) = 4u² − 1 = U₂(u)</code>, que es <strong>impar</strong> (<code>v₂ = 0</code>), así que no exige ninguna subida 2-ádica. En Lüroth, <code>a(a−1)</code> es siempre par: solo <code>T₂(u) = 2u² − 1</code> (que <em>contrae</em> 2-ádicamente) admite trampa, mientras todo <code>T<sub>n</sub></code> impar queda prohibido." data-en="Classically (Shallit 1984), the Pierce expansion of <code>α(u)</code> effortlessly runs the cubic trap <code>T<sub>P</sub>²(α(u)) = α(T₃(u))</code> with digits <code>(2u−1, 2u+1)</code>. How does Pierce slip past the 2-adic obstruction? Because its two-step multiplier is <code>(2u−1)(2u+1) = 4u² − 1 = U₂(u)</code>, which is <strong>odd</strong> (<code>v₂ = 0</code>), demanding zero 2-adic climb. In Lüroth, <code>a(a−1)</code> is always even: only even-degree <code>T₂(u) = 2u² − 1</code> (a 2-adic <em>contraction</em>) allows a trap, while every odd <code>T<sub>n</sub></code> is permanently blocked."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 3 · Isometría 2-ádica en ℤ₂" data-en="📐 Theorem 3 · Exact 2-adic Isometry on ℤ₂">📐 Teorema 3 · Isometría 2-ádica</div>
+          <h2 data-es="Preservación de v₂ y biyección exacta en ℤ / 2ᴹℤ" data-en="Exact v₂ preservation and bijection on ℤ / 2ᴹℤ">Preservación de v₂ y biyección en ℤ / 2<sup>M</sup>ℤ</h2>
+          <div class="math-formula">
+            T<sub>n</sub>(u) = (−1)<sup>(n−1)/2</sup>u + 2u P<sub>n</sub>(u²), &nbsp; U<sub>n−1</sub>(u) ≡ 1 (mod 2) &nbsp; (∀ odd n ≥ 3)<br/>
+            v₂(T<sub>n</sub>(x) − T<sub>n</sub>(y)) = v₂(x − y) &nbsp; (∀ x, y ∈ ℤ) &nbsp;⟹&nbsp; T<sub>n</sub> ∈ Sym(ℤ / 2<sup>M</sup>ℤ)
+          </div>
+          <p data-es="Si existiera una familia algebraica <code>Y(u)</code> con <code>T<sub>L</sub><sup>m<sub>k</sub></sup>(Y(u<sub>k</sub>)) = Y(T<sub>n</sub>(u<sub>k</sub>))</code>, entonces <code>v₂(B(u<sub>k</sub>)/C(u<sub>k</sub>))</code> crecería estrictamente en cada paso, contradiciendo la periodicidad pura de <code>u<sub>k</sub> mod 2<sup>M</sup></code>." data-en="If an algebraic family <code>Y(u)</code> satisfied <code>T<sub>L</sub><sup>m<sub>k</sub></sup>(Y(u<sub>k</sub>)) = Y(T<sub>n</sub>(u<sub>k</sub>))</code>, then <code>v₂(B(u<sub>k</sub>)/C(u<sub>k</sub>))</code> would climb strictly at every step — contradicting the pure periodicity of <code>u<sub>k</sub> mod 2<sup>M</sup></code> under the bijection <code>T<sub>n</sub></code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Live 2-adic Valuation & Bijection Tester -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Probador en Vivo de Isometría 2-ádica y Biyección en ℤ/2ᴹℤ" data-en="Model 2 · Live 2-adic Chebyshev Isometry &amp; ℤ/2ᴹℤ Bijection Tester">Modelo 2 · Probador de Isometría 2-ádica de Chebyshev</h3>
+            <p data-es="Prueba grados impares n = 3, 5, 7, 9 (isometrías exactas que bloquean trampas de Lüroth) y compáralos contra el grado par n = 2 (T₂(u) = 2u² − 1, contracción 2-ádica que SÍ crea la trampa)." data-en="Test odd degrees n = 3, 5, 7, 9 (exact 2-adic isometries blocking Lüroth traps) and contrast them directly with even degree n = 2 (T₂(u) = 2u² − 1, a 2-adic contraction that ALLOWS the trap)."></p>
+          </div>
+          <div class="pill-row" id="m2-deg-btns" style="margin:0;"></div>
+        </div>
+
+        <div class="inline-controls">
+          <div class="field-box">
+            <label for="m2-x" data-es="Entero x" data-en="Integer x">Entero x</label>
+            <input id="m2-x" class="obs-input mono" type="number" value="5" style="width:110px;" />
+          </div>
+          <div class="field-box">
+            <label for="m2-y" data-es="Entero y" data-en="Integer y">Entero y</label>
+            <input id="m2-y" class="obs-input mono" type="number" value="1" style="width:110px;" />
+          </div>
+          <div class="field-box">
+            <label for="m2-mod" data-es="Módulo 2ᴹ" data-en="Modulus 2ᴹ">Módulo 2<sup>M</sup></label>
+            <select id="m2-mod" class="obs-input mono" style="width:130px;">
+              <option value="3">M = 3 (mod 8)</option>
+              <option value="4" selected>M = 4 (mod 16)</option>
+              <option value="5">M = 5 (mod 32)</option>
+            </select>
+          </div>
+          <button id="m2-eval" class="obs-btn primary" data-es="Evaluar v₂ exacto" data-en="Evaluate exact v₂">Evaluar v₂ exacto</button>
+          <button id="m2-rand" class="obs-btn" data-es="🎲 Par aleatorio" data-en="🎲 Random pair">🎲 Par aleatorio</button>
+        </div>
+
+        <div class="pill-row" id="m2-pair-presets">
+          <button class="obs-btn mono" data-x="5" data-y="1">(5, 1) · v₂ = 2</button>
+          <button class="obs-btn mono" data-x="13" data-y="5">(13, 5) · v₂ = 3</button>
+          <button class="obs-btn mono" data-x="19" data-y="3">(19, 3) · v₂ = 4</button>
+          <button class="obs-btn mono" data-x="37" data-y="5">(37, 5) · v₂ = 5</button>
+          <button class="obs-btn mono" data-x="10" data-y="3">(10, 3) · v₂ = 0</button>
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis" style="margin-top:0.75rem;"></div>
+        <div class="step-item" id="m2-verdict" style="margin-bottom:0.9rem;"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-v2-iso" height="310"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-v2-grid" height="310"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: PIERCE REFLECTION, LAURENT DUALITY & DIVISOR MENUS ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un espejo sin aritmética y un menú secreto de divisores que se atraen" data-en="A zero-arithmetic mirror and a secret menu of mutually attracting divisors">Espejo sin aritmética y menús de divisores</h2>
+          <p data-es="Primero mira el truco del espejo en <strong>Pierce</strong>: si conoces los dígitos de <code>x</code> (como <code>3/10 → [3, 10]</code>), para obtener <code>1 − x</code> (<code>7/10</code>) no haces ni una sola suma ni resta: <strong>¡solo pegas un 1 al frente: <code>[1, 3, 10]</code>!</strong> Ahora mira la familia dual de Laurent <code>f<sub>h</sub>(1/b)</code> y <code>f̃<sub>h</sub>(1/b)</code>: cuando sus expansiones se separan en el paso 2, terminar exactamente en 3 dígitos se vuelve una cacería de divisores (<code>h | b⁴</code> para Pierce y <code>(b²−h) | b²(b²+1)</code> para Engel). Y cuando varios ratios terminan a la vez en el mismo menú, jamás son independientes: ¡se atraen con un empujón exponencial de al menos <code>2<sup>k−1</sup></code>!" data-en="First try the <strong>Pierce mirror trick</strong>: once you know the digits of <code>x</code> (like <code>3/10 → [3, 10]</code>), to get <code>1 − x</code> (<code>7/10</code>) you perform zero arithmetic — <strong>just stick a 1 in front: <code>[1, 3, 10]</code>!</strong> Next inspect the dual Laurent family <code>f<sub>h</sub>(1/b)</code> vs <code>f̃<sub>h</sub>(1/b)</code>: once step 2 breaks formal duality, terminating at digit 3 becomes a pure divisor treasure hunt (<code>h | b⁴</code> for Pierce, <code>(b²−h) | b²(b²+1)</code> for Engel). Whenever multiple ratios co-occur in a compatible menu, they are never independent — they attract each other by at least an exponential factor <code>2<sup>k−1</sup></code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué aporta frente a la dualidad clásica?" data-en="⚖️ What is new beyond classical reflection &amp; expansions?">⚖️ Más allá de la reflexión clásica</div>
+          <h2 data-es="Dualidad formal t → ±t, t → it y la ley 2^(k−1) en menús simultáneos" data-en="Formal t → ±t, t → it duality and the 2^(k−1) simultaneous-menu law">Dualidad formal en ℚ((t)) y ley 2<sup>k−1</sup></h2>
+          <p data-es="Mientras la reflexión de Pierce <code>Φ</code> (Lema 7) se registra transparentemente como contexto clásico (en contraste con fracciones continuas que restan 1 al primer cociente, o Engel y Lüroth que rompen la simetría por completo), el núcleo nuevo del Paper 3 es la <strong>dualidad formal Engel–Pierce en ℚ((t))</strong> con su criterio exacto de ruptura por cola impar (Teoremas 9–11), las fórmulas exactas de conteo por divisores <code>N<sub>P</sub>(b)</code> y <code>N<sub>E</sub>(b)</code>, la biyección <code>(u, v)</code> de terminaciones simultáneas y la cota exponencial <code>δ ≥ 2<sup>k−1</sup> ∏ δ(r<sub>i</sub>)</code>." data-en="While Pierce reflection <code>Φ</code> (Lemma 7) is transparently recorded as folklore context (contrasting continued fractions' arithmetic shift and Engel/Lüroth's total symmetry loss), Paper 3's original core is <strong>formal Engel–Pierce duality in ℚ((t))</strong> with its exact odd-tail boundary criterion (Theorems 9–11), exact divisor-counting laws <code>N<sub>P</sub>(b)</code> and <code>N<sub>E</sub>(b)</code>, the bijective <code>(u, v)</code> parametrization of simultaneous 3-digit terminations, and the exponential positive-dependence bound <code>δ ≥ 2<sup>k−1</sup> ∏ δ(r<sub>i</sub>)</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Lema 7, Teoremas 11, 16, 17 &amp; 21" data-en="📐 Lemma 7, Theorems 11, 16, 17 &amp; 21">📐 Lema 7 &amp; Teoremas 11, 16, 17, 21</div>
+          <h2 data-es="Conteo exacto por divisores y dependencia positiva 2^(k−1)" data-en="Exact divisor counts and 2^(k−1) positive dependence">Conteo por divisores &amp; dependencia 2<sup>k−1</sup></h2>
+          <div class="math-formula">
+            f<sub>h</sub>(t) = t + t³/(1 + ht⁴), &nbsp; f̃<sub>h</sub>(t) = −i f<sub>h</sub>(it) = t − t³/(1 + ht⁴), &nbsp; B := b²<br/>
+            N<sub>P</sub>(b) = (τ(b⁴) − 1)/2, &nbsp; N<sub>E</sub>(b) = τ(B)τ(B+1)/2 − 1, &nbsp; S(B) ≅ {(u,v): u|B, v|B+1, (u+v)|B}<br/>
+            δ(r₁,…,r<sub>k</sub>) = R(V)/(LV) ≥ 2<sup>k−1</sup> ∏<sub>i=1..k</sub> δ(r<sub>i</sub>) &nbsp; (sharp at {1/2, 1/6, 7/8}: factor 4)
+          </div>
+          <p data-es="Para <code>{1/2, 1/6, 7/8}</code>: <code>(A<sub>i</sub>, v<sub>i</sub>) = (2,1), (6,5), (28,1)</code>, <code>L = 84</code>, <code>V = 5</code>, <code>δ = 1/210 = 4 · (1/2)(1/15)(1/28)</code>." data-en="For <code>{1/2, 1/6, 7/8}</code>: <code>(A<sub>i</sub>, v<sub>i</sub>) = (2,1), (6,5), (28,1)</code>, <code>L = 84</code>, <code>V = 5</code>, giving <code>δ = 1/210 = 4 · (1/2)(1/15)(1/28)</code> identically."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Interactive Pierce Reflection x <-> 1 - x Tester -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Probador Exacto de Reflexión de Pierce (x ↔ 1 − x) vs Engel y Lüroth" data-en="Model 3 · Live Pierce Reflection (x ↔ 1 − x) Tester vs. Engel &amp; Lüroth">Modelo 3 · Probador de Reflexión de Pierce (x ↔ 1 − x)</h3>
+            <p data-es="Introduce cualquier fracción racional p/q ∈ (0, 1). Comprueba en BigInt exacto que Pierce(1 − x) simplemente antepone o quita un «1» (con punto fijo único 1/2 ↔ [2]), mientras Engel y Lüroth pierden la simetría." data-en="Enter any rational fraction p/q ∈ (0, 1). Verify in exact BigInt that Pierce(1 − x) merely prepends or deletes a leading '1' (with unique fixed point 1/2 ↔ [2]), while Engel and Lüroth break symmetry completely."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-presets">
+          <button class="obs-btn mono" data-p="3" data-q="10">3/10 ↔ 7/10 (paper ex.)</button>
+          <button class="obs-btn mono" data-p="1" data-q="2">1/2 ↔ 1/2 (fixed pt)</button>
+          <button class="obs-btn mono" data-p="3" data-q="7">3/7 ↔ 4/7</button>
+          <button class="obs-btn mono" data-p="1" data-q="8">1/8 ↔ 7/8 (endpoint)</button>
+          <button class="obs-btn mono" data-p="5" data-q="17">5/17 ↔ 12/17</button>
+          <button class="obs-btn mono" data-p="11" data-q="13">11/13 ↔ 2/13 (x &gt; 1/2)</button>
+        </div>
+
+        <div class="inline-controls">
+          <div class="field-box">
+            <label for="m3-p" data-es="Numerador p" data-en="Numerator p">Numerador p</label>
+            <input id="m3-p" class="obs-input mono" type="number" min="1" value="3" style="width:110px;" />
+          </div>
+          <div class="field-box">
+            <label for="m3-q" data-es="Denominador q (> p)" data-en="Denominator q (> p)">Denominador q</label>
+            <input id="m3-q" class="obs-input mono" type="number" min="2" value="10" style="width:110px;" />
+          </div>
+          <button id="m3-run" class="obs-btn primary" data-es="Reflejar p/q ↔ (q−p)/q" data-en="Reflect p/q ↔ (q−p)/q">Reflejar p/q ↔ (q−p)/q</button>
+        </div>
+
+        <div id="m3-error" style="color:var(--creative-text);font-weight:600;margin-bottom:0.4rem;"></div>
+        <div class="kpi-grid" id="m3-kpis"></div>
+        <div class="reflect-grid" id="m3-compare"></div>
+      </div>
+
+      <!-- Model 4: Live f_h(1/b) 3-Digit Termination & Simultaneous Menu Lab -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Laboratorio de Terminaciones a 3 Dígitos f_h(1/b) y Menús de Divisores (b = 2..36)" data-en="Model 4 · Live f_h(1/b) 3-Digit Termination &amp; Simultaneous Divisor-Menu Lab (b = 2..36)">Modelo 4 · Terminaciones f<sub>h</sub>(1/b) y Menús de Divisores</h3>
+            <p data-es="Desliza la base b = 2..36 para comparar el conteo exacto de Pierce (τ(b⁴)−1)/2, Engel τ(B)τ(B+1)/2 − 1 y las terminaciones simultáneas S(B), con verificación BigInt de cada par (u, v) ∈ D(B)." data-en="Slide base b = 2..36 to compare exact Pierce counts (τ(b⁴)−1)/2, Engel counts τ(B)τ(B+1)/2 − 1, and simultaneous terminations S(B), with live BigInt checks of every (u, v) ∈ D(B) pair."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m4-presets">
+          <button class="obs-btn mono" data-b="6">b = 6 (6|b · 2B/3)</button>
+          <button class="obs-btn mono" data-b="9">b = 9 (odd 3|b · B/3)</button>
+          <button class="obs-btn mono" data-b="12">b = 12 (1/2, 2/3, 1/6 ★)</button>
+          <button class="obs-btn mono" data-b="18">b = 18 (1/2, 2/3, 1/6 ★)</button>
+          <button class="obs-btn mono" data-b="24">b = 24 (rich divisors)</button>
+          <button class="obs-btn mono" data-b="30">b = 30</button>
+          <button class="obs-btn mono" data-b="36">b = 36 (max b)</button>
+        </div>
+
+        <div class="slider-group" style="max-width:460px;margin:0.75rem 0 1rem;">
+          <label><span data-es="Base inspeccionada b (2..36)" data-en="Inspected base b (2..36)">Base b</span><span class="mono" id="m4-b-val">b = 12 (B = 144)</span></label>
+          <input type="range" id="m4-b" min="2" max="36" value="12" />
+        </div>
+
+        <div class="kpi-grid" id="m4-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-fh-menu" height="320"></canvas>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" id="m4-list-title"></h4>
+            <div class="scroll-table">
+              <table class="obs-table mono" id="m4-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-highlight" id="m4-triple-box"></div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio" data-en="Back to Observatory">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25462808" target="_blank" rel="noopener">10.5281/zenodo.25462808</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig, engelExactRational, pierceExactRational } from './core/math-engine.js';
+    import { lurothTrapSequence, chebyshevEval, v2Big, fhMenuCounts, lurothExactRational } from './core/wave1-engine.js';
+    import { divisorsInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    function log10Big(n) {
+      if (n <= 0n) return 0;
+      const s = n.toString();
+      const head = s.slice(0, 15);
+      return (s.length - head.length) + Math.log10(Number(head));
+    }
+
+    function bitLengthBig(n) {
+      if (n <= 0n) return 0;
+      return n.toString(2).length;
+    }
+
+    function shortBig(n, maxLen = 22) {
+      const s = n.toString();
+      if (s.length <= maxLen) return fmtBig(n);
+      return `${s.slice(0, 10)}…${s.slice(-6)} (${s.length}d)`;
+    }
+
+    /* ==================== MODEL 1: LUROTH TRAP ORBIT EXPLORER ==================== */
+    let m1U0 = 2;
+    let m1Blocks = 5;
+
+    function renderModel1() {
+      document.getElementById('m1-u0-val').textContent = `u₀ = ${m1U0}`;
+      document.getElementById('m1-blocks-val').textContent = `K = ${m1Blocks} (${3 * m1Blocks} ${t('dígitos', 'digits')})`;
+
+      document.querySelectorAll('#m1-presets button').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-u0')) === m1U0);
+      });
+
+      const trap = lurothTrapSequence(m1U0, m1Blocks);
+      const isDirect = ((m1U0 - 1) & (m1U0 - 2)) === 0;
+      const rVal = Math.floor(Math.log2(m1U0 - 1));
+      const lastRow = trap.rows[trap.rows.length - 1];
+      const y0Stable = 1 - (m1U0 * m1U0 - 1) / ((m1U0 + Math.sqrt(m1U0 * m1U0 - 1)) ** 2);
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Punto trampa y(u₀)', 'Trap point y(u₀)')}</div><div class="kpi-value mono">${y0Stable.toFixed(7)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Entrada directa de x_m', 'Direct x_m entry')}</div><div class="kpi-value mono" style="color:${isDirect ? 'var(--diff-text)' : 'var(--creative-text)'}">${isDirect ? `✓ m = 2^${rVal}+1` : '✗ m ≠ 2^r+1'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Último salto 2u_K²', 'Last catapult 2u_K²')}</div><div class="kpi-value mono">${shortBig(lastRow.d3, 18)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Magnitud log₁₀(2u_K²)', 'Scale log₁₀(2u_K²)')}</div><div class="kpi-value mono">${log10Big(lastRow.d3).toFixed(3)} (${bitLengthBig(lastRow.d3)} bits)</div></div>
+      `;
+
+      const banner = document.getElementById('m1-entry-banner');
+      if (isDirect) {
+        const twos = Array(rVal + 1).fill(2).join(', ');
+        banner.style.background = 'var(--diff-bg)';
+        banner.style.borderColor = 'var(--diff-border)';
+        banner.innerHTML = `<strong style="color:var(--diff-text);">✓ ${t('Entrada directa verificada (Teorema 1)', 'Direct entry verified (Theorem 1)')}:</strong> ` +
+          t(`Como <code>(${m1U0}−1) &amp; (${m1U0}−2) = 0</code> (r = ${rVal}), el irracional <code>x<sub>${m1U0}</sub> = √(${m1U0*m1U0-1}) − ${m1U0-1}</code> cae en <code>y(${m1U0})</code> en exactamente <strong>r + 2 = ${rVal + 2} pasos</strong> con prefijo <span class="mono">[${twos}, ${m1U0 + 1}]</span> y luego entra en la órbita mostrada abajo.`,
+            `Since <code>(${m1U0}−1) &amp; (${m1U0}−2) = 0</code> (r = ${rVal}), the Pell irrational <code>x<sub>${m1U0}</sub> = √(${m1U0*m1U0-1}) − ${m1U0-1}</code> lands on <code>y(${m1U0})</code> in exactly <strong>r + 2 = ${rVal + 2} steps</strong> with prefix <span class="mono">[${twos}, ${m1U0 + 1}]</span> before locking onto the trap below.`);
+      } else {
+        banner.style.background = 'var(--creative-bg)';
+        banner.style.borderColor = 'var(--creative-border)';
+        banner.innerHTML = `<strong style="color:var(--creative-text);">⚠ ${t('No-entrada desde x_m (Teorema 4)', 'No entry from x_m (Theorem 4)')}:</strong> ` +
+          t(`El punto <code>y(${m1U0})</code> SÍ está en la variedad trampa y produce la órbita doblemente exponencial abajo, pero como <code>${m1U0} ≠ 2<sup>r</sup> + 1</code>, la órbita de <code>x<sub>${m1U0}</sub></code> <strong>jamás</strong> entra en <code>y(${m1U0})</code> (ni directa ni tardíamente, obstruido por <code>v₂</code>).`,
+            `The point <code>y(${m1U0})</code> DOES live on the trap manifold and generates the doubly-exponential orbit below, yet because <code>${m1U0} ≠ 2<sup>r</sup> + 1</code>, the orbit of <code>x<sub>${m1U0}</sub></code> <strong>never</strong> hits <code>y(${m1U0})</code> (neither directly nor late, blocked by <code>v₂</code>).`);
+      }
+
+      document.getElementById('m1-chips').innerHTML = trap.digits.map((d, idx) => {
+        const isCatapult = (idx % 3 === 2);
+        return `<span class="term-chip ${isCatapult ? 'hi' : ''}">${isCatapult ? shortBig(d, 14) : d.toString()}</span>`;
+      }).join('');
+
+      let tbl = `<thead><tr><th>k</th><th>u<sub>k</sub> = T<sub>2^(k−1)</sub>(u₀)</th><th>2u<sub>k</sub>²</th><th>log₁₀(2u<sub>k</sub>²)</th><th>${t('Razón', 'Ratio')}</th></tr></thead><tbody>`;
+      let prevLog = null;
+      for (const row of trap.rows) {
+        const lg = log10Big(row.d3);
+        const ratio = prevLog ? (lg / prevLog).toFixed(3) : '—';
+        prevLog = lg;
+        tbl += `<tr><td>${row.k}</td><td>${shortBig(row.u, 14)}</td><td>${shortBig(row.d3, 16)}</td><td>${lg.toFixed(3)}</td><td>${ratio}</td></tr>`;
+      }
+      tbl += '</tbody>';
+      document.getElementById('m1-table').innerHTML = tbl;
+
+      drawTrapCanvas(trap);
+    }
+
+    function drawTrapCanvas(trap) {
+      const canvas = document.getElementById('canvas-trap');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 56, padR = 24, padT = 38, padB = 42;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const pts = trap.rows.map(r => ({ k: r.k, lg: log10Big(r.d3) }));
+      const maxLog = Math.max(...pts.map(p => p.lg)) * 1.12;
+      const toX = k => padL + ((k - 1) / Math.max(1, pts.length - 1)) * plotW;
+      const toY = val => padT + plotH * (1 - val / maxLog);
+
+      // Grid lines
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const v = (maxLog * i) / 4;
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(v.toFixed(1), 8, y + 4);
+      }
+
+      // Asymptotic curve 2^k * log10(u0 + sqrt(u0^2 - 1)) - log10(2)
+      const baseGrowth = Math.log10(m1U0 + Math.sqrt(m1U0 * m1U0 - 1));
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.green; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let step = 0; step <= 60; step++) {
+        const kf = 1 + (step / 60) * (pts.length - 1);
+        const asym = Math.pow(2, kf) * baseGrowth - Math.log10(2);
+        const px = toX(kf), py = toY(Math.max(0, asym));
+        if (step === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Exact bars + connecting curve
+      const barW = Math.min(34, plotW / (pts.length * 2.2));
+      pts.forEach(p => {
+        const px = toX(p.k), py = toY(p.lg);
+        ctx.fillStyle = pal.blueFill;
+        ctx.fillRect(px - barW / 2, py, barW, padT + plotH - py);
+      });
+
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const px = toX(p.k), py = toY(p.lg);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      pts.forEach(p => {
+        const px = toX(p.k), py = toY(p.lg);
+        ctx.fillStyle = pal.amber;
+        ctx.beginPath(); ctx.arc(px, py, 5.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = pal.bg; ctx.lineWidth = 1.5; ctx.stroke();
+
+        ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+        ctx.fillText(p.lg.toFixed(2), px - 14, py - 10);
+
+        ctx.fillStyle = pal.muted; ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText(`k=${p.k}`, px - 11, h - 14);
+      });
+
+      // Titles & legend (plain text, zero HTML entities)
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(`Duplicación doblemente exponencial: log₁₀(2u_k²) para u₀ = ${m1U0}`, `Doubly-exponential doubling: log₁₀(2u_k²) for u₀ = ${m1U0}`),
+        padL, 20
+      );
+      ctx.fillStyle = pal.green; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText(t('--- asíntota 2^k · log₁₀(u₀ + √(u₀²−1))', '--- asymptote 2^k · log₁₀(u₀ + √(u₀²−1))'), padL + 4, padT + 14);
+    }
+
+    document.getElementById('m1-u0').addEventListener('input', e => {
+      m1U0 = parseInt(e.target.value, 10);
+      renderModel1();
+    });
+    document.getElementById('m1-blocks').addEventListener('input', e => {
+      m1Blocks = parseInt(e.target.value, 10);
+      renderModel1();
+    });
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1U0 = parseInt(btn.getAttribute('data-u0'), 10);
+        if (m1U0 <= 12) document.getElementById('m1-u0').value = String(m1U0);
+        renderModel1();
+      });
+    });
+
+    /* ==================== MODEL 2: 2-ADIC CHEBYSHEV ISOMETRY TESTER ==================== */
+    let m2Deg = 3;
+
+    function buildDegButtons() {
+      const box = document.getElementById('m2-deg-btns');
+      box.innerHTML = '';
+      [3, 5, 7, 9, 2].forEach(n => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn mono' + (n === m2Deg ? ' active' : '');
+        b.textContent = n === 2 ? `T₂ (${t('par: trampa OK', 'even: trap OK')})` : `T_${n} (${t('impar', 'odd')})`;
+        b.addEventListener('click', () => {
+          m2Deg = n;
+          buildDegButtons();
+          renderModel2();
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function modBig(a, m) {
+      const r = a % m;
+      return r < 0n ? r + m : r;
+    }
+
+    function renderModel2() {
+      const xNum = parseInt(document.getElementById('m2-x').value, 10) || 0;
+      const yNum = parseInt(document.getElementById('m2-y').value, 10) || 0;
+      const M = parseInt(document.getElementById('m2-mod').value, 10) || 4;
+      const xB = BigInt(xNum), yB = BigInt(yNum);
+      const tx = chebyshevEval(m2Deg, xB);
+      const ty = chebyshevEval(m2Deg, yB);
+      const vIn = v2Big(xB - yB);
+      const vOut = v2Big(tx - ty);
+      const isOdd = (m2Deg % 2 === 1);
+      const preserved = vIn === vOut;
+
+      // Bijection check on Z / 2^M Z
+      const modSize = 1 << M;
+      const modB = BigInt(modSize);
+      const imageSet = new Set();
+      const mapArr = [];
+      for (let r = 0; r < modSize; r++) {
+        const img = Number(modBig(chebyshevEval(m2Deg, BigInt(r)), modB));
+        mapArr.push(img);
+        imageSet.add(img);
+      }
+      const isBijection = imageSet.size === modSize;
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">T<sub>${m2Deg}</sub>(${xNum}) / T<sub>${m2Deg}</sub>(${yNum})</div><div class="kpi-value mono">${shortBig(tx, 10)} / ${shortBig(ty, 10)}</div></div>
+        <div class="kpi"><div class="kpi-label">v₂(x − y)</div><div class="kpi-value mono">${vIn === Infinity ? '∞' : vIn}</div></div>
+        <div class="kpi"><div class="kpi-label">v₂(T<sub>${m2Deg}</sub>(x) − T<sub>${m2Deg}</sub>(y))</div><div class="kpi-value mono" style="color:${preserved ? 'var(--diff-text)' : 'var(--creative-text)'}">${vOut === Infinity ? '∞' : vOut}</div></div>
+        <div class="kpi"><div class="kpi-label">${t(`Imagen en ℤ/${modSize}ℤ`, `Image in ℤ/${modSize}ℤ`)}</div><div class="kpi-value mono" style="color:${isBijection ? 'var(--diff-text)' : 'var(--creative-text)'}">${imageSet.size} / ${modSize} ${isBijection ? '(Bijection ✓)' : '(Collapse)'}</div></div>
+      `;
+
+      const verdict = document.getElementById('m2-verdict');
+      if (isOdd) {
+        verdict.style.background = 'var(--diff-bg)';
+        verdict.style.borderColor = 'var(--diff-border)';
+        verdict.innerHTML = `<strong style="color:var(--diff-text);">✓ ${t(`Isometría 2-ádica exacta para T_${m2Deg} (grado impar)`, `Exact 2-adic isometry for odd T_${m2Deg}`)}:</strong> ` +
+          t(`<code>v₂(T<sub>${m2Deg}</sub>(${xNum}) − T<sub>${m2Deg}</sub>(${yNum})) = ${vOut === Infinity ? '∞' : vOut} = v₂(${xNum} − ${yNum})</code>. Como <code>T<sub>${m2Deg}</sub></code> permuta los ${modSize} residuos mod ${modSize} en ciclos puros, ninguna familia algebraica puede satisfacer el ascenso estricto <code>v₂ → v₂ + 1</code> de Lüroth (Teorema 3(1)). En Pierce, en cambio, <code>T₃</code> funciona porque <code>(2u−1)(2u+1)</code> es impar.`,
+            `<code>v₂(T<sub>${m2Deg}</sub>(${xNum}) − T<sub>${m2Deg}</sub>(${yNum})) = ${vOut === Infinity ? '∞' : vOut} = v₂(${xNum} − ${yNum})</code>. Because <code>T<sub>${m2Deg}</sub></code> permutes all ${modSize} residues mod ${modSize} in pure cycles, no algebraic family can sustain Lüroth's strict <code>v₂ → v₂ + 1</code> climb (Theorem 3(1)). By contrast, Pierce runs <code>T₃</code> freely because <code>(2u−1)(2u+1)</code> is odd.`);
+      } else {
+        verdict.style.background = 'var(--creative-bg)';
+        verdict.style.borderColor = 'var(--creative-border)';
+        verdict.innerHTML = `<strong style="color:var(--creative-text);">★ ${t('Contraste par: T₂(u) = 2u² − 1 NO es isometría', 'Even contrast: T₂(u) = 2u² − 1 is NOT an isometry')}:</strong> ` +
+          t(`Aquí <code>T₂(x) − T₂(y) = 2(x − y)(x + y)</code> aumenta <code>v₂</code> de ${vIn === Infinity ? '∞' : vIn} a ${vOut === Infinity ? '∞' : vOut} y colapsa los ${modSize} residuos mod ${modSize} en solo <strong>${imageSet.size} valores</strong> (¡absorbiendo todo en −1 ≡ ${modSize - 1}!). Esa contracción 2-ádica es precisamente lo que permite la variedad trampa de Lüroth.`,
+            `Here <code>T₂(x) − T₂(y) = 2(x − y)(x + y)</code> boosts <code>v₂</code> from ${vIn === Infinity ? '∞' : vIn} to ${vOut === Infinity ? '∞' : vOut} and collapses all ${modSize} residues mod ${modSize} into just <strong>${imageSet.size} values</strong> (sinking orbits into −1 ≡ ${modSize - 1}!). That 2-adic contraction is precisely what enables the Lüroth trap manifold.`);
+      }
+
+      drawV2Bijection(mapArr, modSize, isBijection);
+      drawV2Grid();
+    }
+
+    function drawV2Bijection(mapArr, modSize, isBijection) {
+      const canvas = document.getElementById('canvas-v2-iso');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(`Mapa T_${m2Deg} en ℤ/${modSize}ℤ (${isBijection ? 'biyección periódica' : 'colapso a atractor'})`,
+          `Map T_${m2Deg} on ℤ/${modSize}ℤ (${isBijection ? 'periodic bijection' : 'collapse to sink'})`),
+        14, 22
+      );
+
+      const cx = w * 0.5, cy = h * 0.55;
+      const R = Math.min(w, h) * 0.35;
+      const pts = [];
+      for (let r = 0; r < modSize; r++) {
+        const ang = -Math.PI / 2 + (2 * Math.PI * r) / modSize;
+        pts.push([cx + R * Math.cos(ang), cy + R * Math.sin(ang), ang]);
+      }
+
+      const cycleColors = [pal.blue, pal.green, pal.amber, pal.purple, pal.red];
+      const visited = new Int32Array(modSize).fill(-1);
+      let cId = 0;
+      for (let r = 0; r < modSize; r++) {
+        if (visited[r] !== -1) continue;
+        let cur = r;
+        const path = [];
+        while (visited[cur] === -1 && !path.includes(cur)) {
+          path.push(cur);
+          cur = mapArr[cur];
+        }
+        const col = visited[cur] !== -1 ? visited[cur] : cId++;
+        path.forEach(node => { visited[node] = col; });
+      }
+
+      // Draw directed chords
+      for (let r = 0; r < modSize; r++) {
+        const nxt = mapArr[r];
+        const [x1, y1] = pts[r];
+        const [x2, y2] = pts[nxt];
+        const col = isBijection ? cycleColors[visited[r] % cycleColors.length] : pal.amber;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = r === nxt ? 1.8 : 1.5;
+        if (r === nxt) {
+          const lx = x1 + 14 * Math.cos(pts[r][2]);
+          const ly = y1 + 14 * Math.sin(pts[r][2]);
+          ctx.beginPath(); ctx.arc(lx, ly, 7, 0, Math.PI * 2); ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          const mx = (x1 + x2) * 0.5 * 0.8 + cx * 0.2;
+          const my = (y1 + y2) * 0.5 * 0.8 + cy * 0.2;
+          ctx.quadraticCurveTo(mx, my, x2, y2);
+          ctx.stroke();
+          // Small arrowhead near target
+          const ang = Math.atan2(y2 - my, x2 - mx);
+          const ax = x2 - 9 * Math.cos(ang), ay = y2 - 9 * Math.sin(ang);
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(x2 - 5 * Math.cos(ang), y2 - 5 * Math.sin(ang));
+          ctx.lineTo(ax - 3.5 * Math.sin(ang), ay + 3.5 * Math.cos(ang));
+          ctx.lineTo(ax + 3.5 * Math.sin(ang), ay - 3.5 * Math.cos(ang));
+          ctx.closePath(); ctx.fill();
+        }
+      }
+
+      // Nodes & labels
+      const inDeg = new Int32Array(modSize);
+      mapArr.forEach(dst => { inDeg[dst]++; });
+      for (let r = 0; r < modSize; r++) {
+        const [px, py, ang] = pts[r];
+        ctx.fillStyle = inDeg[r] > 0 ? (isBijection ? pal.blue : pal.green) : pal.muted;
+        ctx.beginPath(); ctx.arc(px, py, inDeg[r] > 1 ? 6 : 4, 0, Math.PI * 2); ctx.fill();
+        if (modSize <= 16 || r % 2 === 0) {
+          const lx = cx + (R + 18) * Math.cos(ang);
+          const ly = cy + (R + 18) * Math.sin(ang);
+          ctx.fillStyle = pal.text; ctx.font = '600 10px ui-monospace, monospace';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(r), lx, ly);
+        }
+      }
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+    }
+
+    function drawV2Grid() {
+      const canvas = document.getElementById('canvas-v2-grid');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(`Matriz Δv₂ = v₂(T_${m2Deg}(x)−T_${m2Deg}(y)) − v₂(x−y) (x, y ∈ 0..7)`,
+          `Matrix Δv₂ = v₂(T_${m2Deg}(x)−T_${m2Deg}(y)) − v₂(x−y) (x, y ∈ 0..7)`),
+        14, 22
+      );
+
+      const N = 8;
+      const padL = 38, padT = 42;
+      const cell = Math.min((w - padL - 22) / N, (h - padT - 34) / N);
+      const vals = Array.from({ length: N }, (_, i) => chebyshevEval(m2Deg, BigInt(i)));
+
+      for (let i = 0; i < N; i++) {
+        ctx.fillStyle = pal.muted; ctx.font = '600 11px ui-monospace, monospace';
+        ctx.fillText(String(i), padL + i * cell + cell * 0.38, padT - 8);
+        ctx.fillText(String(i), padL - 18, padT + i * cell + cell * 0.62);
+
+        for (let j = 0; j < N; j++) {
+          const x0 = padL + j * cell, y0 = padT + i * cell;
+          if (i === j) {
+            ctx.fillStyle = pal.grid;
+            ctx.fillRect(x0 + 1, y0 + 1, cell - 2, cell - 2);
+            ctx.fillStyle = pal.muted; ctx.font = '11px ui-monospace, monospace';
+            ctx.fillText('·', x0 + cell * 0.42, y0 + cell * 0.62);
+          } else {
+            const diff = v2Big(vals[i] - vals[j]) - v2Big(BigInt(i - j));
+            ctx.fillStyle = diff === 0 ? pal.greenFill : pal.amberFill;
+            ctx.fillRect(x0 + 1, y0 + 1, cell - 2, cell - 2);
+            ctx.strokeStyle = diff === 0 ? pal.green : pal.amber;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x0 + 1, y0 + 1, cell - 2, cell - 2);
+            ctx.fillStyle = diff === 0 ? pal.green : pal.amber;
+            ctx.font = '700 11px ui-monospace, monospace';
+            ctx.fillText(diff === 0 ? '0' : `+${diff}`, x0 + cell * (diff === 0 ? 0.38 : 0.24), y0 + cell * 0.62);
+          }
+        }
+      }
+
+      ctx.fillStyle = m2Deg % 2 === 1 ? pal.green : pal.amber;
+      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(
+        m2Deg % 2 === 1
+          ? t('Todo 0 fuera de diagonal: isometría 2-ádica perfecta', 'All 0 off-diagonal: perfect 2-adic isometry')
+          : t('Celdas +2/+3/+4: contracción 2-ádica en pares de igual paridad', '+2/+3/+4 cells: 2-adic contraction on same-parity pairs'),
+        14, h - 10
+      );
+    }
+
+    document.getElementById('m2-eval').addEventListener('click', renderModel2);
+    document.getElementById('m2-mod').addEventListener('change', renderModel2);
+    document.getElementById('m2-rand').addEventListener('click', () => {
+      const a = Math.floor(Math.random() * 60) - 20;
+      let b = Math.floor(Math.random() * 60) - 20;
+      if (b === a) b += 4;
+      document.getElementById('m2-x').value = String(a);
+      document.getElementById('m2-y').value = String(b);
+      renderModel2();
+    });
+    document.querySelectorAll('#m2-pair-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m2-x').value = btn.getAttribute('data-x');
+        document.getElementById('m2-y').value = btn.getAttribute('data-y');
+        renderModel2();
+      });
+    });
+
+    /* ==================== MODEL 3: PIERCE REFLECTION x <-> 1 - x ==================== */
+    function renderModel3() {
+      const pRaw = parseInt(document.getElementById('m3-p').value, 10);
+      const qRaw = parseInt(document.getElementById('m3-q').value, 10);
+      const errBox = document.getElementById('m3-error');
+      if (!Number.isInteger(pRaw) || !Number.isInteger(qRaw) || pRaw < 1 || qRaw < 2 || pRaw >= qRaw || qRaw > 1000000) {
+        errBox.textContent = t('Ingresa enteros con 1 ≤ p < q ≤ 1,000,000.', 'Enter integers satisfying 1 ≤ p < q ≤ 1,000,000.');
+        return;
+      }
+      errBox.textContent = '';
+
+      let p = BigInt(pRaw), q = BigInt(qRaw);
+      const g = gcdBig(p, q);
+      p /= g; q /= g;
+      const cp = q - p;
+
+      const pierceX = pierceExactRational(p, q, 30);
+      const pierceC = pierceExactRational(cp, q, 30);
+      const engelX = engelExactRational(p, q, 18);
+      const engelC = engelExactRational(cp, q, 18);
+      const lurothX = lurothExactRational(p, q, 16);
+      const lurothC = lurothExactRational(cp, q, 16);
+
+      // Apply involution Phi to pierceX
+      let phiExpected;
+      let ruleDesc;
+      if (pierceX.length === 1 && pierceX[0] === 2n) {
+        phiExpected = [2n];
+        ruleDesc = t('Punto fijo único: Φ([2]) = [2] (x = 1/2)', 'Unique fixed point: Φ([2]) = [2] (x = 1/2)');
+      } else if (pierceX[0] === 1n) {
+        phiExpected = pierceX.slice(1);
+        ruleDesc = t('Caso x > 1/2: borra el 1 inicial (B[1:])', 'Case x > 1/2: drop leading 1 (B[1:])');
+      } else {
+        phiExpected = [1n, ...pierceX];
+        ruleDesc = t('Caso x < 1/2: antepone 1 ([1] + B)', 'Case x < 1/2: prepend 1 ([1] + B)');
+      }
+      const match = phiExpected.length === pierceC.length && phiExpected.every((v, i) => v === pierceC[i]);
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Fracción reducida x', 'Reduced fraction x')}</div><div class="kpi-value mono">${p}/${q} = ${(Number(p)/Number(q)).toFixed(5)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Complemento 1 − x', 'Complement 1 − x')}</div><div class="kpi-value mono">${cp}/${q} = ${(Number(cp)/Number(q)).toFixed(5)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Regla Φ (Lema 7)', 'Rule Φ (Lemma 7)')}</div><div class="kpi-value" style="font-size:0.86rem;">${ruleDesc}</div></div>
+        <div class="kpi"><div class="kpi-label">Φ(Pierce(x)) = Pierce(1−x)</div><div class="kpi-value mono" style="color:var(--diff-text)">${match ? '✓ EXACT MATCH' : '✗'}</div></div>
+      `;
+
+      const chipList = (arr, highlightLead = false) =>
+        `<div class="term-chips">` + arr.map((v, idx) =>
+          `<span class="term-chip ${highlightLead && idx === 0 && v === 1n ? 'ok' : ''}">${v.toString()}</span>`
+        ).join('') + `</div>`;
+
+      document.getElementById('m3-compare').innerHTML = `
+        <div class="reflect-box match">
+          <h4 style="color:var(--diff-text);">✓ Pierce (${t('cero aritmética', 'zero arithmetic')})</h4>
+          <div><strong class="mono">Pierce(${p}/${q})</strong>${chipList(pierceX, true)}</div>
+          <div style="margin-top:0.45rem;"><strong class="mono">Pierce(${cp}/${q})</strong>${chipList(pierceC, true)}</div>
+        </div>
+        <div class="reflect-box">
+          <h4>✗ Engel (${t('simetría rota', 'symmetry broken')})</h4>
+          <div><strong class="mono">Engel(${p}/${q})</strong>${chipList(engelX)}</div>
+          <div style="margin-top:0.45rem;"><strong class="mono">Engel(${cp}/${q})</strong>${chipList(engelC)}</div>
+        </div>
+        <div class="reflect-box">
+          <h4>✗ Lüroth (${t('simetría rota', 'symmetry broken')})</h4>
+          <div><strong class="mono">Lüroth(${p}/${q})</strong>${chipList(lurothX)}</div>
+          <div style="margin-top:0.45rem;"><strong class="mono">Lüroth(${cp}/${q})</strong>${chipList(lurothC)}</div>
+        </div>
+      `;
+    }
+
+    document.getElementById('m3-run').addEventListener('click', renderModel3);
+    document.querySelectorAll('#m3-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m3-p').value = btn.getAttribute('data-p');
+        document.getElementById('m3-q').value = btn.getAttribute('data-q');
+        renderModel3();
+      });
+    });
+
+    /* ==================== MODEL 4: f_h(1/b) DIVISOR-SPECTRUM MENU LAB ==================== */
+    const FH_CACHE = [];
+    for (let b = 2; b <= 36; b++) {
+      FH_CACHE.push(fhMenuCounts(b));
+    }
+
+    function renderModel4() {
+      const b = parseInt(document.getElementById('m4-b').value, 10);
+      const B = b * b;
+      document.getElementById('m4-b-val').textContent = `b = ${b} (B = b² = ${B}, 1 ≤ h < ${B})`;
+      document.querySelectorAll('#m4-presets button').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-b')) === b);
+      });
+
+      const info = FH_CACHE[b - 2];
+      // Verify exact closed formulas using divisorsInt
+      const tauB4 = divisorsInt(B * B).length;
+      const tauB = divisorsInt(B).length;
+      const tauB1 = divisorsInt(B + 1).length;
+      const formulaP = (tauB4 - 1) / 2;
+      const formulaE = (tauB * tauB1) / 2 - 1;
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">N<sub>P</sub>(${b}) = (τ(b⁴)−1)/2</div><div class="kpi-value mono" style="color:var(--diff-text)">${info.pierce.length} ${info.pierce.length === formulaP ? '✓' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">N<sub>E</sub>(${b}) = τ(B)τ(B+1)/2 − 1</div><div class="kpi-value mono" style="color:var(--accent)">${info.engel.length} ${info.engel.length === formulaE ? '✓' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">|S(${B})| (${t('simultáneos', 'simultaneous')})</div><div class="kpi-value mono" style="color:var(--creative-text)">${info.both.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Ventana de parámetros', 'Parameter range')}</div><div class="kpi-value mono">1 ≤ h ≤ ${B - 1}</div></div>
+      `;
+
+      document.getElementById('m4-list-title').textContent =
+        t(`Terminaciones simultáneas S(${B}) y biyección (u, v) ∈ D(${B})`,
+          `Simultaneous terminations S(${B}) & bijection (u, v) ∈ D(${B})`);
+
+      let rows = `<thead><tr><th>h</th><th>h/B = u/(u+v)</th><th>(u, v)</th><th>a₃<sup>(E)</sup></th><th>b₃<sup>(P)</sup></th></tr></thead><tbody>`;
+      if (info.both.length === 0) {
+        rows += `<tr><td colspan="5">${t(`Ningún h ∈ [1, ${B-1}] termina ambos en 3 dígitos para b = ${b} (e.g. b primo > 3).`, `No h ∈ [1, ${B-1}] terminates both at digit 3 for b = ${b} (e.g. prime b > 3).`)}</td></tr>`;
+      } else {
+        const bBig = BigInt(b), BBig = BigInt(B), B4 = BBig * BBig;
+        for (const hVal of info.both) {
+          const hBig = BigInt(hVal);
+          const g = gcdBig(hBig, BBig - hBig);
+          const u = hBig / g;
+          const v = (BBig - hBig) / g;
+          // Exact BigInt verification of Engel(f_h(1/b)) and Pierce(f_tilde_h(1/b))
+          const den = bBig * (B4 + hBig);
+          const eTerms = engelExactRational(B4 + BBig + hBig, den, 6);
+          const pTerms = pierceExactRational(B4 - BBig + hBig, den, 6);
+          const eqThird = eTerms[2] === pTerms[2];
+          rows += `<tr style="${eqThird ? 'background:var(--diff-bg);font-weight:700;' : ''}">` +
+            `<td>${hVal}</td>` +
+            `<td>${u}/${u + v}${eqThird ? ' ★' : ''}</td>` +
+            `<td>(${u}, ${v})</td>` +
+            `<td>${eTerms[2]}</td>` +
+            `<td>${pTerms[2]}</td></tr>`;
+        }
+      }
+      rows += '</tbody>';
+      document.getElementById('m4-table').innerHTML = rows;
+
+      // Exact live verification of the optimal 2^{3-1} = 4 positive-dependence triple {1/2, 1/6, 7/8} at first base b = 168
+      const bStar = 168n, BStar = bStar * bStar, B4Star = BStar * BStar;
+      const tripleChecks = [
+        { label: '1/2', u: 1n, v: 1n, A: 2, d: '1/2' },
+        { label: '1/6', u: 1n, v: 5n, A: 6, d: '1/15' },
+        { label: '7/8', u: 7n, v: 1n, A: 28, d: '1/28' }
+      ].map(item => {
+        const h = (BStar * item.u) / (item.u + item.v);
+        const den = bStar * (B4Star + h);
+        const eT = engelExactRational(B4Star + BStar + h, den, 6);
+        const pT = pierceExactRational(B4Star - BStar + h, den, 6);
+        return { ...item, h, eLen: eT.length, pLen: pT.length, a3: eT[2], b3: pT[2] };
+      });
+      const all3 = tripleChecks.every(x => x.eLen === 3 && x.pLen === 3);
+
+      document.getElementById('m4-triple-box').innerHTML = `
+        <h4>★ ${t('Teorema 21 · Trío óptimo de dependencia positiva 2^(k−1) = 4: {1/2, 1/6, 7/8}', 'Theorem 21 · Optimal 2^(k−1) = 4 Positive-Dependence Triple: {1/2, 1/6, 7/8}')}</h4>
+        <p>${t(
+          'Ningún par de ratios de densidad positiva puede ser asintóticamente independiente: todo menú compatible satisface <code>δ(r₁,…,r<sub>k</sub>) ≥ 2<sup>k−1</sup> ∏ δ(r<sub>i</sub>)</code>. El trío <code>{1/2, 1/6, 7/8}</code> con <code>(A<sub>i</sub>, v<sub>i</sub>) = (2,1), (6,5), (28,1)</code> tiene <code>L = 84</code>, <code>V = 5</code> y alcanza exactamente la igualdad:',
+          'No pair of positive-density ratios can ever be asymptotically independent: every compatible menu obeys <code>δ(r₁,…,r<sub>k</sub>) ≥ 2<sup>k−1</sup> ∏ δ(r<sub>i</sub>)</code>. The triple <code>{1/2, 1/6, 7/8}</code> with <code>(A<sub>i</sub>, v<sub>i</sub>) = (2,1), (6,5), (28,1)</code> has <code>L = 84</code>, <code>V = 5</code> and attains sharp equality:'
+        )}</p>
+        <div class="math-formula mono">
+          δ(1/2, 1/6, 7/8) = R(5)/(84·5) = 2/420 = <strong>1/210</strong> = <strong>4</strong> · (1/2) · (1/15) · (1/28)
+        </div>
+        <p class="mono" style="font-size:0.8rem;">
+          ${t('Verificación BigInt en vivo en la primera base admisible b = 168 (≡ 168 mod 420)', 'Live BigInt verification at first admissible base b = 168 (≡ 168 mod 420)')}:
+          ${all3 ? '<span class="status-pill ok">✓ 3/3 BOTH 3-DIGIT</span>' : ''}
+          <br/>
+          ${tripleChecks.map(x => `r=${x.label} (h=${x.h}): Engel[3]=${x.a3}, Pierce[3]=${x.b3}`).join(' &nbsp;|&nbsp; ')}
+        </p>
+      `;
+
+      drawFhMenuCanvas(b);
+    }
+
+    function drawFhMenuCanvas(selB) {
+      const canvas = document.getElementById('canvas-fh-menu');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 320);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 42, padR = 16, padT = 38, padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxC = Math.max(...FH_CACHE.map(x => Math.max(x.engel.length, x.pierce.length))) * 1.1;
+      const step = plotW / FH_CACHE.length;
+      const toY = v => padT + plotH * (1 - v / maxC);
+
+      // Horizontal grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const v = Math.round((maxC * i) / 4);
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(String(v), 8, y + 4);
+      }
+
+      // Highlight selected b band
+      const selIdx = selB - 2;
+      ctx.fillStyle = pal.amberFill;
+      ctx.fillRect(padL + selIdx * step, padT, step, plotH);
+
+      // Bars for Engel (blue), Pierce (green), Both (amber)
+      FH_CACHE.forEach((item, idx) => {
+        const x0 = padL + idx * step;
+        const bw = Math.max(2, (step - 2) / 3);
+        const yE = toY(item.engel.length);
+        const yP = toY(item.pierce.length);
+        const yS = toY(item.both.length);
+
+        ctx.fillStyle = pal.blue;
+        ctx.fillRect(x0 + 1, yE, bw, padT + plotH - yE);
+        ctx.fillStyle = pal.green;
+        ctx.fillRect(x0 + 1 + bw, yP, bw, padT + plotH - yP);
+        ctx.fillStyle = pal.amber;
+        ctx.fillRect(x0 + 1 + 2 * bw, yS, bw, Math.max(item.both.length > 0 ? 3 : 0, padT + plotH - yS));
+
+        if (item.b % 4 === 0 || item.b === 2 || item.b === selB) {
+          ctx.fillStyle = item.b === selB ? pal.amber : pal.muted;
+          ctx.font = item.b === selB ? '700 10px ui-monospace, monospace' : '9px ui-monospace, monospace';
+          ctx.fillText(String(item.b), x0 + 1, h - 10);
+        }
+      });
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(`Espectro de terminaciones a 3 dígitos f_h(1/b), b = 2..36 (b = ${selB})`,
+          `3-digit termination spectrum of f_h(1/b), b = 2..36 (b = ${selB})`),
+        padL, 18
+      );
+      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillStyle = pal.blue; ctx.fillText('■ Engel N_E(b)', padL, 32);
+      ctx.fillStyle = pal.green; ctx.fillText('■ Pierce N_P(b)', padL + 102, 32);
+      ctx.fillStyle = pal.amber; ctx.fillText(t('■ Simultáneos |S(B)|', '■ Simultaneous |S(B)|'), padL + 206, 32);
+    }
+
+    document.getElementById('m4-b').addEventListener('input', renderModel4);
+    document.querySelectorAll('#m4-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m4-b').value = btn.getAttribute('data-b');
+        renderModel4();
+      });
+    });
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') renderModel2();
+      else if (activeTab === 't3') { renderModel3(); renderModel4(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        buildDegButtons();
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    buildDegButtons();
+    renderModel1();
+    renderModel2();
+    renderModel3();
+    renderModel4();
+  </script>
+</body>
+</html>

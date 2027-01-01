@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P01 Interactive Lab — Engel and Pierce Expansions of Concatenation-Normal Constants | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Engel and Pierce expansions of concatenation-normal constants' (DOI 10.5281/zenodo.25462796, OEIS A403095) by Nicolás León Parra: live interval-certified Engel & Pierce concatenation builder, OEIS A403095 Erdős–Rényi–Szüsz growth explorer, float64 liar vs certified interval comparator, exact BigInt Champernowne b_4 & b = 1280 crossing microscope, and bilateral Pierce perturbation playground." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p01.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Engel and Pierce expansions of concatenation-normal constants" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/13" />
+  <meta name="citation_doi" content="10.5281/zenodo.25462796" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Engel and Pierce expansions of concatenation-normal constants",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-13",
+    "sameAs": "https://doi.org/10.5281/zenodo.25462796",
+    "url": "https://nicolas11leon.github.io/labs/p01.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .bracket-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.72rem 0.9rem; margin: 0.65rem 0 0.95rem;
+      font-size: 0.83rem; overflow-x: auto; line-height: 1.5;
+    }
+    .term-chip.clickable {
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .term-chip.clickable:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .term-chip.selected {
+      background: var(--accent); border-color: var(--accent);
+      color: var(--accent-contrast); font-weight: 700;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .term-chip.err-glow {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(239, 68, 68, 0.62);
+      color: #ef4444;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.32);
+    }
+    .term-chip.jump {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .scheme-block {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.88rem 1rem; margin-bottom: 0.85rem;
+    }
+    .scheme-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.5rem; margin-bottom: 0.55rem;
+    }
+    .scheme-head h4 { margin: 0; font-size: 0.95rem; }
+    .mini-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin: 0.5rem 0 0.85rem;
+    }
+    .mini-input {
+      width: 84px; padding: 0.42rem 0.58rem; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--surface-alt);
+      color: var(--text); font-size: 0.88rem;
+    }
+    .sub-label {
+      font-size: 0.78rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin: 0.45rem 0 0.25rem;
+    }
+    .status-banner {
+      border-radius: 12px; padding: 0.72rem 0.95rem; margin: 0.65rem 0 0.95rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      font-size: 0.88rem;
+    }
+    .status-banner.pass {
+      background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text);
+    }
+    .status-banner.warn {
+      background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text);
+    }
+    .status-banner.alert {
+      background: rgba(220, 38, 38, 0.12); border-color: rgba(239, 68, 68, 0.45); color: #ef4444;
+    }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.79rem;
+      color: var(--muted); margin-top: 0.55rem;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 4px; vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P01" data-en="Mathematical Observatory · P01">Observatorio Matemático · P01</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="p02.html" data-es="Ir a P02 →" data-en="Next: P02 →">Ir a P02 →</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25462796" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://oeis.org/A403095" target="_blank" rel="noopener">OEIS A403095</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener">GitHub</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P01 EN VIVO · 5 MODELOS EXACTOS" data-en="● LIVE P01 · 5 EXACT MODELS">● P01 EN VIVO · 5 MODELOS EXACTOS</span>
+        <span class="badge oeis">OEIS A403095 (Published)</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25462796</span>
+      </div>
+      <h1>Engel and Pierce Expansions of Concatenation-Normal Constants</h1>
+      <p class="lead" data-es="Tanto la constante de <strong>Copeland–Erdős</strong> <code>𝒞 = 0.235711131719…</code> (los primos pegados) como la de <strong>Champernowne</strong> <code>C₁₀ = 0.12345678910…</code> (los enteros pegados) son normales en base 10. Sin embargo, al mirarlas con expansiones de <strong>Engel</strong> y <strong>Pierce</strong> certificadas por intervalos exactos, pertenecen a universos opuestos: <code>𝒞</code> se comporta como un número real típico (originando la secuencia publicada <strong>OEIS A403095</strong>), mientras <code>C_b</code> dispara saltos super-exponenciales con fórmula cerrada exacta y un cruce único del exceso normalizado en <strong>b = 1280</strong>." data-en="Both the <strong>Copeland–Erdős constant</strong> <code>𝒞 = 0.235711131719…</code> (concatenated primes) and the <strong>Champernowne constant</strong> <code>C₁₀ = 0.12345678910…</code> (concatenated integers) are base-10 normal. Yet under exact interval-certified <strong>Engel</strong> and <strong>Pierce</strong> expansions, they inhabit opposite universes: <code>𝒞</code> behaves like a typical real number (yielding published sequence <strong>OEIS A403095</strong>), whereas <code>C_b</code> erupts into super-exponential jumps with an exact closed form and a unique normalized-excess crossing at <strong>b = 1280</strong>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25462796" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25462796</a>
+        <a class="badge oeis" href="https://oeis.org/A403095" target="_blank" rel="noopener" data-es="★ OEIS A403095 (Publicada)" data-en="★ OEIS A403095 (Published)">★ OEIS A403095 (Publicada)</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="💻 Repositorio ceexp (GitHub)" data-en="💻 ceexp Repository (GitHub)">💻 Repositorio ceexp (GitHub)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/paper/make_numbers.py" target="_blank" rel="noopener">Verifier: paper/make_numbers.py</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/paper/verify_eta_crossing.py" target="_blank" rel="noopener">Verifier: paper/verify_eta_crossing.py</a>
+        <a class="badge" href="../papers/ceexp.html" data-es="⚙ Motor ceexp" data-en="⚙ ceexp Engine">⚙ Motor ceexp</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Copeland–Erdős &amp; OEIS A403095" data-en="1. Copeland–Erdős &amp; OEIS A403095">1. Copeland–Erdős &amp; OEIS A403095</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Float64 Mentiroso vs Intervalos Certificados" data-en="2. Float64 Liar vs Certified Intervals">2. Float64 Mentiroso vs Intervalos Certificados</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Salto b₄ de Champernowne &amp; Cruce b = 1280" data-en="3. Champernowne Jump b₄ &amp; Crossing b = 1280">3. Salto b₄ de Champernowne &amp; Cruce b = 1280</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Estabilidad y Salto de Pierce (r ± δ)" data-en="4. Pierce Perturbation Stability &amp; Jump (r ± δ)">4. Estabilidad y Salto de Pierce (r ± δ)</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: COPELAND-ERDOS & OEIS A403095 ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Pegar todos los primos en fila y medirlos con vasos de agua exactos" data-en="Gluing every prime in a row and measuring the number with unit jars">Pegar todos los primos y medirlos con fracciones unitarias</h2>
+          <p data-es="Imagina escribir todos los números primos uno detrás de otro después del punto decimal: <code>0.235711131719…</code>. ¿Cómo describir ese número infinito con fracciones simples? La expansión de <strong>Engel</strong> llena el vaso sumando gotas cada vez más finas (<code>1/a₁ + 1/(a₁a₂) + …</code>), mientras que <strong>Pierce</strong> oscila pasándose y corrigiendo (<code>1/b₁ − 1/(b₁b₂) + …</code>). Como nunca podemos escribir infinitos dígitos, encerramos la constante en una «jaula exacta» <code>[L, U]</code>: solo aprobamos un término si el piso <code>L</code> y el techo <code>U</code> producen exactamente el mismo entero." data-en="Imagine lining up every prime number right after a decimal point: <code>0.235711131719…</code>. How do you weigh that infinite number using simple unit fractions? An <strong>Engel expansion</strong> fills the jar with shrinking positive drops (<code>1/a₁ + 1/(a₁a₂) + …</code>), while a <strong>Pierce expansion</strong> overshoots and trims back alternately (<code>1/b₁ − 1/(b₁b₂) + …</code>). Since we never hold all infinitely many digits, we trap the constant inside an exact cage <code>[L, U]</code> and only emit a digit when floor <code>L</code> and ceiling <code>U</code> agree identically."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical metric theory?">⚖️ Contraste con la teoría clásica</div>
+          <h2 data-es="Normales en base 10 por fuera, mundos opuestos por dentro" data-en="Both base-10 normal on the outside, opposite universes inside">Normales por fuera, mundos opuestos por dentro</h2>
+          <p data-es="La teoría métrica clásica (Erdős–Rényi–Szüsz 1958, Shallit 1986) demuestra que <code>ln(a_n)/n → 1</code> para <em>casi todo</em> número real, pero no dice absolutamente nada sobre ninguna constante concreta. Además, <code>𝒞</code> y <code>C₁₀</code> suelen agruparse como gemelas por ser normales en base 10. Aquí certificamos <strong>2,136 términos de Engel</strong> (<a href='https://oeis.org/A403095' target='_blank' rel='noopener'>OEIS A403095</a>) y <strong>2,155 de Pierce</strong> de <code>𝒞</code>, probando que <code>𝒞</code> luce típica (<code>1.0092</code> en <code>n = 2,136</code>), mientras <code>C₁₀</code> colapsa en rachas largas (<code>[9, 10⁷, 53, …]</code>) y saltos gigantes (<code>b₄ = 18,868</code>)." data-en="Classical metric theory (Erdős–Rényi–Szüsz 1958, Shallit 1986) proves <code>ln(a_n)/n → 1</code> for <em>almost every</em> real, yet says nothing about any specific constant. Moreover, <code>𝒞</code> and <code>C₁₀</code> are classically paired as twin base-10 normal constants. Here we certify <strong>2,136 Engel terms</strong> (<a href='https://oeis.org/A403095' target='_blank' rel='noopener'>OEIS A403095</a>) and <strong>2,155 Pierce terms</strong> of <code>𝒞</code>, showing <code>𝒞</code> matches typical reals (<code>1.0092</code> at <code>n = 2,136</code>), while <code>C₁₀</code> breaks into constant runs (<code>[9, 10⁷, 53, …]</code>) and giant jumps (<code>b₄ = 18,868</code>)."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Lema de Cilindros &amp; Proposición 1" data-en="📐 Formal Theory · Cylinder Lemma &amp; Proposition 1">📐 Teoría Formal · Proposición 1</div>
+          <h2 data-es="Certificado por intervalos y límite de Erdős–Rényi–Szüsz" data-en="Interval certificate and Erdős–Rényi–Szüsz law">Certificado por intervalos y límite ERS</h2>
+          <div class="math-formula">
+            Engel: a<sub>k</sub> = ⌈1/x<sub>k</sub>⌉, &nbsp; T<sub>E</sub>(x) = a<sub>k</sub>x − 1; &nbsp;&nbsp;
+            Pierce: b<sub>k</sub> = ⌊1/x<sub>k</sub>⌋, &nbsp; T<sub>P</sub>(x) = 1 − b<sub>k</sub>x<br/>
+            L, U ∈ Γ(c<sub>1</sub>,…,c<sub>k</sub>) ⇒ ∀x ∈ [L, U], c<sub>1..k</sub>(x) = (c<sub>1</sub>,…,c<sub>k</sub>); &nbsp;&nbsp;
+            lim<sub>n→∞</sub> (ln a<sub>n</sub>)/n = 1 &nbsp; (a.e.)
+          </div>
+          <p data-es="De <code>N = 10⁶</code> dígitos decimales de <code>𝒞</code> se certifican <strong>2,136</strong> términos de Engel (<code>ln(a₂₁₃₆)/2136 = 1.009205</code>, <code>z = +0.4254</code>), <strong>2,155</strong> de Pierce (<code>1.004940</code>, <code>z = +0.2293</code>) y <strong>20</strong> fracciones egipcias voraces. Reproducible en <code>paper/make_numbers.py</code>." data-en="From <code>N = 10⁶</code> decimal digits of <code>𝒞</code>, outward-rounded interval arithmetic certifies <strong>2,136</strong> Engel terms (<code>ln(a₂₁₃₆)/2136 = 1.009205</code>, <code>z = +0.4254</code>), <strong>2,155</strong> Pierce terms (<code>1.004940</code>, <code>z = +0.2293</code>), and <strong>20</strong> greedy Egyptian terms. Verified in <code>paper/make_numbers.py</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live Concatenation Constant Builder -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Constructor en Vivo de Constantes de Concatenación (Engel &amp; Pierce Certificados)" data-en="Model 1 · Live Concatenation Constant Builder (Certified Engel &amp; Pierce)">Modelo 1 · Constructor de Constantes de Concatenación</h3>
+            <p data-es="Construye el intervalo exacto [L, U] en aritmética BigInt para Copeland–Erdős, Champernowne o Fibonacci en bases 2, 8, 10 o 16, y observa los términos certificados emitidos al instante." data-en="Build the exact BigInt bracket [L, U] for Copeland–Erdős, Champernowne, or Fibonacci in base 2, 8, 10, or 16, and watch certified Engel and Pierce terms emit live."></p>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-bottom:0.85rem;">
+          <div>
+            <div class="sub-label" data-es="Constante de concatenación" data-en="Concatenation constant">Constante</div>
+            <div class="pill-row" id="m1-kind-btns">
+              <button class="obs-btn active" data-kind="ce" data-es="Copeland–Erdős (primos)" data-en="Copeland–Erdős (primes)">Copeland–Erdős (primos)</button>
+              <button class="obs-btn" data-kind="champ" data-es="Champernowne (enteros)" data-en="Champernowne (integers)">Champernowne (enteros)</button>
+              <button class="obs-btn" data-kind="fib" data-es="Fibonacci (1,1,2,3,5,…)" data-en="Fibonacci (1,1,2,3,5,…)">Fibonacci (1,1,2,3,5,…)</button>
+            </div>
+          </div>
+          <div>
+            <div class="sub-label" data-es="Base numérica b" data-en="Radix base b">Base numérica b</div>
+            <div class="pill-row" id="m1-base-btns">
+              <button class="obs-btn mono" data-base="2">b = 2</button>
+              <button class="obs-btn mono" data-base="8">b = 8</button>
+              <button class="obs-btn mono active" data-base="10">b = 10</button>
+              <button class="obs-btn mono" data-base="16">b = 16</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-group" style="max-width:480px;margin-bottom:0.9rem;">
+          <label><span data-es="Precisión del intervalo certificado (dígitos base b)" data-en="Certified interval precision (base-b digits)">Precisión del intervalo</span><span class="mono" id="m1-prec-val">72 dígitos</span></label>
+          <input type="range" id="m1-prec" min="20" max="120" value="72" />
+        </div>
+
+        <div class="bracket-box mono" id="m1-bracket"></div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="lab-grid-2">
+          <div class="scheme-block">
+            <div class="scheme-head">
+              <h4 data-es="Expansión de Engel Certificada ⟨a₁, a₂, …⟩" data-en="Certified Engel Expansion ⟨a₁, a₂, …⟩">Expansión de Engel Certificada</h4>
+              <span class="badge live mono" id="m1-engel-badge"></span>
+            </div>
+            <div class="term-chips" id="m1-engel-chips"></div>
+            <div id="m1-engel-note" style="font-size:0.82rem;color:var(--muted);margin-top:0.45rem;"></div>
+          </div>
+          <div class="scheme-block">
+            <div class="scheme-head">
+              <h4 data-es="Expansión de Pierce Certificada [b₁, b₂, …]" data-en="Certified Pierce Expansion [b₁, b₂, …]">Expansión de Pierce Certificada</h4>
+              <span class="badge oeis mono" id="m1-pierce-badge"></span>
+            </div>
+            <div class="term-chips" id="m1-pierce-chips"></div>
+            <div id="m1-pierce-note" style="font-size:0.82rem;color:var(--muted);margin-top:0.45rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model 2: Interactive OEIS A403095 Explorer & ERS Growth Chart -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Explorador Interactivo de OEIS A403095 y Crecimiento Erdős–Rényi–Szüsz" data-en="Model 2 · Interactive OEIS A403095 Explorer &amp; Erdős–Rényi–Szüsz Growth Chart">Modelo 2 · Explorador OEIS A403095</h3>
+            <p data-es="Haz clic en cualquiera de los 20 primeros términos exactos de OEIS A403095 (expansión de Engel de 𝒞) para inspeccionar su razón logarítmica ln(a_n)/n frente al límite teórico 1 (alcanzando 1.0092 en n = 2,136)." data-en="Click any of the first 20 exact terms of OEIS A403095 (Engel expansion of 𝒞) to inspect its logarithmic growth ratio ln(a_n)/n against the Erdős–Rényi–Szüsz limit 1 (reaching 1.0092 at n = 2,136)."></p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="obs-btn active" id="m2-toggle-pierce" data-es="Mostrar Pierce b_n" data-en="Show Pierce b_n">Mostrar Pierce b_n</button>
+            <a class="obs-btn" href="https://oeis.org/A403095" target="_blank" rel="noopener">OEIS A403095 ↗</a>
+          </div>
+        </div>
+
+        <div class="sub-label" data-es="Primeros 20 términos certificados de OEIS A403095 (haz clic para inspeccionar)" data-en="First 20 certified terms of OEIS A403095 (click to inspect)">Primeros 20 términos de OEIS A403095</div>
+        <div class="term-chips" id="m2-oeis-chips" style="margin-bottom:0.85rem;"></div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-a403095" height="310"></canvas>
+        </div>
+        <div class="legend-row">
+          <span><i class="legend-dot" style="background:var(--accent)"></i><span data-es="OEIS A403095 · Engel ln(a_n)/n (n = 1..20)" data-en="OEIS A403095 · Engel ln(a_n)/n (n = 1..20)">OEIS A403095 · Engel</span></span>
+          <span><i class="legend-dot" style="background:var(--diff-text)"></i><span data-es="Pierce de 𝒞 · ln(b_n)/n (n = 1..15)" data-en="Pierce of 𝒞 · ln(b_n)/n (n = 1..15)">Pierce de 𝒞</span></span>
+          <span><i class="legend-dot" style="background:var(--creative-text)"></i><span data-es="Límite Erdős–Rényi–Szüsz y = 1 (observado 1.0092 en n = 2,136)" data-en="Erdős–Rényi–Szüsz limit y = 1 (observed 1.0092 at n = 2,136)">Límite ERS y = 1</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: FLOAT64 LIAR VS CERTIFIED INTERVALS ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="La calculadora mentirosa que jamás avisa cuando empieza a inventar" data-en="The silent liar: why float64 invents digits without raising an alarm">La calculadora mentirosa que jamás avisa</h2>
+          <p data-es="Una computadora común guarda decimales en <code>float64</code> (53 bits ≈ 15.95 dígitos). Parece mucho, pero cada paso de Engel o Pierce <strong>multiplica el error oculto por el denominador a_k</strong>. ¡Con 6 o 7 multiplicaciones el pequeño error microscópico se infla hasta tragarse todo el intervalo (0, 1)! Lo peligroso es que <code>float64</code> <em>nunca lanza un error</em>: sigue imprimiendo enteros creíbles pero completamente falsos." data-en="Standard computers store numbers in IEEE-754 <code>float64</code> (53 bits ≈ 15.95 decimal digits). That sounds generous, yet every Engel or Pierce step <strong>multiplies the hidden rounding error by the denominator a_k</strong>. After just 6 to 8 steps that microscopic speck swells to swallow the entire interval (0, 1) — and <code>float64</code> <em>never throws an exception</em>; it happily keeps printing plausible-looking, completely bogus integers!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente al cómputo flotante clásico?" data-en="⚖️ What changes vs. standard floating-point computation?">⚖️ Contraste frente a punto flotante</div>
+          <h2 data-es="De adivinar con 53 bits a demostrar cada término con intervalos" data-en="From silent 53-bit guesswork to airtight interval proof">De 53 bits silenciosos a prueba por intervalos</h2>
+          <p data-es="En cómputo numérico ordinario (<code>float64</code> o <code>Decimal</code> fijo sin cotas), las expansiones divergentes se corrompen silenciosamente: sobre <code>𝒞</code>, <code>float64</code> miente ya en <strong>Pierce k = 7</strong>, <strong>Engel k = 9</strong>, <strong>Fracción Continua k = 16</strong> y <strong>Lüroth k = 21</strong>. El motor por intervalos propaga simultáneamente ambos extremos exactos <code>[L, U]</code> (invirtiendo los extremos en Pierce y CF porque sus mapas son decrecientes) y se detiene con certeza matemática en el instante exacto en que las fronteras divergen." data-en="In standard numeric pipelines (<code>float64</code> or uncertified fixed <code>Decimal</code>), chaotic maps silently drift off course: on <code>𝒞</code>, <code>float64</code> already lies at <strong>Pierce k = 7</strong>, <strong>Engel k = 9</strong>, <strong>Continued Fraction k = 16</strong>, and <strong>Lüroth k = 21</strong>. Outward-rounded interval certification tracks both exact endpoints <code>[L, U]</code> simultaneously (swapping endpoints on decreasing maps like Pierce and CF) and halts rigorously the instant the bracket straddles a cylinder boundary."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Sección 6 (Benchmark de Precisión)" data-en="📐 Formal Theory · Section 6 (Precision-Failure Benchmark)">📐 Teoría Formal · Benchmark de Precisión</div>
+          <h2 data-es="Amplificación de error y pérdida de bits por paso" data-en="Error amplification and bit-budget depletion">Amplificación de error por paso</h2>
+          <div class="math-formula">
+            |T<sub>E/P</sub>'(x)| = a<sub>k</sub> ⇒ ε<sub>k</sub> ≈ (∏<sub>j=1..k</sub> a<sub>j</sub>) · ε<sub>0</sub>; &nbsp;&nbsp;
+            |T<sub>L</sub>'(x)| = c<sub>k</sub>(c<sub>k</sub> − 1)<br/>
+            float64 (ε<sub>0</sub> ≈ 2<sup>−53</sup> ≈ 1.11×10<sup>−16</sup>) fails on 𝒞 at: Pierce k = 7, Engel k = 9, CF k = 16, Lüroth k = 21
+          </div>
+          <p data-es="Como <code>∏<sub>j=1..k</sub> a<sub>j</sub></code> crece super-exponencialmente como <code>exp(k²/2)</code> en Engel y Pierce, los 15.95 dígitos de <code>float64</code> se agotan antes de <code>k = 10</code>, mientras en CF y Lüroth el crecimiento es meramente exponencial (<code>~2.685^k</code> y <code>~3.517^k</code>), aguantando algo más antes de colapsar." data-en="Because <code>∏<sub>j=1..k</sub> a<sub>j</sub></code> grows super-exponentially like <code>exp(k²/2)</code> in Engel and Pierce, all 15.95 digits of <code>float64</code> burn out before <code>k = 10</code>, whereas CF and Lüroth grow only exponentially, surviving slightly longer before collapsing."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Float64 Liar vs Certified Intervals -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Detector en Vivo: Float64 Mentiroso vs Intervalos Certificados" data-en="Model 3 · Live Detector: Float64 Liar vs Certified Intervals">Modelo 3 · Float64 Mentiroso vs Intervalos Certificados</h3>
+            <p data-es="Fichas verdes = coincidencia exacta entre intervalo certificado y float64. Fichas rojas brillantes = el instante exacto en que float64 empieza a mentir silenciosamente." data-en="Green chips = exact agreement between certified interval and float64. Glowing red chips = the exact first index where float64 silently invents wrong digits."></p>
+          </div>
+          <div class="pill-row" id="m3-const-btns" style="margin:0;">
+            <button class="obs-btn active" data-kind="ce" data-es="Copeland–Erdős 𝒞 (k = 7, 9, 16, 21)" data-en="Copeland–Erdős 𝒞 (k = 7, 9, 16, 21)">Copeland–Erdős 𝒞</button>
+            <button class="obs-btn" data-kind="champ" data-es="Champernowne C₁₀ (Pierce falla en k = 5!)" data-en="Champernowne C₁₀ (Pierce fails at k = 5!)">Champernowne C₁₀</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="canvas-frame" style="margin-bottom:1rem;">
+          <canvas id="canvas-liar" height="250"></canvas>
+        </div>
+
+        <div id="m3-schemes-container"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: CHAMPERNOWNE JUMP b4 & CROSSING b = 1280 ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un salto astronómico que cruza la meta exactamente en base 1280" data-en="An astronomical jump that crosses its finish line uniquely at base 1280">Un salto astronómico y el cruce exacto en base 1280</h2>
+          <p data-es="Al escribir <code>C_b = 0.1234…_b</code>, los primeros <code>b − 1</code> dígitos calcan a la fracción sencilla <code>b/(b−1)²</code>. Solo cuando llegan los números de dos dígitos <code>(10)_b</code> aparece una grieta diminuta de tamaño <code>~b<sup>−(b−1)</sup></code>. Pierce absorbe esa grieta de un solo golpe con un cuarto término colosal <code>b₄ ~ b<sup>b−6</sup></code> (en base 1280 tiene ¡<strong>3,962 dígitos</strong>!). Al medir su exceso normalizado <code>E_b</code> frente a la meta <code>6/25 = 0.24</code>, se acerca por <em>encima</em> durante 1,272 bases seguidas… hasta cruzar hacia <em>abajo</em> justo en <strong>b = 1280</strong>." data-en="When writing <code>C_b = 0.1234…_b</code>, the first <code>b − 1</code> digits shadow the simple fraction <code>b/(b−1)²</code>. Only when two-digit numbers <code>(10)_b</code> arrive does a microscopic crack of width <code>~b<sup>−(b−1)</sup></code> open up. Pierce swallows that crack in one colossal fourth term <code>b₄ ~ b<sup>b−6</sup></code> (at base 1280 it has <strong>3,962 decimal digits</strong>!). Measuring its normalized excess <code>E_b</code> against the limit <code>6/25 = 0.24</code>, it approaches from <em>above</em> for 1,272 consecutive bases… then slices cleanly <em>below</em> at the unique base <strong>b = 1280</strong>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué mejora frente a las cotas clásicas de Amou?" data-en="⚖️ What sharpens classical Champernowne bounds (Amou 1991)?">⚖️ Mejora frente a cotas clásicas</div>
+          <h2 data-es="De cotas asintóticas O(·) a fórmula exacta sin error y signo certificado" data-en="From asymptotic O(·) estimates to an exact floor formula and certified sign change">De asintótica O(·) a fórmula exacta cerrada</h2>
+          <p data-es="El trabajo clásico sabía que <code>C_b</code> admite aproximaciones racionales anómalas, pero solo en escala asintótica. En P01 probamos que la cola de dos dígitos forma una serie geométrica exacta cuyo error es menor que <code>1/N_b</code>, garantizando la igualdad exacta <code>b₄(C_b) = ⌊A_b⌋</code> para <strong>todo b ≥ 8</strong> (agudo: falla en <code>b = 7</code>). Más aún, el cruce único de <code>E_b − 6/25</code> entre <code>b = 1279</code> (<code>+2.14×10⁻⁹</code>) y <code>b = 1280</code> (<code>−1.14×10⁻⁹</code>) se prueba para todo <code>b ≥ 8</code> combinando análisis para <code>b ≥ 2000</code> e intervalos diádicos enteros en <code>verify_eta_crossing.py</code>." data-en="Classical Diophantine studies knew <code>C_b</code> has anomalously tight rational approximants only asymptotically. P01 proves the two-digit block is an exact geometric series whose tail error stays below the fractional-part gap <code>1/N_b</code>, locking in the zero-error identity <code>b₄(C_b) = ⌊A_b⌋</code> for <strong>all b ≥ 8</strong> (sharp: fails at <code>b = 7</code>). Moreover, the unique sign change of <code>E_b − 6/25</code> between <code>b = 1279</code> (<code>+2.14×10⁻⁹</code>) and <code>b = 1280</code> (<code>−1.14×10⁻⁹</code>) is proved for all <code>b ≥ 8</code> via analytic bounds for <code>b ≥ 2000</code> and integer dyadic intervals in <code>verify_eta_crossing.py</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 3 &amp; 4 · Corolarios de η₃ y Cruce b = 1280" data-en="📐 Theorems 3 &amp; 4 · η₃ &amp; Crossing b = 1280 Corollaries">📐 Teoremas 3 &amp; 4 · Cruce b = 1280</div>
+          <h2 data-es="Fórmula cerrada de b₄(C_b) y teorema de cruce único" data-en="Closed form for b₄(C_b) and unique crossing theorem">Fórmula cerrada y cruce único</h2>
+          <div class="math-formula">
+            b<sub>1</sub> = b − 2, &nbsp; b<sub>2</sub> = b(b − 2), &nbsp; b<sub>3</sub> = (b − 1)<sup>2</sup>, &nbsp;
+            b<sub>4</sub>(C<sub>b</sub>) = ⌊ b<sup>b−3</sup>(b + 1)<sup>2</sup> / ((b − 2)<sup>2</sup>(b<sup>3</sup> + 2)) ⌋ &nbsp; (∀ b ≥ 8)<br/>
+            η<sub>3</sub>(C<sub>b</sub>) = 1 + ln(b<sub>4</sub>) / ln(b<sub>1</sub>b<sub>2</sub>b<sub>3</sub>), &nbsp;&nbsp;
+            E<sub>b</sub> := (ln b)(η<sub>3</sub> − (b − 1)/5) = 6/25 − 1/(25b) + O(1/(b ln b))<br/>
+            8 ≤ b ≤ 1279 ⇒ E<sub>b</sub> &gt; 6/25 = 0.24; &nbsp;&nbsp;&nbsp; ∀ b ≥ 1280 ⇒ E<sub>b</sub> &lt; 6/25 = 0.24
+          </div>
+          <p data-es="Verificado en aritmética entera diádica exacta en <code>paper/verify_eta_crossing.py</code> para <code>8 ≤ b ≤ 2000</code> y demostrado analíticamente para todo <code>b ≥ 2000</code>." data-en="Verified via exact integer dyadic intervals in <code>paper/verify_eta_crossing.py</code> for <code>8 ≤ b ≤ 2000</code> and proved analytically for all <code>b ≥ 2000</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Exact BigInt Champernowne b4 & Crossing b = 1280 Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Explorador Exacto BigInt de b₄(C_b) y Microscopio del Cruce b = 1280" data-en="Model 4 · Exact BigInt Champernowne b₄(C_b) Explorer &amp; b = 1280 Crossing Microscope">Modelo 4 · Salto b₄(C_b) y Cruce b = 1280</h3>
+            <p data-es="Calcula en vivo con BigInt exacto el cuarto término b₄(C_b) (de hasta más de 4,000 dígitos) y observa el cruce exacto de E_b por 6/25 = 0.24 entre b = 1279 y b = 1280." data-en="Compute b₄(C_b) live in exact BigInt (up to 4,000+ digits!) and inspect the exact crossing of E_b through 6/25 = 0.24 between b = 1279 and b = 1280."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m4-presets">
+          <button class="obs-btn mono" data-b="8">b = 8 (onset, b₄ = 143)</button>
+          <button class="obs-btn mono" data-b="10">b = 10 (C₁₀, b₄ = 18,868)</button>
+          <button class="obs-btn mono" data-b="32">b = 32</button>
+          <button class="obs-btn mono" data-b="256">b = 256</button>
+          <button class="obs-btn mono" data-b="1279">b = 1279 (&gt; 0.24 ★ last)</button>
+          <button class="obs-btn mono active" data-b="1280">b = 1280 (&lt; 0.24 ★ CROSSING)</button>
+          <button class="obs-btn mono" data-b="1281">b = 1281 (&lt; 0.24)</button>
+        </div>
+
+        <div class="lab-grid-2" style="align-items:end;margin:0.75rem 0 0.9rem;">
+          <div class="slider-group">
+            <label><span data-es="Base b (8..1320)" data-en="Base b (8..1320)">Base b</span><span class="mono" id="m4-b-val">b = 1280</span></label>
+            <input type="range" id="m4-b-slider" min="8" max="1320" value="1280" />
+          </div>
+          <div class="mini-row" style="margin:0;">
+            <label for="m4-b-num" style="font-size:0.84rem;font-weight:600;" data-es="Base exacta:" data-en="Exact base:">Base exacta:</label>
+            <input type="number" id="m4-b-num" class="mini-input mono" min="8" max="1320" value="1280" style="width:110px;" />
+            <span id="m4-sign-badge" class="badge mono"></span>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m4-kpis"></div>
+        <div class="bracket-box mono" id="m4-b4-box"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-eta-global" height="285"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-eta-zoom" height="285"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: PIERCE PERTURBATION STABILITY & JUMP ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Empujar una fracción: o resiste firme o su último escalón se parte en dos" data-en="Nudging a Pierce rational: either it holds firm or its last step splits in two">Empujar una fracción: ¿resiste o se parte en dos?</h2>
+          <p data-es="Una fracción con expansión de Pierce finita <code>[b₁, b₂, b₃]</code> vive justo en la frontera de su escalón. Si le das un empujoncito diminuto <code>±δ</code> hacia el lado <strong>compatible</strong>, la escalera queda idéntica y el residuo dispara un solo salto gigantesco <code>⌊1/(Q_k δ)⌋</code>. Pero si la empujas hacia el lado <strong>opuesto</strong>, cae del escalón: entonces el truco algebraico <code>1/b_k = 1/(b_k − 1) − 1/((b_k − 1)b_k)</code> parte el último término <code>b_k</code> en el par <code>[b_k − 1, b_k]</code> y luego salta a <code>⌊1/(Q_k(b_k − 1)δ)⌋</code>." data-en="A finite Pierce rational <code>[b₁, b₂, b₃]</code> sits right on the knife-edge of its cylinder step. Give it a tiny nudge <code>±δ</code> toward the <strong>compatible</strong> side and the prefix holds intact before leaping straight to a huge jump <code>⌊1/(Q_k δ)⌋</code>. Nudge it toward the <strong>opposite</strong> side and it tips off the ledge: the identity <code>1/b_k = 1/(b_k − 1) − 1/((b_k − 1)b_k)</code> instantly splits the final term <code>b_k</code> into the pair <code>[b_k − 1, b_k]</code> before leaping to <code>⌊1/(Q_k(b_k − 1)δ)⌋</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente al lema clásico de cilindros?" data-en="⚖️ What does Theorem 2 add to the classical cylinder lemma?">⚖️ Contraste frente a la teoría clásica</div>
+          <h2 data-es="Criterio exacto «si y solo si» bilateral para ambos signos de ε" data-en="Exact bilateral if-and-only-if threshold for both perturbation signs">Criterio exacto bilateral para ambos signos</h2>
+          <p data-es="Mientras Shallit (1986) caracterizaba cilindros unilateralmente, el Teorema 2 de P01 establece el criterio exacto <em>si y solo si</em> en ambas direcciones y explica de golpe dos familias famosas: <code>C_b</code> aproxima <code>b/(b−1)²</code> (longitud impar <code>k = 3</code>) desde abajo (<code>ε &lt; 0</code>) ⇒ signo <strong>compatible</strong> (prefijo intacto <code>[b−2, b(b−2), (b−1)²]</code>); en cambio Fibonacci <code>F_b</code> aproxima <code>b/(b²−b−1)</code> (longitud par <code>k = 4</code>) desde abajo ⇒ signo <strong>opuesto</strong>, partiendo su cuarto término en <code>[b²−b−2, b²−b−1]</code>." data-en="While Shallit (1986) described Pierce cylinders qualitatively, P01 Theorem 2 establishes the sharp bilateral <em>if-and-only-if</em> threshold for both signs and unifies two classic families at once: <code>C_b</code> approaches <code>b/(b−1)²</code> (odd length <code>k = 3</code>) from below (<code>ε &lt; 0</code>) ⇒ <strong>compatible</strong> sign (intact prefix <code>[b−2, b(b−2), (b−1)²]</code>); whereas Fibonacci <code>F_b</code> approaches <code>b/(b²−b−1)</code> (even length <code>k = 4</code>) from below ⇒ <strong>opposite</strong> sign, splitting its fourth term into <code>[b²−b−2, b²−b−1]</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 2 · Estabilidad y Salto de Pierce" data-en="📐 Theorem 2 · General Pierce Stability &amp; Jump">📐 Teorema 2 · Estabilidad y Salto</div>
+          <h2 data-es="Ley bilateral exacta para r = [b₁, …, b_k] y x = r + ε" data-en="Exact bilateral law for r = [b₁, …, b_k] and x = r + ε">Ley bilateral exacta de Pierce</h2>
+          <div class="math-formula">
+            r = [b<sub>1</sub>,…,b<sub>k</sub>], &nbsp; Q<sub>k</sub> = ∏<sub>i=1..k</sub> b<sub>i</sub>, &nbsp; x = r + ε, &nbsp; δ = |ε| &gt; 0<br/>
+            (1) Compatible ((−1)<sup>k</sup>ε &gt; 0): prefix [b<sub>1</sub>,…,b<sub>k</sub>] ⇔ Q<sub>k</sub>(b<sub>k</sub> + 1)δ &lt; 1, &nbsp; b<sub>k+1</sub> = ⌊1/(Q<sub>k</sub>δ)⌋<br/>
+            (2) Opposite ((−1)<sup>k</sup>ε &lt; 0): split [b<sub>1</sub>,…,b<sub>k−1</sub>, b<sub>k</sub>−1, b<sub>k</sub>] ⇔ Q<sub>k</sub>(b<sub>k</sub>−1)(b<sub>k</sub>+1)δ &lt; 1, &nbsp; b<sub>k+2</sub> = ⌊1/(Q<sub>k</sub>(b<sub>k</sub>−1)δ)⌋
+          </div>
+          <p data-es="Prueba directa con la identidad de división <code>1/b_k = 1/(b_k−1) − 1/((b_k−1)b_k)</code>, que duplica la representación canónica con paridad opuesta <code>(−1)<sup>k+1</sup>ε &gt; 0</code>." data-en="Proved directly from the splitting identity <code>1/b_k = 1/(b_k−1) − 1/((b_k−1)b_k)</code>, yielding an alternating representation of length <code>k + 1</code> with opposite parity <code>(−1)<sup>k+1</sup>ε &gt; 0</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 5: Interactive Pierce Rational Perturbation Playground -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 5 · Laboratorio Interactivo de Perturbación de Pierce (x = r ± δ)" data-en="Model 5 · Interactive Pierce Rational Perturbation Playground (x = r ± δ)">Modelo 5 · Perturbación de Pierce (x = r ± δ)</h3>
+            <p data-es="Elige cualquier racional finito [b₁, b₂, b₃] (o un caso canónico del paper), cambia el signo + / − y la magnitud δ = 10⁻ᵏ para comprobar en vivo con pierceExactRational la conservación vs partición del último término." data-en="Choose any finite Pierce rational [b₁, b₂, b₃] (or a canonical paper preset), flip the sign + / −, and slide δ = 10⁻ᵏ to test prefix preservation versus last-term splitting live via exact BigInt pierceExactRational."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m5-presets">
+          <button class="obs-btn mono active" data-bs="2,5,10" data-sign="-" data-exp="8">[2, 5, 10] (k = 3)</button>
+          <button class="obs-btn mono" data-bs="8,80,81" data-sign="-" data-exp="10">[8, 80, 81] = 10/81 (C₁₀)</button>
+          <button class="obs-btn mono" data-bs="6,48,49" data-sign="-" data-exp="9">[6, 48, 49] = 8/49 (C₈)</button>
+          <button class="obs-btn mono" data-bs="3,7,15" data-sign="+" data-exp="8">[3, 7, 15] (k = 3, + split!)</button>
+          <button class="obs-btn mono" data-bs="2,6,14" data-sign="-" data-exp="7">[2, 6, 14] (k = 3)</button>
+        </div>
+
+        <div class="lab-grid-2" style="align-items:end;margin:0.65rem 0 0.9rem;">
+          <div>
+            <div class="sub-label" data-es="Términos estrictamente crecientes [b₁, b₂, b₃] (con b₃ ≥ b₂ + 2)" data-en="Strictly increasing terms [b₁, b₂, b₃] (with b₃ ≥ b₂ + 2)">Términos [b₁, b₂, b₃]</div>
+            <div class="mini-row" style="margin:0.25rem 0 0;">
+              <label class="mono" style="font-size:0.84rem;">b₁=<input type="number" id="m5-b1" class="mini-input mono" min="1" max="500" value="2" /></label>
+              <label class="mono" style="font-size:0.84rem;">b₂=<input type="number" id="m5-b2" class="mini-input mono" min="2" max="1000" value="5" /></label>
+              <label class="mono" style="font-size:0.84rem;">b₃=<input type="number" id="m5-b3" class="mini-input mono" min="4" max="2000" value="10" /></label>
+              <button class="obs-btn active" id="m5-sign-minus" data-es="− δ (Izquierda)" data-en="− δ (Left)">− δ (Izquierda)</button>
+              <button class="obs-btn" id="m5-sign-plus" data-es="+ δ (Derecha)" data-en="+ δ (Right)">+ δ (Derecha)</button>
+            </div>
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Perturbación δ = 10⁻ᵏ" data-en="Perturbation δ = 10⁻ᵏ">Perturbación δ = 10⁻ᵏ</span><span class="mono" id="m5-exp-val">δ = 10⁻⁸</span></label>
+            <input type="range" id="m5-exp" min="4" max="14" value="8" />
+          </div>
+        </div>
+
+        <div id="m5-error" style="color:#ef4444;font-weight:600;margin-bottom:0.45rem;"></div>
+        <div id="m5-banner" class="status-banner"></div>
+        <div class="kpi-grid" id="m5-kpis"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:0.9rem;">
+          <div class="scheme-block" style="margin-bottom:0;">
+            <div class="sub-label" data-es="Racional exacto r = [b₁, b₂, b₃]" data-en="Exact rational r = [b₁, b₂, b₃]">Racional exacto r</div>
+            <div class="term-chips" id="m5-orig-chips"></div>
+            <div class="mono" id="m5-orig-frac" style="font-size:0.83rem;color:var(--muted);margin-top:0.4rem;"></div>
+          </div>
+          <div class="scheme-block" style="margin-bottom:0;">
+            <div class="sub-label" data-es="Perturbado x = r ± δ (pierceExactRational)" data-en="Perturbed x = r ± δ (pierceExactRational)">Perturbado x = r ± δ</div>
+            <div class="term-chips" id="m5-pert-chips"></div>
+            <div id="m5-match-note" style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;"></div>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-pierce-pert" height="270"></canvas>
+        </div>
+      </div>
+
+      <!-- Referee Q&A & Reproducibility Audit -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Auditoría de Reproducibilidad &amp; Preguntas Clave de Referato (P01)" data-en="Reproducibility Audit &amp; Key Referee Questions (P01)">Auditoría &amp; Preguntas de Referato</h3>
+            <p data-es="Todos los teoremas, secuencias certificadas y cruces numéricos son reproducibles desde cero con los scripts oficiales del repositorio." data-en="Every theorem, certified expansion, and threshold crossing is independently reproducible from the official repository verifiers."></p>
+          </div>
+        </div>
+        <div class="qa-grid">
+          <div class="qa-card">
+            <h4 data-es="¿Por qué cada término de OEIS A403095 es un teorema y no una estimación?" data-en="Why is every term of OEIS A403095 a theorem rather than an estimate?">¿Por qué A403095 es un teorema?</h4>
+            <p data-es="Porque el cilindro Γ(c₁,…,c_k) es un intervalo y T^k es monótona en él (Lema 1). Al verificar con aritmética exacta que L y U emiten la misma secuencia, todo x ∈ [L, U] —en particular 𝒞— posee exactamente esos 2,136 dígitos." data-en="Because each cylinder Γ(c₁,…,c_k) is an interval on which T^k is monotone (Lemma 1). Once exact arithmetic shows L and U emit the same prefix, every x ∈ [L, U] — and hence 𝒞 — is proved to share all 2,136 terms."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Cómo se verifica que b = 1280 es el único cruce para todo b ≥ 8?" data-en="How is b = 1280 proved to be the unique crossing for all b ≥ 8?">¿Cómo se prueba la unicidad de b = 1280?</h4>
+            <p data-es="Para b ≥ 2000 una cota analítica directa de L = −ln θ prueba E_b &lt; 6/25. Para el rango finito 8 ≤ b ≤ 2000, paper/verify_eta_crossing.py evalúa logaritmos mediante intervalos diádicos enteros con 136 bits de guarda y signo estricto en cada base." data-en="For b ≥ 2000 a direct analytic bound on L = −ln θ proves E_b &lt; 6/25. On the finite range 8 ≤ b ≤ 2000, paper/verify_eta_crossing.py evaluates integer logarithms via 136-bit outward-rounded dyadic intervals with strict sign at every base."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué 𝒞 no muestra saltos ni rachas como C₁₀?" data-en="Why does 𝒞 avoid the jumps and runs of C₁₀?">¿Por qué 𝒞 evita los saltos de C₁₀?</h4>
+            <p data-es="El espaciado irregular de los primos impide aproximaciones racionales tempranas de baja complejidad, a diferencia de la progresión aritmética de C_b (que calca b/(b−1)²). En el paper acompañante P02 esto se formaliza como una dicotomía exacta en ℚ((t))." data-en="Irregular prime gaps prevent tight early low-complexity rational approximants, unlike C_b's arithmetic progression shadowing b/(b−1)². Companion paper P02 elevates this into an exact algebraic dichotomy in ℚ((t))."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Qué valida paper/make_numbers.py?" data-en="What does paper/make_numbers.py verify?">¿Qué valida paper/make_numbers.py?</h4>
+            <p data-es="Reconstruye los 2,136 términos de Engel (A403095), 2,155 de Pierce, 20 egipcios voraces y 969,344 de fracción continua desde 10⁶ dígitos de 𝒞, valida 8 secuencias OEIS independientes y regenera las métricas del manuscrito." data-en="It reproduces all 2,136 Engel (A403095), 2,155 Pierce, 20 greedy Egyptian, and 969,344 CF terms from 10⁶ digits of 𝒞, cross-checks 8 independent OEIS sequences, and regenerates every manuscript statistic."></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a> · <a href="p02.html" data-es="Siguiente: Laboratorio P02 →" data-en="Next: P02 Lab →">Siguiente: Laboratorio P02 →</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25462796" target="_blank" rel="noopener">10.5281/zenodo.25462796</a> · <a href="https://oeis.org/A403095" target="_blank" rel="noopener">OEIS A403095</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { fmtBig, gcdBig, pierceExactRational } from './core/math-engine.js';
+    import {
+      OEIS_A403095,
+      COPELAND_ERDOS_PIERCE,
+      buildConcatInterval,
+      certifyIntervalExpansion,
+      float64Expansion,
+      champernowneB4Exact
+    } from './core/wave1-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => (currentLang === 'es' ? es : en);
+
+    function fmtBigShort(val, maxChars = 24) {
+      const s = fmtBig(val);
+      if (s.length <= maxChars) return s;
+      const raw = val.toString();
+      return `${raw.slice(0, 8)}…${raw.slice(-6)} (${raw.length} ${t('dígitos', 'digits')})`;
+    }
+
+    /* ==================== MODEL 1: LIVE CONCATENATION BUILDER ==================== */
+    let m1Kind = 'ce';
+    let m1Base = 10;
+
+    function renderModel1() {
+      const digits = parseInt(document.getElementById('m1-prec').value, 10);
+      document.getElementById('m1-prec-val').textContent = `${digits} ${t('dígitos base', 'base-b digits')} ${m1Base}`;
+
+      const iv = buildConcatInterval(m1Kind, m1Base, digits);
+      const engel = certifyIntervalExpansion('engel', iv.loNum, iv.hiNum, iv.den, 36);
+      const pierce = certifyIntervalExpansion('pierce', iv.loNum, iv.hiNum, iv.den, 36);
+
+      const kindNames = {
+        ce: t('Copeland–Erdős (primos)', 'Copeland–Erdős (primes)'),
+        champ: t('Champernowne (enteros)', 'Champernowne (integers)'),
+        fib: t('Fibonacci (1,1,2,3,5,…)', 'Fibonacci (1,1,2,3,5,…)')
+      };
+
+      const digPreview = iv.digits.length > 64 ? iv.digits.slice(0, 64) + '…' : iv.digits;
+      document.getElementById('m1-bracket').innerHTML = `
+        <div><strong>${kindNames[m1Kind]}</strong> · ${t('Base', 'Base')} <strong>${m1Base}</strong>: &nbsp; <code>0.${digPreview}<sub>${m1Base}</sub></code></div>
+        <div style="color:var(--muted);margin-top:0.2rem;">
+          ${t('Jaula exacta', 'Exact bracket')}: &nbsp;
+          L = ${fmtBigShort(iv.loNum, 22)} / ${m1Base}<sup>${digits}</sup> &nbsp;≤&nbsp; x &nbsp;≤&nbsp;
+          U = ${fmtBigShort(iv.hiNum, 22)} / ${m1Base}<sup>${digits}</sup>
+        </div>
+      `;
+
+      const widthExp = (digits * Math.log10(m1Base)).toFixed(1);
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Ancho del intervalo', 'Interval width')}</div><div class="kpi-value mono">${m1Base}<sup>−${digits}</sup> (≈ 10<sup>−${widthExp}</sup>)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Términos Engel certificados', 'Certified Engel terms')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${engel.terms.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Términos Pierce certificados', 'Certified Pierce terms')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${pierce.terms.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Criterio de parada', 'Halt certificate')}</div><div class="kpi-value mono" style="font-size:0.86rem;">d(L) ≠ d(U)</div></div>
+      `;
+
+      document.getElementById('m1-engel-badge').textContent = `${engel.terms.length} ${t('cert.', 'cert.')}`;
+      document.getElementById('m1-pierce-badge').textContent = `${pierce.terms.length} ${t('cert.', 'cert.')}`;
+
+      // Highlight repeated runs in Engel
+      const eChips = engel.terms.map((v, i) => {
+        const isRepeat = (i > 0 && engel.terms[i - 1] === v) || (i + 1 < engel.terms.length && engel.terms[i + 1] === v);
+        const cls = isRepeat ? 'term-chip hi' : 'term-chip ok';
+        return `<span class="${cls}" title="a_${i + 1} = ${v}">a<sub>${i + 1}</sub>=${fmtBigShort(v, 14)}</span>`;
+      });
+      document.getElementById('m1-engel-chips').innerHTML = eChips.length
+        ? eChips.join('')
+        : `<span class="term-chip">${t('Aumenta los dígitos para certificar términos', 'Increase digits to certify terms')}</span>`;
+      document.getElementById('m1-engel-note').textContent = `${t('Parada exacta', 'Exact halt')}: ${engel.haltedReason}`;
+
+      // Highlight massive jumps in Pierce (ratio > 20x previous term)
+      const pChips = pierce.terms.map((v, i) => {
+        const isJump = i > 0 && v > pierce.terms[i - 1] * 25n;
+        const cls = isJump ? 'term-chip jump' : 'term-chip ok';
+        return `<span class="${cls}" title="b_${i + 1} = ${v}">b<sub>${i + 1}</sub>=${fmtBigShort(v, 14)}</span>`;
+      });
+      document.getElementById('m1-pierce-chips').innerHTML = pChips.length
+        ? pChips.join('')
+        : `<span class="term-chip">${t('Aumenta los dígitos para certificar términos', 'Increase digits to certify terms')}</span>`;
+      document.getElementById('m1-pierce-note').textContent = `${t('Parada exacta', 'Exact halt')}: ${pierce.haltedReason}`;
+    }
+
+    document.querySelectorAll('#m1-kind-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1Kind = btn.getAttribute('data-kind');
+        document.querySelectorAll('#m1-kind-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+    document.querySelectorAll('#m1-base-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1Base = parseInt(btn.getAttribute('data-base'), 10);
+        document.querySelectorAll('#m1-base-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+    document.getElementById('m1-prec').addEventListener('input', renderModel1);
+
+    /* ==================== MODEL 2: OEIS A403095 & ERS GROWTH CHART ==================== */
+    let selOeisIdx = 19; // 0-based index -> n = 20
+    let showPierceCurve = true;
+
+    function renderModel2() {
+      const box = document.getElementById('m2-oeis-chips');
+      box.innerHTML = '';
+      OEIS_A403095.forEach((val, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'term-chip clickable' + (idx === selOeisIdx ? ' selected' : '');
+        chip.innerHTML = `a<sub>${idx + 1}</sub>=${val.toLocaleString('en-US')}`;
+        chip.addEventListener('click', () => {
+          selOeisIdx = idx;
+          renderModel2();
+        });
+        box.appendChild(chip);
+      });
+
+      const n = selOeisIdx + 1;
+      const an = OEIS_A403095[selOeisIdx];
+      const lnAn = Math.log(an);
+      const ratio = lnAn / n;
+      const delta = selOeisIdx > 0 ? Math.log(an / OEIS_A403095[selOeisIdx - 1]) : lnAn;
+      let log10Prod = 0;
+      for (let i = 0; i <= selOeisIdx; i++) log10Prod += Math.log10(OEIS_A403095[i]);
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">OEIS A403095 · a<sub>${n}</sub></div><div class="kpi-value mono" style="color:var(--accent)">${an.toLocaleString('en-US')}</div></div>
+        <div class="kpi"><div class="kpi-label">ln(a<sub>${n}</sub>) / ${n}</div><div class="kpi-value mono">${ratio.toFixed(4)} <span style="font-size:0.78rem;color:var(--muted)">(${t('meta', 'limit')} 1.0000)</span></div></div>
+        <div class="kpi"><div class="kpi-label">Δ ln a<sub>${n}</sub> = ln(a<sub>${n}</sub>/a<sub>${Math.max(1, n - 1)}</sub>)</div><div class="kpi-value mono">${delta.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Hito paper (n = 2,136)', 'Paper milestone (n = 2,136)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">1.0092 <span style="font-size:0.78rem">(z = +0.43)</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Precisión parcial 1/∏a_i', 'Partial error 1/∏a_i')}</div><div class="kpi-value mono">≈ 10<sup>−${log10Prod.toFixed(1)}</sup></div></div>
+      `;
+
+      drawA403095Chart();
+    }
+
+    function drawA403095Chart() {
+      const canvas = document.getElementById('canvas-a403095');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 48, padR = 135, padT = 34, padB = 34;
+      const plotW = Math.max(120, w - padL - padR);
+      const plotH = h - padT - padB;
+      const yMin = 0.4, yMax = 1.85;
+      const toX = (n) => padL + ((n - 1) / 19) * plotW;
+      const toY = (v) => padT + plotH * (1 - (Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin));
+
+      // Horizontal grid lines
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      [0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8].forEach(yv => {
+        const py = toY(yv);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - 18, py); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(yv.toFixed(1), 10, py + 3);
+      });
+
+      // ERS limit y = 1.0 dashed line
+      const y1 = toY(1.0);
+      ctx.save();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = pal.amber;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padL, y1); ctx.lineTo(w - 18, y1); ctx.stroke();
+      ctx.restore();
+
+      // Title
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(
+        t('OEIS A403095: ln(a_n)/n vs limite Erdos-Renyi-Szusz = 1', 'OEIS A403095: ln(a_n)/n vs Erdos-Renyi-Szusz limit = 1'),
+        padL, 19
+      );
+
+      // Pierce curve (optional)
+      if (showPierceCurve) {
+        ctx.strokeStyle = pal.green;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        COPELAND_ERDOS_PIERCE.forEach((b, i) => {
+          const px = toX(i + 1), py = toY(Math.log(b) / (i + 1));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        COPELAND_ERDOS_PIERCE.forEach((b, i) => {
+          const px = toX(i + 1), py = toY(Math.log(b) / (i + 1));
+          ctx.fillStyle = pal.green;
+          ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Engel A403095 curve
+      ctx.strokeStyle = pal.blue;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      OEIS_A403095.forEach((a, i) => {
+        const px = toX(i + 1), py = toY(Math.log(a) / (i + 1));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      OEIS_A403095.forEach((a, i) => {
+        const n = i + 1;
+        const px = toX(n), py = toY(Math.log(a) / n);
+        const isSel = i === selOeisIdx;
+        ctx.fillStyle = isSel ? pal.amber : pal.blue;
+        ctx.beginPath(); ctx.arc(px, py, isSel ? 6 : 3.8, 0, Math.PI * 2); ctx.fill();
+        if (isSel) {
+          ctx.strokeStyle = pal.text; ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        if (n === 1 || n % 2 === 0) {
+          ctx.fillStyle = isSel ? pal.text : pal.muted;
+          ctx.font = isSel ? '700 10px ui-monospace, monospace' : '10px ui-monospace, monospace';
+          ctx.fillText(String(n), px - 5, h - 11);
+        }
+      });
+
+      // Right-hand milestone callout box (n = 2,136 -> 1.0092)
+      const mx = padL + plotW + 18;
+      ctx.save();
+      ctx.setLineDash([2, 3]);
+      ctx.strokeStyle = pal.axis;
+      ctx.beginPath(); ctx.moveTo(mx - 6, padT); ctx.lineTo(mx - 6, padT + plotH); ctx.stroke();
+      ctx.restore();
+
+      const mileY = toY(1.009205);
+      ctx.fillStyle = pal.blue;
+      ctx.beginPath(); ctx.arc(mx + 12, mileY, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.text;
+      ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText('n = 2,136', mx + 22, mileY - 6);
+      ctx.fillStyle = pal.blue;
+      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText('1.0092', mx + 22, mileY + 8);
+      ctx.fillStyle = pal.amber;
+      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText('ERS = 1.0', mx + 22, y1 + 22);
+
+      if (showPierceCurve) {
+        const pMileY = toY(1.00494);
+        ctx.fillStyle = pal.green;
+        ctx.beginPath(); ctx.arc(mx + 12, pMileY + 34, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText('P(2155)=1.0049', mx + 20, pMileY + 38);
+      }
+    }
+
+    document.getElementById('m2-toggle-pierce').addEventListener('click', (e) => {
+      showPierceCurve = !showPierceCurve;
+      e.target.classList.toggle('active', showPierceCurve);
+      drawA403095Chart();
+    });
+
+    /* ==================== MODEL 3: FLOAT64 LIAR VS CERTIFIED INTERVALS ==================== */
+    let m3Kind = 'ce';
+    let m3Results = [];
+
+    function computeModel3Data() {
+      const iv = buildConcatInterval(m3Kind, 10, 90);
+      const xFloat = Number('0.' + iv.digits.slice(0, 20));
+      const specs = [
+        { id: 'pierce', es: 'Pierce [b₁, b₂, …]', en: 'Pierce [b₁, b₂, …]', max: 18 },
+        { id: 'engel', es: 'Engel ⟨a₁, a₂, …⟩', en: 'Engel ⟨a₁, a₂, …⟩', max: 18 },
+        { id: 'cf', es: 'Fracción Continua [c₀; c₁, …]', en: 'Continued Fraction [c₀; c₁, …]', max: 24 },
+        { id: 'luroth', es: 'Lüroth [d₁, d₂, …]', en: 'Lüroth [d₁, d₂, …]', max: 26 }
+      ];
+      m3Results = specs.map(sp => {
+        const cert = certifyIntervalExpansion(sp.id, iv.loNum, iv.hiNum, iv.den, sp.max);
+        const flt = float64Expansion(sp.id, xFloat, sp.max);
+        const n = Math.min(cert.terms.length, flt.length);
+        let firstLie = -1;
+        for (let i = 0; i < n; i++) {
+          if (Number(cert.terms[i]) !== flt[i]) { firstLie = i + 1; break; }
+        }
+        return { ...sp, cert: cert.terms, flt, firstLie, count: n };
+      });
+    }
+
+    function renderModel3() {
+      computeModel3Data();
+
+      document.getElementById('m3-kpis').innerHTML = m3Results.map(r => `
+        <div class="kpi">
+          <div class="kpi-label">${t(r.es, r.en)}</div>
+          <div class="kpi-value mono" style="color:${r.firstLie > 0 ? '#ef4444' : 'var(--diff-text)'}">
+            ${r.firstLie > 0
+              ? `${t('Miente en', 'Lies at')} k = ${r.firstLie}`
+              : `${t('Acuerdo', 'Agreed')} ≥ ${r.count}`}
+          </div>
+        </div>
+      `).join('');
+
+      const container = document.getElementById('m3-schemes-container');
+      container.innerHTML = m3Results.map(r => {
+        const shown = Math.min(r.count, 24);
+        const chips = [];
+        for (let i = 0; i < shown; i++) {
+          const exactVal = r.cert[i];
+          const fltVal = r.flt[i];
+          const k = i + 1;
+          const isBad = r.firstLie > 0 && k >= r.firstLie;
+          if (!isBad) {
+            chips.push(`<span class="term-chip ok" title="k=${k}: exact=${exactVal}, float64=${fltVal}">k=${k}: ${fmtBigShort(exactVal, 10)}</span>`);
+          } else {
+            const mark = k === r.firstLie ? '⚠ ' : '';
+            chips.push(`<span class="term-chip err-glow" title="k=${k}: exact=${exactVal} vs float64=${fltVal}">${mark}k=${k}: ${fltVal} ≠ ${fmtBigShort(exactVal, 10)}</span>`);
+          }
+        }
+        const badgeText = r.firstLie > 0
+          ? `${t('Primera mentira float64', 'First float64 lie')}: k = ${r.firstLie} (${r.flt[r.firstLie - 1]} ≠ ${r.cert[r.firstLie - 1]})`
+          : t('Sin divergencia en ventana', 'No divergence in window');
+        return `
+          <div class="scheme-block">
+            <div class="scheme-head">
+              <h4>${t(r.es, r.en)}</h4>
+              <span class="badge mono" style="background:rgba(220,38,38,0.12);border-color:rgba(239,68,68,0.45);color:#ef4444;">${badgeText}</span>
+            </div>
+            <div class="term-chips">${chips.join('')}</div>
+          </div>
+        `;
+      }).join('');
+
+      drawLiarChart();
+    }
+
+    function drawLiarChart() {
+      const canvas = document.getElementById('canvas-liar');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 250);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 138, padR = 26, padT = 36, padB = 28;
+      const plotW = Math.max(120, w - padL - padR);
+      const plotH = h - padT - padB;
+      const maxK = 26;
+      const rowH = plotH / m3Results.length;
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(
+          'Supervivencia de float64 antes de corromperse silenciosamente (verde = exacto, rojo = falso)',
+          'float64 survival before silent corruption (green = exact match, red = silent lie)'
+        ),
+        14, 20
+      );
+
+      // Vertical grid lines
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (let k = 0; k <= maxK; k += 5) {
+        const x = padL + (k / maxK) * plotW;
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`k=${k}`, x - 8, h - 10);
+      }
+
+      m3Results.forEach((r, idx) => {
+        const cy = padT + idx * rowH + rowH * 0.5;
+        const barH = Math.min(26, rowH * 0.56);
+        const goodCount = r.firstLie > 0 ? r.firstLie - 1 : r.count;
+        const badCount = Math.max(0, maxK - goodCount);
+        const goodW = (goodCount / maxK) * plotW;
+        const badW = (badCount / maxK) * plotW;
+
+        ctx.fillStyle = pal.text;
+        ctx.font = '600 11px ui-monospace, monospace';
+        const shortLabel = r.id === 'cf' ? 'CF' : r.id === 'luroth' ? 'Luroth' : r.id.charAt(0).toUpperCase() + r.id.slice(1);
+        ctx.fillText(shortLabel, 14, cy + 4);
+
+        // Green agreement segment
+        ctx.fillStyle = pal.green;
+        ctx.fillRect(padL, cy - barH / 2, goodW, barH);
+        // Red silent-lie segment
+        ctx.fillStyle = pal.redFill;
+        ctx.fillRect(padL + goodW, cy - barH / 2, badW, barH);
+        ctx.strokeStyle = pal.red;
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(padL + goodW, cy - barH / 2, badW, barH);
+
+        // Divergence marker
+        if (r.firstLie > 0) {
+          const dx = padL + goodW;
+          ctx.fillStyle = pal.red;
+          ctx.beginPath(); ctx.arc(dx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.text;
+          ctx.font = '700 11px ui-monospace, monospace';
+          ctx.fillText(`k = ${r.firstLie}`, dx + 8, cy + 4);
+        }
+      });
+    }
+
+    document.querySelectorAll('#m3-const-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m3Kind = btn.getAttribute('data-kind');
+        document.querySelectorAll('#m3-const-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel3();
+      });
+    });
+
+    /* ==================== MODEL 4: CHAMPERNOWNE b4 & CROSSING b = 1280 ==================== */
+    // Precompute global sample curve & high-resolution crossing curve once (fast: < 6 ms total)
+    const GLOBAL_BASES = [
+      8, 9, 10, 12, 16, 20, 28, 40, 60, 90, 140, 220, 340, 500, 720, 960, 1150, 1240, 1275, 1279, 1280, 1281, 1300, 1320
+    ];
+    const GLOBAL_POINTS = GLOBAL_BASES.map(b => champernowneB4Exact(b));
+    const ZOOM_POINTS = [];
+    for (let b = 1265; b <= 1305; b++) ZOOM_POINTS.push(champernowneB4Exact(b));
+
+    let curB4 = 1280;
+
+    function setB4(b) {
+      curB4 = Math.max(8, Math.min(1320, Math.round(b)));
+      document.getElementById('m4-b-slider').value = String(curB4);
+      document.getElementById('m4-b-num').value = String(curB4);
+      document.querySelectorAll('#m4-presets button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-b'), 10) === curB4);
+      });
+      renderModel4();
+    }
+
+    function renderModel4() {
+      const r = champernowneB4Exact(curB4);
+      const diff = r.excess - 0.24;
+      const b4Str = r.b4.toString();
+
+      document.getElementById('m4-b-val').textContent = curB4 === 1280 ? 'b = 1280 (★ CROSSING)' : `b = ${curB4}`;
+      const badge = document.getElementById('m4-sign-badge');
+      if (r.aboveSixTwentyFifths) {
+        badge.className = 'badge live mono';
+        badge.textContent = `E_${curB4} > 6/25 (+${diff.toExponential(3)})`;
+      } else {
+        badge.className = 'badge oeis mono';
+        badge.textContent = `E_${curB4} < 6/25 (${diff.toExponential(3)})`;
+      }
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Prefijo exacto [b₁, b₂, b₃]', 'Exact prefix [b₁, b₂, b₃]')}</div><div class="kpi-value mono">[${fmtBig(r.b1)}, ${fmtBig(r.b2)}, ${fmtBig(r.b3)}]</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Tamaño de b₄(C_b)', 'Size of b₄(C_b)')}</div><div class="kpi-value mono" style="color:var(--accent)">${b4Str.length.toLocaleString('en-US')} ${t('dígitos', 'digits')}</div></div>
+        <div class="kpi"><div class="kpi-label">η<sub>3</sub>(C<sub>${curB4}</sub>)</div><div class="kpi-value mono">${r.eta3.toFixed(6)}</div></div>
+        <div class="kpi"><div class="kpi-label">E<sub>${curB4}</sub> = (ln b)(η<sub>3</sub> − (b−1)/5)</div><div class="kpi-value mono" style="color:${r.aboveSixTwentyFifths ? 'var(--diff-text)' : 'var(--creative-text)'}">${r.excess.toFixed(10)}</div></div>
+        <div class="kpi"><div class="kpi-label">E<sub>${curB4}</sub> − 6/25</div><div class="kpi-value mono">${diff >= 0 ? '+' : ''}${diff.toExponential(4)}</div></div>
+      `;
+
+      const b4Display = b4Str.length <= 80
+        ? fmtBig(r.b4)
+        : `${b4Str.slice(0, 36)} … [${(b4Str.length - 60).toLocaleString('en-US')} ${t('dígitos intermedios', 'middle digits')}] … ${b4Str.slice(-24)}`;
+      document.getElementById('m4-b4-box').innerHTML = `
+        <strong>b<sub>4</sub>(C<sub>${curB4}</sub>)</strong> = ⌊${curB4}<sup>${curB4 - 3}</sup>(${curB4 + 1})² / ((${curB4 - 2})²(${curB4}³ + 2))⌋ =<br/>
+        <span>${b4Display}</span>
+      `;
+
+      drawEtaCharts(r);
+    }
+
+    function drawEtaCharts(curRes) {
+      if (activeTab !== 't3') return;
+      const pal = getCanvasPalette();
+
+      // Left chart: Global E_b across b = 8..1320 (log base axis)
+      {
+        const canvas = document.getElementById('canvas-eta-global');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 285);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 56, padR = 18, padT = 34, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const minLog = Math.log(8), maxLog = Math.log(1320);
+        const yMin = 0.2395, yMax = 0.2490;
+        const toX = b => padL + ((Math.log(b) - minLog) / (maxLog - minLog)) * plotW;
+        const toY = v => padT + plotH * (1 - (Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin));
+
+        // Grid
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        [0.240, 0.242, 0.244, 0.246, 0.248].forEach(yv => {
+          const py = toY(yv);
+          ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(yv.toFixed(3), 8, py + 3);
+        });
+        [8, 16, 32, 64, 128, 256, 512, 1280].forEach(bv => {
+          const px = toX(bv);
+          ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, padT + plotH); ctx.stroke();
+          ctx.fillStyle = bv === 1280 ? pal.amber : pal.muted;
+          ctx.font = bv === 1280 ? '700 10px ui-monospace, monospace' : '10px ui-monospace, monospace';
+          ctx.fillText(String(bv), px - (bv >= 1000 ? 14 : 6), h - 10);
+        });
+
+        // 6/25 = 0.24 reference line
+        const y24 = toY(0.24);
+        ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = pal.red; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, y24); ctx.lineTo(w - padR, y24); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.red; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText('6/25 = 0.24', padL + 6, y24 - 5);
+
+        // Curve
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        GLOBAL_POINTS.forEach((pt, i) => {
+          const px = toX(pt.b), py = toY(pt.excess);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        // Active base marker
+        const cx = toX(curRes.b), cy = toY(curRes.excess);
+        ctx.fillStyle = curRes.aboveSixTwentyFifths ? pal.green : pal.amber;
+        ctx.beginPath(); ctx.arc(cx, cy, 5.8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = pal.text; ctx.lineWidth = 1.5; ctx.stroke();
+
+        ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(t('Vista global: E_b hacia 6/25 (escala log b)', 'Global view: E_b approaching 6/25 (log b)'), padL, 19);
+      }
+
+      // Right chart: Crossing microscope (E_b - 6/25) * 1e9 for b = 1265..1305
+      {
+        const canvas = document.getElementById('canvas-eta-zoom');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 285);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 58, padR = 18, padT = 34, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const bMin = 1265, bMax = 1305;
+        const yMin = -90, yMax = 55; // in 1e-9 units
+        const toX = b => padL + ((b - bMin) / (bMax - bMin)) * plotW;
+        const toY = n9 => padT + plotH * (1 - (Math.max(yMin, Math.min(yMax, n9)) - yMin) / (yMax - yMin));
+
+        // Zero line (E_b = 6/25)
+        const y0 = toY(0);
+        ctx.fillStyle = pal.greenFill;
+        ctx.fillRect(padL, padT, plotW, y0 - padT);
+        ctx.fillStyle = pal.redFill;
+        ctx.fillRect(padL, y0, plotW, padT + plotH - y0);
+
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(w - padR, y0); ctx.stroke();
+
+        // Y-axis ticks (1e-9)
+        [-80, -40, 0, 20, 40].forEach(v => {
+          const py = toY(v);
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`${v > 0 ? '+' : ''}${v}e-9`, 6, py + 3);
+        });
+
+        // Vertical crossing marker at b = 1280
+        const x1280 = toX(1280);
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x1280, padT); ctx.lineTo(x1280, padT + plotH); ctx.stroke();
+        ctx.restore();
+
+        // Line & points
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ZOOM_POINTS.forEach((pt, i) => {
+          const px = toX(pt.b), py = toY((pt.excess - 0.24) * 1e9);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        ZOOM_POINTS.forEach(pt => {
+          const px = toX(pt.b), py = toY((pt.excess - 0.24) * 1e9);
+          const isSel = pt.b === curRes.b;
+          const isKey = pt.b === 1279 || pt.b === 1280;
+          ctx.fillStyle = isSel ? pal.amber : (pt.aboveSixTwentyFifths ? pal.green : pal.red);
+          ctx.beginPath(); ctx.arc(px, py, isSel ? 6 : (isKey ? 4.5 : 2.6), 0, Math.PI * 2); ctx.fill();
+          if (isSel) { ctx.strokeStyle = pal.text; ctx.lineWidth = 1.5; ctx.stroke(); }
+        });
+
+        // X ticks
+        [1265, 1275, 1280, 1290, 1305].forEach(bv => {
+          const px = toX(bv);
+          ctx.fillStyle = bv === 1280 ? pal.amber : pal.muted;
+          ctx.font = bv === 1280 ? '700 10px ui-monospace, monospace' : '10px ui-monospace, monospace';
+          ctx.fillText(String(bv), px - 13, h - 10);
+        });
+
+        ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText('1279: +2.14e-9 (> 6/25)', padL + 6, padT + 14);
+        ctx.fillStyle = pal.red;
+        ctx.fillText('1280: -1.14e-9 (< 6/25)', x1280 + 6, padT + plotH - 8);
+
+        ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(t('Microscopio del cruce (E_b - 6/25) x 10^9 en b = 1280', 'Crossing microscope (E_b - 6/25) x 10^9 at b = 1280'), padL, 19);
+      }
+    }
+
+    document.getElementById('m4-b-slider').addEventListener('input', e => setB4(parseInt(e.target.value, 10)));
+    document.getElementById('m4-b-num').addEventListener('change', e => setB4(parseInt(e.target.value, 10) || 1280));
+    document.querySelectorAll('#m4-presets button').forEach(btn => {
+      btn.addEventListener('click', () => setB4(parseInt(btn.getAttribute('data-b'), 10)));
+    });
+
+    /* ==================== MODEL 5: PIERCE PERTURBATION PLAYGROUND ==================== */
+    let m5Sign = -1;
+
+    function rationalFromPierce(bs) {
+      let Q = 1n;
+      for (const b of bs) Q *= b;
+      let p = 0n, curQ = 1n;
+      for (let i = 0; i < bs.length; i++) {
+        curQ *= bs[i];
+        p += (i % 2 === 0 ? 1n : -1n) * (Q / curQ);
+      }
+      const g = gcdBig(p, Q);
+      return { p: p / g, q: Q / g, Q };
+    }
+
+    function renderModel5() {
+      const b1 = parseInt(document.getElementById('m5-b1').value, 10);
+      const b2 = parseInt(document.getElementById('m5-b2').value, 10);
+      const b3 = parseInt(document.getElementById('m5-b3').value, 10);
+      const exp = parseInt(document.getElementById('m5-exp').value, 10);
+      document.getElementById('m5-exp-val').textContent = `δ = 10⁻${exp}`;
+
+      const errEl = document.getElementById('m5-error');
+      if (!Number.isInteger(b1) || !Number.isInteger(b2) || !Number.isInteger(b3) || b1 < 1 || b2 <= b1 || b3 < b2 + 2) {
+        errEl.textContent = t(
+          'Se requiere 1 ≤ b₁ < b₂ y b₃ ≥ b₂ + 2 para que la expansión sea canónica y admita división del último término.',
+          'Requires 1 ≤ b₁ < b₂ and b₃ ≥ b₂ + 2 so the expansion is canonical and supports opposite-sign splitting.'
+        );
+        return;
+      }
+      errEl.textContent = '';
+
+      const bs = [BigInt(b1), BigInt(b2), BigInt(b3)];
+      const k = bs.length; // 3 (odd)
+      const { p, q, Q } = rationalFromPierce(bs);
+      const denDelta = 10n ** BigInt(exp);
+
+      // Compute x = p/q + m5Sign / denDelta
+      const xNumRaw = p * denDelta + BigInt(m5Sign) * q;
+      const xDenRaw = q * denDelta;
+      if (xNumRaw <= 0n || xNumRaw >= xDenRaw) {
+        errEl.textContent = t('x = r ± δ sale de (0, 1); aumenta k para reducir δ.', 'x = r ± δ left (0, 1); increase k to shrink δ.');
+        return;
+      }
+      const g = gcdBig(xNumRaw, xDenRaw);
+      const pertTerms = pierceExactRational(xNumRaw / g, xDenRaw / g, 12);
+
+      // Theorem 2 predictions
+      const parityFactor = (k % 2 === 0) ? 1 : -1;
+      const compatible = (parityFactor * m5Sign) > 0;
+      const bk = bs[k - 1];
+      const threshNeed = compatible ? Q * (bk + 1n) : Q * (bk - 1n) * (bk + 1n);
+      const threshOk = denDelta > threshNeed;
+      const predJump = compatible ? (denDelta / Q) : (denDelta / (Q * (bk - 1n)));
+      const expectedPrefix = compatible ? [bs[0], bs[1], bk] : [bs[0], bs[1], bk - 1n, bk];
+      const jumpIdx = expectedPrefix.length; // 0-based index of jump term
+      const actualJump = pertTerms[jumpIdx];
+      const exactMatch = threshOk && expectedPrefix.every((v, i) => pertTerms[i] === v) && actualJump === predJump;
+
+      // Status banner
+      const banner = document.getElementById('m5-banner');
+      if (!threshOk) {
+        banner.className = 'status-banner warn';
+        banner.innerHTML = t(
+          `<strong>δ demasiado grande para el umbral del Teorema 2:</strong> se necesita 10<sup>${exp}</sup> &gt; ${fmtBig(threshNeed)} (desliza k más a la derecha para entrar al cilindro exacto).`,
+          `<strong>δ exceeds the Theorem 2 cylinder threshold:</strong> need 10<sup>${exp}</sup> &gt; ${fmtBig(threshNeed)} (increase k to enter the exact cylinder).`
+        );
+      } else if (compatible) {
+        banner.className = 'status-banner pass';
+        banner.innerHTML = t(
+          `<strong>✓ Signo COMPATIBLE ((−1)³·(−1) &gt; 0):</strong> el prefijo <code>[${b1}, ${b2}, ${b3}]</code> se conserva intacto y el 4.º término salta exactamente a <code>b₄ = ⌊1/(Q₃δ)⌋ = ${fmtBig(predJump)}</code>.`,
+          `<strong>✓ COMPATIBLE sign ((−1)³·(−1) &gt; 0):</strong> prefix <code>[${b1}, ${b2}, ${b3}]</code> is preserved intact and the 4th term leaps to exactly <code>b₄ = ⌊1/(Q₃δ)⌋ = ${fmtBig(predJump)}</code>.`
+        );
+      } else {
+        banner.className = 'status-banner warn';
+        banner.innerHTML = t(
+          `<strong>⚡ Signo OPUESTO ((−1)³·(+1) &lt; 0):</strong> el último término <code>${b3}</code> se parte en <code>[${b3 - 1}, ${b3}]</code> y el 5.º término salta exactamente a <code>b₅ = ⌊1/(Q₃(b₃−1)δ)⌋ = ${fmtBig(predJump)}</code>.`,
+          `<strong>⚡ OPPOSITE sign ((−1)³·(+1) &lt; 0):</strong> the final term <code>${b3}</code> splits into <code>[${b3 - 1}, ${b3}]</code> and the 5th term leaps to exactly <code>b₅ = ⌊1/(Q₃(b₃−1)δ)⌋ = ${fmtBig(predJump)}</code>.`
+        );
+      }
+
+      document.getElementById('m5-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Racional r = p/q', 'Rational r = p/q')}</div><div class="kpi-value mono">${fmtBig(p)} / ${fmtBig(q)}</div></div>
+        <div class="kpi"><div class="kpi-label">Q<sub>3</sub> = b<sub>1</sub>b<sub>2</sub>b<sub>3</sub></div><div class="kpi-value mono">${fmtBig(Q)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Régimen de signo', 'Sign regime')}</div><div class="kpi-value mono" style="color:${compatible ? 'var(--diff-text)' : 'var(--creative-text)'}">${compatible ? t('Compatible (estable)', 'Compatible (stable)') : t('Opuesto (split b₃−1, b₃)', 'Opposite (split b₃−1, b₃)')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Salto predicho (Thm. 2)', 'Predicted jump (Thm. 2)')}</div><div class="kpi-value mono" style="color:var(--accent)">${threshOk ? fmtBig(predJump) : '—'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Verificación exacta', 'Exact verification')}</div><div class="kpi-value mono" style="color:${exactMatch ? 'var(--diff-text)' : 'var(--creative-text)'}">${exactMatch ? '✓ EXACT MATCH' : (threshOk ? 'CHECK' : t('Subir k', 'Raise k'))}</div></div>
+      `;
+
+      document.getElementById('m5-orig-chips').innerHTML = bs.map((v, i) =>
+        `<span class="term-chip ok">b<sub>${i + 1}</sub>=${fmtBig(v)}</span>`
+      ).join('');
+      document.getElementById('m5-orig-frac').textContent = `r = ${p}/${q} ≈ ${(Number(p) / Number(q)).toFixed(10)}`;
+
+      document.getElementById('m5-pert-chips').innerHTML = pertTerms.map((v, i) => {
+        let cls = 'term-chip';
+        if (threshOk) {
+          if (compatible && i < k) cls = 'term-chip ok';
+          else if (!compatible && i < k - 1) cls = 'term-chip ok';
+          else if (!compatible && (i === k - 1 || i === k)) cls = 'term-chip hi';
+          else if (i === jumpIdx) cls = 'term-chip jump';
+        }
+        return `<span class="${cls}">b<sub>${i + 1}</sub>=${fmtBigShort(v, 14)}</span>`;
+      }).join('');
+      document.getElementById('m5-match-note').textContent = threshOk
+        ? `${t('Umbral', 'Threshold')}: Q₃${compatible ? '(b₃+1)' : '(b₃−1)(b₃+1)'}·δ = ${(Number(threshNeed) / Number(denDelta)).toExponential(3)} < 1`
+        : `${t('Umbral excedido', 'Threshold exceeded')}: ${(Number(threshNeed) / Number(denDelta)).toExponential(3)} ≥ 1`;
+
+      drawPiercePertCanvas(bs, pertTerms, compatible, threshOk, jumpIdx);
+    }
+
+    function drawPiercePertCanvas(bs, pertTerms, compatible, threshOk, jumpIdx) {
+      const canvas = document.getElementById('canvas-pierce-pert');
+      if (!canvas || activeTab !== 't4') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 20, padT = 36, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const shown = pertTerms.slice(0, 10);
+      const logs = shown.map(v => {
+        const s = v.toString();
+        return Math.log10(Number(s.slice(0, 12))) + (s.length - Math.min(12, s.length));
+      });
+      const maxLog = Math.max(4, ...logs) * 1.12;
+      const step = plotW / Math.max(1, shown.length);
+      const barW = Math.max(16, Math.min(48, step - 12));
+
+      // Horizontal log10 grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      const maxTick = Math.ceil(maxLog);
+      for (let g = 0; g <= maxTick; g += Math.max(1, Math.ceil(maxTick / 5))) {
+        const py = padT + plotH * (1 - g / maxLog);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`10^${g}`, 6, py + 3);
+      }
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(
+          'Magnitud log10(b_j) de x = r +/- delta: prefijo (verde), split (ambar), salto (azul)',
+          'Magnitude log10(b_j) of x = r +/- delta: prefix (green), split (amber), jump (blue)'
+        ),
+        padL, 20
+      );
+
+      shown.forEach((v, i) => {
+        const bh = Math.max(4, (logs[i] / maxLog) * plotH);
+        const x = padL + i * step + (step - barW) / 2;
+        const y = padT + plotH - bh;
+        let fill = pal.muted;
+        if (threshOk) {
+          if (compatible && i < bs.length) fill = pal.green;
+          else if (!compatible && i < bs.length - 1) fill = pal.green;
+          else if (!compatible && (i === bs.length - 1 || i === bs.length)) fill = pal.amber;
+          else if (i === jumpIdx) fill = pal.blue;
+        } else {
+          fill = pal.blue;
+        }
+        ctx.fillStyle = fill;
+        ctx.fillRect(x, y, barW, bh);
+
+        ctx.fillStyle = pal.text; ctx.font = '600 10px ui-monospace, monospace';
+        const valLbl = v.toString().length <= 8 ? v.toString() : `10^${logs[i].toFixed(1)}`;
+        ctx.fillText(valLbl, x, Math.max(padT + 10, y - 5));
+
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`b${i + 1}`, x + barW / 2 - 7, h - 10);
+      });
+    }
+
+    ['m5-b1', 'm5-b2', 'm5-b3', 'm5-exp'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderModel5);
+    });
+    document.getElementById('m5-sign-minus').addEventListener('click', () => {
+      m5Sign = -1;
+      document.getElementById('m5-sign-minus').classList.add('active');
+      document.getElementById('m5-sign-plus').classList.remove('active');
+      renderModel5();
+    });
+    document.getElementById('m5-sign-plus').addEventListener('click', () => {
+      m5Sign = 1;
+      document.getElementById('m5-sign-plus').classList.add('active');
+      document.getElementById('m5-sign-minus').classList.remove('active');
+      renderModel5();
+    });
+    document.querySelectorAll('#m5-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [b1, b2, b3] = btn.getAttribute('data-bs').split(',');
+        document.getElementById('m5-b1').value = b1;
+        document.getElementById('m5-b2').value = b2;
+        document.getElementById('m5-b3').value = b3;
+        document.getElementById('m5-exp').value = btn.getAttribute('data-exp');
+        m5Sign = btn.getAttribute('data-sign') === '+' ? 1 : -1;
+        document.getElementById('m5-sign-minus').classList.toggle('active', m5Sign === -1);
+        document.getElementById('m5-sign-plus').classList.toggle('active', m5Sign === 1);
+        document.querySelectorAll('#m5-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel5();
+      });
+    });
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { renderModel1(); renderModel2(); }
+      else if (activeTab === 't2') { renderModel3(); }
+      else if (activeTab === 't3') { renderModel4(); }
+      else if (activeTab === 't4') { renderModel5(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderModel1();
+    renderModel2();
+    renderModel3();
+    renderModel4();
+    renderModel5();
+  </script>
+</body>
+</html>

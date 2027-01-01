@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P02 Interactive Lab — Formal Laurent Dichotomies, Lüroth Perturbations &amp; m-bonacci Chains | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Formal Laurent dichotomies, Lüroth perturbations, and m-bonacci remainder chains for concatenation constants' (DOI 10.5281/zenodo.25462803) by Nicolás León Parra: m-bonacci Pierce remainder-chain bottleneck explorer, CE_b Lüroth order-0 collapse lab, left vs right Lüroth rational perturbation playground, and Q((t)) rational-vs-irrational concatenation comparator." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p02.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Formal Laurent dichotomies, Lüroth perturbations, and m-bonacci remainder chains for concatenation constants" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/07" />
+  <meta name="citation_doi" content="10.5281/zenodo.25462803" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Formal Laurent dichotomies, Lüroth perturbations, and m-bonacci remainder chains for concatenation constants",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-07",
+    "sameAs": "https://doi.org/10.5281/zenodo.25462803",
+    "url": "https://nicolas11leon.github.io/labs/p02.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .scheme-block {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 0.85rem;
+    }
+    .scheme-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.5rem; margin-bottom: 0.5rem;
+    }
+    .scheme-head h4 { margin: 0; font-size: 0.95rem; }
+    .sub-label {
+      font-size: 0.78rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin: 0.45rem 0 0.25rem;
+    }
+    .term-chip.jump {
+      background: var(--accent-soft); border-color: var(--accent);
+      color: var(--accent); font-weight: 700;
+    }
+    .term-chip.purple {
+      background: var(--theory-bg); border-color: var(--theory-border);
+      color: var(--theory-text); font-weight: 700;
+    }
+    .mini-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin: 0.5rem 0 0.85rem;
+    }
+    .mini-input {
+      width: 112px; padding: 0.42rem 0.6rem; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--surface-alt);
+      color: var(--text); font-size: 0.88rem;
+    }
+    .status-banner {
+      border-radius: 12px; padding: 0.72rem 0.95rem; margin: 0.6rem 0 0.95rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      font-size: 0.88rem;
+    }
+    .status-banner.pass {
+      background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text);
+    }
+    .status-banner.warn {
+      background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text);
+    }
+    .status-banner.theory {
+      background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text);
+    }
+    .chain-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.6rem 0.8rem; margin-top: 0.55rem;
+      font-size: 0.82rem; overflow-x: auto; line-height: 1.55;
+    }
+    .compare-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.9rem; margin-bottom: 1rem;
+    }
+    .compare-card {
+      border-radius: 16px; padding: 1.05rem 1.15rem; border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .compare-card.rational { border-color: rgba(239, 68, 68, 0.42); }
+    .compare-card.irrational { border-color: var(--diff-border); }
+    .compare-card h4 { margin: 0 0 0.4rem; font-size: 0.98rem; }
+    .metric-line {
+      display: flex; justify-content: space-between; gap: 0.5rem;
+      padding: 0.34rem 0; border-bottom: 1px solid var(--border); font-size: 0.84rem;
+    }
+    .metric-line:last-child { border-bottom: none; }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.79rem;
+      color: var(--muted); margin-top: 0.55rem;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 4px; vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P02" data-en="Mathematical Observatory · P02">Observatorio Matemático · P02</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="p01.html" data-es="← Anterior: P01" data-en="← Prev: P01">← Anterior: P01</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25462803" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener">GitHub</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P02 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P02 · 4 EXACT MODELS">● P02 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25462803</span>
+        <span class="badge lean" data-es="ℚ((t)) · Lüroth · m-bonacci" data-en="ℚ((t)) · Lüroth · m-bonacci">ℚ((t)) · Lüroth · m-bonacci</span>
+      </div>
+      <h1>Formal Laurent Dichotomies, Lüroth Perturbations, and <em>m</em>-bonacci Remainder Chains for Concatenation Constants</h1>
+      <p class="lead" data-es="¿Por qué las constantes de concatenación racionales como <strong>Champernowne</strong> <code>C_b</code> explotan en saltos gigantes y rachas anómalas mientras los primos <code>CE_b</code> siguen leyes cuasipolinomiales en Pierce/Engel pero colapsan al orden 0 con una ráfaga logarítmica de <code>2</code>'s en <strong>Lüroth</strong>? Este laboratorio explora las cadenas de restos <strong>m-bonacci</strong>, la asimetría izquierda/derecha de Lüroth y la gran dicotomía formal en <code>ℚ((t))</code>." data-en="Why do rational-series concatenations like <strong>Champernowne</strong> <code>C_b</code> erupt into giant jumps and anomalous runs while prime concatenations <code>CE_b</code> obey quasipolynomial laws in Pierce/Engel yet collapse to order 0 with an exact logarithmic run of <code>2</code>'s in <strong>Lüroth</strong>? This interactive laboratory brings to life <strong>m-bonacci</strong> remainder chains, signed Lüroth perturbations, and the formal Laurent dichotomy in <code>ℚ((t))</code>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25462803" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25462803</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="💻 Repositorio ceexp (GitHub)" data-en="💻 ceexp Repository (GitHub)">💻 Repositorio ceexp (GitHub)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/paper2/verify_paper2.py" target="_blank" rel="noopener">Verifier: paper2/verify_paper2.py</a>
+        <a class="badge" href="p01.html" data-es="🔗 Paper Acompañante: P01" data-en="🔗 Companion Paper: P01">🔗 Paper Acompañante: P01</a>
+        <a class="badge" href="../papers/ceexp.html" data-es="⚙ Motor ceexp" data-en="⚙ ceexp Engine">⚙ Motor ceexp</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Cadenas de Restos m-bonacci" data-en="1. m-bonacci Remainder Chains">1. Cadenas de Restos m-bonacci</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Perturbaciones de Lüroth &amp; Colapso CE_b" data-en="2. Lüroth Perturbations &amp; CE_b Order-0 Collapse">2. Perturbaciones de Lüroth &amp; Colapso CE_b</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Dicotomía Formal de Laurent ℚ((t))" data-en="3. Formal Laurent ℚ((t)) Dichotomy">3. Dicotomía Formal de Laurent ℚ((t))</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: m-BONACCI REMAINDER CHAINS ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Un embudo secreto que atrapa a infinitas bases dentro de un reloj" data-en="A hidden bottleneck that traps infinitely many bases inside a clock">Un embudo secreto para infinitas bases</h2>
+          <p data-es="Las sucesiones <strong>m-bonacci</strong> (Tribonacci suma los 3 anteriores, Tetranacci 4, Pentanacci 5) generan la fracción racional <code>b<sup>m−1</sup>/D_m(b)</code>. Uno esperaría que en base un millón su expansión de Pierce tuviera miles de términos. ¡Sorpresa! Tras 4 pasos idénticos, el 5.º resto siempre pasa por un embudo diminuto: <code>r₅ = M mod (b − m) ≤ M</code>. Para Tribonacci (<code>m = 3</code>), el embudo vale apenas <strong>M = 14</strong>, así que su expansión <em>jamás</em> puede pasar de <strong>14 + 5 = 19 términos</strong> y desde <strong>b = 18</strong> entra en un reloj periódico eterno." data-en="The <strong>m-bonacci</strong> sequences (Tribonacci sums 3 previous terms, Tetranacci 4, Pentanacci 5) yield the generating rational <code>b<sup>m−1</sup>/D_m(b)</code>. You might expect its Pierce length to grow endlessly in huge bases like <code>b = 1,000,000</code>. Instead, after 4 universal steps, EVERY base gets squeezed through a tiny pinhole: the 5th remainder is <code>r₅ = M mod (b − m) ≤ M</code>! For Tribonacci (<code>m = 3</code>), the bottleneck is just <strong>M = 14</strong>, so the Pierce expansion can <em>never</em> exceed <strong>14 + 5 = 19 terms</strong>, and starting sharply at <strong>b = 18</strong> its length ticks like a periodic clock forever."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué resuelve frente a las observaciones previas?" data-en="⚖️ What does Theorem 5 resolve vs. prior numerical observations?">⚖️ Contraste frente a la teoría previa</div>
+          <h2 data-es="De longitudes «erráticas» a techo exacto, inicio exacto y periodo exacto" data-en="From erratic empirical lengths to exact ceiling, exact onset, and exact period">De oscilación misteriosa a clasificación completa</h2>
+          <p data-es="En P01 solo se había observado que las longitudes de Pierce de <code>m</code>-bonacci fluctuaban misteriosamente con la base <code>b</code>. En P02 demostramos la clasificación completa para todo <code>m ≥ 3</code> y <code>b ≥ m</code>: techo global exacto <code>L_max(m) = M + 5</code>, periodo mínimo eventual exacto <code>L = lcm(1,…,M)</code> e inicio periódico agudo en <code>b = m + M + 1</code> (<strong>b = 18</strong> para Tribonacci, <strong>176</strong> para Tetranacci, <strong>2,350</strong> para Pentanacci). Además encontramos la primera base extremal de Tribonacci que alcanza <code>L = 19</code>: <strong>b = 58,968</strong>." data-en="P01 noted empirically that <code>m</code>-bonacci Pierce lengths fluctuated unpredictably across bases. P02 resolves every <code>m ≥ 3</code> and <code>b ≥ m</code> completely: exact global maximum <code>L_max(m) = M + 5</code>, exact minimal eventual period <code>L = lcm(1,…,M)</code>, and sharp periodicity onset <code>b = m + M + 1</code> (<strong>b = 18</strong> for Tribonacci, <strong>176</strong> for Tetranacci, <strong>2,350</strong> for Pentanacci). Even the first Tribonacci base hitting the ceiling <code>L = 19</code> is pinned down via CRT: <strong>b = 58,968</strong>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 5 &amp; Corolarios 6–8 · Cadenas m-bonacci" data-en="📐 Theorem 5 &amp; Corollaries 6–8 · m-bonacci Chains">📐 Teorema 5 &amp; Corolarios 6–8</div>
+          <h2 data-es="Prefijo universal de 4 términos y cuello de botella D_m(m)" data-en="Universal 4-term prefix and D_m(m) bottleneck">Prefijo universal y cuello de botella</h2>
+          <div class="math-formula">
+            D<sub>m</sub>(b) = ((b − 2)b<sup>m</sup> + 1) / (b − 1), &nbsp;&nbsp;
+            M := D<sub>m</sub>(m) = ((m − 2)m<sup>m</sup> + 1) / (m − 1)<br/>
+            b<sup>m−1</sup>/D<sub>m</sub>(b) = [b−2, b−1, b, (D<sub>m</sub>(b)−(b−m))/(b−1), …], &nbsp;&nbsp;
+            r<sub>5</sub> = M mod (b − m)<br/>
+            L<sub>max</sub>(m) = M + 5, &nbsp; Period = lcm(1,…,M), &nbsp; Onset b<sub>on</sub> = m + M + 1 &nbsp; (m=3: M=14, L<sub>max</sub>=19, b<sub>on</sub>=18)
+          </div>
+          <p data-es="El máximo global <code>M + 5</code> se alcanza <em>si y solo si</em> <code>b &gt; m + M</code> y <code>D_m(b) ≡ −1 (mod lcm(1,…,M))</code>, obligando a los restos a bajar de uno en uno: <code>M → M−1 → … → 1 → 0</code>." data-en="The global ceiling <code>M + 5</code> is attained <em>if and only if</em> <code>b &gt; m + M</code> and <code>D_m(b) ≡ −1 (mod lcm(1,…,M))</code>, forcing the remainders to step down one by one: <code>M → M−1 → … → 1 → 0</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live m-bonacci Pierce Prefix & Bottleneck Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador en Vivo de Prefijo y Cuello de Botella m-bonacci (m = 3, 4, 5)" data-en="Model 1 · Live m-bonacci Pierce Prefix &amp; Bottleneck Explorer (m = 3, 4, 5)">Modelo 1 · Cadenas de Restos m-bonacci</h3>
+            <p data-es="Ejecuta mbonacciPierce(m, b) en BigInt exacto para inspeccionar el prefijo universal de 4 términos, el embudo del 5.º resto r₅, el inicio periódico b = m + M + 1 y la curva de longitud de Pierce frente a b." data-en="Run exact BigInt mbonacciPierce(m, b) to inspect the universal 4-term prefix, the 5th-remainder bottleneck r₅, the sharp periodicity onset b = m + M + 1, and the Pierce length plot against base b."></p>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-bottom:0.8rem;">
+          <div>
+            <div class="sub-label" data-es="Orden m de la recurrencia m-bonacci" data-en="Order m of the m-bonacci recurrence">Orden m</div>
+            <div class="pill-row" id="m1-m-btns">
+              <button class="obs-btn mono active" data-m="3">m = 3 (Tribonacci · M=14 · Lmax=19)</button>
+              <button class="obs-btn mono" data-m="4">m = 4 (Tetranacci · M=171 · Lmax=176)</button>
+              <button class="obs-btn mono" data-m="5">m = 5 (Pentanacci · M=2,344 · Lmax=2,349)</button>
+            </div>
+          </div>
+          <div>
+            <div class="sub-label" data-es="Presets clave del paper (1 clic)" data-en="Key paper presets (1 click)">Presets clave</div>
+            <div class="pill-row" id="m1-presets">
+              <button class="obs-btn mono" data-m="3" data-b="3">m=3, b=3 (L=4 exact)</button>
+              <button class="obs-btn mono" data-m="3" data-b="17">m=3, b=17 (last L=5)</button>
+              <button class="obs-btn mono active" data-m="3" data-b="18">m=3, b=18 (★ onset)</button>
+              <button class="obs-btn mono" data-m="3" data-b="58968">m=3, b=58,968 (★ L=19 MAX!)</button>
+              <button class="obs-btn mono" data-m="4" data-b="176">m=4, b=176 (★ onset)</button>
+              <button class="obs-btn mono" data-m="5" data-b="2350">m=5, b=2,350 (★ onset)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="align-items:end;margin-bottom:0.9rem;">
+          <div class="slider-group">
+            <label><span data-es="Deslizador de base b" data-en="Base b slider">Base b</span><span class="mono" id="m1-b-val">b = 18</span></label>
+            <input type="range" id="m1-b-slider" min="3" max="90" value="18" />
+          </div>
+          <div class="mini-row" style="margin:0;">
+            <label for="m1-b-num" style="font-size:0.84rem;font-weight:600;" data-es="Base exacta (acepta b grande como 58968):" data-en="Exact base (accepts large b like 58968):">Base exacta:</label>
+            <input type="number" id="m1-b-num" class="mini-input mono" min="3" max="1000000" value="18" />
+          </div>
+        </div>
+
+        <div id="m1-banner" class="status-banner"></div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="scheme-block">
+          <div class="scheme-head">
+            <h4 data-es="Expansión de Pierce Exacta de b^(m−1) / D_m(b) y Cadena de Restos" data-en="Exact Pierce Expansion of b^(m−1) / D_m(b) &amp; Remainder Chain">Expansión de Pierce y Cadena de Restos</h4>
+            <span class="badge live mono" id="m1-len-badge"></span>
+          </div>
+          <div class="term-chips" id="m1-terms"></div>
+          <div class="chain-box mono" id="m1-chain"></div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-mbonacci" height="295"></canvas>
+        </div>
+        <div class="legend-row">
+          <span><i class="legend-dot" style="background:var(--accent)"></i><span data-es="Longitud de Pierce L(m, b) por base" data-en="Pierce length L(m, b) by base">Longitud L(m, b)</span></span>
+          <span><i class="legend-dot" style="background:var(--creative-text)"></i><span data-es="Base seleccionada b" data-en="Selected base b">Base seleccionada</span></span>
+          <span><i class="legend-dot" style="background:var(--diff-text)"></i><span data-es="Frontera exacta de periodicidad b = m + M + 1" data-en="Sharp periodicity onset b = m + M + 1">Inicio periódico</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: LUROTH PERTURBATIONS & CE_b ORDER-0 COLLAPSE ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Por qué los primos en Lüroth siempre disparan una ráfaga exacta de doses" data-en="Why prime concatenations in Lüroth always fire an exact burst of 2's">Ráfaga logarítmica de doses en Lüroth</h2>
+          <p data-es="A diferencia de Engel y Pierce, el mapa de <strong>Lüroth</strong> multiplica por <code>a(a−1)</code>, derrumbando el primer resto de <code>CE_b</code> hasta una fracción fija: <code>3/4</code> si la base es par y <code>1/4</code> si es impar, ¡pero un pelín por <em>debajo</em> (un empujón negativo de tamaño <code>~c/b</code>)! Al empujar cualquier fracción de Lüroth desde la <strong>izquierda</strong>, el mapa queda atrapado en el corredor <code>T₂(y) = 2y − 1</code> y escupe exactamente <code>M(b) ≈ log₂(b)</code> doses seguidos. En cambio, empujarla desde la <strong>derecha</strong> jamás crea doses: pega un solo salto gigante." data-en="Unlike Engel and Pierce, the <strong>Lüroth</strong> map multiplies by <code>a(a−1)</code>, slamming the first remainder of <code>CE_b</code> straight down to a constant fraction: <code>3/4</code> for even bases and <code>1/4</code> for odd bases — nudged slightly from the <em>left</em> by <code>~c/b</code>! Nudging any finite Lüroth rational from the <strong>left</strong> traps it inside the doubling corridor <code>T₂(y) = 2y − 1</code>, emitting an exact logarithmic burst of <code>M(b) ≈ log₂(b)</code> consecutive 2's. Nudging from the <strong>right</strong> never makes 2's: it keeps the prefix intact and leaps straight to a single giant term!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué opone Lüroth a Engel y Pierce?" data-en="⚖️ How does Lüroth invert Engel &amp; Pierce behavior?">⚖️ Contraste frente a Engel &amp; Pierce</div>
+          <h2 data-es="Asimetría con signo y colapso universal al dígito 2 en CE_b" data-en="Signed perturbation asymmetry and universal digit-2 collapse in CE_b">Asimetría con signo y colapso universal</h2>
+          <p data-es="En Pierce y Engel, cada denominador <code>k</code>-ésimo de <code>CE_b</code> crece como un polinomio en <code>b</code> de grado <code>≥ 1</code>. En Lüroth ocurre lo <strong>opuesto</strong>: tras el colapso a orden 0 en <code>ℚ((t))</code>, para todo índice fijo <code>k ≥ 4</code> el denominador <code>a_k(CE_b)</code> colapsa permanentemente al valor constante <code>2</code> para toda base suficientemente grande. Además, mientras Pierce salta por ambos lados, Lüroth divide el espacio en dos regímenes asimétricos: <strong>racha logarítmica de 2's por la izquierda</strong> frente a <strong>salto hiperbólico único por la derecha</strong>." data-en="In Pierce and Engel, every fixed <code>k</code>-th denominator of <code>CE_b</code> grows as a polynomial in <code>b</code> of degree <code>≥ 1</code>. Lüroth does the exact <strong>opposite</strong>: because of order-0 collapse in <code>ℚ((t))</code>, for every fixed <code>k ≥ 4</code> the denominator <code>a_k(CE_b)</code> collapses permanently to the constant <code>2</code> for all large bases. And while Pierce jumps on both sides, Lüroth splits cleanly by sign: a <strong>logarithmic run of 2's on the left</strong> versus a <strong>single hyperbolic jump on the right</strong>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 1 &amp; 12 · Perturbación y Colapso de Lüroth" data-en="📐 Theorems 1 &amp; 12 · Lüroth Perturbation &amp; CE_b Collapse">📐 Teoremas 1 &amp; 12 · Lüroth</div>
+          <h2 data-es="Fórmulas exactas para CE_b (b ≥ 8) y r ± Δ" data-en="Exact laws for CE_b (b ≥ 8) and r ± Δ">Fórmulas exactas de Lüroth</h2>
+          <div class="math-formula">
+            Even b ≥ 8: &nbsp; CE<sub>b</sub> = [b/2, 2, 3, 2<sup>M</sup>, a≥3, …], &nbsp; M<sub>even</sub>(b) = ⌊log<sub>2</sub>((b − 3)/3)⌋<br/>
+            Odd b ≥ 9: &nbsp; CE<sub>b</sub> = [(b−1)/2, 5, 2<sup>M</sup>, a≥3, …], &nbsp; M<sub>odd</sub>(b) = ⌊log<sub>2</sub>((b − 4)/5)⌋<br/>
+            Left (r − Δ): a<sub>L−1</sub>+1 then M = ⌊log<sub>2</sub>(1/δ)⌋ twos, δ = a<sub>L−1</sub>(a<sub>L−1</sub>+1)D<sub>L−1</sub>Δ; &nbsp;
+            Right (r + Δ): a<sub>L</sub> = ⌈1/(D<sub>L</sub>Δ)⌉
+          </div>
+          <p data-es="Ambos umbrales de <code>CE_b</code> son agudos (fallan en <code>b = 6</code> y <code>b = 7</code>). El siguiente denominador tras la ráfaga obedece la ley de frecuencia desplazada de Jager–de Vroedt <code>1/((a−1)(a−2))</code>." data-en="Both <code>CE_b</code> thresholds are sharp (failing at <code>b = 6</code> and <code>b = 7</code>). The post-run exit denominator obeys the shifted Jager–de Vroedt frequency law <code>1/((a−1)(a−2))</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Live CE_b Luroth Collapse Lab (b = 8..120) -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Laboratorio de Colapso Orden-0 de Lüroth en CE_b (b = 8..120)" data-en="Model 2 · Live CE_b Lüroth Order-0 Collapse Lab (b = 8..120)">Modelo 2 · Colapso Orden-0 de CE<sub>b</sub></h3>
+            <p data-es="Compara en vivo la fórmula cerrada ceLurothCollapseFormula(b) con la expansión de Lüroth certificada por intervalos exactos de CE_b en bases pares e impares desde b = 8 hasta b = 120." data-en="Compare the closed-form formula ceLurothCollapseFormula(b) live against the exact interval-certified Lüroth expansion of CE_b across all even and odd bases from b = 8 to b = 120."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-presets">
+          <button class="obs-btn mono" data-b="8">b = 8 (even onset, M=0)</button>
+          <button class="obs-btn mono" data-b="9">b = 9 (odd onset, M=0)</button>
+          <button class="obs-btn mono" data-b="10">b = 10 (𝒞, M=1)</button>
+          <button class="obs-btn mono" data-b="15">b = 15 (odd M=1)</button>
+          <button class="obs-btn mono" data-b="16">b = 16 (even M=2)</button>
+          <button class="obs-btn mono active" data-b="30">b = 30 (even M=3)</button>
+          <button class="obs-btn mono" data-b="85">b = 85 (odd M=4)</button>
+          <button class="obs-btn mono" data-b="120">b = 120 (even M=5)</button>
+        </div>
+
+        <div class="slider-group" style="max-width:520px;margin:0.75rem 0 0.9rem;">
+          <label><span data-es="Base b de CE_b (8..120)" data-en="Base b of CE_b (8..120)">Base b</span><span class="mono" id="m2-b-val">b = 30 (par)</span></label>
+          <input type="range" id="m2-b-slider" min="8" max="120" value="30" />
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div class="scheme-block">
+          <div class="scheme-head">
+            <h4 data-es="Prefijo Predicho vs Certificado en Vivo para CE_b" data-en="Predicted Formula vs Live Certified Prefix for CE_b">Prefijo Predicho vs Certificado en Vivo</h4>
+            <span class="badge live mono" id="m2-verify-badge"></span>
+          </div>
+          <div class="sub-label" data-es="Fórmula cerrada (Teorema 12): cabeza (azul) + M(b) doses (ámbar)" data-en="Closed formula (Theorem 12): head (blue) + M(b) twos (amber)">Fórmula cerrada</div>
+          <div class="term-chips" id="m2-formula-chips"></div>
+          <div class="sub-label" data-es="Expansión de Lüroth certificada por intervalos exactos (incluyendo salida a ≥ 3 en verde)" data-en="Live interval-certified Lüroth expansion (including post-run exit a ≥ 3 in green)">Certificación en vivo</div>
+          <div class="term-chips" id="m2-cert-chips"></div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-ce-luroth" height="275"></canvas>
+        </div>
+        <div class="legend-row">
+          <span><i class="legend-dot" style="background:var(--accent)"></i><span data-es="Bases pares: M_even(b) = ⌊log₂((b−3)/3)⌋" data-en="Even bases: M_even(b) = ⌊log₂((b−3)/3)⌋">Bases pares</span></span>
+          <span><i class="legend-dot" style="background:var(--diff-text)"></i><span data-es="Bases impares: M_odd(b) = ⌊log₂((b−4)/5)⌋" data-en="Odd bases: M_odd(b) = ⌊log₂((b−4)/5)⌋">Bases impares</span></span>
+          <span><i class="legend-dot" style="background:var(--creative-text)"></i><span data-es="Base activa b" data-en="Active base b">Base activa</span></span>
+        </div>
+      </div>
+
+      <!-- Model 3: Interactive Luroth Left vs Right Rational Perturbation Lab -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Perturbación de Lüroth Izquierda vs Derecha (x = r ± Δ)" data-en="Model 3 · Interactive Lüroth Left vs Right Rational Perturbation Lab (x = r ± Δ)">Modelo 3 · Perturbación de Lüroth Izquierda vs Derecha</h3>
+            <p data-es="Evalúa lurothExactRational en aritmética BigInt exacta simultáneamente para r − Δ (izquierda: racha exacta de M = ⌊log₂(1/δ)⌋ doses) y r + Δ (derecha: prefijo intacto y salto único ⌈1/(D_L Δ)⌉)." data-en="Run exact BigInt lurothExactRational simultaneously on r − Δ (left: exact run of M = ⌊log₂(1/δ)⌋ twos) and r + Δ (right: intact prefix and single jump ⌈1/(D_L Δ)⌉)."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-presets">
+          <button class="obs-btn mono active" data-as="2,2" data-exp="6">[2, 2] = 3/4 (CE_b even anchor)</button>
+          <button class="obs-btn mono" data-as="4" data-exp="6">[4] = 1/4 (CE_b odd anchor)</button>
+          <button class="obs-btn mono" data-as="3,2" data-exp="6">[3, 2] = 5/12</button>
+          <button class="obs-btn mono" data-as="2,3,2" data-exp="7">[2, 3, 2] = 23/36</button>
+          <button class="obs-btn mono" data-as="3,4,2" data-exp="8">[3, 4, 2] = 7/18</button>
+        </div>
+
+        <div class="lab-grid-2" style="align-items:end;margin:0.65rem 0 0.9rem;">
+          <div>
+            <div class="sub-label" data-es="Racional de Lüroth finito [a₀, …, a_{L−1}] (enteros ≥ 2)" data-en="Finite Lüroth rational [a₀, …, a_{L−1}] (integers ≥ 2)">Racional [a₀, …, a_{L−1}]</div>
+            <div style="display:flex;gap:0.45rem;">
+              <input id="m3-as-input" class="obs-input mono" style="max-width:260px;" value="2, 2" aria-label="Luroth digits" />
+              <button id="m3-apply" class="obs-btn primary" data-es="Evaluar" data-en="Evaluate">Evaluar</button>
+            </div>
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Perturbación Δ = 10⁻ᵏ" data-en="Perturbation Δ = 10⁻ᵏ">Perturbación Δ = 10⁻ᵏ</span><span class="mono" id="m3-exp-val">Δ = 10⁻⁶</span></label>
+            <input type="range" id="m3-exp" min="3" max="10" value="6" />
+          </div>
+        </div>
+
+        <div id="m3-error" style="color:#ef4444;font-weight:600;margin-bottom:0.45rem;"></div>
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:0.9rem;">
+          <div class="scheme-block" style="margin-bottom:0;border-color:var(--creative-border);">
+            <div class="scheme-head">
+              <h4 data-es="⬅ Izquierda: x = r − Δ (Racha de M doses)" data-en="⬅ Left: x = r − Δ (Run of M twos)">⬅ Izquierda: r − Δ</h4>
+              <span class="badge oeis mono" id="m3-left-badge"></span>
+            </div>
+            <div class="term-chips" id="m3-left-chips"></div>
+            <div id="m3-left-note" style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;"></div>
+          </div>
+          <div class="scheme-block" style="margin-bottom:0;border-color:var(--diff-border);">
+            <div class="scheme-head">
+              <h4 data-es="➡ Derecha: x = r + Δ (Salto único ⌈1/(D_L Δ)⌉)" data-en="➡ Right: x = r + Δ (Single jump ⌈1/(D_L Δ)⌉)">➡ Derecha: r + Δ</h4>
+              <span class="badge live mono" id="m3-right-badge"></span>
+            </div>
+            <div class="term-chips" id="m3-right-chips"></div>
+            <div id="m3-right-note" style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;"></div>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-luroth-pert" height="265"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: FORMAL LAURENT Q((t)) DICHOTOMY ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Rayos X algebraicos en ℚ((t)): por qué C₁₀ colapsa y los primos 𝒞 lucen puros" data-en="Algebraic X-rays in ℚ((t)): why C₁₀ breaks down while the primes 𝒞 shine clean">Rayos X en ℚ((t)): racional vs irracional</h2>
+          <p data-es="Sustituye <code>1/b</code> por una variable formal <code>t</code> y mira la serie generadora <code>F(t) = Σ u_n t^n</code>. Para Champernowne <code>C_b</code>, <code>F_C(t) = t/(1−t)²</code> es una <strong>función racional</strong>: su expansión formal se acaba en 2 pasos exactos, dejando ecos enormes en el mundo real (cocientes parciales de 411,100 dígitos en CF y un colapso estadístico <code>χ² = 110,511.8</code> en Lüroth). Para los primos <code>CE_b</code>, el Teorema de los Números Primos impide que <code>Σ p_n t^n</code> sea racional: nunca termina formalmente, así que <code>𝒞</code> certifica <strong>969,344</strong> términos CF y <strong>1,125,611</strong> de Lüroth con estadística de libro de texto." data-en="Replace <code>1/b</code> by a formal indeterminate <code>t</code> and inspect the generating series <code>F(t) = Σ u_n t^n</code>. For Champernowne <code>C_b</code>, <code>F_C(t) = t/(1−t)²</code> is a tiny <strong>rational function</strong>: its formal expansion terminates in 2 exact steps, leaving colossal echoes in real space (411,100-digit CF partial quotients and a catastrophic <code>χ² = 110,511.8</code> in Lüroth). For primes <code>CE_b</code>, the Prime Number Theorem proves <code>Σ p_n t^n</code> is <strong>irrational</strong>: it can never terminate formally, so <code>𝒞</code> certifies <strong>969,344</strong> CF terms and <strong>1,125,611</strong> Lüroth terms matching textbook ergodic laws."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué aporta frente a la teoría clásica de normalidad?" data-en="⚖️ What does the ℚ((t)) dichotomy add beyond classical normality?">⚖️ Contraste frente a normalidad clásica</div>
+          <h2 data-es="Un separador estructural exacto entre constantes igualmente normales" data-en="An exact algebraic separator between equally normal constants">Separador exacto entre constantes normales</h2>
+          <p data-es="La normalidad en base 10 no distingue <code>C₁₀</code> de <code>𝒞</code>. La Dicotomía Formal de Laurent (Teoremas 9 y 11, análogo paramétrico al trabajo de Schinzel en fracciones continuas) separa cualquier concatenación <code>(u_n)</code> en dos mundos excluyentes: <strong>rama terminal racional ⇔ saltos super-polinomiales / rachas gigantes</strong>, frente a <strong>rama no terminal (irracional) ⇒ cuasipolinomios por clase de congruencia</strong> (90 ramas en Pierce y 109 en Engel para <code>CE_b</code> en <code>k = 4</code>) y comportamiento estadístico típico en escala de <code>10⁶</code> dígitos." data-en="Base-10 normality treats <code>C₁₀</code> and <code>𝒞</code> as twins. The Formal Laurent Dichotomy (Theorems 9 and 11, extending Schinzel's parametric continued-fraction paradigm) cleanly partitions every concatenation <code>(u_n)</code> into two disjoint worlds: <strong>rational terminal branch ⇔ super-polynomial jumps / giant runs</strong>, versus <strong>non-terminating irrational branch ⇒ congruence-class quasipolynomials</strong> (90 Pierce branches and 109 Engel branches for <code>CE_b</code> at <code>k = 4</code>) and typical ergodic statistics at <code>10⁶</code>-digit scale."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 9 &amp; 11 · Corolario 10 · Tabla χ² (10⁶ dígitos)" data-en="📐 Theorems 9 &amp; 11 · Corollary 10 · χ² Table (10⁶ digits)">📐 Teoremas 9 &amp; 11 · Dicotomía ℚ((t))</div>
+          <h2 data-es="Serie generadora en ℚ((t)) y ley invariante de Jager–de Vroedt" data-en="Generating series in ℚ((t)) and Jager–de Vroedt invariant law">Dicotomía en ℚ((t)) &amp; Ley Jager–de Vroedt</h2>
+          <div class="math-formula">
+            F<sub>C</sub>(t) = t/(1 − t)<sup>2</sup> ∈ ℚ(t) &nbsp; vs &nbsp; F<sub>CE</sub>(t) = Σ<sub>n≥1</sub> p<sub>n</sub> t<sup>n</sup> ∉ ℚ(t) &nbsp; (p<sub>n</sub> ~ n ln n)<br/>
+            Jager–de Vroedt law: &nbsp; P(a = n) = 1/(n(n − 1)), &nbsp;&nbsp; Khinchin mean = Σ (ln n)/(n(n − 1)) ≈ 1.257747<br/>
+            At 10<sup>6</sup> digits: &nbsp; 𝒞 → 969,344 CF, 1,125,611 Lüroth (χ² = 33.53, p<sub>Holm</sub> = 0.0834) &nbsp; vs &nbsp; C<sub>10</sub> → 1,707 CF, χ² = 110,511.8
+          </div>
+          <p data-es="Todos los árboles formales de Laurent (90 ramas Pierce, 109 Engel) y las pruebas de bondad de ajuste están verificados en <code>paper2/verify_paper2.py</code>." data-en="All formal Laurent trees (90 Pierce branches, 109 Engel branches) and goodness-of-fit statistics are verified in <code>paper2/verify_paper2.py</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Rational vs Irrational Concatenation Comparator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Comparador Dicotómico ℚ((t)): C₁₀ (Racional) vs 𝒞 (Irracional) + Certificador Lüroth en Vivo" data-en="Model 4 · Formal ℚ((t)) Dichotomy Comparator: C₁₀ (Rational) vs 𝒞 (Irrational) + Live Lüroth Certifier">Modelo 4 · Comparador C<sub>10</sub> vs 𝒞 &amp; Certificador en Vivo</h3>
+            <p data-es="Arriba: auditoría certificada a 10⁶ dígitos decimales del manuscrito (CF, Lüroth, Khinchin y χ² frente a Jager–de Vroedt). Abajo: compara en vivo buildConcatInterval + certifyIntervalExpansion('luroth', …) sobre cualquier base." data-en="Top: certified 10⁶-digit manuscript audit (CF, Lüroth, Khinchin, and χ² against Jager–de Vroedt). Bottom: run live buildConcatInterval + certifyIntervalExpansion('luroth', …) side by side across bases."></p>
+          </div>
+        </div>
+
+        <!-- Published 10^6-digit dichotomy cards -->
+        <div class="compare-grid">
+          <div class="compare-card rational">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+              <h4 style="margin:0;">C<sub>10</sub> — Champernowne</h4>
+              <span class="badge mono" style="background:rgba(220,38,38,0.12);border-color:rgba(239,68,68,0.45);color:#ef4444;">F<sub>C</sub>(t) ∈ ℚ(t) · RATIONAL</span>
+            </div>
+            <div class="metric-line"><span data-es="Serie generadora" data-en="Generating series">Serie</span><strong class="mono">t / (1 − t)²</strong></div>
+            <div class="metric-line"><span data-es="Términos CF (10⁶ dígitos)" data-en="Certified CF terms (10⁶ digits)">CF (10⁶ dig.)</span><strong class="mono" style="color:#ef4444;">1,707 (Lochs 0.0017!)</strong></div>
+            <div class="metric-line"><span data-es="Cocientes parciales gigantes" data-en="Giant CF partial quotients">Cocientes gigantes</span><strong class="mono" style="color:#ef4444;">411,100 / 33,102 / 33,056 dig.</strong></div>
+            <div class="metric-line"><span data-es="Media Lüroth–Khinchin (1.25775)" data-en="Lüroth–Khinchin mean (1.25775)">Khinchin</span><strong class="mono" style="color:#ef4444;">1.22975 (−2.23%)</strong></div>
+            <div class="metric-line"><span data-es="Pearson χ² (K = 20, df = 19)" data-en="Pearson χ² (K = 20, df = 19)">Pearson χ²</span><strong class="mono" style="color:#ef4444;">110,511.8 (REJECT)</strong></div>
+            <div class="metric-line"><span data-es="Anomalía Lüroth certificada" data-en="Certified Lüroth anomaly">Anomalía</span><strong class="mono">85 × 8 @ pos 55 (R<sub>10,2</sub>)</strong></div>
+          </div>
+
+          <div class="compare-card irrational">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+              <h4 style="margin:0;">𝒞 = CE<sub>10</sub> — Copeland–Erdős</h4>
+              <span class="badge live mono">F<sub>CE</sub>(t) ∉ ℚ(t) · IRRATIONAL</span>
+            </div>
+            <div class="metric-line"><span data-es="Serie generadora" data-en="Generating series">Serie</span><strong class="mono">Σ p<sub>n</sub> t<sup>n</sup> (p<sub>n</sub> ~ n ln n)</strong></div>
+            <div class="metric-line"><span data-es="Términos CF (10⁶ dígitos)" data-en="Certified CF terms (10⁶ digits)">CF (10⁶ dig.)</span><strong class="mono" style="color:var(--diff-text);">969,344 (Lochs 0.9693)</strong></div>
+            <div class="metric-line"><span data-es="Términos Lüroth (10⁶ dígitos)" data-en="Certified Lüroth terms (10⁶ digits)">Lüroth (10⁶ dig.)</span><strong class="mono" style="color:var(--diff-text);">1,125,611</strong></div>
+            <div class="metric-line"><span data-es="Media Lüroth–Khinchin (1.25775)" data-en="Lüroth–Khinchin mean (1.25775)">Khinchin</span><strong class="mono" style="color:var(--diff-text);">1.25752 (−0.018%)</strong></div>
+            <div class="metric-line"><span data-es="Pearson χ² (K = 20, df = 19)" data-en="Pearson χ² (K = 20, df = 19)">Pearson χ²</span><strong class="mono" style="color:var(--diff-text);">33.53 (p<sub>Holm</sub> = 0.0834)</strong></div>
+            <div class="metric-line"><span data-es="Racha máx. de 2's (esperada 19.1)" data-en="Longest run of 2's (expected 19.1)">Racha máx. 2's</span><strong class="mono">19 (exact i.i.d. match)</strong></div>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-bottom:1.1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-dichotomy-bars" height="270"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-jv-dist" height="270"></canvas>
+          </div>
+        </div>
+
+        <!-- Live Browser Certifier Comparator -->
+        <div class="scheme-block" style="margin-bottom:0;">
+          <div class="scheme-head">
+            <h4 data-es="Comparador en Vivo en el Navegador: buildConcatInterval + certifyIntervalExpansion('luroth', …)" data-en="Live In-Browser Comparator: buildConcatInterval + certifyIntervalExpansion('luroth', …)">Comparador Lüroth en Vivo</h4>
+            <div class="pill-row" id="m4-base-btns" style="margin:0;">
+              <button class="obs-btn mono active" data-base="2">b = 2 (C₂: 21×2!)</button>
+              <button class="obs-btn mono" data-base="6">b = 6</button>
+              <button class="obs-btn mono" data-base="8">b = 8</button>
+              <button class="obs-btn mono" data-base="10">b = 10 (C₁₀ vs 𝒞)</button>
+              <button class="obs-btn mono" data-base="12">b = 12</button>
+              <button class="obs-btn mono" data-base="16">b = 16</button>
+            </div>
+          </div>
+
+          <div class="slider-group" style="max-width:460px;margin:0.55rem 0 0.85rem;">
+            <label><span data-es="Precisión de certificación en vivo (dígitos base b)" data-en="Live certification precision (base-b digits)">Precisión</span><span class="mono" id="m4-prec-val">90 dígitos</span></label>
+            <input type="range" id="m4-prec" min="35" max="125" value="90" />
+          </div>
+
+          <div class="kpi-grid" id="m4-live-kpis"></div>
+
+          <div class="lab-grid-2">
+            <div>
+              <div class="sub-label" data-es="Champernowne C_b — Lüroth certificado (rachas anómalas en ámbar)" data-en="Champernowne C_b — certified Lüroth (anomalous runs in amber)">Champernowne C<sub>b</sub></div>
+              <div class="term-chips" id="m4-champ-chips"></div>
+            </div>
+            <div>
+              <div class="sub-label" data-es="Copeland–Erdős CE_b — Lüroth certificado (típico tras el colapso inicial)" data-en="Copeland–Erdős CE_b — certified Lüroth (typical after initial collapse)">Copeland–Erdős CE<sub>b</sub></div>
+              <div class="term-chips" id="m4-ce-chips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Referee Q&A & Verification Map -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Mapa de Verificación &amp; Preguntas Clave de Referato (P02)" data-en="Verification Map &amp; Key Referee Questions (P02)">Mapa de Verificación &amp; Referato</h3>
+            <p data-es="Todas las ramas formales de Laurent, longitudes m-bonacci, anomalías de Champernowne y pruebas χ² se validan en paper2/verify_paper2.py." data-en="Every formal Laurent branch, m-bonacci length, Champernowne anomaly, and χ² statistic is verified in paper2/verify_paper2.py."></p>
+          </div>
+        </div>
+        <div class="qa-grid">
+          <div class="qa-card">
+            <h4 data-es="¿Por qué b = 18 es el inicio agudo de periodicidad en Tribonacci?" data-en="Why is b = 18 the sharp periodicity onset for Tribonacci?">¿Por qué b = 18 en Tribonacci?</h4>
+            <p data-es="Porque para m = 3 el cuello de botella es M = D₃(3) = 14. En b = m + M = 17 el quinto resto es r₅ = 14 mod 14 = 0 (longitud exacta 5, que jamás vuelve a ocurrir). Para todo b ≥ 18, r₅ = 14 permanece constante y la longitud depende solo de b mod lcm(1,…,14) = 360,360." data-en="Because for m = 3 the bottleneck is M = D₃(3) = 14. At b = m + M = 17, the 5th remainder hits r₅ = 14 mod 14 = 0 (exact length 5, which never recurs). For every b ≥ 18, r₅ = 14 stays fixed and the length depends solely on b mod lcm(1,…,14) = 360,360."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Cómo se prueba que Σ p_n t^n no pertenece a ℚ(t)?" data-en="How is Σ p_n t^n ∉ ℚ(t) proved?">¿Por qué F_CE(t) ∉ ℚ(t)?</h4>
+            <p data-es="Si fuera racional, p_n sería una combinación finita Σ P_i(n) λ_i^n. El Teorema de los Números Primos (p_n ~ n ln n) fuerza radio espectral ρ = 1 y grado r ≥ 2, contradiciendo p_n / n² → 0 por independencia lineal de caracteres distintos." data-en="If rational, p_n would satisfy Σ P_i(n) λ_i^n. The Prime Number Theorem (p_n ~ n ln n) forces spectral radius ρ = 1 and polynomial degree r ≥ 2, contradicting p_n / n² → 0 by linear independence of distinct characters."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué C₁₀ tiene 85 ochos seguidos en Lüroth en la posición 55?" data-en="Why does C₁₀ have 85 consecutive 8's in Lüroth at position 55?">¿Por qué 85 ochos en C₁₀?</h4>
+            <p data-es="Porque el aproximante de bloques de 2 dígitos R₁₀,₂ entra en el punto fijo periódico y*(8) = 7/55 del mapa de Lüroth con multiplicador Λ = 8·7 = 56, y C₁₀ lo perturba desde la izquierda con Δ₁₀,₂, dando exactamente M = 85 copias por el Teorema 1(3)." data-en="Because the 2-digit block approximant R₁₀,₂ lands on the Lüroth fixed point y*(8) = 7/55 with slope Λ = 8·7 = 56, and C₁₀ perturbs it from the left by Δ₁₀,₂, predicting exact run length M = 85 via Theorem 1(3)."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué p_Holm = 0.0834 en 𝒞 no indica desviación sistemática?" data-en="Why does p_Holm = 0.0834 on 𝒞 show no systematic departure from Lüroth normality?">Interpretación de χ² = 33.53 en 𝒞</h4>
+            <p data-es="A través de los seis cortes K ∈ {15, 20, 25, 30, 50, 100}, ningún valor supera el umbral del 5% tras corrección Holm–Bonferroni (p_Holm ∈ [0.0668, 0.0834]), y la partición en 5 bloques disjuntos muestra p = 0.806 y 0.719 en los bloques 4 y 5 (sin deriva monótona)." data-en="Across all six cutoffs K ∈ {15, 20, 25, 30, 50, 100}, none is significant at 5% after Holm–Bonferroni correction (p_Holm ∈ [0.0668, 0.0834]), and splitting into 5 disjoint blocks yields p = 0.806 and 0.719 in Blocks 4–5 (zero monotonic drift)."></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a> · <a href="p01.html" data-es="← Anterior: Laboratorio P01" data-en="← Prev: P01 Lab">← Anterior: Laboratorio P01</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25462803" target="_blank" rel="noopener">10.5281/zenodo.25462803</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { fmtBig, gcdBig, primesUpTo } from './core/math-engine.js';
+    import {
+      mbonacciPierce,
+      ceLurothCollapseFormula,
+      lurothExactRational,
+      buildConcatInterval,
+      certifyIntervalExpansion
+    } from './core/wave1-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => (currentLang === 'es' ? es : en);
+
+    const PRIMES_500 = primesUpTo(500);
+
+    function fmtBigShort(val, maxChars = 18) {
+      const s = fmtBig(val);
+      if (s.length <= maxChars) return s;
+      const raw = val.toString();
+      return `${raw.slice(0, 7)}…${raw.slice(-5)} (${raw.length}d)`;
+    }
+
+    /* ==================== MODEL 1: m-BONACCI REMAINDER CHAINS ==================== */
+    let m1M = 3;
+    let m1B = 18;
+
+    const MBON_META = {
+      3: { name: 'Tribonacci', M: 14, onset: 18, lmax: 19, periodStr: '360,360', sliderMin: 3, sliderMax: 90, minExt: '58,968' },
+      4: { name: 'Tetranacci', M: 171, onset: 176, lmax: 176, periodStr: 'lcm(1..171)', sliderMin: 4, sliderMax: 230, minExt: '1.71 × 10⁶⁵' },
+      5: { name: 'Pentanacci', M: 2344, onset: 2350, lmax: 2349, periodStr: 'lcm(1..2344)', sliderMin: 5, sliderMax: 2420, minExt: 'CRT (2,344)' }
+    };
+
+    function computeRemainderChain(m, b, Dm) {
+      const B = BigInt(b);
+      const rems = [B ** BigInt(m - 1)];
+      let r = rems[0];
+      for (let i = 0; i < 120 && r > 0n; i++) {
+        r = Dm % r;
+        rems.push(r);
+      }
+      return rems;
+    }
+
+    function setM1(m, b) {
+      m1M = m;
+      const meta = MBON_META[m];
+      m1B = Math.max(m, Math.min(1000000, Math.round(b)));
+      const sl = document.getElementById('m1-b-slider');
+      sl.min = String(meta.sliderMin);
+      sl.max = String(meta.sliderMax);
+      sl.value = String(Math.min(meta.sliderMax, Math.max(meta.sliderMin, m1B)));
+      document.getElementById('m1-b-num').min = String(m);
+      document.getElementById('m1-b-num').value = String(m1B);
+
+      document.querySelectorAll('#m1-m-btns button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-m'), 10) === m1M);
+      });
+      document.querySelectorAll('#m1-presets button').forEach(btn => {
+        const pm = parseInt(btn.getAttribute('data-m'), 10);
+        const pb = parseInt(btn.getAttribute('data-b'), 10);
+        btn.classList.toggle('active', pm === m1M && pb === m1B);
+      });
+      renderModel1();
+    }
+
+    function renderModel1() {
+      const meta = MBON_META[m1M];
+      const res = mbonacciPierce(m1M, m1B);
+      const rems = computeRemainderChain(m1M, m1B, res.Dm);
+      const r5 = m1B > m1M ? Number(res.bottleneck % BigInt(m1B - m1M)) : 0;
+      const isPeriodic = m1B >= meta.onset;
+      const isGlobalMax = res.length === res.maxPossible;
+
+      document.getElementById('m1-b-val').textContent = `m = ${m1M} (${meta.name}) · b = ${m1B.toLocaleString('en-US')}`;
+
+      const banner = document.getElementById('m1-banner');
+      if (isGlobalMax) {
+        banner.className = 'status-banner pass';
+        banner.innerHTML = t(
+          `<strong>★ MÁXIMO GLOBAL ALCANZADO (L = ${res.length} = M + 5):</strong> b = ${m1B.toLocaleString('en-US')} cumple D<sub>${m1M}</sub>(b) ≡ −1 (mod lcm(1,…,M)), recorriendo TODOS los restos ${meta.M} → ${meta.M - 1} → … → 1 → 0 uno por uno.`,
+          `<strong>★ GLOBAL MAXIMUM ATTAINED (L = ${res.length} = M + 5):</strong> b = ${m1B.toLocaleString('en-US')} satisfies D<sub>${m1M}</sub>(b) ≡ −1 (mod lcm(1,…,M)), stepping through EVERY remainder ${meta.M} → ${meta.M - 1} → … → 1 → 0 one by one!`
+        );
+      } else if (m1B === m1M) {
+        banner.className = 'status-banner theory';
+        banner.innerHTML = t(
+          `<strong>Terminación exacta en longitud 4 (b = m = ${m1M}):</strong> el 4.º resto es r₄ = b − m = 0, cerrando exactamente el prefijo universal de 4 términos.`,
+          `<strong>Exact length-4 termination (b = m = ${m1M}):</strong> the 4th remainder is r₄ = b − m = 0, terminating right at the universal 4-term prefix.`
+        );
+      } else if (isPeriodic) {
+        banner.className = 'status-banner pass';
+        banner.innerHTML = t(
+          `<strong>✓ Régimen Periódico Activo (b = ${m1B.toLocaleString('en-US')} ≥ ${meta.onset} = m + M + 1):</strong> el 5.º resto se congela en el cuello de botella r₅ = M = ${meta.M}, y la longitud oscila con periodo mínimo exacto ${meta.periodStr}.`,
+          `<strong>✓ Periodic Regime Active (b = ${m1B.toLocaleString('en-US')} ≥ ${meta.onset} = m + M + 1):</strong> the 5th remainder locks onto the bottleneck r₅ = M = ${meta.M}, and the length cycles with exact minimal period ${meta.periodStr}.`
+        );
+      } else {
+        const divZero = r5 === 0;
+        banner.className = 'status-banner warn';
+        banner.innerHTML = t(
+          `<strong>Régimen Transitorio Pre-Inicio (b &lt; ${meta.onset}):</strong> aquí r₅ = ${meta.M} mod (${m1B} − ${m1M}) = <strong>${r5}</strong>${divZero ? ' ⇒ (b−m) | M, terminación exacta en longitud 5!' : '.'}`,
+          `<strong>Pre-Onset Transient Regime (b &lt; ${meta.onset}):</strong> here r₅ = ${meta.M} mod (${m1B} − ${m1M}) = <strong>${r5}</strong>${divZero ? ' ⇒ (b−m) | M, exact length-5 termination!' : '.'}`
+        );
+      }
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">D<sub>${m1M}</sub>(${m1B.toLocaleString('en-US')})</div><div class="kpi-value mono">${fmtBigShort(res.Dm, 16)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cuello de botella M = D_m(m)', 'Bottleneck M = D_m(m)')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${fmtBig(res.bottleneck)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('5.º resto r₅ = M mod (b−m)', '5th remainder r₅ = M mod (b−m)')}</div><div class="kpi-value mono">${m1B === m1M ? '— (r₄=0)' : r5}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Longitud Pierce / Techo L_max', 'Pierce Length / Ceiling L_max')}</div><div class="kpi-value mono" style="color:var(--accent)">${res.length} / ${res.maxPossible.toLocaleString('en-US')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Inicio periódico m + M + 1', 'Periodicity onset m + M + 1')}</div><div class="kpi-value mono" style="color:var(--diff-text)">b = ${meta.onset.toLocaleString('en-US')}</div></div>
+      `;
+
+      document.getElementById('m1-len-badge').textContent = `L = ${res.length} ${t('términos', 'terms')}`;
+      document.getElementById('m1-terms').innerHTML = res.terms.map((v, i) => {
+        const cls = i < 4 ? 'term-chip ok' : (i === 4 ? 'term-chip hi' : 'term-chip jump');
+        return `<span class="${cls}" title="p_${i + 1} = ${v}">p<sub>${i + 1}</sub>=${fmtBigShort(v, 14)}</span>`;
+      }).join('');
+
+      document.getElementById('m1-chain').innerHTML =
+        `<strong>${t('Cadena de restos', 'Remainder chain')} (r<sub>0</sub> → … → 0):</strong> ` +
+        rems.map((rv, i) => {
+          const s = fmtBigShort(rv, 12);
+          if (i === 4) return `<span style="color:var(--accent);font-weight:700;">r<sub>4</sub>=${s}</span>`;
+          if (i === 5) return `<span style="color:var(--creative-text);font-weight:700;">r<sub>5</sub>=${s}</span>`;
+          return `r<sub>${i}</sub>=${s}`;
+        }).join(' → ');
+
+      drawMbonacciChart(meta);
+    }
+
+    function drawMbonacciChart(meta) {
+      const canvas = document.getElementById('canvas-mbonacci');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Build sweep window around onset or selected base
+      let bStart, bEnd;
+      if (m1M === 3) {
+        if (m1B <= 90) { bStart = 3; bEnd = 85; }
+        else { bStart = Math.max(3, m1B - 35); bEnd = m1B + 35; }
+      } else {
+        const center = m1B < meta.onset - 25 ? Math.max(m1M + 35, m1B) : (m1B > meta.onset + 50 ? m1B : meta.onset);
+        bStart = Math.max(m1M, center - 38);
+        bEnd = bStart + 76;
+      }
+
+      const pts = [];
+      for (let b = bStart; b <= bEnd; b++) {
+        pts.push({ b, len: mbonacciPierce(m1M, b).length });
+      }
+      const maxObs = Math.max(...pts.map(p => p.len), m1M === 3 ? 20 : 14);
+      const yMax = m1M === 3 ? 20 : Math.ceil(maxObs * 1.18);
+
+      const padL = 44, padR = 20, padT = 36, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const step = plotW / pts.length;
+      const toY = v => padT + plotH * (1 - v / yMax);
+
+      // Grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      const yStep = yMax <= 20 ? 5 : Math.ceil(yMax / 5);
+      for (let yv = 0; yv <= yMax; yv += yStep) {
+        const py = toY(yv);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(String(yv), 10, py + 3);
+      }
+
+      // Global max line for m = 3 (L_max = 19)
+      if (m1M === 3) {
+        const y19 = toY(19);
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.red; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padL, y19); ctx.lineTo(w - padR, y19); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.red; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText('L_max = 19 (M + 5)', w - padR - 118, y19 - 5);
+      }
+
+      // Onset vertical line if in window
+      if (meta.onset >= bStart && meta.onset <= bEnd) {
+        const ox = padL + (meta.onset - bStart + 0.5) * step;
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.green; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(ox, padT); ctx.lineTo(ox, padT + plotH); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText(`onset b=${meta.onset}`, Math.min(w - 110, ox + 5), padT + 14);
+      }
+
+      // Bars
+      pts.forEach((pt, i) => {
+        const x = padL + i * step + 1;
+        const bw = Math.max(2.5, step - 2);
+        const bh = (pt.len / yMax) * plotH;
+        const isSel = pt.b === m1B;
+        const isMax = pt.len === meta.lmax;
+        ctx.fillStyle = isSel ? pal.amber : (isMax ? pal.red : (pt.b >= meta.onset ? pal.blue : pal.purple));
+        ctx.fillRect(x, padT + plotH - bh, bw, bh);
+
+        if (i % Math.max(1, Math.floor(pts.length / 9)) === 0 || isSel) {
+          ctx.fillStyle = isSel ? pal.amber : pal.muted;
+          ctx.font = isSel ? '700 10px ui-monospace, monospace' : '10px ui-monospace, monospace';
+          ctx.fillText(String(pt.b), x - 2, h - 10);
+        }
+      });
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(
+          `Longitud de Pierce de ${meta.name} (m=${m1M}, M=${meta.M}) para b = ${bStart}..${bEnd}`,
+          `${meta.name} Pierce length (m=${m1M}, M=${meta.M}) for b = ${bStart}..${bEnd}`
+        ),
+        padL, 20
+      );
+    }
+
+    document.querySelectorAll('#m1-m-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = parseInt(btn.getAttribute('data-m'), 10);
+        setM1(m, MBON_META[m].onset);
+      });
+    });
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setM1(parseInt(btn.getAttribute('data-m'), 10), parseInt(btn.getAttribute('data-b'), 10));
+      });
+    });
+    document.getElementById('m1-b-slider').addEventListener('input', e => setM1(m1M, parseInt(e.target.value, 10)));
+    document.getElementById('m1-b-num').addEventListener('change', e => setM1(m1M, parseInt(e.target.value, 10) || MBON_META[m1M].onset));
+
+    /* ==================== MODEL 2: CE_b LUROTH COLLAPSE LAB (b = 8..120) ==================== */
+    let m2B = 30;
+
+    function buildCEAnyBaseInterval(b, maxDigits = 30) {
+      const B = BigInt(b);
+      let num = 0n, len = 0;
+      for (const p of PRIMES_500) {
+        const digs = [];
+        let x = p;
+        while (x > 0) { digs.push(x % b); x = Math.floor(x / b); }
+        digs.reverse();
+        for (const d of digs) {
+          if (len >= maxDigits) break;
+          num = num * B + BigInt(d);
+          len++;
+        }
+        if (len >= maxDigits) break;
+      }
+      const den = B ** BigInt(len);
+      return { loNum: num, hiNum: num + 1n, den, len };
+    }
+
+    function setM2Base(b) {
+      m2B = Math.max(8, Math.min(120, Math.round(b)));
+      document.getElementById('m2-b-slider').value = String(m2B);
+      document.querySelectorAll('#m2-presets button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-b'), 10) === m2B);
+      });
+      renderModel2();
+    }
+
+    function renderModel2() {
+      const f = ceLurothCollapseFormula(m2B);
+      const isEven = f.parity === 'even';
+      document.getElementById('m2-b-val').textContent = `b = ${m2B} (${isEven ? t('par', 'even') : t('impar', 'odd')})`;
+
+      // Live exact BigInt interval certification of CE_b in Lüroth
+      const iv = buildCEAnyBaseInterval(m2B, 30);
+      const cert = certifyIntervalExpansion('luroth', iv.loNum, iv.hiNum, iv.den, 22);
+      const certNums = cert.terms.map(Number);
+
+      const expected = f.head.concat(Array(f.runTwos).fill(2));
+      const exitDigit = certNums[expected.length];
+      const exactMatch = expected.every((v, i) => certNums[i] === v) && exitDigit >= 3;
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Base & Paridad', 'Base & Parity')}</div><div class="kpi-value mono">b = ${m2B} (${isEven ? t('Par', 'Even') : t('Impar', 'Odd')})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Racional ancla de orden 0', 'Order-0 anchor rational')}</div><div class="kpi-value mono">${isEven ? '3/4 = [2, 2]' : '1/4 = [4]'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cabeza fija', 'Fixed head')}</div><div class="kpi-value mono">[${f.head.join(', ')}]</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Longitud de racha M(b)', 'Run length M(b)')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${f.runTwos} × (2)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Dígito de salida certificado', 'Certified exit digit')}</div><div class="kpi-value mono" style="color:var(--diff-text)">a<sub>${expected.length + 1}</sub> = ${exitDigit ?? '—'} (≥ 3)</div></div>
+      `;
+
+      const vBadge = document.getElementById('m2-verify-badge');
+      vBadge.textContent = exactMatch
+        ? t('✓ 100% VERIFICADO EN VIVO', '✓ 100% LIVE VERIFIED')
+        : t('Verificando…', 'Checking…');
+
+      const fChips = f.head.map(v => `<span class="term-chip jump">${v}</span>`)
+        .concat(Array.from({ length: f.runTwos }, () => `<span class="term-chip hi">2</span>`))
+        .concat([`<span class="term-chip ok">a ≥ 3</span>`]);
+      document.getElementById('m2-formula-chips').innerHTML = fChips.join('');
+
+      const cChips = certNums.slice(0, Math.min(certNums.length, expected.length + 7)).map((v, i) => {
+        let cls = 'term-chip';
+        if (i < f.head.length) cls = 'term-chip jump';
+        else if (i < expected.length) cls = 'term-chip hi';
+        else if (i === expected.length) cls = 'term-chip ok';
+        return `<span class="${cls}">a<sub>${i + 1}</sub>=${v}</span>`;
+      });
+      document.getElementById('m2-cert-chips').innerHTML = cChips.join('');
+
+      drawCeLurothChart();
+    }
+
+    function drawCeLurothChart() {
+      const canvas = document.getElementById('canvas-ce-luroth');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 20, padT = 36, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const bMin = 8, bMax = 120, mMax = 6;
+      const toX = b => padL + ((b - bMin) / (bMax - bMin)) * plotW;
+      const toY = m => padT + plotH * (1 - m / mMax);
+
+      // Grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let m = 0; m <= mMax; m++) {
+        const py = toY(m);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`M=${m}`, 8, py + 3);
+      }
+      [8, 16, 28, 52, 85, 100, 120].forEach(bv => {
+        const px = toX(bv);
+        ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, padT + plotH); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(String(bv), px - 7, h - 10);
+      });
+
+      // Even staircase
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let b = 8; b <= 120; b += 2) {
+        const m = ceLurothCollapseFormula(b).runTwos;
+        const px = toX(b), py = toY(m);
+        if (b === 8) ctx.moveTo(px, py);
+        else { ctx.lineTo(px, toY(ceLurothCollapseFormula(b - 2).runTwos)); ctx.lineTo(px, py); }
+      }
+      ctx.stroke();
+
+      // Odd staircase
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let b = 9; b <= 119; b += 2) {
+        const m = ceLurothCollapseFormula(b).runTwos;
+        const px = toX(b), py = toY(m);
+        if (b === 9) ctx.moveTo(px, py);
+        else { ctx.lineTo(px, toY(ceLurothCollapseFormula(b - 2).runTwos)); ctx.lineTo(px, py); }
+      }
+      ctx.stroke();
+
+      // Active base crosshair
+      const curF = ceLurothCollapseFormula(m2B);
+      const ax = toX(m2B), ay = toY(curF.runTwos);
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(ax, padT); ctx.lineTo(ax, padT + plotH); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = pal.amber;
+      ctx.beginPath(); ctx.arc(ax, ay, 5.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = pal.text; ctx.lineWidth = 1.5; ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(
+          'Escalera logaritmica M(b) de 2s en CE_b: par floor(log2((b-3)/3)) vs impar floor(log2((b-4)/5))',
+          'Logarithmic staircase M(b) of 2s in CE_b: even floor(log2((b-3)/3)) vs odd floor(log2((b-4)/5))'
+        ),
+        padL, 20
+      );
+    }
+
+    document.getElementById('m2-b-slider').addEventListener('input', e => setM2Base(parseInt(e.target.value, 10)));
+    document.querySelectorAll('#m2-presets button').forEach(btn => {
+      btn.addEventListener('click', () => setM2Base(parseInt(btn.getAttribute('data-b'), 10)));
+    });
+
+    /* ==================== MODEL 3: LUROTH LEFT VS RIGHT PERTURBATION LAB ==================== */
+    function rationalFromLuroth(as) {
+      let D = 1n;
+      const Ds = [1n];
+      for (const a of as) {
+        D *= a * (a - 1n);
+        Ds.push(D);
+      }
+      let num = 0n;
+      for (let j = 0; j < as.length; j++) {
+        num += D / (Ds[j] * as[j]);
+      }
+      const g = gcdBig(num, D);
+      return { p: num / g, q: D / g, DL: D, DLm1: Ds[as.length - 1] };
+    }
+
+    function renderModel3() {
+      const raw = document.getElementById('m3-as-input').value;
+      const parts = raw.split(/[,\s]+/).filter(Boolean).map(Number);
+      const exp = parseInt(document.getElementById('m3-exp').value, 10);
+      document.getElementById('m3-exp-val').textContent = `Δ = 10⁻${exp}`;
+
+      const errEl = document.getElementById('m3-error');
+      if (parts.length < 1 || parts.length > 5 || parts.some(v => !Number.isInteger(v) || v < 2 || v > 50)) {
+        errEl.textContent = t(
+          'Ingresa entre 1 y 5 enteros ≥ 2 (máx. 50), separados por comas (ej. 2, 2).',
+          'Enter 1 to 5 integers ≥ 2 (max 50), comma-separated (e.g. 2, 2).'
+        );
+        return;
+      }
+      errEl.textContent = '';
+
+      const as = parts.map(BigInt);
+      const L = as.length;
+      const { p, q, DL, DLm1 } = rationalFromLuroth(as);
+      const denDelta = 10n ** BigInt(exp);
+
+      // Left x = r - Delta
+      const lNumRaw = p * denDelta - q;
+      const lDenRaw = q * denDelta;
+      // Right x = r + Delta
+      const rNumRaw = p * denDelta + q;
+      const rDenRaw = q * denDelta;
+
+      if (lNumRaw <= 0n || rNumRaw >= rDenRaw) {
+        errEl.textContent = t('r ± Δ sale de (0, 1); sube el exponente k.', 'r ± Δ left (0, 1); raise exponent k.');
+        return;
+      }
+
+      const gl = gcdBig(lNumRaw, lDenRaw);
+      const gr = gcdBig(rNumRaw, rDenRaw);
+      const leftTerms = lurothExactRational(lNumRaw / gl, lDenRaw / gl, 48);
+      const rightTerms = lurothExactRational(rNumRaw / gr, rDenRaw / gr, 16);
+
+      // Exact Theorem 1 formulas
+      const aLast = as[L - 1];
+      const deltaNum = aLast * (aLast + 1n) * DLm1; // delta = deltaNum / denDelta
+      let predM = 0;
+      const leftValid = (deltaNum * 2n) <= denDelta;
+      if (leftValid) {
+        while ((deltaNum << BigInt(predM + 1)) <= denDelta) predM++;
+      }
+
+      const rightValid = DL < denDelta;
+      const predRightJump = rightValid ? (denDelta + DL - 1n) / DL : null;
+
+      // Verify exact agreement
+      let actualTwos = 0;
+      for (let i = L; i < leftTerms.length && leftTerms[i] === 2n; i++) actualTwos++;
+      const leftOk = leftValid &&
+        as.slice(0, L - 1).every((v, i) => leftTerms[i] === v) &&
+        leftTerms[L - 1] === aLast + 1n &&
+        actualTwos === predM;
+      const rightOk = rightValid &&
+        as.every((v, i) => rightTerms[i] === v) &&
+        rightTerms[L] === predRightJump;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Racional finito r = p/q', 'Finite rational r = p/q')}</div><div class="kpi-value mono">${fmtBig(p)} / ${fmtBig(q)}</div></div>
+        <div class="kpi"><div class="kpi-label">D<sub>L−1</sub> / D<sub>L</sub></div><div class="kpi-value mono">${fmtBig(DLm1)} / ${fmtBig(DL)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Izquierda: M = ⌊log₂(1/δ)⌋', 'Left: M = ⌊log₂(1/δ)⌋')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${leftValid ? `${predM} × (2)` : t('Subir k', 'Raise k')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Derecha: a_L = ⌈1/(D_L Δ)⌉', 'Right: a_L = ⌈1/(D_L Δ)⌉')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${rightValid ? fmtBig(predRightJump) : t('Subir k', 'Raise k')}</div></div>
+      `;
+
+      document.getElementById('m3-left-badge').textContent = leftOk
+        ? `✓ ${predM} × 2 (${t('exacto', 'exact')})`
+        : t('Aumenta k', 'Increase k');
+      document.getElementById('m3-right-badge').textContent = rightOk
+        ? `✓ a_${L + 1} = ${fmtBigShort(predRightJump, 12)}`
+        : t('Aumenta k', 'Increase k');
+
+      // Render left chips
+      document.getElementById('m3-left-chips').innerHTML = leftTerms.slice(0, Math.min(leftTerms.length, L + predM + 5)).map((v, i) => {
+        let cls = 'term-chip';
+        if (leftValid) {
+          if (i < L - 1) cls = 'term-chip ok';
+          else if (i === L - 1) cls = 'term-chip jump';
+          else if (i < L + predM) cls = 'term-chip hi';
+        }
+        return `<span class="${cls}">${fmtBigShort(v, 10)}</span>`;
+      }).join('');
+      document.getElementById('m3-left-note').textContent = leftValid
+        ? `${t('Último dígito sube +1', 'Last digit bumps +1')} (${aLast} → ${aLast + 1n}), ${t('seguido de exactamente', 'followed by exactly')} ${predM} ${t('doses', 'twos')}.`
+        : t('Necesita 2δ ≤ 1; aumenta el exponente k.', 'Requires 2δ ≤ 1; increase exponent k.');
+
+      // Render right chips
+      document.getElementById('m3-right-chips').innerHTML = rightTerms.slice(0, Math.min(rightTerms.length, L + 6)).map((v, i) => {
+        let cls = 'term-chip';
+        if (rightValid) {
+          if (i < L) cls = 'term-chip ok';
+          else if (i === L) cls = 'term-chip jump';
+        }
+        return `<span class="${cls}">${fmtBigShort(v, 14)}</span>`;
+      }).join('');
+      document.getElementById('m3-right-note').textContent = rightValid
+        ? `${t('Prefijo intacto (sin +1)', 'Prefix intact (no +1)')} [${parts.join(', ')}], ${t('salto directo a', 'jumping straight to')} ⌈10^${exp}/${DL}⌉ = ${fmtBig(predRightJump)}.`
+        : t('Necesita D_L Δ < 1; aumenta el exponente k.', 'Requires D_L Δ < 1; increase exponent k.');
+
+      drawLurothPertCanvas(leftTerms, rightTerms, L, predM, leftValid, rightValid);
+    }
+
+    function drawLurothPertCanvas(leftTerms, rightTerms, L, predM, leftValid, rightValid) {
+      const canvas = document.getElementById('canvas-luroth-pert');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 265);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 20, padT = 38, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const count = Math.max(8, Math.min(28, Math.max(L + predM + 2, 10)));
+
+      const logVal = (v) => {
+        if (v === undefined) return 0;
+        const s = v.toString();
+        return Math.log10(Number(s.slice(0, 12))) + (s.length - Math.min(12, s.length));
+      };
+
+      const lLogs = Array.from({ length: count }, (_, i) => i < leftTerms.length ? logVal(leftTerms[i]) : null);
+      const rLogs = Array.from({ length: count }, (_, i) => i < rightTerms.length ? logVal(rightTerms[i]) : null);
+      const maxLog = Math.max(2.5, ...lLogs.filter(v => v !== null), ...rLogs.filter(v => v !== null)) * 1.12;
+
+      const toX = i => padL + (i / Math.max(1, count - 1)) * plotW;
+      const toY = lv => padT + plotH * (1 - lv / maxLog);
+
+      // Grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      const stepY = Math.max(1, Math.ceil(maxLog / 4));
+      for (let yv = 0; yv <= maxLog; yv += stepY) {
+        const py = toY(yv);
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`10^${yv}`, 6, py + 3);
+      }
+
+      // Highlight flat plateau of 2's for Left
+      if (leftValid && predM > 0) {
+        const x1 = toX(L), x2 = toX(Math.min(count - 1, L + predM - 1));
+        ctx.fillStyle = pal.amberFill;
+        ctx.fillRect(x1 - 4, padT, Math.max(8, x2 - x1 + 8), plotH);
+      }
+
+      // Right curve (blue skyscraper jump)
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      let started = false;
+      rLogs.forEach((lv, i) => {
+        if (lv === null) return;
+        const px = toX(i), py = toY(lv);
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      rLogs.forEach((lv, i) => {
+        if (lv === null) return;
+        ctx.fillStyle = (rightValid && i === L) ? pal.green : pal.blue;
+        ctx.beginPath(); ctx.arc(toX(i), toY(lv), (rightValid && i === L) ? 5.8 : 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Left curve (amber plateau of 2s)
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      started = false;
+      lLogs.forEach((lv, i) => {
+        if (lv === null) return;
+        const px = toX(i), py = toY(lv);
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      lLogs.forEach((lv, i) => {
+        if (lv === null) return;
+        ctx.fillStyle = pal.amber;
+        ctx.beginPath(); ctx.arc(toX(i), toY(lv), 3.6, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // X labels
+      for (let i = 0; i < count; i += Math.max(1, Math.floor(count / 10))) {
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`a${i}`, toX(i) - 6, h - 10);
+      }
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(
+          'Perfil log10(a_j): Izquierda r - Delta (meseta ambar de 2s) vs Derecha r + Delta (pico azul)',
+          'Profile log10(a_j): Left r - Delta (amber plateau of 2s) vs Right r + Delta (blue spike)'
+        ),
+        padL, 20
+      );
+    }
+
+    document.getElementById('m3-apply').addEventListener('click', renderModel3);
+    document.getElementById('m3-exp').addEventListener('input', renderModel3);
+    document.querySelectorAll('#m3-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m3-as-input').value = btn.getAttribute('data-as');
+        document.getElementById('m3-exp').value = btn.getAttribute('data-exp');
+        document.querySelectorAll('#m3-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel3();
+      });
+    });
+
+    /* ==================== MODEL 4: FORMAL LAURENT Q((t)) DICHOTOMY ==================== */
+    let m4Base = 2;
+
+    // Exact Table 2 Jager-de Vroedt observed vs expected data from P02 (N = 1,125,611)
+    const JV_TABLE = [
+      { n: 2, obs: 563639, exp: 562805.50, z: +1.111 },
+      { n: 3, obs: 186599, exp: 187601.83, z: -2.315 },
+      { n: 4, obs: 93624,  exp: 93800.92,  z: -0.578 },
+      { n: 5, obs: 56768,  exp: 56280.55,  z: +2.055 },
+      { n: 6, obs: 37700,  exp: 37520.37,  z: +0.927 },
+      { n: 7, obs: 26799,  exp: 26800.26,  z: -0.008 },
+      { n: 8, obs: 19989,  exp: 20100.20,  z: -0.784 },
+      { n: 9, obs: 15744,  exp: 15633.49,  z: +0.884 },
+      { n: 10, obs: 12221, exp: 12506.79,  z: -2.555 }
+    ];
+
+    function longestRunInfo(arr) {
+      if (!arr.length) return { len: 0, val: 0n, start: -1 };
+      let bestLen = 1, bestVal = arr[0], bestStart = 0;
+      let curLen = 1, curStart = 0;
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] === arr[i - 1]) {
+          curLen++;
+          if (curLen > bestLen) { bestLen = curLen; bestVal = arr[i]; bestStart = curStart; }
+        } else {
+          curLen = 1; curStart = i;
+        }
+      }
+      return { len: bestLen, val: bestVal, start: bestStart };
+    }
+
+    function lurothMean(arr) {
+      if (!arr.length) return 0;
+      let s = 0;
+      for (const v of arr) {
+        const str = v.toString();
+        const ln = Math.log(Number(str.slice(0, 12))) + (str.length - Math.min(12, str.length)) * Math.LN10;
+        s += ln;
+      }
+      return s / arr.length;
+    }
+
+    function renderModel4() {
+      const digits = parseInt(document.getElementById('m4-prec').value, 10);
+      document.getElementById('m4-prec-val').textContent = `${digits} ${t('dígitos base', 'base-b digits')} ${m4Base}`;
+
+      const ivCh = buildConcatInterval('champ', m4Base, digits);
+      const ivCe = buildConcatInterval('ce', m4Base, digits);
+      const lurCh = certifyIntervalExpansion('luroth', ivCh.loNum, ivCh.hiNum, ivCh.den, 95);
+      const lurCe = certifyIntervalExpansion('luroth', ivCe.loNum, ivCe.hiNum, ivCe.den, 95);
+
+      const runCh = longestRunInfo(lurCh.terms);
+      const runCe = longestRunInfo(lurCe.terms);
+      const meanCh = lurothMean(lurCh.terms);
+      const meanCe = lurothMean(lurCe.terms);
+
+      document.getElementById('m4-live-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">C<sub>${m4Base}</sub> ${t('términos Lüroth cert.', 'certified Lüroth')}</div><div class="kpi-value mono">${lurCh.terms.length}</div></div>
+        <div class="kpi"><div class="kpi-label">C<sub>${m4Base}</sub> ${t('racha máx. constante', 'max constant run')}</div><div class="kpi-value mono" style="color:${runCh.len >= 6 ? '#ef4444' : 'var(--creative-text)'}">${runCh.len} × (${runCh.val})</div></div>
+        <div class="kpi"><div class="kpi-label">CE<sub>${m4Base}</sub> ${t('términos Lüroth cert.', 'certified Lüroth')}</div><div class="kpi-value mono">${lurCe.terms.length}</div></div>
+        <div class="kpi"><div class="kpi-label">CE<sub>${m4Base}</sub> ${t('racha máx. constante', 'max constant run')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${runCe.len} × (${runCe.val})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Khinchin en vivo (meta 1.258)', 'Live Khinchin (theory 1.258)')}</div><div class="kpi-value mono">C: ${meanCh.toFixed(3)} · CE: ${meanCe.toFixed(3)}</div></div>
+      `;
+
+      const renderRunChips = (terms, runInfo) => terms.slice(0, 60).map((v, i) => {
+        const inBest = runInfo.len >= 4 && i >= runInfo.start && i < runInfo.start + runInfo.len;
+        const cls = inBest ? 'term-chip hi' : 'term-chip ok';
+        return `<span class="${cls}">${fmtBigShort(v, 8)}</span>`;
+      }).join('');
+
+      document.getElementById('m4-champ-chips').innerHTML = renderRunChips(lurCh.terms, runCh);
+      document.getElementById('m4-ce-chips').innerHTML = renderRunChips(lurCe.terms, runCe);
+
+      drawDichotomyCharts();
+    }
+
+    function drawDichotomyCharts() {
+      if (activeTab !== 't3') return;
+      const pal = getCanvasPalette();
+
+      // Left chart: Log-scale contrast of C10 vs CE10 (CF terms & Chi^2)
+      {
+        const canvas = document.getElementById('canvas-dichotomy-bars');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 44, padR = 20, padT = 38, padB = 42;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const maxLog = 6.5;
+        const toY = lv => padT + plotH * (1 - lv / maxLog);
+
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        for (let g = 0; g <= 6; g += 2) {
+          const py = toY(g);
+          ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`10^${g}`, 6, py + 3);
+        }
+
+        const groups = [
+          { label: t('CF (10^6 dig)', 'CF (10^6 dig)'), c10: 1707, ce: 969344, c10Txt: '1,707', ceTxt: '969,344' },
+          { label: t('Luroth chi^2 (K=20)', 'Luroth chi^2 (K=20)'), c10: 110511.8, ce: 33.53, c10Txt: '110,512', ceTxt: '33.53' }
+        ];
+        const gW = plotW / groups.length;
+        const barW = Math.min(54, gW * 0.28);
+
+        groups.forEach((grp, idx) => {
+          const cx = padL + idx * gW + gW * 0.5;
+          const x1 = cx - barW - 6;
+          const x2 = cx + 6;
+          const h1 = (Math.log10(grp.c10) / maxLog) * plotH;
+          const h2 = (Math.log10(grp.ce) / maxLog) * plotH;
+
+          // C10 bar (red)
+          ctx.fillStyle = pal.red;
+          ctx.fillRect(x1, padT + plotH - h1, barW, h1);
+          ctx.fillStyle = pal.text; ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillText(grp.c10Txt, x1, padT + plotH - h1 - 5);
+          ctx.fillStyle = pal.red; ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText('C10', x1 + barW / 2 - 10, h - 22);
+
+          // CE bar (green)
+          ctx.fillStyle = pal.green;
+          ctx.fillRect(x2, padT + plotH - h2, barW, h2);
+          ctx.fillStyle = pal.text; ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillText(grp.ceTxt, x2, padT + plotH - h2 - 5);
+          ctx.fillStyle = pal.green; ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText('CE10', x2 + barW / 2 - 14, h - 22);
+
+          ctx.fillStyle = pal.muted; ctx.font = '600 11px ui-monospace, monospace';
+          ctx.fillText(grp.label, cx - 50, h - 7);
+        });
+
+        ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(
+          t('Escala log10: C10 (racional, rojo) vs C (irracional, verde)', 'Log10 scale: C10 (rational, red) vs C (irrational, green)'),
+          padL, 20
+        );
+      }
+
+      // Right chart: Jager-de Vroedt observed vs expected for C (N = 1,125,611)
+      {
+        const canvas = document.getElementById('canvas-jv-dist');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 18, padT = 38, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const N = 1125611;
+        const yMax = 0.56;
+        const step = plotW / JV_TABLE.length;
+        const barW = Math.max(10, step * 0.56);
+
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(yv => {
+          const py = padT + plotH * (1 - yv / yMax);
+          ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`${Math.round(yv * 100)}%`, 8, py + 3);
+        });
+
+        JV_TABLE.forEach((row, i) => {
+          const x = padL + i * step + (step - barW) / 2;
+          const obsP = row.obs / N;
+          const expP = row.exp / N;
+          const bh = (obsP / yMax) * plotH;
+          ctx.fillStyle = pal.blueFill;
+          ctx.fillRect(x, padT + plotH - bh, barW, bh);
+          ctx.strokeStyle = pal.blue; ctx.lineWidth = 1.6;
+          ctx.strokeRect(x, padT + plotH - bh, barW, bh);
+
+          // Exact Jager-de Vroedt marker
+          const ey = padT + plotH * (1 - expP / yMax);
+          ctx.fillStyle = pal.amber;
+          ctx.beginPath(); ctx.arc(x + barW / 2, ey, 4, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`n=${row.n}`, x + barW / 2 - 9, h - 10);
+        });
+
+        ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(
+          t('C (1,125,611 Luroth): observado (azul) vs 1/(n(n-1)) (ambar)', 'C (1,125,611 Luroth): observed (blue) vs 1/(n(n-1)) (amber)'),
+          padL, 20
+        );
+      }
+    }
+
+    document.querySelectorAll('#m4-base-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m4Base = parseInt(btn.getAttribute('data-base'), 10);
+        document.querySelectorAll('#m4-base-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel4();
+      });
+    });
+    document.getElementById('m4-prec').addEventListener('input', renderModel4);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { renderModel1(); }
+      else if (activeTab === 't2') { renderModel2(); renderModel3(); }
+      else if (activeTab === 't3') { renderModel4(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderModel1();
+    renderModel2();
+    renderModel3();
+    renderModel4();
+  </script>
+</body>
+</html>

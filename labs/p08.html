@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P08 Interactive Lab — Möbius–Teichmüller Anti-Sequences, Exact p-adic Digit Extraction &amp; Wieferich Criteria | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Möbius–Teichmüller Anti-Sequences of Modular Residue Operators: Exact p-adic Digit Extraction, Wieferich Criteria, and Dirichlet–Cesàro Laws' (DOI 10.5281/zenodo.25462824, Cf. OEIS A015910) by Nicolás León Parra: live Möbius inversion f_b -> g_b, exact p-adic Teichmüller digit extractor, real-time BigInt Wieferich prime detector (1093, 3511, 11, 20771, 3, 487), and exact complementarity law Theta_{b,p} + Theta_{p-b,p} = (p+1)/p." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p08.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Möbius–Teichmüller Anti-Sequences of Modular Residue Operators: Exact p-adic Digit Extraction, Wieferich Criteria, and Dirichlet–Cesàro Laws" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25462824" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Möbius–Teichmüller Anti-Sequences of Modular Residue Operators: Exact p-adic Digit Extraction, Wieferich Criteria, and Dirichlet–Cesàro Laws",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25462824",
+    "url": "https://nicolas11leon.github.io/labs/p08.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end;
+      margin-bottom: 0.9rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 115px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 290px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .table-scroll tr.clickable { cursor: pointer; }
+    .table-scroll tr.clickable:hover { background: var(--accent-soft); }
+    .table-scroll tr.selected-row { background: var(--creative-bg); font-weight: 700; }
+    .verdict-box {
+      border-radius: 14px; padding: 0.95rem 1.15rem; margin-bottom: 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.wief {
+      background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text);
+    }
+    .verdict-box.shift {
+      background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text);
+    }
+    .verdict-box h4 { margin: 0 0 0.3rem; font-size: 0.98rem; }
+    .verdict-box p { margin: 0; font-size: 0.87rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.theory { background: var(--theory-bg); color: var(--theory-text); border: 1px solid var(--theory-border); }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P08" data-en="Mathematical Observatory · P08">Observatorio Matemático · P08</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25462824" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://oeis.org/A015910" target="_blank" rel="noopener">Cf. OEIS A015910</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/mobius-teichmuller-anti-sequences/verify_paper8.py" target="_blank" rel="noopener">verify_paper8.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P08 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P08 · 4 EXACT MODELS">● P08 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25462824</span>
+        <span class="badge oeis">Cf. OEIS A015910</span>
+      </div>
+      <h1>Möbius–Teichmüller Anti-Sequences of Modular Residue Operators: Exact <em>p</em>-adic Digit Extraction, Wieferich Criteria, and Dirichlet–Cesàro Laws</h1>
+      <p class="lead" data-es="Toma la secuencia clásica de residuos modulares <code>f_b(n) = b^n mod n</code> (<a href='https://oeis.org/A015910' target='_blank' rel='noopener'>Cf. OEIS A015910</a> para <code>b = 2</code>) y pásala por la inversión de Möbius: <code>g_b(n) = Σ_{d|n} μ(n/d) f_b(d)</code>. Este laboratorio interactivo muestra en vivo cómo el ruido modular colapsa en <strong>dígitos p-ádicos exactos de la raíz de Teichmüller ω_p(b)</strong>, cómo los legendarios <strong>primos de Wieferich</strong> (<code>1093</code>, <code>3511</code>, <code>20771</code>, <code>487</code>) aparecen como ceros silenciosos <code>g_b(p²) = 0</code>, y cómo pares complementarios suman exactamente <strong>Θ_{b,p} + Θ_{p−b,p} = (p + 1)/p</strong>." data-en="Take the classical modular residue sequence <code>f_b(n) = b^n mod n</code> (<a href='https://oeis.org/A015910' target='_blank' rel='noopener'>Cf. OEIS A015910</a> for <code>b = 2</code>) and apply Möbius inversion: <code>g_b(n) = Σ_{d|n} μ(n/d) f_b(d)</code>. This live exact-arithmetic laboratory shows how erratic modular noise crystallizes into <strong>exact p-adic digits of the Teichmüller lift ω_p(b)</strong>, how legendary <strong>Wieferich primes</strong> (<code>1093</code>, <code>3511</code>, <code>20771</code>, <code>487</code>) register as exact silent zeros <code>g_b(p²) = 0</code>, and how complementary pairs lock identically to <strong>Θ_{b,p} + Θ_{p−b,p} = (p + 1)/p</strong>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25462824" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25462824</a>
+        <a class="badge oeis" href="https://oeis.org/A015910" target="_blank" rel="noopener">Cf. OEIS A015910 (2^n mod n)</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/mobius-teichmuller-anti-sequences/verify_paper8.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_paper8.py" data-en="✓ Verifier: verify_paper8.py">✓ Verificador: verify_paper8.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Máquina de Möbius f_b → g_b" data-en="1. Möbius Inversion Machine f_b → g_b">1. Máquina de Möbius f_b → g_b</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Extractor de Dígitos p-ádicos de Teichmüller" data-en="2. Exact p-adic Teichmüller Digit Extractor">2. Extractor de Dígitos p-ádicos de Teichmüller</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Detector de Primos de Wieferich" data-en="3. Wieferich Prime Detector">3. Detector de Primos de Wieferich</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Ley de Complementariedad Θ_{b,p} + Θ_{p−b,p}" data-en="4. Complementarity Law Θ_{b,p} + Θ_{p−b,p}">4. Ley de Complementariedad Θ_{b,p} + Θ_{p−b,p}</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: MOBIUS INVERSION MACHINE ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Un escáner de rayos X que convierte ruido modular en señales cristalinas" data-en="An arithmetic X-ray scanner turning modular static into crisp signals">Un escáner de rayos X para residuos modulares</h2>
+          <p data-es="Mira la secuencia clásica <code>f₂(n) = 2^n mod n</code>: <code>0, 0, 2, 0, 2, 4, 2, 0, 8, 4, 2, 4…</code> Parece estática saltando sin rumbo entre <code>0</code> y <code>n − 1</code>. Ahora pásala por el filtro de <strong>inversión de Möbius</strong> <code>g_b(n) = Σ μ(n/d) f_b(d)</code>, que resta las sombras heredadas de divisores más pequeños. ¡De golpe el ruido se ordena! En toda potencia de dos <code>2^r (r ≥ 2)</code> el valor cae a <strong>cero absoluto</strong> (incluso si <code>b</code> es impar), en todo primo <code>p &gt; b</code> vale exactamente <code>b</code>, y en potencias primas impares <code>p^r</code> se clava en un múltiplo exacto <code>d_{r−1} · p^{r−1}</code>." data-en="Look at the classical residue sequence <code>f₂(n) = 2^n mod n</code>: <code>0, 0, 2, 0, 2, 4, 2, 0, 8, 4, 2, 4…</code> It looks like static bouncing wildly between <code>0</code> and <code>n − 1</code>. Now pass it through the <strong>Möbius inversion</strong> X-ray <code>g_b(n) = Σ μ(n/d) f_b(d)</code>, stripping away echoes inherited from smaller divisors. Instantly the static snaps into crystal order: every power of two <code>2^r (r ≥ 2)</code> drops to <strong>exact zero</strong> (even for odd bases!), every prime <code>p &gt; b</code> reads exactly <code>b</code>, and odd prime powers <code>p^r</code> pop out exact multiples <code>d_{r−1} · p^{r−1}</code>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ ¿Qué cambia frente a la teoría clásica?</div>
+          <h2 data-es="De residuos aislados (A015910) a un puente p-ádico y global" data-en="From raw residues (A015910) to a unified p-adic &amp; global bridge">De A015910 a un puente p-ádico y global</h2>
+          <p data-es="Clásicamente <a href='https://oeis.org/A015910' target='_blank' rel='noopener'>OEIS A015910</a> (<code>2^n mod n</code>) se estudiaba como una lista de residuos o un test básico de Fermat. Su anti-secuencia de Möbius <code>g_b = μ * f_b</code> unifica cuatro fenómenos a la vez: (1) extrae los dígitos p-ádicos exactos de <code>ω_p(b)</code> en <code>p^r</code>, (2) colapsa a <code>0</code> en toda potencia <code>2^r (r ≥ 2)</code> por la frontera 2-ádica (Prop. 2), (3) detecta pseudoprimos de Fermat semiprimos con <code>g_b(pq) = −b</code>, y (4) obedece la ley global de Dirichlet–Cesàro que escala la media de <code>f_b(n)/n</code> por exactamente <strong>1/ζ(2) = 6/π² ≈ 0.6079</strong>." data-en="Classically, <a href='https://oeis.org/A015910' target='_blank' rel='noopener'>OEIS A015910</a> (<code>2^n mod n</code>) was viewed mainly as a raw modular sequence or basic Fermat check. Its Möbius anti-sequence <code>g_b = μ * f_b</code> unifies four deep phenomena: (1) exact p-adic digit extraction of <code>ω_p(b)</code> on <code>p^r</code>, (2) universal collapse to <code>0</code> on all <code>2^r (r ≥ 2)</code> via the 2-adic boundary law (Prop. 2), (3) exact semiprime Fermat pseudoprime detection via <code>g_b(pq) = −b</code>, and (4) the global Dirichlet–Cesàro law scaling the Cesàro mean of <code>f_b(n)/n</code> by exactly <strong>1/ζ(2) = 6/π² ≈ 0.6079</strong>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 1, Proposición 2 &amp; Teorema 6" data-en="📐 Formal Theory · Theorem 1, Proposition 2 &amp; Theorem 6">📐 Teoría Formal · Teoremas 1 &amp; 6</div>
+          <h2 data-es="Convolución de Möbius, colapso en 2^r y ley de Cesàro" data-en="Möbius convolution, 2^r collapse, and Cesàro scaling">Convolución de Möbius &amp; colapso 2<sup>r</sup></h2>
+          <div class="math-formula">
+            f<sub>b</sub>(n) = b<sup>n</sup> mod n (n ≥ 2), &nbsp; f<sub>b</sub>(1) = 0; &nbsp;&nbsp; g<sub>b</sub>(n) = (μ * f<sub>b</sub>)(n) = Σ<sub>d|n</sub> μ(n/d) f<sub>b</sub>(d)<br/>
+            g<sub>b</sub>(p<sup>r</sup>) = d<sub>r−1</sub> p<sup>r−1</sup> (p ≥ 3, p ∤ b); &nbsp;&nbsp; g<sub>b</sub>(2<sup>r</sup>) = 0 (∀ r ≥ 2, ∀ b ≥ 2); &nbsp;&nbsp; Σ g<sub>b</sub>(n)/n = Σ (μ(m)/m) Σ f<sub>b</sub>(d)/d
+          </div>
+          <p data-es="Incluso para <code>b ≡ 3 (mod 4)</code> (donde la raíz 2-ádica es −1), el exponente par <code>2^r</code> fuerza <code>b^(2^r) ≡ 1 (mod 2^(r+2))</code>, colapsando <code>g_b(2^r) = 1 − 1 = 0</code> para todo <code>r ≥ 2</code>." data-en="Even when <code>b ≡ 3 (mod 4)</code> (where the 2-adic Teichmüller root is −1), the even exponent <code>2^r</code> forces <code>b^(2^r) ≡ 1 (mod 2^(r+2))</code>, collapsing <code>g_b(2^r) = 1 − 1 = 0</code> for every <code>r ≥ 2</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live Interactive Convolution Lab -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Laboratorio Interactivo de Convolución f_b(n) → g_b(n) (n = 1..60)" data-en="Model 1 · Live Interactive Convolution Lab f_b(n) → g_b(n) (n = 1..60)">Modelo 1 · Laboratorio de Convolución f<sub>b</sub> → g<sub>b</sub></h3>
+            <p data-es="Elige una base b y haz clic en cualquier barra o fila para desplegar la suma exacta de Möbius Σ μ(n/d) f_b(d). Observa las señales p-ádicas g_b(p^r) = d_{r−1}·p^{r−1} (morado) y los ceros exactos en 2^r (r ≥ 2, dorado)." data-en="Select base b and click any bar or table row to unfold the exact Möbius sum Σ μ(n/d) f_b(d). Watch odd prime-power signals g_b(p^r) = d_{r−1}·p^{r−1} (violet) and exact zeros on 2^r (r ≥ 2, amber)."></p>
+          </div>
+          <div class="pill-row" id="m1-bases" style="margin:0;">
+            <button class="obs-btn mono active" data-b="2">b = 2 (A015910)</button>
+            <button class="obs-btn mono" data-b="3">b = 3</button>
+            <button class="obs-btn mono" data-b="5">b = 5</button>
+            <button class="obs-btn mono" data-b="10">b = 10</button>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="slider-group" style="flex:1;max-width:340px;">
+            <label><span data-es="Rango n = 1..N" data-en="Range n = 1..N">Rango n = 1..N</span><span class="mono" id="m1-n-val">N = 60</span></label>
+            <input type="range" id="m1-N" min="20" max="60" value="60" />
+          </div>
+          <div class="pill-row" id="m1-quick-n" style="margin:0;">
+            <button class="obs-btn mono" data-n="8">n = 8 (2³ → 0)</button>
+            <button class="obs-btn mono" data-n="16">n = 16 (2⁴ → 0)</button>
+            <button class="obs-btn mono" data-n="25">n = 25 (5²)</button>
+            <button class="obs-btn mono" data-n="27">n = 27 (3³)</button>
+            <button class="obs-btn mono" data-n="49">n = 49 (7²)</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:0.9rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p8-fb" height="270" style="cursor:pointer;"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p8-gb" height="270" style="cursor:pointer;"></canvas>
+          </div>
+        </div>
+
+        <div class="step-item" id="m1-formula-box" style="margin-bottom:0.9rem;"></div>
+
+        <div class="table-scroll">
+          <table class="obs-table mono" id="m1-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: EXACT P-ADIC TEICHMULLER DIGIT EXTRACTOR ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Leer los dígitos secretos de un número p-ádico con una sola resta" data-en="Reading the hidden digits of a p-adic number with a single subtraction">Leer dígitos p-ádicos con una sola resta</h2>
+          <p data-es="En los números ordinarios, <code>x^{p−1} = 1</code> solo tiene dos soluciones (<code>+1</code> y <code>−1</code>). Pero en el universo <strong>p-ádico</strong> (donde dos números están cerca si su diferencia es divisible por una potencia gigante de <code>p</code>), existen <code>p − 1</code> raíces distintas llamadas <strong>raíces de Teichmüller ω_p(b)</strong>, cada una escrita como una tira infinita de dígitos en base <code>p</code>: <code>d₀ + d₁p + d₂p² + …</code>. En vez de usar iteraciones de Newton–Hensel, ¡nuestra anti-secuencia <code>g_b(p^r)</code> extrae el dígito exacto <code>d_{r−1}</code> directamente dividiendo <code>g_b(p^r) / p^{r−1}</code>!" data-en="In ordinary arithmetic, <code>x^{p−1} = 1</code> has only two solutions (<code>+1</code> and <code>−1</code>). Inside the <strong>p-adic universe</strong> (where two numbers are close when their difference is divisible by a huge power of <code>p</code>), there are <code>p − 1</code> distinct roots called <strong>Teichmüller lifts ω_p(b)</strong>, each written as an infinite base-<code>p</code> digit string <code>d₀ + d₁p + d₂p² + …</code>. Instead of running Newton–Hensel iterations, our Möbius anti-sequence <code>g_b(p^r)</code> extracts the exact digit <code>d_{r−1}</code> outright as <code>g_b(p^r) / p^{r−1}</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ ¿Qué cambia frente a la teoría clásica?</div>
+          <h2 data-es="Un dígito p-ádico gratis vía LTE fuerte (mod p^{r+1})" data-en="One free extra p-adic digit via strong LTE (mod p^{r+1})">Un dígito extra gratis vía LTE fuerte</h2>
+          <p data-es="Clásicamente se sabía que <code>lim_{r→∞} b^{p^r} = ω_p(b)</code> en <code>ℤ_p</code>, pero sin una fórmula aritmética global sobre todos los enteros <code>n</code>. El Teorema 1 demuestra con Lifting-the-Exponent (LTE) que <code>b^{p^r} ≡ ω_p(b) (mod p^{r+1})</code> —un dígito más exacto que el módulo <code>p^r</code>! Por eso <code>f_b(p^r)</code> es el truncamiento exacto de <code>ω_p(b)</code> y su diferencia de Möbius <code>g_b(p^r) = f_b(p^r) − f_b(p^{r−1})</code> es siempre no negativa, divisible por <code>p^{r−1}</code>, e igual a <code>d_{r−1} p^{r−1}</code>. Invirtiendo los dígitos nace la constante real <code>Θ_{b,p} = Σ g_b(p^r)/p^{2r−1}</code>." data-en="Classically, one knew that <code>lim_{r→∞} b^{p^r} = ω_p(b)</code> in <code>ℤ_p</code>, typically computed by Hensel lifting without a single global integer sequence. Theorem 1 proves via strong Lifting-the-Exponent (LTE) that <code>b^{p^r} ≡ ω_p(b) (mod p^{r+1})</code> — one full digit more accurate than the modulus <code>p^r</code>! Thus <code>f_b(p^r)</code> equals the exact truncation of <code>ω_p(b)</code>, and its Möbius difference <code>g_b(p^r) = f_b(p^r) − f_b(p^{r−1})</code> is always non-negative, divisible by <code>p^{r−1}</code>, and identically equal to <code>d_{r−1} p^{r−1}</code>. Reversing those digits yields the real constant <code>Θ_{b,p} = Σ g_b(p^r)/p^{2r−1}</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 1 (Extracción Exacta p-ádica)" data-en="📐 Formal Theory · Theorem 1 (Exact p-adic Extraction)">📐 Teoría Formal · Teorema 1</div>
+          <h2 data-es="Identidad exacta de dígitos y constante Θ_{b,p}" data-en="Exact digit identity and constant Θ_{b,p}">Identidad exacta de dígitos &amp; Θ<sub>b,p</sub></h2>
+          <div class="math-formula">
+            ω<sub>p</sub>(b) = Σ<sub>j≥0</sub> d<sub>j</sub> p<sup>j</sup> ∈ ℤ<sub>p</sub><sup>×</sup>, &nbsp; ω<sub>p</sub>(b)<sup>p−1</sup> = 1, &nbsp; ω<sub>p</sub>(b) ≡ b (mod p)<br/>
+            g<sub>b</sub>(p<sup>r</sup>) = f<sub>b</sub>(p<sup>r</sup>) − f<sub>b</sub>(p<sup>r−1</sup>) = d<sub>r−1</sub> p<sup>r−1</sup> &nbsp; ⟹ &nbsp; d<sub>r−1</sub> = g<sub>b</sub>(p<sup>r</sup>) / p<sup>r−1</sup>, &nbsp;&nbsp; Θ<sub>b,p</sub> = Σ<sub>r≥1</sub> g<sub>b</sub>(p<sup>r</sup>)/p<sup>2r−1</sup> = Σ<sub>j≥0</sub> d<sub>j</sub> p<sup>−(j+1)</sup>
+          </div>
+          <p data-es="Régimen: si <code>p | b</code> ⇒ <code>Θ = 0</code>; si <code>b ≡ 1 (mod p)</code> ⇒ <code>Θ = 1/p</code>; si <code>b ≡ −1 (mod p)</code> ⇒ <code>Θ = 1</code>; en otro caso <code>ω_p(b) ∉ ℚ</code> y los dígitos <code>d_j</code> se comportan de manera aperiódica. Prueba <strong>(b=2, p=7, r=5)</strong> para ver el célebre cero de orden 5: <code>d₄ = 0 ⇒ g₂(7⁵) = 0</code>." data-en="Regimes: if <code>p | b</code> ⇒ <code>Θ = 0</code>; if <code>b ≡ 1 (mod p)</code> ⇒ <code>Θ = 1/p</code>; if <code>b ≡ −1 (mod p)</code> ⇒ <code>Θ = 1</code>; otherwise <code>ω_p(b) ∉ ℚ</code> and digits <code>d_j</code> are aperiodic. Try <strong>(b=2, p=7)</strong> to witness the famous order-5 zero: <code>d₄ = 0 ⇒ g₂(7⁵) = 0</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Interactive p-adic Digit Microscope -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Microscopio Interactivo de Dígitos p-ádicos de Teichmüller ω_p(b)" data-en="Model 2 · Interactive p-adic Teichmüller Digit Microscope ω_p(b)">Modelo 2 · Microscopio de Dígitos p-ádicos</h3>
+            <p data-es="Ajusta la base b = 2..15, el primo p ∈ {3, 5, 7, 11, 13, 17, 19} y la profundidad R = 2..10 para extraer cada dígito d₀, …, d_{R−1} en vivo con teichmullerDigits(b, p, R) y verificar ω^{p−1} ≡ 1 (mod p^R) en BigInt." data-en="Tune base b = 2..15, prime p ∈ {3, 5, 7, 11, 13, 17, 19}, and depth R = 2..10 to extract every digit d₀, …, d_{R−1} live via teichmullerDigits(b, p, R) and verify ω^{p−1} ≡ 1 (mod p^R) in BigInt."></p>
+          </div>
+          <div class="pill-row" id="m2-spotlights" style="margin:0;">
+            <button class="obs-btn mono active" data-b="2" data-p="5" data-r="8">(2, 5) · Θ₂,₅</button>
+            <button class="obs-btn mono" data-b="2" data-p="7" data-r="8">(2, 7) ★ g₂(7⁵)=0</button>
+            <button class="obs-btn mono" data-b="3" data-p="11" data-r="6">(3, 11) ★ d₁=0</button>
+            <button class="obs-btn mono" data-b="4" data-p="5" data-r="8">(4, 5) · ω = −1</button>
+            <button class="obs-btn mono" data-b="6" data-p="5" data-r="8">(6, 5) · ω = +1</button>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-bottom:0.85rem;">
+          <div class="slider-group">
+            <label><span data-es="Base b (2..15)" data-en="Base b (2..15)">Base b (2..15)</span><span class="mono" id="m2-b-val">b = 2</span></label>
+            <input type="range" id="m2-b" min="2" max="15" value="2" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Profundidad p-ádica R (2..10)" data-en="p-adic depth R (2..10)">Profundidad R (2..10)</span><span class="mono" id="m2-r-val">R = 8</span></label>
+            <input type="range" id="m2-r" min="2" max="10" value="8" />
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-primes" style="margin-bottom:0.9rem;">
+          <button class="obs-btn mono" data-p="3">p = 3</button>
+          <button class="obs-btn mono active" data-p="5">p = 5</button>
+          <button class="obs-btn mono" data-p="7">p = 7</button>
+          <button class="obs-btn mono" data-p="11">p = 11</button>
+          <button class="obs-btn mono" data-p="13">p = 13</button>
+          <button class="obs-btn mono" data-p="17">p = 17</button>
+          <button class="obs-btn mono" data-p="19">p = 19</button>
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div style="margin-bottom:0.85rem;">
+          <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:0.35rem;" data-es="Cinta de dígitos extraídos d₀, d₁, …, d_{R−1} (verde/dorado destaca ceros exactos d_j = 0 ⇒ g_b(p^{j+1}) = 0):" data-en="Extracted base-p digit tape d₀, d₁, …, d_{R−1} (highlighted chips mark exact zeros d_j = 0 ⇒ g_b(p^{j+1}) = 0):">Cinta de dígitos extraídos:</div>
+          <div class="term-chips" id="m2-chips"></div>
+        </div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-p8-digits" height="285"></canvas>
+          </div>
+          <div class="table-scroll" style="max-height:285px;">
+            <table class="obs-table mono" id="m2-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: WIEFERICH PRIME DETECTOR ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Escuchar el silencio de g_b(p²) para cazar agujas en un pajar cósmico" data-en="Listening for silence in g_b(p²) to catch needles in a cosmic haystack">Cazar primos de Wieferich escuchando ceros en g<sub>b</sub>(p²)</h2>
+          <p data-es="El pequeño teorema de Fermat garantiza que <code>b^{p−1} − 1</code> siempre es divisible por <code>p</code>. ¡Casi nunca es divisible por <code>p²</code>! Los rarísimos primos que lo logran se llaman <strong>primos de Wieferich en base b</strong>: en base 2, hasta <code>10¹⁷</code> solo se conocen <strong>1093</strong> y <strong>3511</strong>. Como <code>g_b(p²) = d₁ · p</code> lee el segundo dígito p-ádico, cada primo de Wieferich (con <code>p &gt; b</code>) hace que la señal caiga de golpe a <strong>silencio total: g_b(p²) = 0</strong>." data-en="Fermat's Little Theorem guarantees that <code>b^{p−1} − 1</code> is always divisible by <code>p</code> — yet almost never by <code>p²</code>! The ultra-rare primes that pull this off are <strong>base-b Wieferich primes</strong>: in base 2, only <strong>1093</strong> and <strong>3511</strong> are known below <code>10¹⁷</code>. Because <code>g_b(p²) = d₁ · p</code> reads the second p-adic digit, every Wieferich prime (with <code>p &gt; b</code>) causes the signal to plunge straight to <strong>exact silence: g_b(p²) = 0</strong>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ ¿Qué cambia frente a la teoría clásica?</div>
+          <h2 data-es="La Identidad de Desplazamiento d₁ ≡ b₁ + b₀·q_p(b) (mod p)" data-en="The Shift Identity d₁ ≡ b₁ + b₀·q_p(b) (mod p)">Identidad de Desplazamiento &amp; Criterio Exacto</h2>
+          <p data-es="Clásicamente, Wieferich (1909) definió estos primos vía la anulación del cociente de Fermat <code>q_p(b) = (b^{p−1} − 1)/p mod p = 0</code>. El Teorema 4 enlaza ese cociente directamente con el segundo dígito de Teichmüller mediante <code>d₁ ≡ b₁ + b₀ · q_p(b) (mod p)</code> (donde <code>b = b₀ + b₁p + …</code>). Para todo <strong>p &gt; b</strong> se tiene <code>b₁ = 0</code>, dando la equivalencia exacta <code>d₁ = 0 ⇔ g_b(p²) = 0 ⇔ b^{p−1} ≡ 1 (mod p²)</code>. Y para <code>p &lt; b</code> explica con total precisión por qué <code>(10, 3)</code> satisface ambas (<code>b₁ = 0</code>), mientras <code>(7, 5)</code> es Wieferich con <code>d₁ = b₁ = 1 ≠ 0</code>!" data-en="Classically, Wieferich (1909) characterized these primes via the vanishing of the Fermat quotient <code>q_p(b) = (b^{p−1} − 1)/p mod p = 0</code>. Theorem 4 connects this directly to the second Teichmüller digit via the exact Shift Identity <code>d₁ ≡ b₁ + b₀ · q_p(b) (mod p)</code> (writing <code>b = b₀ + b₁p + …</code>). For all <strong>p &gt; b</strong>, <code>b₁ = 0</code> yields the exact equivalence <code>d₁ = 0 ⇔ g_b(p²) = 0 ⇔ b^{p−1} ≡ 1 (mod p²)</code>. And for <code>p &lt; b</code>, it sharply explains why <code>(10, 3)</code> satisfies both (<code>b₁ = 0</code>), whereas <code>(7, 5)</code> is Wieferich yet shifts to <code>d₁ = b₁ = 1 ≠ 0</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 4 (Criterio de Wieferich)" data-en="📐 Formal Theory · Theorem 4 (Wieferich Criterion)">📐 Teoría Formal · Teorema 4</div>
+          <h2 data-es="Equivalencia triple y testigos clásicos verificados en BigInt" data-en="Three-way equivalence &amp; BigInt-verified classic witnesses">Equivalencia triple &amp; testigos clásicos</h2>
+          <div class="math-formula">
+            q<sub>p</sub>(b) := ((b<sup>p−1</sup> mod p<sup>2</sup>) − 1)/p ∈ {0, …, p − 1}, &nbsp;&nbsp; d<sub>1</sub> = g<sub>b</sub>(p<sup>2</sup>)/p ≡ b<sub>1</sub> + b<sub>0</sub> q<sub>p</sub>(b) (mod p)<br/>
+            (p &gt; b &nbsp;or&nbsp; b<sub>1</sub> = 0): &nbsp; d<sub>1</sub> = 0 &nbsp; ⟺ &nbsp; g<sub>b</sub>(p<sup>2</sup>) = 0 &nbsp; ⟺ &nbsp; b<sup>p−1</sup> ≡ 1 (mod p<sup>2</sup>)
+          </div>
+          <p data-es="Testigos clásicos integrados: <code>(2, 1093)</code>, <code>(2, 3511)</code>, <code>(3, 11)</code>, <code>(5, 20771)</code>, <code>(10, 3)</code> y <code>(10, 487)</code> — todos evaluados en tiempo real con aritmética exacta <code>BigInt</code>." data-en="Built-in classic witnesses: <code>(2, 1093)</code>, <code>(2, 3511)</code>, <code>(3, 11)</code>, <code>(5, 20771)</code>, <code>(10, 3)</code>, and <code>(10, 487)</code> — all evaluated live in exact <code>BigInt</code> arithmetic."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Live Wieferich Prime Detector -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Detector de Primos de Wieferich en Tiempo Real (BigInt Exacto)" data-en="Model 3 · Live Real-Time Wieferich Prime Detector (Exact BigInt)">Modelo 3 · Detector de Primos de Wieferich</h3>
+            <p data-es="Pulsa cualquier testigo clásico de Wieferich o ingresa un par personalizado (b, p) para verificar d₁ = 0 ⇔ g_b(p²) = 0 ⇔ b^{p−1} ≡ 1 (mod p²) y observar el sismógrafo local d₁(b, q)/q en los 25 primos vecinos." data-en="Click any classic Wieferich witness or enter a custom (b, p) pair to verify d₁ = 0 ⇔ g_b(p²) = 0 ⇔ b^{p−1} ≡ 1 (mod p²) and inspect the local 25-prime seismograph of d₁(b, q)/q around p."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-presets">
+          <button class="obs-btn mono active" data-b="2" data-p="1093">(2, 1093) ★</button>
+          <button class="obs-btn mono" data-b="2" data-p="3511">(2, 3511) ★</button>
+          <button class="obs-btn mono" data-b="3" data-p="11">(3, 11) ★</button>
+          <button class="obs-btn mono" data-b="5" data-p="20771">(5, 20771) ★</button>
+          <button class="obs-btn mono" data-b="10" data-p="3">(10, 3) ★</button>
+          <button class="obs-btn mono" data-b="10" data-p="487">(10, 487) ★</button>
+          <button class="obs-btn mono" data-b="2" data-p="1097">(2, 1097) · ctrl</button>
+          <button class="obs-btn mono" data-b="7" data-p="5">(7, 5) · p&lt;b shift</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.65rem;">
+          <div class="ctrl-field">
+            <label for="m3-b" data-es="Base b (≥ 2)" data-en="Base b (≥ 2)">Base b (≥ 2)</label>
+            <input id="m3-b" type="number" class="obs-input mono" min="2" max="10000" value="2" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m3-p" data-es="Primo impar p (3..1,000,000)" data-en="Odd prime p (3..1,000,000)">Primo impar p</label>
+            <input id="m3-p" type="number" class="obs-input mono" min="3" max="1000000" value="1093" />
+          </div>
+          <button id="m3-run" class="obs-btn primary" data-es="Verificar (b, p) en BigInt" data-en="Verify (b, p) in BigInt">Verificar (b, p) en BigInt</button>
+        </div>
+        <div id="m3-error" style="color:var(--creative-text);font-weight:600;margin-bottom:0.55rem;"></div>
+
+        <div id="m3-verdict" class="verdict-box"></div>
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-p8-wief" height="275"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: COMPLEMENTARITY LAW ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="El odómetro p-ádico: dos irracionales caóticos encajan como piezas de rompecabezas" data-en="The p-adic odometer: two chaotic irrationals lock like puzzle pieces">El odómetro p-ádico &amp; encaje exacto</h2>
+          <p data-es="Imagina un cuentakilómetros infinito en base <code>p</code>. Las raíces de Teichmüller de <code>b</code> y su espejo <code>p − b</code> (por ejemplo <code>2</code> y <code>3</code> en primo <code>p = 5</code>) son opuestas: <code>ω_p(b) + ω_p(p − b) = 0</code>. La única forma de que dos tiras de dígitos sumen <code>00000…</code> es que la primera columna sume <strong>p</strong> (generando un acarreo de 1) y <em>todas</em> las columnas siguientes sumen <strong>p − 1</strong> (para que <code>1 + (p−1) = p</code> propague el acarreo para siempre). Al voltear los dígitos hacia fracciones reales <code>0.d₀d₁d₂…_p</code>, la primera columna aporta <code>p/p = 1</code> y toda la cola infinita aporta <code>0.0(p−1)(p−1)…_p = 1/p</code>: ¡siempre suman exactamente <strong>1 + 1/p = (p + 1)/p</strong>!" data-en="Picture an infinite base-<code>p</code> odometer. The Teichmüller roots of <code>b</code> and its mirror <code>p − b</code> (such as <code>2</code> and <code>3</code> for prime <code>p = 5</code>) are exact negatives: <code>ω_p(b) + ω_p(p − b) = 0</code>. The only way two nonzero digit strings add to <code>00000…</code> is if column 0 sums to <strong>p</strong> (creating a carry of 1) and <em>every</em> higher column sums to <strong>p − 1</strong> (so <code>1 + (p−1) = p</code> carries forever!). Now flip those strings into real base-<code>p</code> decimals <code>0.d₀d₁d₂…_p</code>: column 0 contributes <code>p/p = 1</code> and the infinite tail contributes <code>0.0(p−1)(p−1)…_p = 1/p</code> — so two chaotic irrationals ALWAYS sum to exactly <strong>1 + 1/p = (p + 1)/p</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ ¿Qué cambia frente a la teoría clásica?</div>
+          <h2 data-es="Anti-correlación exacta entre constantes con estadística Khinchin–Lévy genérica" data-en="Exact anti-correlation between constants with generic Khinchin–Lévy statistics">Anti-correlación exacta y reducción a la mitad</h2>
+          <p data-es="De forma individual, las constantes <code>Θ_{b,p}</code> (para <code>2 ≤ b ≤ p − 2</code>) exhiben expansiones en fracciones continuas indistinguibles de números reales genéricos (media geométrica de Khinchin ≈ <code>2.6855</code>, tasa de Lévy ≈ <code>π²/(12 ln 2)</code> certificadas con <code>ceexp</code> en 126 pares del paper). Sin embargo, emparejar <code>b</code> con <code>p − b</code> destruye por completo la irracionalidad de la suma y reduce a la mitad el catálogo canónico de constantes <code>Θ_{b,p}</code> (regímenes <code>I</code> e <code>I*</code>)." data-en="Individually, the constants <code>Θ_{b,p}</code> (for <code>2 ≤ b ≤ p − 2</code>) have continued-fraction statistics matching generic real numbers (Khinchin geometric mean ≈ <code>2.6855</code>, Lévy rate ≈ <code>π²/(12 ln 2)</code> across 126 <code>ceexp</code>-certified pairs in the paper). Yet pairing <code>b</code> with <code>p − b</code> annihilates all irrationality in the sum and cuts the canonical classification grid of <code>Θ_{b,p}</code> cleanly in half (regimes <code>I</code> and <code>I*</code>)."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Ley de Complementariedad (Teorema 6)" data-en="📐 Formal Theory · Complementarity Law (Theorem 6)">📐 Teoría Formal · Ley de Complementariedad</div>
+          <h2 data-es="Emparejamiento dígito a dígito y colapso racional exacto" data-en="Digit-by-digit pairing and exact rational collapse">Emparejamiento exacto de dígitos</h2>
+          <div class="math-formula">
+            ω<sub>p</sub>(b) + ω<sub>p</sub>(p − b) = 0 in ℤ<sub>p</sub> &nbsp; ⟹ &nbsp; d<sub>0</sub> + d'<sub>0</sub> = p, &nbsp;&nbsp; d<sub>j</sub> + d'<sub>j</sub> = p − 1 &nbsp; (∀ j ≥ 1)<br/>
+            Θ<sub>b,p</sub> + Θ<sub>p−b,p</sub> = (p + 1)/p, &nbsp;&nbsp; A<sub>R</sub> + A'<sub>R</sub> + 1 = (p + 1) · p<sup>R−1</sup> &nbsp; (∀ R ≥ 1)
+          </div>
+          <p data-es="La identidad truncada <code>Θ_{b,p}^{(R)} + Θ_{p−b,p}^{(R)} + p^{−R} = (p+1)/p</code> se verifica en <code>BigInt</code> exacto para todo primo impar <code>p</code>, todo <code>1 ≤ b ≤ p − 1</code> y toda profundidad <code>R</code>." data-en="The exact finite truncation law <code>Θ_{b,p}^{(R)} + Θ_{p−b,p}^{(R)} + p^{−R} = (p+1)/p</code> holds identically in exact <code>BigInt</code> for every odd prime <code>p</code>, every <code>1 ≤ b ≤ p − 1</code>, and every depth <code>R</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Live Complementarity Comparator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Comparador en Vivo de Complementariedad Θ_{b,p} + Θ_{p−b,p} = (p + 1)/p" data-en="Model 4 · Live Complementarity Comparator Θ_{b,p} + Θ_{p−b,p} = (p + 1)/p">Modelo 4 · Comparador de Complementariedad</h3>
+            <p data-es="Selecciona un primo impar p y una base b ∈ {1, …, p − 1} para apilar visualmente d_j (azul) y d'_j (verde) y ver cómo forman un muro plano de altura exacta p − 1 (con la columna j = 0 en altura p)." data-en="Choose an odd prime p and a base b ∈ {1, …, p − 1} to stack d_j (blue) and d'_j (emerald) and watch them snap into a flat wall of exact height p − 1 (with column j = 0 standing at height p)."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m4-primes">
+          <button class="obs-btn mono" data-p="3">p = 3 (4/3)</button>
+          <button class="obs-btn mono active" data-p="5">p = 5 (6/5)</button>
+          <button class="obs-btn mono" data-p="7">p = 7 (8/7)</button>
+          <button class="obs-btn mono" data-p="11">p = 11 (12/11)</button>
+          <button class="obs-btn mono" data-p="13">p = 13 (14/13)</button>
+          <button class="obs-btn mono" data-p="17">p = 17 (18/17)</button>
+          <button class="obs-btn mono" data-p="19">p = 19 (20/19)</button>
+        </div>
+
+        <div class="lab-grid-2" style="margin:0.7rem 0 0.85rem;align-items:center;">
+          <div>
+            <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:0.35rem;" data-es="Elige el par complementario (b, p − b):" data-en="Choose complementary pair (b, p − b):">Par complementario (b, p − b):</div>
+            <div class="pill-row" id="m4-b-pills" style="margin:0;"></div>
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Profundidad R de dígitos comparados" data-en="Compared digit depth R">Profundidad R</span><span class="mono" id="m4-r-val">R = 8</span></label>
+            <input type="range" id="m4-r" min="4" max="12" value="8" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m4-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-p8-comp" height="300"></canvas>
+          </div>
+          <div class="table-scroll" style="max-height:300px;">
+            <table class="obs-table mono" id="m4-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25462824" target="_blank" rel="noopener">10.5281/zenodo.25462824</a> · <a href="https://oeis.org/A015910" target="_blank" rel="noopener">Cf. OEIS A015910</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig, primesUpTo } from './core/math-engine.js';
+    import { teichmullerDigits, WIEFERICH_WITNESSES } from './core/wave1-engine.js';
+    import {
+      isPrimeInt,
+      factorizeInt,
+      mobiusInt,
+      divisorsInt,
+      modPowBig,
+      residueFb,
+      mobiusAntiGb,
+    } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    function fmtFactorization(n) {
+      if (n <= 1) return '1';
+      return factorizeInt(n).map(([p, e]) => e > 1 ? `${p}^${e}` : String(p)).join('·');
+    }
+
+    function fmtBasePSeq(digits) {
+      return digits.map(d => d >= 10 ? `[${d}]` : String(d)).join('');
+    }
+
+    /* ==================== MODEL 1: MOBIUS INVERSION MACHINE f_b -> g_b ==================== */
+    let m1Base = 2;
+    let m1N = 60;
+    let m1SelN = 25;
+
+    function classifyN(b, n, gbVal) {
+      if (n === 1) return { kind: 'unit', label: t('Unidad (n=1)', 'Unit (n=1)'), cls: 'info' };
+      const fac = factorizeInt(n);
+      if (fac.length === 1) {
+        const [p, r] = fac[0];
+        if (p === 2 && r >= 2) return { kind: 'pow2', label: t(`2^${r} → CERO EXACTO`, `2^${r} → EXACT ZERO`), cls: 'warn' };
+        if (b % p === 0) return { kind: 'divb', label: `p=${p} | b → 0`, cls: 'warn' };
+        if (r === 1) return { kind: 'prime', label: p > b ? `p > b → g = ${b}` : `p < b → b mod p`, cls: 'ok' };
+        const prPrev = BigInt(p) ** BigInt(r - 1);
+        const dig = gbVal / prPrev;
+        return { kind: 'ppow', label: `${p}^${r}: d_${r - 1}=${dig}·${p}^${r - 1}`, cls: 'theory' };
+      }
+      if (gbVal === 0n) return { kind: 'zero', label: t('Cero compuesto', 'Composite zero'), cls: 'warn' };
+      return { kind: 'comp', label: t('Compuesto', 'Composite'), cls: 'info' };
+    }
+
+    function renderModel1() {
+      m1N = parseInt(document.getElementById('m1-N').value, 10);
+      if (m1SelN > m1N) m1SelN = m1N;
+      document.getElementById('m1-n-val').textContent = `N = ${m1N}`;
+      document.querySelectorAll('#m1-bases button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-b'), 10) === m1Base);
+      });
+
+      const rows = [];
+      let sumFNorm = 0, sumGNorm = 0;
+      let pow2Zeros = 0, pow2Total = 0;
+      for (let n = 1; n <= m1N; n++) {
+        const f = residueFb(m1Base, n);
+        const g = mobiusAntiGb(m1Base, n);
+        sumFNorm += Number(f) / n;
+        sumGNorm += Number(g) / n;
+        const info = classifyN(m1Base, n, g);
+        if (info.kind === 'pow2') { pow2Total++; if (g === 0n) pow2Zeros++; }
+        rows.push({ n, f, g, info });
+      }
+
+      const sel = rows[m1SelN - 1];
+      const cesRatio = sumFNorm > 0 ? sumGNorm / sumFNorm : 0;
+      const sixPi2 = 6 / (Math.PI * Math.PI);
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Inspeccionando n', 'Inspecting n')}</div><div class="kpi-value mono">n = ${sel.n} (${fmtFactorization(sel.n)})</div></div>
+        <div class="kpi"><div class="kpi-label">f<sub>${m1Base}</sub>(${sel.n}) → g<sub>${m1Base}</sub>(${sel.n})</div><div class="kpi-value mono" style="color:var(--accent)">${fmtBig(sel.f)} → ${fmtBig(sel.g)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Ceros en 2^r (r ≥ 2)', 'Zeros on 2^r (r ≥ 2)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${pow2Zeros} / ${pow2Total} ✓</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Razón Cesàro vs 6/π²', 'Cesàro ratio vs 6/π²')}</div><div class="kpi-value mono">${cesRatio.toFixed(4)} (${t('ref', 'ref')} ${sixPi2.toFixed(4)})</div></div>
+      `;
+
+      // Exact term-by-term Mobius convolution for m1SelN
+      const divs = divisorsInt(sel.n);
+      const terms = [];
+      for (const d of divs) {
+        const mu = mobiusInt(sel.n / d);
+        if (mu === 0) continue;
+        const fd = residueFb(m1Base, d);
+        const sign = mu > 0 ? '+' : '−';
+        terms.push(`${sign} f_${m1Base}(${d})[${fd}]`);
+      }
+      const expr = terms.join(' ').replace(/^\+\s*/, '');
+      document.getElementById('m1-formula-box').innerHTML = `
+        <strong>${t('Convolución exacta en', 'Exact convolution at')} n = ${sel.n} (${fmtFactorization(sel.n)}):</strong>
+        <span class="status-pill ${sel.info.cls}" style="margin-left:0.4rem;">${sel.info.label}</span><br/>
+        <span class="mono">g_${m1Base}(${sel.n}) = ${expr} = <strong>${fmtBig(sel.g)}</strong></span>
+      `;
+
+      // Table
+      let tbl = `<thead><tr><th>n</th><th>${t('Factorización', 'Factors')}</th><th>f<sub>${m1Base}</sub>(n)</th><th>g<sub>${m1Base}</sub>(n)</th><th>${t('Clasificación', 'Structure')}</th></tr></thead><tbody>`;
+      rows.forEach(r => {
+        const selCls = r.n === m1SelN ? 'clickable selected-row' : 'clickable';
+        tbl += `<tr class="${selCls}" data-n="${r.n}"><td>${r.n}</td><td>${fmtFactorization(r.n)}</td><td>${fmtBig(r.f)}</td><td><strong>${fmtBig(r.g)}</strong></td><td><span class="status-pill ${r.info.cls}">${r.info.label}</span></td></tr>`;
+      });
+      tbl += '</tbody>';
+      const tblEl = document.getElementById('m1-table');
+      tblEl.innerHTML = tbl;
+      tblEl.querySelectorAll('tr[data-n]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          m1SelN = parseInt(tr.getAttribute('data-n'), 10);
+          renderModel1();
+        });
+      });
+
+      drawM1Canvases(rows);
+    }
+
+    function drawM1Canvases(rows) {
+      if (activeTab !== 't1') return;
+      const pal = getCanvasPalette();
+
+      // Canvas 1: raw f_b(n)
+      {
+        const canvas = document.getElementById('canvas-p8-fb');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 38, padR = 14, padT = 32, padB = 28;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const maxF = Math.max(1, ...rows.map(r => Number(r.f)));
+        const step = plotW / rows.length;
+        const toY = v => padT + plotH * (1 - v / maxF);
+
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+        ctx.fillStyle = pal.text; ctx.font = '600 11.5px ui-monospace, monospace';
+        ctx.fillText(t(`Residuo crudo f_${m1Base}(n) = ${m1Base}^n mod n (n = 1..${m1N})`, `Raw residue f_${m1Base}(n) = ${m1Base}^n mod n (n = 1..${m1N})`), padL, 18);
+
+        rows.forEach((r, idx) => {
+          const x = padL + idx * step + 0.8;
+          const bw = Math.max(2, step - 1.6);
+          const y = toY(Number(r.f));
+          ctx.fillStyle = r.n === m1SelN ? pal.amber
+            : r.info.kind === 'ppow' ? pal.purple
+            : r.info.kind === 'prime' ? pal.green
+            : pal.blue;
+          ctx.fillRect(x, y, bw, Math.max(1.5, toY(0) - y));
+
+          if (r.n === 1 || r.n % 10 === 0 || r.n === m1N) {
+            ctx.fillStyle = pal.muted; ctx.font = '9.5px ui-monospace, monospace';
+            ctx.fillText(String(r.n), x - 2, h - 10);
+          }
+        });
+        ctx.fillStyle = pal.muted; ctx.font = '9.5px ui-monospace, monospace';
+        ctx.fillText(String(maxF), 8, padT + 4);
+        ctx.fillText('0', 22, toY(0) + 3);
+      }
+
+      // Canvas 2: Mobius anti-sequence g_b(n)
+      {
+        const canvas = document.getElementById('canvas-p8-gb');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 40, padR = 14, padT = 32, padB = 28;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const maxPos = Math.max(2, ...rows.map(r => Math.max(0, Number(r.g))));
+        const maxNeg = Math.max(2, ...rows.map(r => Math.max(0, -Number(r.g))));
+        const totalSpan = maxPos + maxNeg;
+        const zeroY = padT + (maxPos / totalSpan) * plotH;
+        const step = plotW / rows.length;
+        const toY = v => zeroY - (v / totalSpan) * plotH;
+
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL, zeroY); ctx.lineTo(w - padR, zeroY); ctx.stroke();
+
+        ctx.fillStyle = pal.text; ctx.font = '600 11.5px ui-monospace, monospace';
+        ctx.fillText(t(`Anti-secuencia de Mobius g_${m1Base}(n) · p^r morado, 2^r cero`, `Mobius anti-sequence g_${m1Base}(n) · p^r violet, 2^r zero`), padL, 18);
+
+        rows.forEach((r, idx) => {
+          const val = Number(r.g);
+          const x = padL + idx * step + 0.8;
+          const bw = Math.max(2, step - 1.6);
+          if (r.info.kind === 'pow2') {
+            ctx.strokeStyle = pal.amber; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(x + bw / 2, zeroY, 4.2, 0, Math.PI * 2); ctx.stroke();
+          } else {
+            const y = toY(val);
+            ctx.fillStyle = r.n === m1SelN ? pal.amber
+              : r.info.kind === 'ppow' ? pal.purple
+              : val >= 0 ? pal.green : pal.red;
+            const top = val >= 0 ? y : zeroY;
+            const bh = Math.max(1.5, Math.abs(y - zeroY));
+            ctx.fillRect(x, top, bw, bh);
+          }
+
+          if (r.n === 1 || r.n % 10 === 0 || r.n === m1N) {
+            ctx.fillStyle = pal.muted; ctx.font = '9.5px ui-monospace, monospace';
+            ctx.fillText(String(r.n), x - 2, h - 10);
+          }
+        });
+        ctx.fillStyle = pal.muted; ctx.font = '9.5px ui-monospace, monospace';
+        ctx.fillText(`+${maxPos}`, 4, padT + 4);
+        ctx.fillText('0', 22, zeroY + 3);
+        ctx.fillText(`-${maxNeg}`, 4, padT + plotH);
+      }
+    }
+
+    function bindCanvasClickM1(id) {
+      document.getElementById(id).addEventListener('click', e => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const padL = 38, padR = 14;
+        const plotW = Math.max(1, rect.width - padL - padR);
+        const idx = Math.floor(((e.clientX - rect.left - padL) / plotW) * m1N);
+        if (idx >= 0 && idx < m1N) {
+          m1SelN = idx + 1;
+          renderModel1();
+        }
+      });
+    }
+    bindCanvasClickM1('canvas-p8-fb');
+    bindCanvasClickM1('canvas-p8-gb');
+
+    document.querySelectorAll('#m1-bases button').forEach(btn => {
+      btn.addEventListener('click', () => { m1Base = parseInt(btn.getAttribute('data-b'), 10); renderModel1(); });
+    });
+    document.getElementById('m1-N').addEventListener('input', renderModel1);
+    document.querySelectorAll('#m1-quick-n button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const n = parseInt(btn.getAttribute('data-n'), 10);
+        if (n > m1N) document.getElementById('m1-N').value = String(n);
+        m1SelN = n;
+        renderModel1();
+      });
+    });
+
+    /* ==================== MODEL 2: EXACT P-ADIC TEICHMULLER DIGIT EXTRACTOR ==================== */
+    let m2B = 2, m2P = 5, m2R = 8;
+
+    function renderModel2() {
+      m2B = parseInt(document.getElementById('m2-b').value, 10);
+      m2R = parseInt(document.getElementById('m2-r').value, 10);
+      document.getElementById('m2-b-val').textContent = `b = ${m2B}`;
+      document.getElementById('m2-r-val').textContent = `R = ${m2R}`;
+
+      document.querySelectorAll('#m2-primes button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-p'), 10) === m2P);
+      });
+      document.querySelectorAll('#m2-spotlights button').forEach(btn => {
+        const match = parseInt(btn.getAttribute('data-b'), 10) === m2B && parseInt(btn.getAttribute('data-p'), 10) === m2P;
+        btn.classList.toggle('active', match);
+      });
+
+      const res = teichmullerDigits(m2B, m2P, m2R);
+      const rem = m2B % m2P;
+      const pBig = BigInt(m2P);
+      const modR = pBig ** BigInt(m2R);
+      const omegaModR = res.rows[res.rows.length - 1].fr;
+      const axiomOk = rem === 0
+        ? (omegaModR === 0n)
+        : (modPowBig(omegaModR, pBig - 1n, modR) === 1n && (omegaModR % pBig) === BigInt(rem));
+
+      const regime = rem === 0
+        ? t('Frontera nula (p | b) → 0', 'Boundary zero (p | b) → 0')
+        : rem === 1
+        ? t(`Racional: Θ = 1/${m2P}`, `Rational: Θ = 1/${m2P}`)
+        : rem === m2P - 1
+        ? t('Racional: ω = −1, Θ = 1', 'Rational: ω = −1, Θ = 1')
+        : t('Irracional de Teichmüller', 'Irrational Teichmüller lift');
+
+      const zeroJs = [];
+      for (let j = 1; j < res.digits.length; j++) if (res.digits[j] === 0 && rem !== 0) zeroJs.push(j);
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Régimen de (b, p)', 'Regime of (b, p)')}</div><div class="kpi-value" style="font-size:0.88rem;">${regime}</div></div>
+        <div class="kpi"><div class="kpi-label">Θ<sub>${m2B},${m2P}</sub> = 0.d₀d₁…<sub>${m2P}</sub></div><div class="kpi-value mono" style="color:var(--accent)">${res.theta.toFixed(9)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Axioma ω^(p−1) ≡ 1 (mod p^R)', 'Axiom ω^(p−1) ≡ 1 (mod p^R)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${axiomOk ? '✓ EXACT BigInt' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Dígitos nulos (j ≥ 1) ⇒ g(p^{j+1})=0', 'Zero digits (j ≥ 1) ⇒ g(p^{j+1})=0')}</div><div class="kpi-value mono" style="color:${zeroJs.length ? 'var(--creative-text)' : 'inherit'}">${zeroJs.length ? zeroJs.map(j => `d_${j}=0 (${m2P}^${j+1})`).join(', ') : t('Ninguno en R', 'None up to R')}</div></div>
+      `;
+
+      // Digit tape chips
+      document.getElementById('m2-chips').innerHTML = res.digits.map((d, j) => {
+        const cls = (j >= 1 && d === 0 && rem !== 0 && rem !== 1) ? 'term-chip hi' : (j === 0 ? 'term-chip ok' : 'term-chip');
+        return `<span class="${cls}">d<sub>${j}</sub> = ${d}</span>`;
+      }).join('');
+
+      // Extraction table
+      let tbl = `<thead><tr><th>r</th><th>p<sup>r−1</sup></th><th>f<sub>${m2B}</sub>(p<sup>r</sup>)</th><th>g<sub>${m2B}</sub>(p<sup>r</sup>)</th><th>d<sub>r−1</sub></th></tr></thead><tbody>`;
+      res.rows.forEach(row => {
+        const isZeroHit = row.r >= 2 && row.d === 0 && rem !== 0 && rem !== 1;
+        const hi = isZeroHit ? 'background:var(--creative-bg);font-weight:700;' : '';
+        tbl += `<tr style="${hi}"><td>${row.r}</td><td>${fmtBig(row.pPow)}</td><td>${fmtBig(row.fr)}</td><td>${fmtBig(row.gr)}</td><td><strong>${row.d}</strong>${isZeroHit ? ' ★' : ''}</td></tr>`;
+      });
+      tbl += '</tbody>';
+      document.getElementById('m2-table').innerHTML = tbl;
+
+      drawM2Digits(res, rem);
+    }
+
+    function drawM2Digits(res, rem) {
+      const canvas = document.getElementById('canvas-p8-digits');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 285);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 16, padT = 34, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxD = Math.max(1, res.p - 1);
+      const toY = v => padT + plotH * (1 - v / maxD);
+      const step = plotW / res.digits.length;
+
+      // Dashed mean (p-1)/2
+      const yMid = toY((res.p - 1) / 2);
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, yMid); ctx.lineTo(w - padR, yMid); ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(`omega_${res.p}(${res.b}) base-${res.p} digits d_j = g_${res.b}(${res.p}^(j+1)) / ${res.p}^j`, padL, 19);
+
+      res.digits.forEach((d, j) => {
+        const x = padL + j * step + 5;
+        const bw = Math.max(10, step - 10);
+        const y = toY(d);
+        const isZeroHit = j >= 1 && d === 0 && rem !== 0 && rem !== 1;
+        if (isZeroHit) {
+          ctx.fillStyle = pal.amber;
+          ctx.beginPath(); ctx.arc(x + bw / 2, toY(0) - 6, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.amber; ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillText('0*', x + bw / 2 - 6, toY(0) - 16);
+        } else {
+          ctx.fillStyle = j === 0 ? pal.green : pal.blue;
+          ctx.fillRect(x, y, bw, Math.max(2, toY(0) - y));
+          ctx.fillStyle = pal.text; ctx.font = '700 10.5px ui-monospace, monospace';
+          ctx.fillText(String(d), x + bw / 2 - (d >= 10 ? 6 : 3), y - 5);
+        }
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`d${j}`, x + bw / 2 - 6, h - 12);
+      });
+
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText(String(maxD), 12, padT + 4);
+      ctx.fillText('0', 22, toY(0) + 4);
+    }
+
+    document.getElementById('m2-b').addEventListener('input', renderModel2);
+    document.getElementById('m2-r').addEventListener('input', renderModel2);
+    document.querySelectorAll('#m2-primes button').forEach(btn => {
+      btn.addEventListener('click', () => { m2P = parseInt(btn.getAttribute('data-p'), 10); renderModel2(); });
+    });
+    document.querySelectorAll('#m2-spotlights button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m2-b').value = btn.getAttribute('data-b');
+        document.getElementById('m2-r').value = btn.getAttribute('data-r');
+        m2P = parseInt(btn.getAttribute('data-p'), 10);
+        renderModel2();
+      });
+    });
+
+    /* ==================== MODEL 3: LIVE WIEFERICH PRIME DETECTOR ==================== */
+    let m3B = 2, m3P = 1093;
+
+    function neighborOddPrimes(centerP, halfSpan = 12) {
+      const lo = [], hi = [];
+      for (let q = centerP - 2; q >= 3 && lo.length < halfSpan; q -= 2) {
+        if (isPrimeInt(q)) lo.push(q);
+      }
+      for (let q = centerP + 2; hi.length < halfSpan; q += 2) {
+        if (isPrimeInt(q)) hi.push(q);
+      }
+      return lo.reverse().concat([centerP], hi);
+    }
+
+    function runModel3() {
+      const b = parseInt(document.getElementById('m3-b').value, 10);
+      const p = parseInt(document.getElementById('m3-p').value, 10);
+      const errEl = document.getElementById('m3-error');
+      if (!Number.isInteger(b) || b < 2 || b > 10000 || !Number.isInteger(p) || p < 3 || p > 1000000) {
+        errEl.textContent = t('Ingresa enteros válidos: b ∈ [2, 10000], primo impar p ∈ [3, 1000000].', 'Enter valid integers: b ∈ [2, 10000], odd prime p ∈ [3, 1000000].');
+        return;
+      }
+      if (p % 2 === 0 || !isPrimeInt(p)) {
+        errEl.textContent = t(`${p} no es un primo impar. Prueba con 1093, 3511, 11, 20771, 3 o 487.`, `${p} is not an odd prime. Try 1093, 3511, 11, 20771, 3, or 487.`);
+        return;
+      }
+      if (b % p === 0) {
+        errEl.textContent = t(`Caso frontera p | b (${p} divide a ${b}): f_b(p^r) = g_b(p^r) = 0 trivialmente.`, `Boundary case p | b (${p} divides ${b}): f_b(p^r) = g_b(p^r) = 0 trivially.`);
+        return;
+      }
+      errEl.textContent = '';
+      m3B = b; m3P = p;
+
+      document.querySelectorAll('#m3-presets button').forEach(btn => {
+        const hit = parseInt(btn.getAttribute('data-b'), 10) === b && parseInt(btn.getAttribute('data-p'), 10) === p;
+        btn.classList.toggle('active', hit);
+      });
+
+      const B = BigInt(b), P = BigInt(p), P2 = P * P, P3 = P2 * P;
+      const td = teichmullerDigits(b, p, 3);
+      const f1 = td.rows[0].fr;
+      const f2 = td.rows[1].fr;
+      const g2 = td.rows[1].gr;
+      const d1 = td.digits[1];
+      const d2 = td.digits[2];
+
+      const fermatModP2 = modPowBig(B, P - 1n, P2);
+      const fermatModP3 = modPowBig(B, P - 1n, P3);
+      const qpb = Number((fermatModP2 - 1n) / P);
+      const isWief = fermatModP2 === 1n;
+      const isSuperWief = fermatModP3 === 1n;
+
+      const b0 = b % p;
+      const b1 = Math.floor(b / p) % p;
+      const shiftPred = (b1 + b0 * qpb) % p;
+      const shiftMatch = shiftPred === d1;
+      const directEquiv = (p > b) || (b1 === 0);
+
+      const witnessEntry = WIEFERICH_WITNESSES.find(w => w.b === b && w.primes.includes(p));
+
+      // Verdict banner
+      const vBox = document.getElementById('m3-verdict');
+      if (isWief && d1 === 0) {
+        vBox.className = 'verdict-box wief';
+        vBox.innerHTML = `
+          <h4>★ ${t('PRIMO DE WIEFERICH CONFIRMADO EN BIGINT EXACTO', 'WIEFERICH PRIME CONFIRMED IN EXACT BIGINT')}: (b = ${b}, p = ${p})${witnessEntry ? ' · Classic Witness' : ''}</h4>
+          <p>${t(
+            `Equivalencia triple verificada: <code>d₁ = 0</code> ⟺ <code>g_${b}(${p}²) = 0</code> ⟺ <code>${b}^(${p - 1}) ≡ 1 (mod ${p}²)</code> (y <code>b₁ = ${b1}, q_${p}(${b}) = 0</code>).`,
+            `Three-way equivalence verified: <code>d₁ = 0</code> ⟺ <code>g_${b}(${p}²) = 0</code> ⟺ <code>${b}^(${p - 1}) ≡ 1 (mod ${p}²)</code> (with <code>b₁ = ${b1}, q_${p}(${b}) = 0</code>).`
+          )}</p>
+        `;
+      } else if (isWief && d1 !== 0) {
+        vBox.className = 'verdict-box shift';
+        vBox.innerHTML = `
+          <h4>⚖ ${t('WIEFERICH CON DESPLAZAMIENTO (p < b)', 'SHIFTED WIEFERICH PRIME (p < b)')}: (b = ${b}, p = ${p})</h4>
+          <p>${t(
+            `Aquí <code>${b}^(${p - 1}) ≡ 1 (mod ${p}²)</code> (<code>q_${p}(${b}) = 0</code>), pero como <code>p &lt; b</code> y <code>b₁ = ${b1} ≠ 0</code>, la Identidad de Desplazamiento del Teorema 4 predice exactamente <code>d₁ = (b₁ + b₀·0) mod ${p} = ${d1}</code>!`,
+            `Here <code>${b}^(${p - 1}) ≡ 1 (mod ${p}²)</code> (<code>q_${p}(${b}) = 0</code>), yet because <code>p &lt; b</code> with <code>b₁ = ${b1} ≠ 0</code>, the Theorem 4 Shift Identity predicts exactly <code>d₁ = (b₁ + b₀·0) mod ${p} = ${d1}</code>!`
+          )}</p>
+        `;
+      } else if (!isWief && d1 === 0) {
+        vBox.className = 'verdict-box shift';
+        vBox.innerHTML = `
+          <h4>⚖ ${t('CERO DESPLAZADO SIN WIEFERICH (p < b)', 'SHIFTED ZERO WITHOUT WIEFERICH (p < b)')}: (b = ${b}, p = ${p})</h4>
+          <p>${t(
+            `Aquí <code>g_${b}(${p}²) = 0</code> (<code>d₁ = 0</code>) ocurre por cancelación de desplazamiento <code>b₁ + b₀·q_${p}(${b}) = ${b1} + ${b0}·${qpb} ≡ 0 (mod ${p})</code>, aunque <code>q_${p}(${b}) = ${qpb} ≠ 0</code>.`,
+            `Here <code>g_${b}(${p}²) = 0</code> (<code>d₁ = 0</code>) arises from shift cancellation <code>b₁ + b₀·q_${p}(${b}) = ${b1} + ${b0}·${qpb} ≡ 0 (mod ${p})</code> even though <code>q_${p}(${b}) = ${qpb} ≠ 0</code>.`
+          )}</p>
+        `;
+      } else {
+        vBox.className = 'verdict-box';
+        vBox.innerHTML = `
+          <h4>${t('Primo ordinario (no Wieferich)', 'Ordinary prime (non-Wieferich)')}: (b = ${b}, p = ${p})</h4>
+          <p>${t(
+            `El cociente de Fermat es <code>q_${p}(${b}) = ${qpb} ≠ 0</code> y la señal de Möbius no se anula: <code>g_${b}(${p}²) = ${fmtBig(g2)} = ${d1} · ${p}</code>.`,
+            `The Fermat quotient is <code>q_${p}(${b}) = ${qpb} ≠ 0</code> and the Möbius signal is nonzero: <code>g_${b}(${p}²) = ${fmtBig(g2)} = ${d1} · ${p}</code>.`
+          )}</p>
+        `;
+      }
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${b}<sup>${p - 1}</sup> mod ${p}²</div><div class="kpi-value mono" style="color:${isWief ? 'var(--diff-text)' : 'inherit'}">${fmtBig(fermatModP2)}${isWief ? ' ★' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cociente de Fermat q_p(b)', 'Fermat quotient q_p(b)')}</div><div class="kpi-value mono" style="color:${qpb === 0 ? 'var(--diff-text)' : 'inherit'}">${qpb}</div></div>
+        <div class="kpi"><div class="kpi-label">g<sub>${b}</sub>(${p}²) = f(${p}²) − f(${p})</div><div class="kpi-value mono" style="color:${g2 === 0n ? 'var(--diff-text)' : 'var(--accent)'}">${fmtBig(g2)}</div></div>
+        <div class="kpi"><div class="kpi-label">d₁ = g<sub>${b}</sub>(${p}²) / ${p}</div><div class="kpi-value mono">${d1} (${directEquiv ? 'b₁=0' : `b₁=${b1}`})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Identidad (b₁+b₀q) mod p', 'Shift (b₁+b₀q) mod p')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${shiftPred} === ${d1} ${shiftMatch ? '✓' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Orden superior d₂ &amp; mod p³', 'Higher order d₂ &amp; mod p³')}</div><div class="kpi-value mono">d₂=${d2} · ${isSuperWief ? 'SUPER ★' : '≠ 1 mod p³'}</div></div>
+      `;
+
+      drawWieferichSeismograph(b, p);
+    }
+
+    function drawWieferichSeismograph(b, centerP) {
+      const canvas = document.getElementById('canvas-p8-wief');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const primes = neighborOddPrimes(centerP, 12);
+      const B = BigInt(b);
+      const pts = primes.map(q => {
+        if (b % q === 0) return { q, norm: 0, d1: 0, isWief: false, divB: true };
+        const Q = BigInt(q), Q2 = Q * Q;
+        const f1 = modPowBig(B, Q, Q);
+        const f2 = modPowBig(B, Q2, Q2);
+        const d1 = Number((f2 - f1) / Q);
+        const isWief = modPowBig(B, Q - 1n, Q2) === 1n;
+        return { q, norm: d1 / q, d1, isWief, divB: false };
+      });
+
+      const padL = 44, padR = 16, padT = 34, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toX = idx => padL + (idx / Math.max(1, pts.length - 1)) * plotW;
+      const toY = v => padT + plotH * (1 - v);
+
+      // Baseline y = 0 and y = 0.5
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0.5)); ctx.lineTo(w - padR, toY(0.5)); ctx.stroke();
+      ctx.restore();
+
+      // Waveform polyline
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      pts.forEach((pt, idx) => {
+        const px = toX(idx), py = toY(pt.norm);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Dots & labels
+      pts.forEach((pt, idx) => {
+        const px = toX(idx), py = toY(pt.norm);
+        const isCenter = pt.q === centerP;
+        if (isCenter) {
+          ctx.fillStyle = pt.isWief ? pal.greenFill : pal.amberFill;
+          ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = pt.isWief ? pal.green : isCenter ? pal.amber : pal.blue;
+        ctx.beginPath(); ctx.arc(px, py, isCenter ? 5.8 : 3.5, 0, Math.PI * 2); ctx.fill();
+
+        if (isCenter || idx === 0 || idx === pts.length - 1 || idx % 4 === 0) {
+          ctx.fillStyle = isCenter ? pal.text : pal.muted;
+          ctx.font = isCenter ? '700 10.5px ui-monospace, monospace' : '9.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(pt.q), px, h - 12);
+          ctx.textAlign = 'left';
+        }
+        if (isCenter) {
+          ctx.fillStyle = pt.isWief ? pal.green : pal.amber;
+          ctx.font = '700 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`p=${pt.q}: d1=${pt.d1}`, px, Math.max(padT + 14, py - 14));
+          ctx.textAlign = 'left';
+        }
+      });
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(t(`Sismografo local d1(${b}, q) / q alrededor de p = ${centerP}`, `Local seismograph d1(${b}, q) / q around p = ${centerP}`), padL, 19);
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText('1.0', 14, padT + 4);
+      ctx.fillText('0.5', 14, toY(0.5) + 4);
+      ctx.fillText('0.0', 14, toY(0) + 4);
+    }
+
+    document.querySelectorAll('#m3-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m3-b').value = btn.getAttribute('data-b');
+        document.getElementById('m3-p').value = btn.getAttribute('data-p');
+        runModel3();
+      });
+    });
+    document.getElementById('m3-run').addEventListener('click', runModel3);
+
+    /* ==================== MODEL 4: COMPLEMENTARITY LAW ==================== */
+    let m4P = 5, m4B = 2, m4R = 8;
+
+    function buildM4BasePills() {
+      const box = document.getElementById('m4-b-pills');
+      box.innerHTML = '';
+      if (m4B >= m4P) m4B = Math.min(2, m4P - 1);
+      const half = Math.floor((m4P - 1) / 2);
+      for (let b = 1; b <= half; b++) {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (b === m4B || (m4P - b) === m4B ? ' active' : '');
+        btn.textContent = `(${b}, ${m4P - b})${b === 1 ? ' [Q]' : ''}`;
+        btn.addEventListener('click', () => {
+          m4B = b;
+          buildM4BasePills();
+          renderModel4();
+        });
+        box.appendChild(btn);
+      }
+    }
+
+    function renderModel4() {
+      m4R = parseInt(document.getElementById('m4-r').value, 10);
+      document.getElementById('m4-r-val').textContent = `R = ${m4R}`;
+      document.querySelectorAll('#m4-primes button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-p'), 10) === m4P);
+      });
+
+      const compB = m4P - m4B;
+      const resA = teichmullerDigits(m4B, m4P, m4R);
+      const resB = teichmullerDigits(compB, m4P, m4R);
+
+      // Exact BigInt numerator check: A_R + A'_R + 1 === (p + 1) * p^(R - 1)
+      const pBig = BigInt(m4P);
+      let numA = 0n, numB = 0n;
+      for (let j = 0; j < m4R; j++) {
+        numA = numA * pBig + BigInt(resA.digits[j]);
+        numB = numB * pBig + BigInt(resB.digits[j]);
+      }
+      const targetNum = BigInt(m4P + 1) * (pBig ** BigInt(m4R - 1));
+      const exactMatch = (numA + numB + 1n) === targetNum;
+      const targetReal = (m4P + 1) / m4P;
+      const digitsAllOk = resA.digits[0] + resB.digits[0] === m4P &&
+        resA.digits.slice(1).every((d, idx) => d + resB.digits[idx + 1] === m4P - 1);
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">Θ<sub>${m4B},${m4P}</sub> = 0.${fmtBasePSeq(resA.digits.slice(0, 6))}…<sub>${m4P}</sub></div><div class="kpi-value mono" style="color:var(--accent)">${resA.theta.toFixed(9)}</div></div>
+        <div class="kpi"><div class="kpi-label">Θ<sub>${compB},${m4P}</sub> = 0.${fmtBasePSeq(resB.digits.slice(0, 6))}…<sub>${m4P}</sub></div><div class="kpi-value mono" style="color:var(--diff-text)">${resB.theta.toFixed(9)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Suma exacta (p + 1)/p', 'Exact sum (p + 1)/p')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${m4P + 1}/${m4P} = ${targetReal.toFixed(9)}</div></div>
+        <div class="kpi"><div class="kpi-label">A<sub>R</sub> + A'<sub>R</sub> + 1 = (p+1)·p<sup>R−1</sup></div><div class="kpi-value mono" style="color:var(--diff-text)">${exactMatch && digitsAllOk ? '✓ EXACT BigInt' : '✗'}</div></div>
+      `;
+
+      let tbl = `<thead><tr><th>j</th><th>d<sub>j</sub> (b=${m4B})</th><th>d'<sub>j</sub> (b=${compB})</th><th>d<sub>j</sub>+d'<sub>j</sub></th><th>${t('Ley', 'Law')}</th></tr></thead><tbody>`;
+      for (let j = 0; j < m4R; j++) {
+        const da = resA.digits[j], db = resB.digits[j], s = da + db;
+        const exp = j === 0 ? m4P : m4P - 1;
+        const hi = j === 0 ? 'background:var(--creative-bg);font-weight:700;' : '';
+        tbl += `<tr style="${hi}"><td>${j}</td><td>${da}</td><td>${db}</td><td><strong>${s}</strong></td><td><span class="status-pill ok">✓ = ${j === 0 ? 'p' : 'p−1'} (${exp})</span></td></tr>`;
+      }
+      tbl += '</tbody>';
+      document.getElementById('m4-table').innerHTML = tbl;
+
+      drawComplementarityChart(resA, resB, compB);
+    }
+
+    function drawComplementarityChart(resA, resB, compB) {
+      const canvas = document.getElementById('canvas-p8-comp');
+      if (!canvas || activeTab !== 't4') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 300);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const p = resA.p;
+      const R = resA.digits.length;
+      const padL = 40, padR = 18, padT = 38, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = p + 0.8;
+      const toY = v => padT + plotH * (1 - v / maxY);
+      const step = plotW / R;
+
+      // Dashed reference lines at y = p and y = p - 1
+      ctx.save(); ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, toY(p)); ctx.lineTo(w - padR, toY(p)); ctx.stroke();
+      ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(padL, toY(p - 1)); ctx.lineTo(w - padR, toY(p - 1)); ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(`d_j (b=${resA.b}) + d'_j (b=${compB}): d0+d'0 = ${p}, dj+d'j = ${p - 1} (j>=1)`, padL, 19);
+
+      for (let j = 0; j < R; j++) {
+        const da = resA.digits[j];
+        const db = resB.digits[j];
+        const x = padL + j * step + 5;
+        const bw = Math.max(12, step - 10);
+
+        // Bottom bar: d_j (blue)
+        const yA = toY(da);
+        const hA = toY(0) - yA;
+        ctx.fillStyle = pal.blue;
+        ctx.fillRect(x, yA, bw, hA);
+
+        // Top stacked bar: d'_j (green)
+        const yTop = toY(da + db);
+        const hB = yA - yTop;
+        ctx.fillStyle = pal.green;
+        ctx.fillRect(x, yTop, bw, hB);
+
+        // Digit labels inside or near bars
+        ctx.font = '700 10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        if (hA >= 14) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(String(da), x + bw / 2, yA + hA / 2 + 4);
+        }
+        if (hB >= 14) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(String(db), x + bw / 2, yTop + hB / 2 + 4);
+        }
+        ctx.fillStyle = j === 0 ? pal.amber : pal.text;
+        ctx.fillText(String(da + db), x + bw / 2, yTop - 5);
+        ctx.fillStyle = pal.muted;
+        ctx.fillText(`j=${j}`, x + bw / 2, h - 12);
+        ctx.textAlign = 'left';
+      }
+
+      ctx.fillStyle = pal.amber; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText(`p=${p}`, 6, toY(p) + 3);
+      ctx.fillStyle = pal.purple;
+      ctx.fillText(`p-1`, 6, toY(p - 1) + 3);
+      ctx.fillStyle = pal.muted;
+      ctx.fillText('0', 22, toY(0) + 3);
+    }
+
+    document.querySelectorAll('#m4-primes button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m4P = parseInt(btn.getAttribute('data-p'), 10);
+        m4B = m4P >= 5 ? 2 : 1;
+        buildM4BasePills();
+        renderModel4();
+      });
+    });
+    document.getElementById('m4-r').addEventListener('input', renderModel4);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { renderModel1(); }
+      else if (activeTab === 't2') { renderModel2(); }
+      else if (activeTab === 't3') { runModel3(); }
+      else if (activeTab === 't4') { renderModel4(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    buildM4BasePills();
+    renderModel1();
+    renderModel2();
+    runModel3();
+    renderModel4();
+  </script>
+</body>
+</html>

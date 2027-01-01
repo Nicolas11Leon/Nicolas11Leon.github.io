@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P07 Interactive Lab — Inverse, Higher-Order, Fractional, and Vectorial Modular Residue Operators | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Inverse, Higher-Order, Fractional, and Vectorial Modular Residue Operators' (DOI 10.5281/zenodo.25388300) by Nicolás León Parra: exact prime inverse variance curve with unique zero at b=2 and unique global maximum at b=6, sharp composite inverse-bias exceptions (2,5) and (3,7), vectorial Legendre F2-subspace corners, 2D inverse CRT phase portraits, k-torsion divisibility monotonicity, and fractional 1/3 reflection." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p07.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Inverse, Higher-Order, Fractional, and Vectorial Modular Residue Operators" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25388300" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Inverse, Higher-Order, Fractional, and Vectorial Modular Residue Operators",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25388300",
+    "url": "https://nicolas11leon.github.io/labs/p07.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 110px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .exc-banner {
+      background: var(--creative-bg); border: 1px solid var(--creative-border);
+      border-radius: 14px; padding: 0.9rem 1.05rem; margin-top: 1rem;
+    }
+    .exc-banner h4 { margin: 0 0 0.4rem; font-size: 0.94rem; color: var(--creative-text); }
+    .subpanel-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem 1.1rem;
+    }
+    .subpanel-card h4 { margin: 0 0 0.35rem; font-size: 0.98rem; }
+    .subpanel-card p.sub-desc { margin: 0 0 0.75rem; font-size: 0.84rem; color: var(--muted); }
+    .table-scroll { max-height: 290px; overflow-y: auto; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    .table-scroll .obs-table th { position: sticky; top: 0; background: var(--surface); z-index: 2; }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P07" data-en="Mathematical Observatory · P07">Observatorio Matemático · P07</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25388300" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/paper7/verify_paper7.py" target="_blank" rel="noopener">verify_paper7.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P07 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P07 · 4 EXACT MODELS">● P07 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25388300</span>
+        <span class="badge" data-es="Dinámica Modular &amp; Subespacios F₂" data-en="Modular Dynamics &amp; F₂-Subspaces">Dinámica Modular &amp; Subespacios F₂</span>
+      </div>
+      <h1>Inverse, Higher-Order, Fractional, and Vectorial Modular Residue Operators</h1>
+      <p class="lead" data-es="¿Qué ocurre cuando corres el operador de residuos modulares <code>N_b(n) = (b^n mod n)/n</code> <strong>al revés</strong>, a <strong>potencias n^k</strong>, a <strong>exponentes fraccionarios 1/x</strong> o en <strong>múltiples bases a la vez</strong>? Este laboratorio demuestra en vivo por qué la varianza inversa oscila alrededor de <code>1/12</code> con cero único en <strong>b = 2</strong> y máximo global único en <strong>b = 6 (1/9)</strong>, cómo los símbolos de Legendre tallan <strong>subespacios exactos de F₂^d</strong> y cómo el umbral <strong>mcd(b₁, b₂) ≤ 2</strong> separa retículos completos de correlaciones exactas como <strong>+1/5</strong> en <strong>(6, 9)</strong>." data-en="What happens when you run the modular residue operator <code>N_b(n) = (b^n mod n)/n</code> <strong>in reverse</strong>, at <strong>higher powers n^k</strong>, at <strong>fractional exponents 1/x</strong>, or across <strong>multiple bases simultaneously</strong>? This live exact-arithmetic laboratory shows why the prime inverse variance oscillates around <code>1/12</code> with a unique zero at <strong>b = 2</strong> and a unique global maximum at <strong>b = 6 (1/9)</strong>, how Legendre symbols carve exact <strong>F₂^d subspaces</strong>, and how the sharp threshold <strong>gcd(b₁, b₂) ≤ 2</strong> separates full Cartesian grids from exact correlations such as <strong>+1/5</strong> at <strong>(6, 9)</strong>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25388300" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25388300</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/paper7/verify_paper7.py" target="_blank" rel="noopener" data-es="✓ Verificador: paper7/verify_paper7.py" data-en="✓ Verifier: paper7/verify_paper7.py">✓ Verificador: paper7/verify_paper7.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Operador Inverso &amp; Curva de Varianza Exacta" data-en="1. Prime Inverse Operator &amp; Exact Variance Curve">1. Operador Inverso &amp; Curva de Varianza Exacta</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Subespacios Vectoriales de Legendre en F₂" data-en="2. Vectorial Legendre F₂-Subspaces">2. Subespacios Vectoriales de Legendre en F₂</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Retículo CRT Inverso &amp; k-Torsión / Reflexión 1/3" data-en="3. Vectorial Inverse CRT Lattice &amp; k-Torsion">3. Retículo CRT Inverso &amp; k-Torsión / Reflexión 1/3</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: PRIME INVERSE OPERATOR & VARIANCE ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Correr el reloj modular al revés despierta bandas escondidas" data-en="Running the modular clock backwards wakes up hidden bands">Correr el reloj modular al revés despierta bandas escondidas</h2>
+          <p data-es="Si calculas <code>(b^p mod p)/p</code> hacia adelante sobre primos grandes, el resultado es simplemente <code>b/p</code> y se desploma hacia cero: ¡todos los primos se amontonan en un solo punto! Ahora gira el engranaje <strong>al revés</strong> usando el inverso modular <code>b⁻¹ mod p</code>. De pronto los primos saltan a fracciones nítidas <code>c/b</code> (coprimas con <code>b</code>) repartidas simétricamente alrededor de <code>1/2</code>. En <strong>b = 2</strong> solo existe la banda <code>1/2</code>, así que la dispersión es <strong>cero</strong>. En <strong>b = 6</strong> solo sobreviven los dos extremos <code>1/6</code> y <code>5/6</code>, empujados al máximo hacia los bordes: ¡por eso <strong>b = 6</strong> logra el récord mundial de varianza <strong>1/9</strong>!" data-en="When you run <code>(b^p mod p)/p</code> forward on large primes, Fermat collapses it to <code>b/p → 0</code>: every prime piles up at zero! Now spin the modular gear <strong>in reverse</strong> using <code>b⁻¹ mod p</code>. Instantly, primes fan out across crisp reduced fractions <code>c/b</code> (coprime to <code>b</code>) balanced around <code>1/2</code>. For <strong>b = 2</strong>, only the single band <code>1/2</code> exists, so the spread is literally <strong>zero</strong>. For <strong>b = 6</strong>, only the two outermost fractions <code>1/6</code> and <code>5/6</code> survive, shoved maximally toward the walls — making <strong>b = 6</strong> the unique global variance champion at <strong>1/9</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ ¿Qué cambia frente a la teoría clásica?</div>
+          <h2 data-es="Oscilación exacta alrededor de 1/12 y quiebres finos en compuestos" data-en="Exact oscillation around 1/12 and sharp symmetry breaks on composites">Oscilación exacta alrededor de 1/12 y quiebres finos</h2>
+          <p data-es="Una variable uniforme continua en <code>[0, 1]</code> tiene varianza <code>1/12 ≈ 0.08333</code>, mientras el operador directo <code>N_b(p)</code> tiene varianza <code>0</code> en toda base. Para el inverso <code>N_b^(−1)(p)</code>, el signo de <code>σ_b² − 1/12</code> depende exactamente de la <strong>paridad de ω(b)</strong> (el número de primos distintos que dividen a <code>b</code>): queda <em>por debajo</em> de <code>1/12</code> si <code>ω(b)</code> es impar y <em>por encima</em> si es par. Además, en compuestos <code>n = kp</code>, la media CRT vale exactamente <code>1/2</code> siempre que <code>mcd(k·b^k, d_b(k)) | 2</code>, pero rompe la simetría con precisión quirúrgica en excepciones como <strong>(2, 5) → 33/64</strong> y <strong>(3, 7) → 4375/8748</strong>." data-en="A continuous uniform variable on <code>[0, 1]</code> has variance <code>1/12 ≈ 0.08333</code>, whereas the forward operator <code>N_b(p)</code> collapses to variance <code>0</code> for every base. For the inverse operator <code>N_b^(−1)(p)</code>, the sign of <code>σ_b² − 1/12</code> flips strictly with the <strong>parity of ω(b)</strong> (distinct prime divisors of <code>b</code>): below <code>1/12</code> when <code>ω(b)</code> is odd and above <code>1/12</code> when even. On composites <code>n = kp</code>, the inverse CRT mean stays at <code>1/2</code> whenever <code>gcd(k·b^k, d_b(k)) | 2</code>, yet breaks symmetry sharply at exceptions such as <strong>(2, 5) → 33/64</strong> and <strong>(3, 7) → 4375/8748</strong>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 1 (Varianza Inversa &amp; CRT Compuesto)" data-en="📐 Formal Theory · Theorem 1 (Inverse Variance &amp; Composite CRT)">📐 Teoría Formal · Teorema 1</div>
+          <h2 data-es="Fórmula cerrada exacta de σ_b² y extremos globales" data-en="Exact closed-form σ_b² and global extrema">Fórmula cerrada exacta de σ<sub>b</sub>²</h2>
+          <div class="math-formula">
+            N<sub>b</sub><sup>(−1)</sup>(p) = ((b<sup>−1</sup>)<sup>p</sup> mod p)/p = c<sub>r</sub>/b + 1/(bp), &nbsp; c<sub>r</sub> ≡ −p<sup>−1</sup> (mod b)<br/>
+            σ<sub>b</sub><sup>2</sup> = 1/12 + (−1)<sup>ω(b)</sup> rad(b) / (6b<sup>2</sup>), &nbsp;&nbsp; σ<sub>2</sub><sup>2</sup> = 0 (min), &nbsp; σ<sub>6</sub><sup>2</sup> = 1/9 (unique max)
+          </div>
+          <p data-es="La media prima es μ<sub>b</sub><sup>(−1)</sup> = 1/2 para todo b ≥ 2. En compuestos n = kp con mcd(b, kp) = 1, las excepciones de sesgo inverso con mcd(k·b<sup>k</sup>, d<sub>b</sub>(k)) &gt; 2 dan <code>μ₂^(−1)(5) = 33/64</code> (Var = 1699/20480) y <code>μ₃^(−1)(7) = 4375/8748</code> (Var = 44641013/535692528)." data-en="The limiting prime mean is μ<sub>b</sub><sup>(−1)</sup> = 1/2 for all b ≥ 2. On composites n = kp with gcd(b, kp) = 1, sharp inverse-bias exceptions with gcd(k·b<sup>k</sup>, d<sub>b</sub>(k)) &gt; 2 yield <code>μ₂^(−1)(5) = 33/64</code> (Var = 1699/20480) and <code>μ₃^(−1)(7) = 4375/8748</code> (Var = 44641013/535692528)."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Prime Inverse Variance Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador Exacto de Varianza Inversa Prima σ_b² (b = 2..30)" data-en="Model 1 · Exact Prime Inverse Variance Explorer σ_b² (b = 2..30)">Modelo 1 · Explorador de Varianza Inversa Prima</h3>
+            <p data-es="Desliza la base b (o haz clic sobre cualquier barra del gráfico) para comparar la fracción exacta σ_b² frente a 1/12 y observar cómo los primos p ≤ 5,000 pueblan las φ(b) bandas coprimas c/b." data-en="Slide base b (or click any bar in the chart) to compare the exact fraction σ_b² against 1/12 and watch primes p ≤ 5,000 populate the φ(b) coprime bands c/b."></p>
+          </div>
+          <div class="pill-row" id="m1-presets" style="margin:0;">
+            <button class="obs-btn mono" data-b="2">b = 2 (★ 0)</button>
+            <button class="obs-btn mono" data-b="3">b = 3 (1/36)</button>
+            <button class="obs-btn mono" data-b="4">b = 4 (1/16)</button>
+            <button class="obs-btn mono active" data-b="6">b = 6 (★ 1/9 MAX)</button>
+            <button class="obs-btn mono" data-b="10">b = 10 (1/10)</button>
+            <button class="obs-btn mono" data-b="12">b = 12</button>
+            <button class="obs-btn mono" data-b="30">b = 30</button>
+          </div>
+        </div>
+
+        <div class="slider-group" style="max-width:480px;margin-bottom:0.9rem;">
+          <label><span data-es="Base modular inspeccionada b" data-en="Inspected modular base b">Base modular inspeccionada b</span><span class="mono" id="m1-b-val">b = 6</span></label>
+          <input type="range" id="m1-b" min="2" max="30" value="6" />
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-p7-var" height="310" style="cursor:pointer;"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p7-bands" height="310"></canvas>
+          </div>
+        </div>
+
+        <!-- Sharp Composite Inverse-Bias Exceptions (Live Exact BigInt Evaluator) -->
+        <div class="exc-banner">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.6rem;">
+            <div>
+              <h4 data-es="★ Excepciones Exactas de Sesgo Inverso Compuesto μ_b^(−1)(k) ≠ 1/2 (Cálculo BigInt en Vivo)" data-en="★ Sharp Composite Inverse-Bias Exceptions μ_b^(−1)(k) ≠ 1/2 (Live Exact BigInt Computation)">★ Excepciones de Sesgo Inverso Compuesto</h4>
+              <div style="font-size:0.84rem;color:var(--muted);" data-es="Cuando mcd(k·b^k, d_b(k)) divide a 2, el promedio sobre (ℤ/Lℤ)× es exactamente 1/2. Pulsa cada par para sumar exactamente sobre todas las unidades y verificar el quiebre en (2, 5) y (3, 7)." data-en="Whenever gcd(k·b^k, d_b(k)) divides 2, the mean over (ℤ/Lℤ)× equals 1/2 identically. Click any pair to sum over all units in exact BigInt and verify the symmetry breaks at (2, 5) and (3, 7)."></div>
+            </div>
+            <div class="pill-row" id="m1-exc-btns" style="margin:0;">
+              <button class="obs-btn mono" data-pair="2,3">(2, 3) → 1/2</button>
+              <button class="obs-btn mono active" data-pair="2,5">(2, 5) ★ → 33/64</button>
+              <button class="obs-btn mono" data-pair="3,7">(3, 7) ★ → 4375/8748</button>
+              <button class="obs-btn mono" data-pair="5,3">(5, 3) → 1/2</button>
+            </div>
+          </div>
+          <div class="kpi-grid" id="m1-exc-kpis" style="margin-bottom:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: VECTORIAL LEGENDRE F2-SUBSPACES ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un cubo de esquinas prohibidas: por qué (2, 3, 6) borra medio cubo" data-en="A cube of forbidden corners: why (2, 3, 6) erases half the cube">Un cubo de esquinas prohibidas</h2>
+          <p data-es="El operador de medio exponente <code>N_b^(1/2)(p)</code> solo puede aterrizar cerca de <strong>0</strong> (si <code>b</code> es un cuadrado módulo <code>p</code>) o cerca de <strong>1</strong> (si no lo es). Junta tres bases independientes como <strong>(2, 3, 5)</strong> y los primos visitarán las <strong>8 esquinas</strong> del cubo <code>[0,1]³</code> por igual. Ahora cambia el 5 por 6: como <code>6 = 2 × 3</code>, el producto de dos cuadrados siempre es un cuadrado (y el de dos no-cuadrados también). La tercera coordenada queda encadenada a <code>bit₁ XOR bit₂</code>: ¡<strong>4 esquinas quedan prohibidas para siempre</strong>! En 7 dimensiones con <strong>(2, 3, 5, 6, 10, 15, 30)</strong>, los primos solo pueden pisar <strong>8 de las 128 esquinas</strong>!" data-en="The half-exponent operator <code>N_b^(1/2)(p)</code> can only land near <strong>0</strong> (when <code>b</code> is a square mod <code>p</code>) or near <strong>1</strong> (when it is not). Stack three independent bases like <strong>(2, 3, 5)</strong> and primes visit all <strong>8 corners</strong> of the cube <code>[0,1]³</code> equally. Now swap 5 for 6: since <code>6 = 2 × 3</code>, a square times a square is always a square (and two non-squares also multiply to a square!). The third bit locks to <code>bit₁ XOR bit₂</code>, so <strong>4 of the 8 corners become forbidden forever</strong>! In 7 dimensions with <strong>(2, 3, 5, 6, 10, 15, 30)</strong>, primes collapse onto just <strong>8 of the 128 corners</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ ¿Qué cambia frente a la teoría clásica?</div>
+          <h2 data-es="De un símbolo escalar a la geometría lineal de Q× / (Q×)²" data-en="From scalar Legendre symbols to the linear geometry of Q× / (Q×)²">De un símbolo escalar a subespacios en F₂<sup>d</sup></h2>
+          <p data-es="Clásicamente, el criterio de Euler y la reciprocidad cuadrática analizan una base <code>b</code> a la vez (50% residuos y 50% no-residuos, logrando la varianza máxima de Popoviciu <code>1/4</code>). Al acoplar <code>d</code> bases en el operador vectorial <code>N_b^(1/2)(p)</code>, las dependencias multiplicativas módulo cuadrados generan un <strong>subespacio lineal exacto W_b ≤ F₂^d</strong> de dimensión <code>r = rank_F2(b)</code>: exactamente <code>2^r</code> esquinas reciben densidad uniforme <code>2^(−r)</code> por Chebotarev–Dirichlet, y las otras <code>2^d − 2^r</code> esquinas reciben <strong>estrictamente cero primos</strong>." data-en="Classically, Euler's criterion and quadratic reciprocity examine one base <code>b</code> at a time (50% residues and 50% non-residues, achieving the maximal Popoviciu variance <code>1/4</code>). Coupling <code>d</code> bases into the vectorial operator <code>N_b^(1/2)(p)</code> turns multiplicative relations modulo squares into an exact <strong>linear subspace W_b ≤ F₂^d</strong> of dimension <code>r = rank_F2(b)</code>: precisely <code>2^r</code> corners receive uniform Chebotarev–Dirichlet density <code>2^(−r)</code>, while all <code>2^d − 2^r</code> forbidden corners receive <strong>strictly zero primes</strong>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 3 &amp; 5(b)" data-en="📐 Formal Theory · Theorems 3 &amp; 5(b)">📐 Teoría Formal · Teoremas 3 &amp; 5(b)</div>
+          <h2 data-es="Ley de Esquinas en Subespacios F₂" data-en="F₂-Subspace Corner Law">Ley de Esquinas en Subespacios F₂</h2>
+          <div class="math-formula">
+            N<sub>b</sub><sup>(1/2)</sup>(p) = ε(p) + (1 − 2ε(p))/p, &nbsp; ε<sub>i</sub>(p) = (1 − (b<sub>i</sub>/p))/2 ∈ F<sub>2</sub><br/>
+            W<sub>b</sub> = rowspace<sub>F₂</sub>(M<sub>b</sub>) ≤ F<sub>2</sub><sup>d</sup>, &nbsp; |W<sub>b</sub>| = 2<sup>r</sup>, &nbsp; r = rank<sub>F₂</sub>(b in ℚ<sup>×</sup>/(ℚ<sup>×</sup>)<sup>2</sup>)
+          </div>
+          <p data-es="Casos canónicos: <code>(2,3,5)</code> → d=3, r=3 (8/8); <code>(2,3,6)</code> → d=3, r=2 (4/8, paridad ε₁⊕ε₂⊕ε₃=0); <code>(2,3,5,6,10,15,30)</code> → d=7, r=3 (8/128, 120 esquinas prohibidas con 0 impactos)." data-en="Canonical cases: <code>(2,3,5)</code> → d=3, r=3 (8/8); <code>(2,3,6)</code> → d=3, r=2 (4/8, parity ε₁⊕ε₂⊕ε₃=0); <code>(2,3,5,6,10,15,30)</code> → d=7, r=3 (8/128, 120 forbidden corners with 0 hits)."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Live Multi-Base Legendre Corner Visualizer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Visualizador Vectorial de Esquinas de Legendre en [0, 1]^d (p ≤ 2,000)" data-en="Model 2 · Live Multi-Base Legendre Corner Visualizer in [0, 1]^d (p ≤ 2,000)">Modelo 2 · Visualizador de Esquinas de Legendre</h3>
+            <p data-es="Elige un vector de bases (o escribe el tuyo) para auditar en vivo todos los primos impares p ≤ 2,000 con vectorialLegendreAudit(), ver el subespacio permitido W_b y contrastar frecuencias empíricas contra 1/2^r." data-en="Pick a base vector (or enter your own) to audit all odd primes p ≤ 2,000 live via vectorialLegendreAudit(), inspect the allowed F₂-subspace W_b, and compare empirical corner frequencies against 1/2^r."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-presets">
+          <button class="obs-btn mono" data-bases="2,3,5">(2, 3, 5) → 8/8</button>
+          <button class="obs-btn mono active" data-bases="2,3,6">(2, 3, 6) ★ → 4/8</button>
+          <button class="obs-btn mono" data-bases="2,3,5,6,10,15,30">(2,3,5,6,10,15,30) ★ → 8/128</button>
+          <button class="obs-btn mono" data-bases="2,4,8">(2, 4, 8) → 2/8</button>
+          <button class="obs-btn mono" data-bases="3,9,27">(3, 9, 27) → 2/8</button>
+          <button class="obs-btn mono" data-bases="2,5,10">(2, 5, 10) → 4/8</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.65rem;">
+          <div class="ctrl-field" style="flex:1;max-width:340px;">
+            <label for="m2-input" data-es="Vector de bases b = (b₁, …, b_d) (2 a 7 enteros ≥ 2)" data-en="Base vector b = (b₁, …, b_d) (2 to 7 integers ≥ 2)">Vector de bases</label>
+            <input id="m2-input" class="obs-input mono" value="2, 3, 6" />
+          </div>
+          <button id="m2-run" class="obs-btn primary" data-es="Auditar esquinas (p ≤ 2,000)" data-en="Audit corners (p ≤ 2,000)">Auditar esquinas (p ≤ 2,000)</button>
+        </div>
+        <div id="m2-error" style="color:var(--creative-text);font-weight:600;margin-bottom:0.5rem;"></div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p7-cube" height="310"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p7-corner-bars" height="310"></canvas>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="obs-table mono" id="m2-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: VECTORIAL INVERSE CRT LATTICE & K-TORSION ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué compartir un factor 2 no enreda los relojes, pero compartir un 3 sí?" data-en="Why does sharing a factor of 2 leave the clocks untangled, while sharing 3 locks them?">Por qué mcd = 2 llena la cuadrícula y mcd = 3 la parte en dos</h2>
+          <p data-es="Imagina dos relojes inversos <code>(N_b1^(−1)(p), N_b2^(−1)(p))</code> dibujando puntos en un cuadrado 2D. Para <strong>(4, 6)</strong> ambos son pares (<code>mcd = 2</code>), así que sospecharías que se estorban. ¡No pasa nada! Todo primo <code>p &gt; 3</code> ya es impar automáticamente, así que compartir el factor 2 no añade ninguna restricción extra y se llenan los <strong>4/4 cruces</strong> sin correlación. En cuanto el máximo común divisor sube a <strong>3</strong> —como en <strong>(6, 9)</strong>— ambos relojes comparten su residuo módulo 3: la mitad de los 12 cruces desaparece, sobreviven solo <strong>6/12 puntos</strong> inclinados y nace una correlación exacta de <strong>+1/5</strong>! Mientras tanto, los residuos cúbicos <code>1/3</code> se emparejan como espejo perfecto: <code>N_b^(1/3)(p) + N_(b²)^(1/3)(p) = 1 − 1/p</code>." data-en="Picture two inverse clocks <code>(N_b1^(−1)(p), N_b2^(−1)(p))</code> plotting points inside a 2D square. For <strong>(4, 6)</strong> both bases are even (<code>gcd = 2</code>), so you might expect them to collide. Surprise: every prime <code>p &gt; 3</code> is automatically odd, so sharing a factor of 2 imposes zero new constraint — all <strong>4/4 grid corners</strong> fill up with zero correlation! The instant the gcd hits <strong>3</strong> — as in <strong>(6, 9)</strong> — both clocks lock modulo 3: half of the 12 product intersections vanish, leaving <strong>6/12 tilted points</strong> with exact correlation <strong>+1/5</strong>! Meanwhile, cubic <code>1/3</code> residues mirror each other identically: <code>N_b^(1/3)(p) + N_(b²)^(1/3)(p) = 1 − 1/p</code>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ ¿Qué cambia frente a la teoría clásica?</div>
+          <h2 data-es="Umbral fino mcd ≤ 2, núcleos de k-torsión y espejo cúbico exacto" data-en="Sharp gcd ≤ 2 threshold, k-torsion kernels, and exact cubic mirror">Umbral mcd ≤ 2, k-torsión y espejo cúbico</h2>
+          <p data-es="La independencia CRT ingenua exige coprimalidad estricta <code>mcd = 1</code>; el Teorema 5(c) prueba la condición exacta y óptima <strong>mcd(b₁, b₂) ∈ {1, 2}</strong> (porque <code>φ(2) = 1</code>). Por otro lado, para potencias <code>n^k</code> (Teorema 2), la densidad de ceros de cofactores está gobernada por el núcleo de <strong>k-torsión</strong> <code>K_k(d_k)</code>: crece monótonamente a lo largo de divisores <code>k | ℓ</code>, pero <em>rompe</em> la monotonía fuera de divisibilidad (en <code>b=2, m=37</code>: <code>ρ^[2]=1/3 &gt; 1/4=ρ^[3]</code>). Y en exponentes fraccionarios <code>1/3</code>, la identidad <code>1 + ω + ω² ≡ 0 (mod p)</code> produce una ley de reflexión exacta en <code>[0,1)</code>." data-en="Naive CRT independence demands strict coprimality <code>gcd = 1</code>; Theorem 5(c) proves the exact sharp criterion <strong>gcd(b₁, b₂) ∈ {1, 2}</strong> (because <code>φ(2) = 1</code>). For higher-order powers <code>n^k</code> (Theorem 2), the cofactor zero density is governed by the <strong>k-torsion kernel</strong> <code>K_k(d_k)</code>: monotone along divisibility chains <code>k | ℓ</code>, yet genuinely non-monotone when <code>k ∤ ℓ</code> (at <code>b=2, m=37</code>: <code>ρ^[2]=1/3 &gt; 1/4=ρ^[3]</code>). And for fractional <code>1/3</code> exponents, <code>1 + ω + ω² ≡ 0 (mod p)</code> lifts to an exact reflection law in <code>[0,1)</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 2, 4 &amp; 5(c)" data-en="📐 Formal Theory · Theorems 2, 4 &amp; 5(c)">📐 Teoría Formal · Teoremas 2, 4 &amp; 5(c)</div>
+          <h2 data-es="Retículo CRT Λ_b, k-torsión y reflexión fraccionaria 1/3" data-en="CRT lattice Λ_b, k-torsion, and fractional 1/3 reflection">Retículo CRT, k-torsión y reflexión 1/3</h2>
+          <div class="math-formula">
+            |Λ<sub>(b₁,b₂)</sub>| = φ(lcm(b₁, b₂)) = φ(b₁)φ(b₂) &nbsp; ⟺ &nbsp; gcd(b₁, b₂) ∈ {1, 2}<br/>
+            ρ<sub>b</sub><sup>[k]</sup>(m) = |{r ∈ (ℤ/d<sub>k</sub>ℤ)<sup>×</sup> : r<sup>k</sup> ≡ 1}| / φ(d<sub>k</sub>); &nbsp;&nbsp; N<sub>b</sub><sup>(1/3)</sup>(p) + N<sub>b²</sub><sup>(1/3)</sup>(p) = 1 − 1/p &nbsp; (p ≡ 1 mod 3, non-cube)
+          </div>
+          <p data-es="Para <code>(6, 9)</code>: <code>Cov = 1/54</code>, <code>Var₆ = 1/9</code>, <code>Var₉ = 25/324</code> ⇒ <code>corr = +1/5</code> exacto. Para todo primo <code>p ≡ 1 (mod 3)</code> con <code>b^((p−1)/3) ≢ 1 (mod p)</code>, las dos raíces cúbicas no triviales suman exactamente <code>p − 1</code>." data-en="At <code>(6, 9)</code>: <code>Cov = 1/54</code>, <code>Var₆ = 1/9</code>, <code>Var₉ = 25/324</code> ⇒ exact <code>corr = +1/5</code>. For every prime <code>p ≡ 1 (mod 3)</code> with <code>b^((p−1)/3) ≢ 1 (mod p)</code>, the two nontrivial cube roots of unity sum identically to <code>p − 1</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Interactive 2D CRT Phase-Portrait Canvas -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Retrato de Fase 2D del Retículo CRT Inverso Λ_(b₁, b₂)" data-en="Model 3 · Interactive 2D Inverse CRT Phase-Portrait Λ_(b₁, b₂)">Modelo 3 · Retrato de Fase 2D del Retículo CRT Inverso</h3>
+            <p data-es="Compara (4, 6) (mcd = 2, producto completo 4/4, corr = 0) frente a (6, 9) (mcd = 3, colapso a 6/12 puntos, corr = +1/5 exacto) o prueba cualquier par personalizado (b₁, b₂) vía vectorialInverseCRT()." data-en="Compare (4, 6) (gcd = 2, full 4/4 product, corr = 0) against (6, 9) (gcd = 3, collapse to 6/12 points, exact corr = +1/5) or enter any custom pair (b₁, b₂) powered by vectorialInverseCRT()."></p>
+          </div>
+          <div class="pill-row" id="m3-presets" style="margin:0;">
+            <button class="obs-btn mono" data-b1="4" data-b2="6">(4, 6) · gcd=2 (4/4)</button>
+            <button class="obs-btn mono active" data-b1="6" data-b2="9">(6, 9) ★ · gcd=3 (6/12, +1/5)</button>
+            <button class="obs-btn mono" data-b1="3" data-b2="5">(3, 5) · gcd=1 (8/8)</button>
+            <button class="obs-btn mono" data-b1="6" data-b2="10">(6, 10) · gcd=2 (8/8)</button>
+            <button class="obs-btn mono" data-b1="8" data-b2="12">(8, 12) · gcd=4 (8/16)</button>
+            <button class="obs-btn mono" data-b1="9" data-b2="12">(9, 12) · gcd=3 (12/24)</button>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label for="m3-b1">b₁ (2..24)</label>
+            <input id="m3-b1" type="number" class="obs-input mono" min="2" max="24" value="6" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m3-b2">b₂ (2..24)</label>
+            <input id="m3-b2" type="number" class="obs-input mono" min="2" max="24" value="9" />
+          </div>
+          <button id="m3-run" class="obs-btn primary" data-es="Trazar retículo CRT" data-en="Plot CRT Lattice">Trazar retículo CRT</button>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-p7-crt" height="360"></canvas>
+          </div>
+          <div class="table-scroll" style="max-height:360px;">
+            <table class="obs-table mono" id="m3-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model 4: Live k-th Power Torsion & Fractional 1/3 Reflection Tester -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Probador de Reflexión Fraccionaria 1/3 &amp; Núcleos de k-Torsión" data-en="Model 4 · Live Fractional 1/3 Reflection &amp; k-th Power Torsion Tester">Modelo 4 · Reflexión 1/3 &amp; k-Torsión</h3>
+            <p data-es="A la izquierda: verifica en vivo la identidad cúbica N_b^(1/3)(p) + N_(b²)^(1/3)(p) = 1 − 1/p en primos p ≡ 1 (mod 3). A la derecha: explora la densidad de k-torsión ρ_b^[k](m) y la monotonía por divisibilidad k | ℓ (junto al contraejemplo no divisible k=2 vs k=3 en m=37)." data-en="Left: verify the cubic reflection law N_b^(1/3)(p) + N_(b²)^(1/3)(p) = 1 − 1/p live across primes p ≡ 1 (mod 3). Right: explore the k-torsion density ρ_b^[k](m) and divisibility monotonicity k | ℓ (including the non-divisible counterexample k=2 vs k=3 at m=37)."></p>
+          </div>
+        </div>
+
+        <div class="lab-grid-2">
+          <!-- Sub-panel 4A: Fractional 1/3 Reflection -->
+          <div class="subpanel-card">
+            <h4 data-es="4A · Reflexión Fraccionaria 1/3 (p ≡ 1 mod 3)" data-en="4A · Fractional 1/3 Reflection (p ≡ 1 mod 3)">4A · Reflexión Fraccionaria 1/3</h4>
+            <p class="sub-desc" data-es="Para todo primo p ≡ 1 (mod 3), los no-residuos cúbicos caen exactamente sobre la diagonal N_b^(1/3)(p) + N_(b²)^(1/3)(p) = 1 − 1/p, mientras los residuos cúbicos (densidad 1/3) colapsan en (1/p, 1/p)." data-en="For every prime p ≡ 1 (mod 3), cubic non-residues sit identically on the anti-diagonal N_b^(1/3)(p) + N_(b²)^(1/3)(p) = 1 − 1/p, while cubic residues (density 1/3) cluster at (1/p, 1/p)."></p>
+            <div class="pill-row" id="m4a-bases">
+              <button class="obs-btn mono active" data-b="2">b = 2</button>
+              <button class="obs-btn mono" data-b="3">b = 3</button>
+              <button class="obs-btn mono" data-b="5">b = 5</button>
+              <button class="obs-btn mono" data-b="6">b = 6</button>
+              <button class="obs-btn mono" data-b="10">b = 10</button>
+            </div>
+            <div class="kpi-grid" id="m4a-kpis" style="margin-top:0.65rem;"></div>
+            <div class="canvas-frame" style="margin-bottom:0.75rem;">
+              <canvas id="canvas-p7-cubic" height="250"></canvas>
+            </div>
+            <div class="table-scroll" style="max-height:210px;">
+              <table class="obs-table mono" id="m4a-table"></table>
+            </div>
+          </div>
+
+          <!-- Sub-panel 4B: k-th Power Torsion Kernel -->
+          <div class="subpanel-card">
+            <h4 data-es="4B · Núcleo de k-Torsión ρ_b^[k](m) &amp; Monotonía k | ℓ" data-en="4B · k-th Power Torsion Kernel ρ_b^[k](m) &amp; k | ℓ Monotonicity">4B · Núcleo de k-Torsión ρ<sub>b</sub><sup>[k]</sup>(m)</h4>
+            <p class="sub-desc" data-es="Calcula exactamente d_k = w / mcd(w, m^k) y |K_k(d_k)| / φ(d_k) para k ∈ {1, 2, 3, 4, 6, 12}. Observa cómo en (2, 37) se cumple ρ^[1]=1/12 ≤ ρ^[2]=1/3 ≤ ρ^[6]=1 pero ρ^[2] &gt; ρ^[3]=1/4." data-en="Computes exact d_k = w / gcd(w, m^k) and |K_k(d_k)| / φ(d_k) for k ∈ {1, 2, 3, 4, 6, 12}. Watch (2, 37) obey ρ^[1]=1/12 ≤ ρ^[2]=1/3 ≤ ρ^[6]=1 while ρ^[2] &gt; ρ^[3]=1/4."></p>
+            <div class="pill-row" id="m4b-presets">
+              <button class="obs-btn mono active" data-b="2" data-m="37">(2, 37) ★</button>
+              <button class="obs-btn mono" data-b="2" data-m="19">(2, 19)</button>
+              <button class="obs-btn mono" data-b="3" data-m="13">(3, 13)</button>
+              <button class="obs-btn mono" data-b="10" data-m="7">(10, 7)</button>
+              <button class="obs-btn mono" data-b="2" data-m="25">(2, 25)</button>
+            </div>
+            <div class="ctrl-bar" style="margin-top:0.5rem;margin-bottom:0.65rem;">
+              <div class="ctrl-field" style="min-width:84px;">
+                <label for="m4b-b">b (2..15)</label>
+                <input id="m4b-b" type="number" class="obs-input mono" min="2" max="15" value="2" />
+              </div>
+              <div class="ctrl-field" style="min-width:84px;">
+                <label for="m4b-m">m (3..60)</label>
+                <input id="m4b-m" type="number" class="obs-input mono" min="3" max="60" value="37" />
+              </div>
+              <button id="m4b-run" class="obs-btn primary" data-es="Evaluar torsión" data-en="Evaluate torsion">Evaluar torsión</button>
+            </div>
+            <div class="kpi-grid" id="m4b-kpis"></div>
+            <div class="canvas-frame" style="margin-bottom:0.75rem;">
+              <canvas id="canvas-p7-torsion" height="220"></canvas>
+            </div>
+            <div class="table-scroll" style="max-height:190px;">
+              <table class="obs-table mono" id="m4b-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25388300" target="_blank" rel="noopener">10.5281/zenodo.25388300</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig, primesUpTo } from './core/math-engine.js';
+    import {
+      primeInverseVarianceExact,
+      vectorialLegendreAudit,
+      vectorialInverseCRT,
+      eulerPhiInt,
+      multOrderMod,
+      splitBSmooth,
+    } from './core/wave1-engine.js';
+    import { isPrimeInt, factorizeInt, modPowBig, modInvInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    const PRIMES_5000 = primesUpTo(5000);
+    const PRIMES_2000 = PRIMES_5000.filter(p => p <= 2000);
+    const PRIMES_1000 = PRIMES_2000.filter(p => p <= 1000);
+
+    function fmtFrac(num, den) {
+      return den === 1n ? fmtBig(num) : `${fmtBig(num)} / ${fmtBig(den)}`;
+    }
+
+    function exactSqrtBig(n) {
+      if (n < 0n) return null;
+      if (n < 2n) return n;
+      let lo = 1n, hi = n;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1n;
+        const sq = mid * mid;
+        if (sq === n) return mid;
+        if (sq < n) lo = mid + 1n;
+        else hi = mid - 1n;
+      }
+      return null;
+    }
+
+    /* ==================== MODEL 1: PRIME INVERSE VARIANCE & EXCEPTIONS ==================== */
+    const VAR_SERIES = Array.from({ length: 29 }, (_, idx) => primeInverseVarianceExact(idx + 2));
+    let selectedB1 = 6;
+    let selectedExcPair = [2, 5];
+    const excCache = new Map();
+
+    function exactInverseCompositeMoments(b, k) {
+      const key = `${b},${k}`;
+      if (excCache.has(key)) return excCache.get(key);
+      const w = multOrderMod(b, k);
+      const d = w / Number(gcdBig(BigInt(w), BigInt(k)));
+      const bk = Math.pow(b, k);
+      const modKbk = k * bk;
+      const gL = Number(gcdBig(BigInt(modKbk), BigInt(w)));
+      const L = (modKbk / gL) * w;
+      const bInvK = k === 1 ? 0 : modInvInt(b % k, k);
+      const invBkModK = k === 1 ? 0 : modInvInt(bk % k, k);
+
+      let sumC = 0n;
+      let sumC2 = 0n;
+      let cnt = 0n;
+      for (let r = 1; r <= L; r++) {
+        if (gcdBig(BigInt(r), BigInt(L)) !== 1n) continue;
+        const cBk = modInvInt(((-r) % bk + bk) % bk, bk);
+        let bigCNum = cBk;
+        if (k > 1) {
+          const pPow = modPowBig(BigInt(bInvK), BigInt(k * (r - 1)), BigInt(k));
+          const rhs = (pPow - 1n + BigInt(k)) % BigInt(k);
+          const cK = Number((rhs * BigInt(modInvInt(r % k, k))) % BigInt(k));
+          const tCrt = ((((cK - cBk) % k) + k) % k * invBkModK) % k;
+          bigCNum = (cBk + bk * tCrt) % modKbk;
+        }
+        const bigC = BigInt(bigCNum);
+        sumC += bigC;
+        sumC2 += bigC * bigC;
+        cnt += 1n;
+      }
+      const M = BigInt(modKbk);
+      const muDen = cnt * M;
+      const gMu = gcdBig(sumC, muDen);
+      const muN = sumC / gMu, muD = muDen / gMu;
+      const varNum = cnt * sumC2 - sumC * sumC;
+      const varDen = cnt * cnt * M * M;
+      const gVar = gcdBig(varNum, varDen);
+      const varN = varNum / gVar, varD = varDen / gVar;
+      const gCrit = Number(gcdBig(BigInt(modKbk), BigInt(d)));
+      const res = {
+        b, k, w, d, L, gCrit, phiL: Number(cnt),
+        muN, muD, muVal: Number(sumC) / Number(muDen),
+        varN, varD, varVal: Number(varNum) / Number(varDen),
+      };
+      excCache.set(key, res);
+      return res;
+    }
+
+    function renderModel1() {
+      const b = selectedB1;
+      document.getElementById('m1-b').value = String(b);
+      const tag = b === 2 ? t(' (★ CERO ÚNICO)', ' (★ UNIQUE ZERO)') : b === 6 ? t(' (★ MÁXIMO GLOBAL = 1/9)', ' (★ GLOBAL MAX = 1/9)') : '';
+      document.getElementById('m1-b-val').textContent = `b = ${b}${tag}`;
+
+      document.querySelectorAll('#m1-presets button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-b'), 10) === b);
+      });
+
+      const info = primeInverseVarianceExact(b);
+      const phiB = eulerPhiInt(b);
+      const signStr = info.omega % 2 === 0 ? '+1' : '−1';
+
+      // Empirical inverse variance over primes p <= 5000 coprime to b
+      const copPrimes = PRIMES_5000.filter(p => b % p !== 0);
+      let s1 = 0, s2 = 0;
+      for (const p of copPrimes) {
+        const cr = modInvInt(((-p) % b + b) % b, b);
+        const v = cr / b + 1 / (b * p);
+        s1 += v;
+        s2 += v * v;
+      }
+      const empMean = s1 / copPrimes.length;
+      const empVar = s2 / copPrimes.length - empMean * empMean;
+
+      const statusText = b === 2
+        ? t('★ Cero único (0)', '★ Unique zero (0)')
+        : b === 6
+        ? t('★ Máximo global único (1/9)', '★ Unique global max (1/9)')
+        : info.omega % 2 === 0
+        ? t('Por encima de 1/12 (ω par)', 'Above 1/12 (even ω)')
+        : t('Por debajo de 1/12 (ω impar)', 'Below 1/12 (odd ω)');
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Varianza exacta σ_b²', 'Exact variance σ_b²')}</div><div class="kpi-value mono" style="color:${b === 6 ? 'var(--diff-text)' : b === 2 ? 'var(--creative-text)' : 'var(--accent)'}">${fmtFrac(info.rn, info.rd)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Decimal (vs 1/12 = 0.083333)', 'Decimal (vs 1/12 = 0.083333)')}</div><div class="kpi-value mono">${info.val.toFixed(6)}</div></div>
+        <div class="kpi"><div class="kpi-label">ω(${b}) · rad(${b}) · (−1)<sup>ω</sup></div><div class="kpi-value mono">ω=${info.omega} · rad=${info.rad} · (${signStr})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Bandas φ(b) &amp; Empírico p≤5000', 'Bands φ(b) &amp; Empirical p≤5000')}</div><div class="kpi-value mono">φ=${phiB} · ${empVar.toFixed(5)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Régimen global', 'Global regime')}</div><div class="kpi-value" style="font-size:0.86rem;">${statusText}</div></div>
+      `;
+
+      drawVarianceCurve();
+      drawPrimeBands(b);
+      renderExceptionInspector();
+    }
+
+    function drawVarianceCurve() {
+      const canvas = document.getElementById('canvas-p7-var');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 18, padT = 36, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = 0.122; // above 1/9 = 0.1111...
+      const step = plotW / VAR_SERIES.length;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      // Horizontal grid lines
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (const tick of [0, 0.04, 0.08, 1 / 9]) {
+        const y = toY(tick);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      }
+
+      // Reference line y = 1/12
+      const y12 = toY(1 / 12);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.purple;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(padL, y12); ctx.lineTo(w - padR, y12); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = pal.purple;
+      ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText('1/12 = 0.0833', w - padR - 92, y12 - 5);
+
+      // Y-axis ticks
+      ctx.fillStyle = pal.muted;
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText('1/9', 16, toY(1 / 9) + 3);
+      ctx.fillText('0.08', 12, toY(0.08) + 3);
+      ctx.fillText('0.04', 12, toY(0.04) + 3);
+      ctx.fillText('0', 30, toY(0) + 3);
+
+      // Title
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(t('Varianza exacta σ_b² (b = 2..30) · clic para inspeccionar', 'Exact variance σ_b² (b = 2..30) · click bar to inspect'), padL, 19);
+
+      // Bars
+      VAR_SERIES.forEach((row, idx) => {
+        const x = padL + idx * step + 1.5;
+        const bw = Math.max(4, step - 3);
+        const y = toY(row.val);
+        const bh = Math.max(2, toY(0) - y);
+        const isSel = row.b === selectedB1;
+        if (isSel) ctx.fillStyle = pal.amber;
+        else if (row.b === 6) ctx.fillStyle = pal.green;
+        else if (row.b === 2) ctx.fillStyle = pal.red;
+        else ctx.fillStyle = row.omega % 2 === 0 ? pal.green : pal.blue;
+
+        ctx.fillRect(x, y, bw, bh);
+        if (isSel) {
+          ctx.strokeStyle = pal.text;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(x - 0.5, y - 0.5, bw + 1, bh + 1);
+        }
+
+        // X labels
+        if (row.b === 2 || row.b === 6 || row.b % 4 === 0 || row.b === 30) {
+          ctx.fillStyle = (row.b === 2 || row.b === 6 || isSel) ? pal.text : pal.muted;
+          ctx.font = (row.b === 2 || row.b === 6) ? '700 10px ui-monospace, monospace' : '10px ui-monospace, monospace';
+          ctx.fillText(String(row.b), x + bw / 2 - (row.b >= 10 ? 6 : 3), h - 12);
+        }
+      });
+
+      // Spotlights for b=2 and b=6
+      const x2 = padL + 0 * step + step / 2;
+      ctx.fillStyle = pal.red;
+      ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText('b=2: 0', x2 - 2, toY(0) - 10);
+
+      const x6 = padL + 4 * step + step / 2;
+      ctx.fillStyle = pal.green;
+      ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText('b=6: 1/9 MAX', x6 - 14, toY(1 / 9) - 7);
+    }
+
+    function drawPrimeBands(b) {
+      const canvas = document.getElementById('canvas-p7-bands');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 42, padR = 14, padT = 34, padB = 30;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toY = v => padT + plotH * (1 - v);
+
+      // Axes & mean 1/2
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.strokeRect(padL, padT, plotW, plotH);
+
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.muted; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0.5)); ctx.lineTo(w - padR, toY(0.5)); ctx.stroke();
+      ctx.restore();
+
+      // Coprime horizontal bands c/b
+      for (let c = 1; c < b; c++) {
+        if (gcdBig(BigInt(c), BigInt(b)) !== 1n) continue;
+        const y = toY(c / b);
+        ctx.strokeStyle = pal.greenFill;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      }
+
+      // First 120 primes coprime to b
+      const sample = PRIMES_2000.filter(p => b % p !== 0).slice(0, 120);
+      sample.forEach((p, idx) => {
+        const cr = modInvInt(((-p) % b + b) % b, b);
+        const val = cr / b + 1 / (b * p);
+        const px = padL + (idx / Math.max(1, sample.length - 1)) * plotW;
+        const py = toY(val);
+        ctx.fillStyle = pal.blue;
+        ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(t(`Bandas primas N_${b}^(-1)(p) = c_r/${b} + 1/(${b}p)`, `Prime bands N_${b}^(-1)(p) = c_r/${b} + 1/(${b}p)`), padL, 19);
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText('1.0', 14, padT + 4);
+      ctx.fillText('0.5', 14, toY(0.5) + 4);
+      ctx.fillText('0.0', 14, padT + plotH + 4);
+      ctx.fillText(t('Primeros 120 primos coprimos con b', 'First 120 primes coprime to b'), padL, h - 10);
+    }
+
+    function renderExceptionInspector() {
+      const [eb, ek] = selectedExcPair;
+      const res = exactInverseCompositeMoments(eb, ek);
+      const isSym = res.muN === 1n && res.muD === 2n;
+      document.querySelectorAll('#m1-exc-btns button').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-pair') === `${eb},${ek}`);
+      });
+      document.getElementById('m1-exc-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Par (b, k) · módulo L', 'Pair (b, k) · modulus L')}</div><div class="kpi-value mono">(${eb}, ${ek}) · L = ${res.L.toLocaleString('en-US')}</div></div>
+        <div class="kpi"><div class="kpi-label">gcd(k·b<sup>k</sup>, d<sub>b</sub>(k))</div><div class="kpi-value mono" style="color:${res.gCrit > 2 ? 'var(--creative-text)' : 'var(--diff-text)'}">${res.gCrit} ${res.gCrit <= 2 ? '(≤ 2 ✓)' : '(> 2 ★)'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Media exacta μ_b^(−1)(k)', 'Exact mean μ_b^(−1)(k)')}</div><div class="kpi-value mono" style="color:${isSym ? 'var(--diff-text)' : 'var(--creative-text)'}">${fmtFrac(res.muN, res.muD)} (${res.muVal.toFixed(6)})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Varianza exacta sobre (ℤ/Lℤ)×', 'Exact variance over (ℤ/Lℤ)×')}</div><div class="kpi-value mono">${fmtFrac(res.varN, res.varD)}</div></div>
+      `;
+    }
+
+    document.getElementById('m1-b').addEventListener('input', e => {
+      selectedB1 = parseInt(e.target.value, 10);
+      renderModel1();
+    });
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedB1 = parseInt(btn.getAttribute('data-b'), 10);
+        renderModel1();
+      });
+    });
+    document.querySelectorAll('#m1-exc-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedExcPair = btn.getAttribute('data-pair').split(',').map(Number);
+        renderExceptionInspector();
+      });
+    });
+    document.getElementById('canvas-p7-var').addEventListener('click', e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const padL = 46, padR = 18;
+      const plotW = Math.max(1, rect.width - padL - padR);
+      const idx = Math.floor(((x - padL) / plotW) * VAR_SERIES.length);
+      if (idx >= 0 && idx < VAR_SERIES.length) {
+        selectedB1 = VAR_SERIES[idx].b;
+        renderModel1();
+      }
+    });
+
+    /* ==================== MODEL 2: VECTORIAL LEGENDRE F2-SUBSPACES ==================== */
+    let activeBases2 = [2, 3, 6];
+
+    function f2SubspaceInfo(bases) {
+      const d = bases.length;
+      const sfLists = bases.map(b => factorizeInt(b).filter(([, e]) => e % 2 === 1).map(([p]) => p));
+      const allPrimes = [...new Set(sfLists.flat())].sort((a, b) => a - b);
+      const pIdx = new Map(allPrimes.map((p, i) => [p, i]));
+      const colMasks = sfLists.map(qs => qs.reduce((m, q) => m | (1 << pIdx.get(q)), 0));
+
+      const basis = [];
+      for (const cm of colMasks) {
+        let x = cm;
+        for (const bv of basis) x = Math.min(x, x ^ bv);
+        if (x) basis.push(x);
+      }
+      const rank = basis.length;
+
+      let span = new Set([0]);
+      for (let j = 0; j < allPrimes.length; j++) {
+        let rmask = 0;
+        for (let i = 0; i < d; i++) if ((colMasks[i] >> j) & 1) rmask |= (1 << i);
+        const next = new Set(span);
+        for (const s of span) next.add(s ^ rmask);
+        span = next;
+      }
+
+      const allowed = new Set();
+      for (const mask of span) {
+        let s = '';
+        for (let i = 0; i < d; i++) s += String((mask >> i) & 1);
+        allowed.add(s);
+      }
+      return { d, rank, allPrimes, allowed };
+    }
+
+    function renderModel2() {
+      const errEl = document.getElementById('m2-error');
+      errEl.textContent = '';
+      const bases = activeBases2;
+      const sub = f2SubspaceInfo(bases);
+      const auditRaw = vectorialLegendreAudit(bases, 2000);
+
+      // Cross-check coprime odd primes (skip any p dividing any base) + collect example primes
+      const copPrimes = PRIMES_2000.filter(p => p > 2 && bases.every(b => b % p !== 0));
+      const cleanCounts = new Map();
+      const examples = new Map();
+      let forbiddenHits = 0;
+      for (const p of copPrimes) {
+        const bits = bases.map(b => (modPowBig(BigInt(b), BigInt((p - 1) >> 1), BigInt(p)) === 1n ? '0' : '1')).join('');
+        if (!sub.allowed.has(bits)) forbiddenHits++;
+        cleanCounts.set(bits, (cleanCounts.get(bits) || 0) + 1);
+        if (!examples.has(bits)) examples.set(bits, []);
+        if (examples.get(bits).length < 4) examples.get(bits).push(p);
+      }
+
+      // Use auditRaw directly when all bases share no unincluded small prime divisor; otherwise cleanCounts
+      const useRaw = auditRaw.totalPrimes === copPrimes.length;
+      const corners = useRaw ? auditRaw.corners : [...cleanCounts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+      const totalPrimes = useRaw ? auditRaw.totalPrimes : copPrimes.length;
+      const totalCube = 1 << sub.d;
+      const allowedCount = 1 << sub.rank;
+      const theoFreq = 1 / allowedCount;
+      const freqs = corners.map(([, c]) => c / totalPrimes);
+      const minF = Math.min(...freqs), maxF = Math.max(...freqs);
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Dimensión d · Rango F₂', 'Dimension d · F₂-rank')}</div><div class="kpi-value mono">d = ${sub.d} · r = ${sub.rank}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Esquinas pobladas / Cubo 2^d', 'Populated / 2^d cube')}</div><div class="kpi-value mono" style="color:var(--accent)">${corners.length} / ${totalCube} (${((corners.length / totalCube) * 100).toFixed(1)}%)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Esquinas prohibidas tocadas', 'Forbidden corners hit')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${forbiddenHits} / ${totalCube - allowedCount} ✓</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Primos auditados (p ≤ 2,000)', 'Audited primes (p ≤ 2,000)')}</div><div class="kpi-value mono">${totalPrimes}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Frecuencia [min, max] vs 2^(−r)', 'Freq [min, max] vs 2^(−r)')}</div><div class="kpi-value mono">[${minF.toFixed(3)}, ${maxF.toFixed(3)}] vs ${theoFreq.toFixed(3)}</div></div>
+      `;
+
+      // Table
+      let tbl = `<thead><tr><th>${t('Esquina ε ∈ W_b', 'Corner ε ∈ W_b')}</th><th>${t('Conteo', 'Count')}</th><th>${t('Frecuencia', 'Emp. Freq')}</th><th>2<sup>−r</sup></th><th>${t('Primeros primos p', 'First primes p')}</th></tr></thead><tbody>`;
+      corners.forEach(([bits, cnt]) => {
+        const ex = (examples.get(bits) || []).join(', ');
+        tbl += `<tr><td><strong>(${bits.split('').join(',')})</strong></td><td>${cnt}</td><td>${(cnt / totalPrimes).toFixed(4)}</td><td>${theoFreq.toFixed(4)}</td><td>${ex}</td></tr>`;
+      });
+      tbl += '</tbody>';
+      document.getElementById('m2-table').innerHTML = tbl;
+
+      drawLegendreGeometry(bases, sub, corners, totalPrimes);
+      drawLegendreBars(corners, totalPrimes, theoFreq);
+    }
+
+    function drawLegendreGeometry(bases, sub, corners, totalPrimes) {
+      const canvas = document.getElementById('canvas-p7-cube');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const countMap = new Map(corners);
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(
+        t(`Subespacio W_b para (${bases.join(',')}) · ${corners.length}/${1 << sub.d} esquinas`,
+          `Subspace W_b for (${bases.join(',')}) · ${corners.length}/${1 << sub.d} corners`),
+        14, 20
+      );
+
+      if (sub.d === 3) {
+        // Isometric 3D Unit Cube [0,1]^3
+        const cx = w * 0.5, cy = h * 0.56, sc = Math.min(w, h) * 0.34;
+        const proj = (x, y, z) => {
+          const ax = (x - 0.5), ay = (y - 0.5), az = (z - 0.5);
+          const px = cx + (ax * 0.92 - ay * 0.58) * sc;
+          const py = cy + (-az * 0.95 + ax * 0.25 + ay * 0.42) * sc;
+          return [px, py];
+        };
+        const edges = [
+          [0,0,0,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1],
+          [1,1,0,0,1,0],[1,1,0,1,0,0],[1,1,0,1,1,1],
+          [1,0,1,1,0,0],[1,0,1,0,0,1],[1,0,1,1,1,1],
+          [0,1,1,0,1,0],[0,1,1,0,0,1],[0,1,1,1,1,1],
+        ];
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.4;
+        edges.forEach(([x1,y1,z1,x2,y2,z2]) => {
+          const a = proj(x1,y1,z1), b = proj(x2,y2,z2);
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        });
+
+        for (let m = 0; m < 8; m++) {
+          const x = m & 1, y = (m >> 1) & 1, z = (m >> 2) & 1;
+          const key = `${x}${y}${z}`;
+          const [px, py] = proj(x, y, z);
+          const cnt = countMap.get(key) || 0;
+          const allowed = sub.allowed.has(key);
+          if (allowed) {
+            const rad = 7 + (cnt / totalPrimes) * 26;
+            ctx.fillStyle = pal.greenFill;
+            ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = pal.green;
+            ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = pal.text;
+            ctx.font = '700 11px ui-monospace, monospace';
+            ctx.fillText(`(${key}) ${cnt}`, px + 10, py + 4);
+          } else {
+            ctx.strokeStyle = pal.red; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(px - 3.5, py - 3.5); ctx.lineTo(px + 3.5, py + 3.5);
+            ctx.moveTo(px + 3.5, py - 3.5); ctx.lineTo(px - 3.5, py + 3.5);
+            ctx.stroke();
+            ctx.fillStyle = pal.red;
+            ctx.font = '10px ui-monospace, monospace';
+            ctx.fillText(`(${key}) 0`, px + 9, py + 4);
+          }
+        }
+        ctx.fillStyle = pal.muted; ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText(t('Verde = esquina activa en W_b · Rojo X = prohibida (0 primos)', 'Green = active corner in W_b · Red X = forbidden (0 primes)'), 14, h - 12);
+      } else if (sub.d === 2) {
+        const pad = 64, sz = Math.min(w - pad * 2, h - 100);
+        const ox = (w - sz) / 2, oy = 46;
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.6;
+        ctx.strokeRect(ox, oy, sz, sz);
+        [[0,0],[1,0],[0,1],[1,1]].forEach(([x, y]) => {
+          const key = `${x}${y}`;
+          const px = ox + x * sz, py = oy + (1 - y) * sz;
+          const cnt = countMap.get(key) || 0;
+          if (sub.allowed.has(key)) {
+            ctx.fillStyle = pal.greenFill;
+            ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = pal.green;
+            ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+            ctx.fillText(`(${key}) ${cnt}`, px + 10, py + 4);
+          } else {
+            ctx.strokeStyle = pal.red; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = pal.red; ctx.font = '10px ui-monospace, monospace';
+            ctx.fillText(`(${key}) 0`, px + 10, py + 4);
+          }
+        });
+      } else {
+        // Hypercube subspace radial map for d >= 4 (e.g. d=7 -> 8/128!)
+        const total = 1 << sub.d;
+        const cx = w * 0.5, cy = h * 0.54;
+        const R = Math.min(w, h) * 0.35;
+
+        // Outer ring showing all 2^d hypercube corners (muted dots = forbidden, bold green = active)
+        for (let m = 0; m < total; m++) {
+          let bits = '';
+          for (let i = 0; i < sub.d; i++) bits += String((m >> i) & 1);
+          const ang = -Math.PI / 2 + (m / total) * Math.PI * 2;
+          const px = cx + Math.cos(ang) * R;
+          const py = cy + Math.sin(ang) * R;
+          const active = sub.allowed.has(bits);
+          if (active) {
+            ctx.strokeStyle = pal.greenFill; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+            ctx.fillStyle = pal.green;
+            ctx.beginPath(); ctx.arc(px, py, 6.2, 0, Math.PI * 2); ctx.fill();
+            const lx = cx + Math.cos(ang) * (R + 24);
+            const ly = cy + Math.sin(ang) * (R + 18);
+            ctx.fillStyle = pal.text; ctx.font = '700 10px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(bits, lx, ly + 3);
+            ctx.textAlign = 'left';
+          } else {
+            ctx.fillStyle = pal.grid;
+            ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.fillStyle = pal.text; ctx.font = '700 15px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${corners.length} / ${total}`, cx, cy - 4);
+        ctx.fillStyle = pal.muted; ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText(`rank r = ${sub.rank} (2^${sub.rank} of 2^${sub.d})`, cx, cy + 14);
+        ctx.textAlign = 'left';
+      }
+    }
+
+    function drawLegendreBars(corners, totalPrimes, theoFreq) {
+      const canvas = document.getElementById('canvas-p7-corner-bars');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 42, padR = 16, padT = 34, padB = 42;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxF = Math.max(theoFreq * 1.45, ...corners.map(([, c]) => c / totalPrimes) , 0.2);
+      const toY = v => padT + plotH * (1 - v / maxF);
+      const step = plotW / Math.max(1, corners.length);
+
+      // Dashed theoretical density 1 / 2^r
+      const yTheo = toY(theoFreq);
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(padL, yTheo); ctx.lineTo(w - padR, yTheo); ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = pal.amber; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(`1/2^r = ${theoFreq.toFixed(4)}`, w - padR - 102, yTheo - 5);
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(t('Frecuencia empírica por esquina activa (Chebotarev-Dirichlet)', 'Empirical frequency per active corner (Chebotarev-Dirichlet)'), padL, 19);
+
+      corners.forEach(([bits, cnt], idx) => {
+        const f = cnt / totalPrimes;
+        const x = padL + idx * step + 4;
+        const bw = Math.max(8, step - 8);
+        const y = toY(f);
+        ctx.fillStyle = pal.blue;
+        ctx.fillRect(x, y, bw, Math.max(2, toY(0) - y));
+
+        ctx.fillStyle = pal.text; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`${(f * 100).toFixed(1)}%`, x, y - 4);
+        ctx.fillStyle = pal.muted; ctx.font = '9.5px ui-monospace, monospace';
+        ctx.fillText(bits.length > 5 ? bits.slice(0, 4) + '..' : bits, x, h - 14);
+      });
+    }
+
+    function applyModel2Input() {
+      const raw = document.getElementById('m2-input').value;
+      const parts = raw.split(/[,\s]+/).filter(Boolean).map(Number);
+      const errEl = document.getElementById('m2-error');
+      if (parts.length < 2 || parts.length > 7 || parts.some(v => !Number.isInteger(v) || v < 2 || v > 100)) {
+        errEl.textContent = t('Ingresa entre 2 y 7 enteros (de 2 a 100) separados por comas.', 'Enter 2 to 7 integers (between 2 and 100) separated by commas.');
+        return;
+      }
+      activeBases2 = parts;
+      document.querySelectorAll('#m2-presets button').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-bases') === parts.join(','));
+      });
+      renderModel2();
+    }
+
+    document.querySelectorAll('#m2-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m2-input').value = btn.getAttribute('data-bases').split(',').join(', ');
+        applyModel2Input();
+      });
+    });
+    document.getElementById('m2-run').addEventListener('click', applyModel2Input);
+
+    /* ==================== MODEL 3: VECTORIAL INVERSE CRT LATTICE ==================== */
+    let crtB1 = 6, crtB2 = 9;
+
+    function exactCRTStats(b1, b2, points) {
+      const N = BigInt(points.length);
+      const B1 = BigInt(b1), B2 = BigInt(b2);
+      let sXY = 0n, sXX = 0n, sYY = 0n;
+      for (const pt of points) {
+        const dx = 2n * BigInt(pt.c1) - B1;
+        const dy = 2n * BigInt(pt.c2) - B2;
+        sXY += dx * dy;
+        sXX += dx * dx;
+        sYY += dy * dy;
+      }
+      const covDen = 4n * B1 * B2 * N;
+      const gCov = sXY === 0n ? 1n : gcdBig(sXY, covDen);
+      const covN = sXY / gCov, covD = sXY === 0n ? 1n : covDen / gCov;
+
+      let corrExactStr = '0';
+      let corrVal = 0;
+      if (sXY !== 0n && sXX > 0n && sYY > 0n) {
+        const r2N = sXY * sXY;
+        const r2D = sXX * sYY;
+        const gR2 = gcdBig(r2N, r2D);
+        const rn = r2N / gR2, rd = r2D / gR2;
+        const sqN = exactSqrtBig(rn), sqD = exactSqrtBig(rd);
+        const sign = sXY > 0n ? '+' : '−';
+        corrVal = (sXY > 0n ? 1 : -1) * Math.sqrt(Number(rn) / Number(rd));
+        if (sqN !== null && sqD !== null) {
+          corrExactStr = `${sign}${fmtFrac(sqN, sqD)}`;
+        } else {
+          corrExactStr = `${sign}√(${fmtFrac(rn, rd)})`;
+        }
+      }
+      return { covN, covD, covVal: Number(sXY) / Number(covDen), corrExactStr, corrVal };
+    }
+
+    function renderModel3() {
+      crtB1 = Math.max(2, Math.min(24, parseInt(document.getElementById('m3-b1').value, 10) || 6));
+      crtB2 = Math.max(2, Math.min(24, parseInt(document.getElementById('m3-b2').value, 10) || 9));
+      document.getElementById('m3-b1').value = String(crtB1);
+      document.getElementById('m3-b2').value = String(crtB2);
+
+      document.querySelectorAll('#m3-presets button').forEach(btn => {
+        const m = parseInt(btn.getAttribute('data-b1'), 10) === crtB1 && parseInt(btn.getAttribute('data-b2'), 10) === crtB2;
+        btn.classList.toggle('active', m);
+      });
+
+      const res = vectorialInverseCRT(crtB1, crtB2, 3000);
+      const stats = exactCRTStats(crtB1, crtB2, res.points);
+      const lcmVal = (crtB1 / res.gcd) * crtB2;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">gcd(${crtB1}, ${crtB2}) · lcm = ${lcmVal}</div><div class="kpi-value mono" style="color:${res.fullProduct ? 'var(--diff-text)' : 'var(--creative-text)'}">gcd = ${res.gcd} · ${res.fullProduct ? t('PRODUCTO COMPLETO', 'FULL PRODUCT') : t('SUBRETÍCULO PROPIO', 'PROPER SUBLATTICE')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Puntos activos / Producto cartesiano', 'Active / Cartesian product')}</div><div class="kpi-value mono" style="color:var(--accent)">${res.distinctPoints} / ${res.maxProduct}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Covarianza exacta Cov(X, Y)', 'Exact Covariance Cov(X, Y)')}</div><div class="kpi-value mono">${fmtFrac(stats.covN, stats.covD)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Correlación exacta ρ', 'Exact Correlation ρ')}</div><div class="kpi-value mono" style="color:${stats.corrVal !== 0 ? 'var(--creative-text)' : 'var(--diff-text)'}">${stats.corrExactStr} (${stats.corrVal >= 0 ? '+' : ''}${stats.corrVal.toFixed(5)})</div></div>
+      `;
+
+      const sortedPts = res.points.slice().sort((a, b) => a.c1 - b.c1 || a.c2 - b.c2);
+      const totalP = sortedPts.reduce((s, p) => s + p.count, 0);
+      let rows = `<thead><tr><th>(c₁/b₁, c₂/b₂)</th><th>${t('Primos', 'Primes')}</th><th>${t('Frec.', 'Freq.')}</th><th>1/φ(L)</th></tr></thead><tbody>`;
+      sortedPts.forEach(pt => {
+        rows += `<tr><td>(${pt.c1}/${crtB1}, ${pt.c2}/${crtB2})</td><td>${pt.count}</td><td>${(pt.count / totalP).toFixed(4)}</td><td>${(1 / res.distinctPoints).toFixed(4)}</td></tr>`;
+      });
+      rows += '</tbody>';
+      document.getElementById('m3-table').innerHTML = rows;
+
+      drawCRTLattice(res, stats);
+    }
+
+    function drawCRTLattice(res, stats) {
+      const canvas = document.getElementById('canvas-p7-crt');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 360);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 20, padT = 36, padB = 38;
+      const sz = Math.min(w - padL - padR, h - padT - padB);
+      const ox = padL + (w - padL - padR - sz) / 2;
+      const oy = padT + (h - padT - padB - sz) / 2;
+      const toX = v => ox + v * sz;
+      const toY = v => oy + (1 - v) * sz;
+
+      // Frame
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.4;
+      ctx.strokeRect(ox, oy, sz, sz);
+
+      // Coprime grid lines for b1 and b2
+      const cop1 = [];
+      for (let c = 1; c < res.b1; c++) if (gcdBig(BigInt(c), BigInt(res.b1)) === 1n) cop1.push(c);
+      const cop2 = [];
+      for (let c = 1; c < res.b2; c++) if (gcdBig(BigInt(c), BigInt(res.b2)) === 1n) cop2.push(c);
+
+      ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      cop1.forEach(c => {
+        const x = toX(c / res.b1);
+        ctx.beginPath(); ctx.moveTo(x, oy); ctx.lineTo(x, oy + sz); ctx.stroke();
+      });
+      cop2.forEach(c => {
+        const y = toY(c / res.b2);
+        ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + sz, y); ctx.stroke();
+      });
+      ctx.restore();
+
+      // Centroid (1/2, 1/2)
+      ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.2;
+      const mx = toX(0.5), my = toY(0.5);
+      ctx.beginPath();
+      ctx.moveTo(mx - 8, my); ctx.lineTo(mx + 8, my);
+      ctx.moveTo(mx, my - 8); ctx.lineTo(mx, my + 8);
+      ctx.stroke();
+
+      // Regression tilt line if correlation != 0
+      if (Math.abs(stats.corrVal) > 1e-9) {
+        const var1 = primeInverseVarianceExact(res.b1).val;
+        const slope = var1 > 0 ? stats.covVal / var1 : 0;
+        ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(toX(0.08), toY(0.5 + slope * (0.08 - 0.5)));
+        ctx.lineTo(toX(0.92), toY(0.5 + slope * (0.92 - 0.5)));
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Active point set
+      const activeSet = new Set(res.points.map(p => `${p.c1},${p.c2}`));
+
+      // Draw forbidden Cartesian intersections (X)
+      for (const c1 of cop1) {
+        for (const c2 of cop2) {
+          if (!activeSet.has(`${c1},${c2}`)) {
+            const px = toX(c1 / res.b1), py = toY(c2 / res.b2);
+            ctx.strokeStyle = pal.red; ctx.lineWidth = 1.7;
+            ctx.beginPath();
+            ctx.moveTo(px - 4.5, py - 4.5); ctx.lineTo(px + 4.5, py + 4.5);
+            ctx.moveTo(px + 4.5, py - 4.5); ctx.lineTo(px - 4.5, py + 4.5);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Overlay actual prime cloud N_{b1}^(-1)(p), N_{b2}^(-1)(p) for primes <= 1000
+      const prod = BigInt(res.b1 * res.b2);
+      ctx.fillStyle = pal.blueFill;
+      for (const p of PRIMES_1000) {
+        if (gcdBig(BigInt(p), prod) !== 1n) continue;
+        const c1 = modInvInt(((-p) % res.b1 + res.b1) % res.b1, res.b1);
+        const c2 = modInvInt(((-p) % res.b2 + res.b2) % res.b2, res.b2);
+        const px = toX(c1 / res.b1 + 1 / (res.b1 * p));
+        const py = toY(c2 / res.b2 + 1 / (res.b2 * p));
+        ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Draw active CRT lattice nodes
+      const maxCnt = Math.max(...res.points.map(p => p.count), 1);
+      res.points.forEach(pt => {
+        const px = toX(pt.x), py = toY(pt.y);
+        const r = 5 + (pt.count / maxCnt) * 4;
+        ctx.fillStyle = pal.greenFill;
+        ctx.beginPath(); ctx.arc(px, py, r + 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.green;
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+        if (res.points.length <= 16) {
+          ctx.fillStyle = pal.text; ctx.font = '600 9.5px ui-monospace, monospace';
+          ctx.fillText(`(${pt.c1}/${res.b1},${pt.c2}/${res.b2})`, px + 8, py - 6);
+        }
+      });
+
+      // Labels (no HTML entities in fillText)
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(
+        `(${res.b1}, ${res.b2}): ${res.distinctPoints}/${res.maxProduct} pts · gcd=${res.gcd} · corr=${stats.corrExactStr}`,
+        14, 19
+      );
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText(`N_${res.b1}^(-1)(p) ->`, ox + sz / 2 - 38, h - 10);
+      ctx.fillText(`N_${res.b2}^(-1)`, 4, oy + 14);
+    }
+
+    document.querySelectorAll('#m3-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m3-b1').value = btn.getAttribute('data-b1');
+        document.getElementById('m3-b2').value = btn.getAttribute('data-b2');
+        renderModel3();
+      });
+    });
+    document.getElementById('m3-run').addEventListener('click', renderModel3);
+
+    /* ==================== MODEL 4A: FRACTIONAL 1/3 REFLECTION ==================== */
+    let cubicBase = 2;
+
+    function renderModel4A() {
+      document.querySelectorAll('#m4a-bases button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-b'), 10) === cubicBase);
+      });
+
+      const primesMod3 = PRIMES_1000.filter(p => p % 3 === 1 && cubicBase % p !== 0);
+      const rows = [];
+      let resCount = 0, nonResCount = 0, exactPass = 0;
+      for (const p of primesMod3) {
+        const exp = BigInt((p - 1) / 3);
+        const pBig = BigInt(p);
+        const r1 = Number(modPowBig(BigInt(cubicBase), exp, pBig));
+        const r2 = Number(modPowBig(BigInt(cubicBase * cubicBase), exp, pBig));
+        const isCube = r1 === 1;
+        if (isCube) resCount++;
+        else {
+          nonResCount++;
+          if (r1 + r2 === p - 1) exactPass++;
+        }
+        rows.push({ p, r1, r2, x: r1 / p, y: r2 / p, isCube });
+      }
+
+      document.getElementById('m4a-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Primos p ≡ 1 (3), p ≤ 1000', 'Primes p ≡ 1 (3), p ≤ 1000')}</div><div class="kpi-value mono">${rows.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Residuos cúbicos (r₁=1)', 'Cubic residues (r₁=1)')}</div><div class="kpi-value mono">${resCount} (${((resCount / rows.length) * 100).toFixed(1)}% vs 33.3%)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Identidad 1 − 1/p', 'Identity 1 − 1/p')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${exactPass}/${nonResCount} ✓ EXACT</div></div>
+      `;
+
+      let tbl = `<thead><tr><th>p</th><th>r₁</th><th>r₂</th><th>r₁+r₂</th><th>${t('Estado', 'Status')}</th></tr></thead><tbody>`;
+      rows.slice(0, 14).forEach(r => {
+        const st = r.isCube
+          ? `<span class="status-pill info">${t('Cubo (1/p)', 'Cube (1/p)')}</span>`
+          : `<span class="status-pill ok">✓ = ${r.p - 1}/${r.p}</span>`;
+        tbl += `<tr><td>${r.p}</td><td>${r.r1}</td><td>${r.r2}</td><td>${r.r1 + r.r2}</td><td>${st}</td></tr>`;
+      });
+      tbl += '</tbody>';
+      document.getElementById('m4a-table').innerHTML = tbl;
+
+      drawCubicReflection(rows);
+    }
+
+    function drawCubicReflection(rows) {
+      const canvas = document.getElementById('canvas-p7-cubic');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 250);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 16, padT = 30, padB = 28;
+      const sz = Math.min(w - padL - padR, h - padT - padB);
+      const ox = padL + (w - padL - padR - sz) / 2;
+      const oy = padT;
+      const toX = v => ox + v * sz;
+      const toY = v => oy + (1 - v) * sz;
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.strokeRect(ox, oy, sz, sz);
+
+      // Reference anti-diagonal x + y = 1
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.green; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(toX(0), toY(1)); ctx.lineTo(toX(1), toY(0)); ctx.stroke();
+      ctx.restore();
+
+      rows.forEach(r => {
+        ctx.fillStyle = r.isCube ? pal.amber : pal.blue;
+        ctx.beginPath();
+        ctx.arc(toX(r.x), toY(r.y), r.isCube ? 3.5 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = pal.text; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(`b=${cubicBase}: N_b^(1/3)(p) + N_(b^2)^(1/3)(p) = 1 - 1/p`, 12, 17);
+      ctx.fillStyle = pal.green; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText('x + y = 1', ox + sz * 0.56, oy + sz * 0.38);
+      ctx.fillStyle = pal.amber;
+      ctx.fillText(t('Cubos -> (0,0)', 'Cubes -> (0,0)'), ox + 8, oy + sz - 8);
+    }
+
+    document.querySelectorAll('#m4a-bases button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cubicBase = parseInt(btn.getAttribute('data-b'), 10);
+        renderModel4A();
+      });
+    });
+
+    /* ==================== MODEL 4B: K-TH POWER TORSION KERNEL ==================== */
+    const K_EXPS = [1, 2, 3, 4, 6, 12];
+
+    function computeTorsionProfile(b, m) {
+      const { s, u } = splitBSmooth(b, m);
+      const w = u === 1 ? 1 : multOrderMod(b, u);
+      const entries = K_EXPS.map(k => {
+        const mk = BigInt(m) ** BigInt(k);
+        const g = Number(gcdBig(BigInt(w), mk));
+        const dk = w / g;
+        let ker = 0, phiD = 0;
+        if (dk === 1) { ker = 1; phiD = 1; }
+        else {
+          phiD = eulerPhiInt(dk);
+          for (let r = 1; r <= dk; r++) {
+            if (gcdBig(BigInt(r), BigInt(dk)) === 1n && modPowBig(BigInt(r), BigInt(k), BigInt(dk)) === 1n) {
+              ker++;
+            }
+          }
+        }
+        const gr = gcdBig(BigInt(ker), BigInt(phiD));
+        const rhoN = BigInt(ker) / gr, rhoD = BigInt(phiD) / gr;
+        const gBias = Number(gcdBig(BigInt(u), BigInt(dk)));
+        const biasN = rhoN, biasD = rhoD * 2n;
+        const gb = gcdBig(biasN, biasD);
+        return {
+          k, dk, ker, phiD,
+          rhoN, rhoD, rhoVal: ker / phiD,
+          biasExact: gBias <= 2,
+          biasN: biasN / gb, biasD: biasD / gb,
+        };
+      });
+      // Check divisibility monotonicity k | ell => rho^[k] <= rho^[ell]
+      let divOk = true;
+      for (const a of entries) {
+        for (const c of entries) {
+          if (c.k % a.k === 0 && a.rhoVal > c.rhoVal + 1e-12) divOk = false;
+        }
+      }
+      const nonMono23 = entries[1].rhoVal > entries[2].rhoVal + 1e-12;
+      return { b, m, s, u, w, entries, divOk, nonMono23 };
+    }
+
+    function renderModel4B() {
+      const b = Math.max(2, Math.min(15, parseInt(document.getElementById('m4b-b').value, 10) || 2));
+      const m = Math.max(3, Math.min(60, parseInt(document.getElementById('m4b-m').value, 10) || 37));
+      document.getElementById('m4b-b').value = String(b);
+      document.getElementById('m4b-m').value = String(m);
+
+      document.querySelectorAll('#m4b-presets button').forEach(btn => {
+        const hit = parseInt(btn.getAttribute('data-b'), 10) === b && parseInt(btn.getAttribute('data-m'), 10) === m;
+        btn.classList.toggle('active', hit);
+      });
+
+      const prof = computeTorsionProfile(b, m);
+      document.getElementById('m4b-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">u = m / s<sub>${b}</sub> · ord<sub>u</sub>(${b})</div><div class="kpi-value mono">u = ${prof.u} · w = ${prof.w}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Monotonía k | ℓ', 'k | ℓ Monotonicity')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${prof.divOk ? '✓ ALL PASS' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">ρ<sup>[2]</sup> vs ρ<sup>[3]</sup> (2 ∤ 3)</div><div class="kpi-value mono" style="color:${prof.nonMono23 ? 'var(--creative-text)' : 'inherit'}">${prof.nonMono23 ? t('★ ρ^[2] > ρ^[3]!', '★ ρ^[2] > ρ^[3]!') : `${fmtFrac(prof.entries[1].rhoN, prof.entries[1].rhoD)} vs ${fmtFrac(prof.entries[2].rhoN, prof.entries[2].rhoD)}`}</div></div>
+      `;
+
+      let tbl = `<thead><tr><th>k</th><th>d<sub>k</sub></th><th>|K<sub>k</sub>|/φ(d<sub>k</sub>)</th><th>ρ<sup>[k]</sup></th><th>${t('Sesgo ρ/2', 'Bias ρ/2')}</th></tr></thead><tbody>`;
+      prof.entries.forEach(row => {
+        const hi = (prof.nonMono23 && (row.k === 2 || row.k === 3)) ? 'background:var(--creative-bg);font-weight:700;' : '';
+        tbl += `<tr style="${hi}"><td>${row.k}</td><td>${row.dk}</td><td>${row.ker}/${row.phiD}</td><td>${fmtFrac(row.rhoN, row.rhoD)}</td><td>${row.biasExact ? fmtFrac(row.biasN, row.biasD) : '—'}</td></tr>`;
+      });
+      tbl += '</tbody>';
+      document.getElementById('m4b-table').innerHTML = tbl;
+
+      drawTorsionBars(prof);
+    }
+
+    function drawTorsionBars(prof) {
+      const canvas = document.getElementById('canvas-p7-torsion');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 220);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 36, padR = 14, padT = 30, padB = 28;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toY = v => padT + plotH * (1 - v);
+      const step = plotW / prof.entries.length;
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(`rho_${prof.b}^[k](${prof.m}) · k in {1, 2, 3, 4, 6, 12}`, padL, 17);
+
+      prof.entries.forEach((row, idx) => {
+        const x = padL + idx * step + 6;
+        const bw = Math.max(12, step - 12);
+        const y = toY(row.rhoVal);
+        ctx.fillStyle = (prof.nonMono23 && row.k === 2) ? pal.amber
+          : (prof.nonMono23 && row.k === 3) ? pal.red
+          : (row.rhoVal === 1 ? pal.green : pal.blue);
+        ctx.fillRect(x, y, bw, Math.max(2, toY(0) - y));
+
+        ctx.fillStyle = pal.text; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(fmtFrac(row.rhoN, row.rhoD).replace(/\s+/g, ''), x, y - 4);
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`k=${row.k}`, x + 2, h - 10);
+      });
+    }
+
+    document.querySelectorAll('#m4b-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m4b-b').value = btn.getAttribute('data-b');
+        document.getElementById('m4b-m').value = btn.getAttribute('data-m');
+        renderModel4B();
+      });
+    });
+    document.getElementById('m4b-run').addEventListener('click', renderModel4B);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { renderModel1(); }
+      else if (activeTab === 't2') { renderModel2(); }
+      else if (activeTab === 't3') { renderModel3(); renderModel4A(); renderModel4B(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderModel1();
+    renderModel2();
+    renderModel3();
+    renderModel4A();
+    renderModel4B();
+  </script>
+</body>
+</html>
