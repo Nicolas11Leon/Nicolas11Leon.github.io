@@ -58,13 +58,13 @@ export function initShell({ onThemeChange, onLangChange } = {}) {
       el.innerHTML = el.getAttribute(lang === 'es' ? 'data-es' : 'data-en');
     });
     const langBtn = document.getElementById('btn-lang');
-    if (langBtn) langBtn.textContent = lang === 'es' ? 'EN / ES (ES)' : 'EN / ES (EN)';
+    if (langBtn) langBtn.textContent = lang === 'es' ? 'ES / EN' : 'EN / ES';
     if (onLangChange) onLangChange(lang);
   }
 
   function updateThemeBtn() {
     const themeBtn = document.getElementById('btn-theme');
-    if (themeBtn) themeBtn.textContent = isDarkTheme() ? '☀ Light' : '☾ Dark';
+    if (themeBtn) themeBtn.textContent = isDarkTheme() ? 'Light' : 'Dark';
   }
 
   const langBtn = document.getElementById('btn-lang');

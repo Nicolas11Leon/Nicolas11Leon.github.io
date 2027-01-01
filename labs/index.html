@@ -20,7 +20,7 @@
         <a class="obs-btn" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID</a>
         <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4 (35/35)</a>
         <button id="btn-lang" class="obs-btn">EN / ES</button>
-        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+        <button id="btn-theme" class="obs-btn">Dark</button>
       </div>
     </div>
   </nav>
@@ -28,7 +28,7 @@
   <main class="obs-wrap">
     <section class="obs-hero">
       <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
-        <span class="badge live" data-es="● 33/33 PAPERS EN VIVO · 100% INTERACTIVO" data-en="● 33/33 PAPERS LIVE · 100% INTERACTIVE">● 33/33 PAPERS EN VIVO · 100% INTERACTIVO</span>
+        <span class="badge live" data-es="33/33 PAPERS EN VIVO · 100% INTERACTIVO" data-en="33/33 PAPERS LIVE · 100% INTERACTIVE">33/33 PAPERS EN VIVO · 100% INTERACTIVO</span>
         <span class="badge doi" data-es="26 DOIs Zenodo · WebAudio + BigInt Exacto" data-en="26 Zenodo DOIs · WebAudio + Exact BigInt">26 DOIs Zenodo · WebAudio + BigInt</span>
         <span class="badge lean" data-es="35 Teoremas en Lean 4 CI" data-en="35 Theorems in Lean 4 CI">35 Teoremas en Lean 4 CI</span>
       </div>
@@ -343,7 +343,7 @@
       const grid = document.getElementById('catalog-grid');
       grid.innerHTML = filtered.map(c => {
         const statusBadge = c.status === 'live'
-          ? `<span class="badge live">${currentLang === 'es' ? '● EN VIVO' : '● LIVE'}</span>`
+          ? `<span class="badge live">${currentLang === 'es' ? 'EN VIVO' : 'LIVE'}</span>`
           : c.status === 'next'
           ? `<span class="badge oeis">${currentLang === 'es' ? '→ SIGUIENTE' : '→ NEXT UP'}</span>`
           : `<span class="badge">${currentLang === 'es' ? 'En Backlog' : 'In Backlog'}</span>`;

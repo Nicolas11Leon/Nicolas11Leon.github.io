@@ -107,7 +107,7 @@
         <a class="obs-btn" href="https://pypi.org/project/ceexp/" target="_blank" rel="noopener">PyPI</a>
         <a class="obs-btn" href="https://oeis.org/A403095" target="_blank" rel="noopener">OEIS A403095</a>
         <button id="btn-lang" class="obs-btn">EN / ES</button>
-        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+        <button id="btn-theme" class="obs-btn">Dark</button>
       </div>
     </div>
   </nav>
@@ -116,7 +116,7 @@
     <!-- Hero & Academic Provenance -->
     <section class="obs-hero">
       <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
-        <span class="badge live" data-es="● P05 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P05 · 4 EXACT MODELS">● P05 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge live" data-es="P05 EN VIVO · 4 MODELOS EXACTOS" data-en="LIVE P05 · 4 EXACT MODELS">P05 EN VIVO · 4 MODELOS EXACTOS</span>
         <span class="badge doi">ceexp v4.2.1 · Rust + ASM + Python</span>
         <span class="badge oeis">OEIS A403095 (Published)</span>
       </div>
@@ -128,7 +128,7 @@
         <a class="badge oeis" href="https://oeis.org/A403095" target="_blank" rel="noopener" data-es="✓ OEIS A403095 (Publicado)" data-en="✓ OEIS A403095 (Published)">✓ OEIS A403095 (Publicado)</a>
         <a class="badge" href="https://pypi.org/project/ceexp/" target="_blank" rel="noopener">PyPI: ceexp</a>
         <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="GitHub · Código y Benchmarks" data-en="GitHub · Code &amp; Benchmarks">GitHub · Código y Benchmarks</a>
-        <a class="badge" href="../papers/ceexp.html" data-es="🔖 Ficha &amp; Metadatos" data-en="🔖 Summary &amp; Citation">🔖 Ficha &amp; Metadatos</a>
+        <a class="badge" href="../papers/ceexp.html" data-es="Ficha &amp; Metadatos" data-en="Summary &amp; Citation">Ficha &amp; Metadatos</a>
         <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
       </div>
 
@@ -144,19 +144,19 @@
     <section class="obs-panel active" id="panel-t1">
       <div class="pedagogy-grid">
         <article class="ped-card creative">
-          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <div class="ped-kicker" data-es="Intuición Creativa (para cualquier mente curiosa)" data-en="Creative Intuition (for any curious mind)">Intuición Creativa</div>
           <h2 data-es="¿Por qué una calculadora normal inventa números falsos sin avisarte?" data-en="Why does a normal calculator invent fake digits without warning you?">¿Por qué una calculadora normal inventa números falsos sin avisarte?</h2>
           <p data-es="Imagina medir un líquido en una jarra que solo tiene marcas de milímetros (<code>0.23571113…</code>). Cada paso de las expansiones de Engel o Pierce multiplica lo que sobra por un número enorme, ¡como mirar una gota bajo un microscopio cada vez más potente! Muy pronto, la pequeña zona borrosa entre dos marcas se agranda hasta tragarse toda la verdad. Un número <code>float64</code> <strong>nunca se detiene</strong>: sigue escupiendo enteros aparentemente serios que son puro ruido. <code>ceexp</code> vigila <strong>ambas paredes del túnel <code>[L, U]</code></strong> y frena en seco en el instante exacto en que la pared izquierda y la derecha no coinciden." data-en="Imagine measuring water in a cup whose markings stop at millimeters (<code>0.23571113…</code>). Every step of an Engel or Pierce expansion multiplies the leftover drop by a huge integer—like zooming a microscope deeper each round! Soon the tiny blur between two ruler marks explodes until it swallows the entire number. Standard <code>float64</code> arithmetic <strong>never warns you</strong>: it keeps printing crisp-looking integers that are pure fiction. <code>ceexp</code> tracks <strong>both walls of the tunnel <code>[L, U]</code></strong> and halts the very instant the left wall and right wall disagree."></p>
         </article>
 
         <article class="ped-card diff">
-          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a float64, Decimal y mpmath?" data-en="⚖️ What changes vs. float64, Decimal, and mpmath?">⚖️ Contraste frente a aritmética flotante</div>
+          <div class="ped-kicker" data-es="¿Qué cambia frente a float64, Decimal y mpmath?" data-en="What changes vs. float64, Decimal, and mpmath?">Contraste frente a aritmética flotante</div>
           <h2 data-es="Parada honesta en frontera vs. divergencia silenciosa" data-en="Honest boundary stop vs. silent heuristic divergence">Parada honesta en frontera vs. divergencia silenciosa</h2>
           <p data-es="Sobre la constante de Copeland–Erdős <strong>𝒞 = 0.235711131719…</strong>, <code>float64</code> diverge en silencio en el término <strong>k = 7</strong> (Pierce), <strong>k = 9</strong> (Engel), <strong>k = 16</strong> (fracción continua) y <strong>k = 21</strong> (Lüroth). Incluso con 1.000 dígitos, <code>Decimal</code> y <code>mpmath</code> fallan en silencio en <strong>k = 73–74</strong> (Pierce/Engel), <strong>947/948</strong> (CF) y <strong>1.186</strong> (Lüroth). En lugar de adivinar cuántos dígitos extra «deberían bastar», <code>ceexp</code> demuestra cada término para <em>todo</em> real en el intervalo racional exacto." data-en="On the Copeland–Erdős constant <strong>𝒞 = 0.235711131719…</strong>, <code>float64</code> silently diverges at term <strong>k = 7</strong> (Pierce), <strong>k = 9</strong> (Engel), <strong>k = 16</strong> (continued fraction), and <strong>k = 21</strong> (Lüroth). Even at 1,000 digits, fixed-precision <code>Decimal</code> and <code>mpmath</code> fail silently at <strong>k = 73–74</strong> (Pierce/Engel), <strong>947/948</strong> (CF), and <strong>1,186</strong> (Lüroth). Rather than guessing guard digits, <code>ceexp</code> proves every emitted term holds for <em>every</em> real inside the exact rational enclosure."></p>
         </article>
 
         <article class="ped-card theory">
-          <div class="ped-kicker" data-es="📐 Teorema del Cilindro de Intervalo · Monotonicidad Estricta" data-en="📐 Interval Cylinder Theorem · Piecewise Strict Monotonicity">📐 Teorema del Cilindro de Intervalo</div>
+          <div class="ped-kicker" data-es="Teorema del Cilindro de Intervalo · Monotonicidad Estricta" data-en="Interval Cylinder Theorem · Piecewise Strict Monotonicity">Teorema del Cilindro de Intervalo</div>
           <h2 data-es="Certificación exacta por extremos racionales [L, U]" data-en="Exact endpoint certification over rational enclosures [L, U]">Certificación exacta sobre [L, U]</h2>
           <div class="math-formula">
             [L<sub>0</sub>, U<sub>0</sub>] = [ m / b<sup>N</sup>, (m + 1) / b<sup>N</sup> ], &nbsp; d(L<sub>k</sub>) = d(U<sub>k</sub>) ⇒ ∀ x ∈ [L<sub>k</sub>, U<sub>k</sub>]: d(x) = a<sub>k+1</sub><br/>
@@ -202,19 +202,19 @@
     <section class="obs-panel" id="panel-t2">
       <div class="pedagogy-grid">
         <article class="ped-card creative">
-          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <div class="ped-kicker" data-es="Intuición Creativa" data-en="Creative Intuition">Intuición Creativa</div>
           <h2 data-es="Cuando un reloj de cuarzo tiembla, ¿sigue ganando 160/147?" data-en="When a quartz studio clock jitters, does 160/147 still win?">Cuando un reloj de cuarzo tiembla, ¿sigue ganando 160/147?</h2>
           <p data-es="Al convertir audio de CD (<code>44.1 kHz</code>) a video profesional (<code>48 kHz</code>), la razón nominal exacta es <strong>160/147</strong>. Pero ningún oscilador físico es perfecto: oscila unas cuantas <em>partes por millón</em> (<code>ppm</code>). Mientras el temblor sea pequeño, <strong>160/147</strong> sigue siendo la única fracción óptima (con denominador ≤ 160) en todo el rango. Pero si cruza <strong>27.66 ppm</strong> (un reloj) o <strong>13.83 ppm</strong> (dos relojes independientes), ¡la fracción vecina <strong>123/113</strong> invade el intervalo y rompe la unicidad!" data-en="Converting CD audio (<code>44.1 kHz</code>) to studio video audio (<code>48 kHz</code>) uses the nominal ratio <strong>160/147</strong>. Real quartz crystals are never exact—they drift by a few <em>parts per million</em> (<code>ppm</code>). For small drift, <strong>160/147</strong> remains the strictly unique closest fraction (with denominator ≤ 160) everywhere inside the tolerance band. Cross <strong>27.66 ppm</strong> (single ratio) or <strong>13.83 ppm</strong> (two independent clocks), and rival fraction <strong>123/113</strong> crosses the Voronoi wall—splitting the certificate!"></p>
         </article>
 
         <article class="ped-card diff">
-          <div class="ped-kicker" data-es="⚖️ Metrología con incertidumbre finita vs. centro nominal" data-en="⚖️ Finite-tolerance metrology vs. nominal point evaluation">⚖️ Metrología certificada vs. punto central</div>
+          <div class="ped-kicker" data-es="Metrología con incertidumbre finita vs. centro nominal" data-en="Finite-tolerance metrology vs. nominal point evaluation">Metrología certificada vs. punto central</div>
           <h2 data-es="No publiques cocientes parciales nacidos del ruido experimental" data-en="Stop publishing continued-fraction digits born from measurement noise">Cero cocientes parciales fabricados por ruido</h2>
           <p data-es="En DSP y física experimental suele expandirse únicamente el valor central (por ejemplo <code>137.035999177</code> para 1/α), generando decenas de términos que cambian por completo dentro de la barra de error 1σ (<code>±0.000000021</code>). El certificador por intervalos <code>certify_rational_interval</code> de <code>ceexp</code> procesa el intervalo exacto <code>[val − σ, val + σ]</code> y se detiene justo donde termina la certeza física." data-en="Conventional tools expand only the central reported value (e.g. <code>137.035999177</code> for 1/α), emitting dozens of partial quotients that flip wildly within the 1σ error bar (<code>±0.000000021</code>). <code>ceexp</code>'s <code>certify_rational_interval</code> operates directly on the exact rational enclosure <code>[val − σ, val + σ]</code> and halts cleanly where physical certainty ends."></p>
         </article>
 
         <article class="ped-card theory">
-          <div class="ped-kicker" data-es="📐 Vecinos de Farey en ℱ₁₆₀ &amp; Metrología CODATA 2022" data-en="📐 Farey Neighbors in ℱ₁₆₀ &amp; CODATA 2022 Metrology">📐 Vecinos de Farey &amp; CODATA 2022</div>
+          <div class="ped-kicker" data-es="Vecinos de Farey en ℱ₁₆₀ &amp; Metrología CODATA 2022" data-en="Farey Neighbors in ℱ₁₆₀ &amp; CODATA 2022 Metrology">Vecinos de Farey &amp; CODATA 2022</div>
           <h2 data-es="Umbrales exactos de Voronoi y fracciones continuas 1σ" data-en="Exact Voronoi thresholds and 1σ continued fractions">Umbrales exactos y fracciones continuas 1σ</h2>
           <div class="math-formula">
             r = 48000/44100 = 160/147, &nbsp; ℱ<sub>160</sub> neighbors: c<sub>L</sub> = 37/34, &nbsp; c<sub>R</sub> = 123/113<br/>
@@ -242,10 +242,10 @@
           <button class="obs-btn mono" data-ppm="0">0 ppm (exact)</button>
           <button class="obs-btn mono" data-ppm="5">±5 ppm (TCXO)</button>
           <button class="obs-btn mono" data-ppm="13.8">±13.8 ppm</button>
-          <button class="obs-btn mono" data-ppm="13.9">±13.9 ppm (2-clk split ★)</button>
+          <button class="obs-btn mono" data-ppm="13.9">±13.9 ppm (2-clk split)</button>
           <button class="obs-btn mono" data-ppm="20">±20 ppm (paper case)</button>
           <button class="obs-btn mono" data-ppm="27.6">±27.6 ppm</button>
-          <button class="obs-btn mono" data-ppm="27.7">±27.7 ppm (1-clk split ★)</button>
+          <button class="obs-btn mono" data-ppm="27.7">±27.7 ppm (1-clk split)</button>
           <button class="obs-btn mono" data-ppm="50">±50 ppm (crystal)</button>
         </div>
 
@@ -298,19 +298,19 @@
     <section class="obs-panel" id="panel-t3">
       <div class="pedagogy-grid">
         <article class="ped-card creative">
-          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <div class="ped-kicker" data-es="Intuición Creativa" data-en="Creative Intuition">Intuición Creativa</div>
           <h2 data-es="Un pasaporte matemático con sello de lacre criptográfico" data-en="A mathematical passport with a cryptographic wax seal">Un pasaporte matemático con sello criptográfico</h2>
           <p data-es="Cuando publicas una nueva secuencia en OEIS o en un artículo, ¿cómo demuestra un lector dentro de 10 años que ningún dígito fue alterado por error al copiar y pegar? Un certificado <code>.ceexp</code> guarda juntos el intervalo de entrada, los términos probados (como <strong>OEIS A403095</strong>) y su huella digital <strong>SHA-256</strong> de 64 caracteres hexadecimales. Cambia un solo dígito —por ejemplo <code>807 → 808</code>— y la huella estalla por completo en una alarma <strong>TAMPERED / MISMATCH</strong>." data-en="When you publish a new sequence in OEIS or a journal paper, how can a reader ten years later verify no digit was silently corrupted in transit? A <code>.ceexp</code> certificate seals the exact input interval, the proven expansion terms (such as <strong>OEIS A403095</strong>), and their 64-character <strong>SHA-256</strong> fingerprint together. Flip even a single digit—say <code>807 → 808</code>—and the digest scrambles completely, triggering an instant <strong>TAMPERED / MISMATCH</strong> alarm."></p>
         </article>
 
         <article class="ped-card diff">
-          <div class="ped-kicker" data-es="⚖️ ¿Qué aporta frente a Arb / mpmath.iv?" data-en="⚖️ What does this add beyond Arb / mpmath.iv?">⚖️ Auditoría offline vs. objetos efímeros</div>
+          <div class="ped-kicker" data-es="¿Qué aporta frente a Arb / mpmath.iv?" data-en="What does this add beyond Arb / mpmath.iv?">Auditoría offline vs. objetos efímeros</div>
           <h2 data-es="Verificación sin estado + re-certificación matemática independiente" data-en="Stateless verification + independent mathematical re-certification">Verificación sin estado en dos capas</h2>
           <p data-es="Las bibliotecas de intervalos tradicionales devuelven números efímeros en memoria RAM sin formato de archivo ni huella verificable. <code>ceexp</code> exporta certificados JSON <code>schema_version = 2</code> (y contenedores binarios Merkle <code>.ceexp</code> v3 con solo <code>2.90 bits/término</code> en Lüroth) auditables sin estado: primero comprueba el hash <strong>SHA-256</strong> y luego vuelve a certificar el intervalo de entrada desde cero." data-en="General interval libraries return transient in-memory objects with no archival proof schema or digest. <code>ceexp</code> emits portable <code>schema_version = 2</code> JSON certificates (plus Merkle-checkpointed binary <code>.ceexp</code> v3 containers down to <code>2.90 bits/term</code> for Lüroth) verifiable offline in two layers: first checking the <strong>SHA-256</strong> digest, then independently re-certifying the rational interval from scratch."></p>
         </article>
 
         <article class="ped-card theory">
-          <div class="ped-kicker" data-es="📐 Esquema Canónico schema_version = 2 &amp; Paridad SHA-256" data-en="📐 Canonical schema_version = 2 &amp; SHA-256 Parity">📐 Contrato de Certificados .ceexp</div>
+          <div class="ped-kicker" data-es="Esquema Canónico schema_version = 2 &amp; Paridad SHA-256" data-en="Canonical schema_version = 2 &amp; SHA-256 Parity">Contrato de Certificados .ceexp</div>
           <h2 data-es="Doble compuerta: Integridad Criptográfica + Recertificación Exacta" data-en="Dual-gate verification: Cryptographic Integrity + Exact Re-Certification">Doble compuerta de verificación</h2>
           <div class="math-formula">
             terms_sha256 = SHA-256( canonical_csv(terms) )<br/>
@@ -332,10 +332,10 @@
         </div>
 
         <div class="pill-row">
-          <button class="obs-btn" id="m3-attack-bit" data-es="⚡ Alterar a₈ (807 → 808)" data-en="⚡ Flip a₈ (807 → 808)">⚡ Alterar a₈ (807 → 808)</button>
-          <button class="obs-btn" id="m3-attack-float" data-es="⚡ Simular mentira float64 (a₉: 1508 → 947)" data-en="⚡ Simulate float64 lie (a₉: 1508 → 947)">⚡ Simular float64 (a₉ → 947)</button>
-          <button class="obs-btn" id="m3-attack-forge" data-es="⚡ Falsificar término Y recalcular hash (trampa matemática)" data-en="⚡ Forge term AND recompute hash (math trap)">⚡ Falsificar término + hash</button>
-          <button class="obs-btn" id="m3-attack-trunc" data-es="✂ Truncar prefijo (PARTIAL)" data-en="✂ Truncate prefix (PARTIAL)">✂ Truncar prefijo</button>
+          <button class="obs-btn" id="m3-attack-bit" data-es="Alterar a₈ (807 → 808)" data-en="Flip a₈ (807 → 808)">Alterar a₈ (807 → 808)</button>
+          <button class="obs-btn" id="m3-attack-float" data-es="Simular mentira float64 (a₉: 1508 → 947)" data-en="Simulate float64 lie (a₉: 1508 → 947)">Simular float64 (a₉ → 947)</button>
+          <button class="obs-btn" id="m3-attack-forge" data-es="Falsificar término Y recalcular hash (trampa matemática)" data-en="Forge term AND recompute hash (math trap)">Falsificar término + hash</button>
+          <button class="obs-btn" id="m3-attack-trunc" data-es="Truncar prefijo (PARTIAL)" data-en="Truncate prefix (PARTIAL)">Truncar prefijo</button>
         </div>
 
         <div id="m3-status-banner" class="status-banner ok" style="margin-top:0.75rem;"></div>
@@ -374,19 +374,19 @@
     <section class="obs-panel" id="panel-t4">
       <div class="pedagogy-grid">
         <article class="ped-card creative">
-          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <div class="ped-kicker" data-es="Intuición Creativa" data-en="Creative Intuition">Intuición Creativa</div>
           <h2 data-es="Cuatro motores distintos, un solo veredicto bit a bit" data-en="Four independent engines, one single bit-identical verdict">Cuatro motores distintos, una sola verdad</h2>
           <p data-es="Imagina construir cuatro calculadoras independientes: una con piezas puras de Python (cero dependencias), otra acelerada en C (<code>gmpy2</code>), otra escrita desde cero en Rust escalar y una cuarta con ensamblador nativo <code>x86_64/aarch64</code>. Luego exiges que las cuatro procesen <strong>10 millones de dígitos</strong> y produzcan exactamente la <strong>misma huella SHA-256 de 64 caracteres</strong>. Si difieren en un solo bit, el pipeline CI falla al instante." data-en="Imagine building four independent mathematical engines: zero-dependency pure Python (<code>stdlib</code>), C-accelerated <code>gmpy2</code>, a zero-dependency scalar Rust core, and hand-tuned <code>x86_64/aarch64</code> assembly—then forcing all four to process <strong>10 million digits</strong> and emit the <strong>exact same 64-character SHA-256 digest</strong>. If even one bit differs, CI rejects the build immediately."></p>
         </article>
 
         <article class="ped-card diff">
-          <div class="ped-kicker" data-es="⚖️ Divide y vencerás vs. bucles iterativos O(N²)" data-en="⚖️ Divide-and-conquer blocks vs. O(N²) iterative stepping">⚖️ Rendimiento frente a Arb y mpmath</div>
+          <div class="ped-kicker" data-es="Divide y vencerás vs. bucles iterativos O(N²)" data-en="Divide-and-conquer blocks vs. O(N²) iterative stepping">Rendimiento frente a Arb y mpmath</div>
           <h2 data-es="Hasta 60.8× más rápido que el paso iterativo de flint.arb" data-en="Up to 60.8× faster than iterative flint.arb stepping">Hasta 60.8× más rápido que el paso iterativo</h2>
           <p data-es="Al certificar expansiones de fracciones unitarias paso a paso en <code>mpmath.iv</code> o <code>flint.arb</code>, cada iteración re-opera sobre enteros de <em>N</em> dígitos en tiempo <em>O(N²)</em>. <code>ceexp</code> usa <strong>composición afín en árbol balanceado</strong> (Engel, Pierce, Lüroth) y <strong>half-GCD unimodular 2×2</strong> (fracciones continuas): a <code>N = 10⁵</code> dígitos de Pierce sobre 𝒞, tarda <strong>111.7 ms</strong> en Python puro y <strong>17.6 ms</strong> con <code>gmpy2</code> frente a <strong>1,072.6 ms</strong> en <code>flint.arb</code>." data-en="Stepping unit-fraction maps iteratively in <code>mpmath.iv</code> or <code>flint.arb</code> pays <em>O(N²)</em> big-integer overhead. <code>ceexp</code> combines <strong>balanced-tree affine block composition</strong> (Engel, Pierce, Lüroth) with <strong>2×2 unimodular half-GCD</strong> (continued fractions): on <code>N = 10⁵</code> Pierce digits of 𝒞, it takes <strong>111.7 ms</strong> in pure Python and <strong>17.6 ms</strong> with <code>gmpy2</code> versus <strong>1,072.6 ms</strong> in <code>flint.arb</code>."></p>
         </article>
 
         <article class="ped-card theory">
-          <div class="ped-kicker" data-es="📐 Matriz de Estrés a 10⁷ Dígitos &amp; Paridad de 4 Backends" data-en="📐 10⁷-Digit Stress Matrix &amp; 4-Backend Bit-Parity">📐 Benchmarks Reproducibles v4.2.1</div>
+          <div class="ped-kicker" data-es="Matriz de Estrés a 10⁷ Dígitos &amp; Paridad de 4 Backends" data-en="10⁷-Digit Stress Matrix &amp; 4-Backend Bit-Parity">Benchmarks Reproducibles v4.2.1</div>
           <h2 data-es="Escalamiento real hasta 11.25 millones de términos certificados" data-en="Real scaling up to 11.25 million certified terms">Escalamiento real a 10 millones de dígitos</h2>
           <div class="math-formula">
             N = 10<sup>7</sup> digits of 𝒞: &nbsp; Engel = 6,799 (6.65 s) &nbsp;|&nbsp; Pierce = 6,787 (6.55 s)<br/>
@@ -1102,7 +1102,7 @@
         banner.innerHTML = `<span>✗ ${t('FALSIFICACIÓN MATEMÁTICA · El hash coincide pero falla la recertificación exacta en k =', 'MATHEMATICAL FORGERY · Hash matches yet exact re-certification fails at k =')} ${firstMathDiff}!</span><span class="mono">MATH_MISMATCH</span>`;
       } else {
         banner.className = 'status-banner warn';
-        banner.innerHTML = `<span>⚠ ${t('PREFIJO PARCIAL (NO MAXIMAL) · Hash válido, pero el intervalo certifica', 'PARTIAL PREFIX (NON-MAXIMAL) · Hash valid, but interval certifies')} ${trueStrs.length} ${t('términos (solo hay', 'terms (only')} ${termsArr.length})</span><span class="mono">NON_MAXIMAL_PREFIX</span>`;
+        banner.innerHTML = `<span>${t('PREFIJO PARCIAL (NO MAXIMAL) · Hash válido, pero el intervalo certifica', 'PARTIAL PREFIX (NON-MAXIMAL) · Hash valid, but interval certifies')} ${trueStrs.length} ${t('términos (solo hay', 'terms (only')} ${termsArr.length})</span><span class="mono">NON_MAXIMAL_PREFIX</span>`;
       }
 
       document.getElementById('m3-hash-sealed').textContent = String(parsed.terms_sha256 || '—');
