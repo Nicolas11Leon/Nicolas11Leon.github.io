@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ceexp: Interval-Certified Expansions of Concatenation-Normal Constants — Nicolás León Parra</title>
+  <meta name="description" content="Rust and Python open-source engine for interval-certified Engel, Pierce, Lüroth, greedy Egyptian, and continued-fraction expansions of concatenation-normal constants (Concept DOI 10.5281/zenodo.24693622)." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/papers/ceexp.html" />
+  <meta name="citation_title" content="ceexp: Interval-Certified Expansions and Precision Benchmarks of Concatenation-Normal Constants" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/11" />
+  <meta name="citation_doi" content="10.5281/zenodo.24693622" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "ceexp",
+  "author": {
+    "@type": "Person",
+    "name": "Nicolás León Parra",
+    "identifier": "https://orcid.org/0009-0004-0498-426X",
+    "url": "https://nicolas11leon.github.io/"
+  },
+  "codeRepository": "https://github.com/Nicolas11Leon/copeland-erdos-expansions",
+  "programmingLanguage": [
+    "Python",
+    "Rust"
+  ],
+  "sameAs": "https://doi.org/10.5281/zenodo.24693622",
+  "url": "https://nicolas11leon.github.io/papers/ceexp.html"
+}
+  </script>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --border: #1f2937;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-bg: #172554;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; margin: 2.4rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.02rem; margin: 0 0 0.3rem; }
+p { margin: 0.5rem 0 0.9rem; color: var(--muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.subtitle { font-size: 1.05rem; color: var(--muted); margin-bottom: 1rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.4rem; }
+.pill {
+  display: inline-block; padding: 0.32rem 0.72rem; border-radius: 999px;
+  font-size: 0.86rem; font-weight: 500;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+}
+.pill.primary { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.1rem 1.2rem;
+}
+.card p { font-size: 0.92rem; margin: 0.35rem 0 0.65rem; }
+.meta { font-size: 0.83rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pub-list { list-style: none; padding: 0; margin: 0; }
+.pub-item {
+  padding: 0.8rem 0; border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+.pub-title { font-weight: 600; color: var(--text); font-size: 0.96rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.btn {
+  display: inline-block; padding: 0.38rem 0.8rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">← Back to Nicolás León Parra</a></p>
+    <header>
+      <h1>ceexp: Interval-Certified Expansions of Concatenation-Normal Constants</h1>
+      <div class="subtitle">
+        <strong>Nicolás León Parra</strong> (<a href="https://orcid.org/0009-0004-0498-426X">ORCID 0009-0004-0498-426X</a>)
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions">GitHub Repository</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.24693622">Zenodo Concept DOI: 10.5281/zenodo.24693622</a>
+        <a class="btn" href="https://pypi.org/project/ceexp/">PyPI Package</a>
+        <a class="btn" href="https://oeis.org/A403095">OEIS A403095</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Overview</h2>
+      <p>
+        <code>ceexp</code> (v4.2.1) is a verified Rust and Python library for exact interval-certified computation of classical unit-fraction and continued-fraction expansions
+        (Engel, Pierce, Lüroth, greedy Egyptian, and regular continued fractions) of concatenation-normal constants such as the Copeland–Erdős constant,
+        together with cryptographic certificate verification, multi-ISA native kernels, and reproducible benchmarks for the accompanying 25-preprint research series.
+      </p>
+    </section>
+
+    <footer>
+      <a href="../index.html">Nicolás León Parra</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X">0009-0004-0498-426X</a>
+    </footer>
+  </main>
+</body>
+</html>

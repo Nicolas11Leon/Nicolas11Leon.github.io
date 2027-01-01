@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolás León Parra — Computational Number Theory, Combinatorics &amp; Systems Engineering</title>
+  <meta name="description" content="Official academic and engineering homepage of Nicolás León Parra (ORCID 0009-0004-0498-426X), Pontificia Universidad Javeriana, Bogotá. Computational number theory, d-dimensional knight balls in Z^d, Lean 4 formal verification, and the ceexp Rust/Python library." />
+  <meta name="author" content="Nicolás León Parra" />
+  <link rel="canonical" href="https://nicolas11leon.github.io/" />
+  <meta property="og:title" content="Nicolás León Parra — Mathematical Research &amp; Systems Engineering" />
+  <meta property="og:description" content="Computational number theory, enumerative combinatorics, Lean 4 formal verification (35/35 theorems audited in CI), and the ceexp Rust/Python library." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://nicolas11leon.github.io/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nicolás León Parra",
+  "alternateName": [
+    "Nicolas Leon Parra",
+    "Nicolas Leon",
+    "León Parra, Nicolás"
+  ],
+  "url": "https://nicolas11leon.github.io/",
+  "identifier": "https://orcid.org/0009-0004-0498-426X",
+  "jobTitle": "Systems Engineer & Independent Mathematical Researcher",
+  "description": "Systems Engineer (Pontificia Universidad Javeriana, Bogotá, Colombia) and independent researcher in computational number theory, enumerative combinatorics, lattice polytopes, and Lean 4 formal verification. Author of the ceexp Rust/Python library and OEIS A403095.",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Pontificia Universidad Javeriana",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bogotá",
+      "addressCountry": "CO"
+    }
+  },
+  "knowsAbout": [
+    "Computational Number Theory",
+    "Combinatorics",
+    "Lattice Polytopes",
+    "Word-Metric Growth Series",
+    "Interval Arithmetic",
+    "Unit-Fraction Expansions",
+    "Formal Verification in Lean 4",
+    "Systems Engineering"
+  ],
+  "sameAs": [
+    "https://orcid.org/0009-0004-0498-426X",
+    "https://github.com/Nicolas11Leon",
+    "https://commons.datacite.org/orcid.org/0009-0004-0498-426X",
+    "https://pypi.org/project/ceexp/",
+    "https://samoenterprises.site"
+  ]
+}
+  </script>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --border: #1f2937;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-bg: #172554;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; margin: 2.4rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.02rem; margin: 0 0 0.3rem; }
+p { margin: 0.5rem 0 0.9rem; color: var(--muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.subtitle { font-size: 1.05rem; color: var(--muted); margin-bottom: 1rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.4rem; }
+.pill {
+  display: inline-block; padding: 0.32rem 0.72rem; border-radius: 999px;
+  font-size: 0.86rem; font-weight: 500;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+}
+.pill.primary { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.1rem 1.2rem;
+}
+.card p { font-size: 0.92rem; margin: 0.35rem 0 0.65rem; }
+.meta { font-size: 0.83rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pub-list { list-style: none; padding: 0; margin: 0; }
+.pub-item {
+  padding: 0.8rem 0; border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+.pub-title { font-weight: 600; color: var(--text); font-size: 0.96rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.btn {
+  display: inline-block; padding: 0.38rem 0.8rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Nicolás León Parra</h1>
+      <div class="subtitle">
+        Systems Engineer &amp; Independent Mathematical Researcher · Pontificia Universidad Javeriana · Bogotá, Colombia
+      </div>
+      <p>
+        I work at the intersection of <strong>computational number theory</strong>, <strong>enumerative combinatorics on integer lattices</strong>,
+        <strong>formal verification in Lean 4</strong>, and high-reliability software architecture (Rust, Python, Flutter, distributed backends).
+        My mathematical work focuses on interval-certified unit-fraction expansions of concatenation-normal constants, bounded-precision irreducibles,
+        and exact word-metric growth polynomials on ℤ<sup>d</sup>.
+      </p>
+      <div class="pills">
+        <a class="pill primary" href="https://orcid.org/0009-0004-0498-426X">ORCID: 0009-0004-0498-426X</a>
+        <a class="pill" href="https://github.com/Nicolas11Leon">GitHub (@Nicolas11Leon)</a>
+        <a class="pill" href="https://commons.datacite.org/orcid.org/0009-0004-0498-426X">DataCite Commons</a>
+        <a class="pill" href="https://pypi.org/project/ceexp/">PyPI: ceexp</a>
+        <a class="pill" href="https://oeis.org/A403095">OEIS A403095</a>
+        <a class="pill" href="https://samoenterprises.site">Engineering Portfolio</a>
+        <a class="pill" href="mailto:leonparranicolas@gmail.com">Email</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Selected Highlights</h2>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="papers/d-dimensional-knight-balls.html">d-Dimensional Knight Balls in Z<sup>d</sup> (∀ d ≥ 3)</a></h3>
+          <p>
+            Complete characterization of word-metric balls B<sub>d</sub>(n), exact closed-form distance formula (with ±e<sub>i</sub> at distance 3 as sole exceptions),
+            closed-form binomial count for all (d, n), proof of eventual period 1 in Benson's theorem with sharp onset n<sub>0</sub>(d) = d, universal (1 + x) generating-function
+            factorization, and unique volume maximum V<sub>6</sub> = 964/15.
+          </p>
+          <div class="meta">DOI: <a href="https://doi.org/10.5281/zenodo.25802375">10.5281/zenodo.25802375</a></div>
+          <div class="btn-row">
+            <a class="btn primary" href="papers/d-dimensional-knight-balls.html">Paper Page</a>
+            <a class="btn" href="papers/d-dimensional-knight-balls.pdf">PDF (9 pp.)</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3><a href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Lean 4 Formalization (35/35 Theorems in CI)</a></h3>
+          <p>
+            Machine-checked Lean 4 (v4.37.1) formal proofs across 4 waves with zero <code>sorry</code>, zero <code>native_decide</code>,
+            and automated kernel axiom audits in GitHub Actions CI — covering bounded-precision irreducibles, alternating dyadic ladders,
+            Sturmian-Pierce synchronization, Penney Gaussian norms, and the universal d-dimensional knight theorems.
+          </p>
+          <div class="meta">Repository: <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Nicolas11Leon/nicolian-theory-lean</a></div>
+        </article>
+
+        <article class="card">
+          <h3><a href="papers/ceexp.html">ceexp — Interval-Certified Arithmetic Engine</a></h3>
+          <p>
+            Open-source Rust + Python library (<code>pip install ceexp</code>, v4.2.1) for interval-certified Engel, Pierce, Lüroth, greedy Egyptian,
+            and continued-fraction expansions of concatenation-normal constants (including <a href="https://oeis.org/A403095">OEIS A403095</a>),
+            verified across 43 CI workflows (Miri, fuzzing, WASM, multi-ISA).
+          </p>
+          <div class="meta">Concept DOI: <a href="https://doi.org/10.5281/zenodo.24693622">10.5281/zenodo.24693622</a></div>
+          <div class="btn-row">
+            <a class="btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions">GitHub</a>
+            <a class="btn" href="https://pypi.org/project/ceexp/">PyPI</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Published Software &amp; OEIS Contributions</h2>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <div class="pub-title">ceexp: Interval-Certified Expansions and Precision Benchmarks of Concatenation-Normal Constants</div>
+          <div class="meta">Nicolás León Parra · 2026 · Software (Rust / Python) · Concept DOI: <a href="https://doi.org/10.5281/zenodo.24693622">doi:10.5281/zenodo.24693622</a> · <a href="papers/ceexp.html">Citation Page</a></div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-title">OEIS A403095: Engel expansion of the Copeland–Erdős constant</div>
+          <div class="meta">Nicolás León Parra · 2026-12-02 · The On-Line Encyclopedia of Integer Sequences · <a href="https://oeis.org/A403095">https://oeis.org/A403095</a></div>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Preprints &amp; Research Archive (25 Zenodo DOIs)</h2>
+      <p>All preprints are open-access (CC BY 4.0) with reproducible verification scripts and permanent DOIs registered via Zenodo / DataCite.</p>
+      <ul class="pub-list">
+        <li class="pub-item"><div class="pub-title">1. Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25802375">doi:10.5281/zenodo.25802375</a> · <a href="papers/d-dimensional-knight-balls.html">Summary &amp; Citation</a> · <a href="papers/d-dimensional-knight-balls.pdf">PDF</a></div></li><li class="pub-item"><div class="pub-title">2. Universal Liouville Transcendence of Localized Semi-Antiprime Power-Tower Sums, Exact q_1-Adic Mersenne Peaks, and Carmichael Modular Inverse Laws on Highly Composite Numbers</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25512613">doi:10.5281/zenodo.25512613</a></div></li><li class="pub-item"><div class="pub-title">3. Bilateral Near-Unit Barriers, Hereditary Truncatable Trees, Cantor Primorial Exhaustion, and Bounded-Factorization Antiprimes in Base-b Irreducibles</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25512608">doi:10.5281/zenodo.25512608</a></div></li><li class="pub-item"><div class="pub-title">4. Graded Base-b Irreducibles Across the Unit Mirror: Mersenne-Prime Frontiers, Dual Prime-Purity Invariants, Sharp Upper Walls, Asymmetric r-Ary Shattering, and Prime-Zeta Transfer</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25512605">doi:10.5281/zenodo.25512605</a></div></li><li class="pub-item"><div class="pub-title">5. Prime-Purity Windows in Bounded-Precision Base-b Irreducibles: Fermat-Prime Frontiers, Macroscopic Phase Transitions, Prime-Base Collapse, and r-Ary Shattering</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25512599">doi:10.5281/zenodo.25512599</a></div></li><li class="pub-item"><div class="pub-title">6. Diophantine Rigidity of Super-Exponential Power-Tower Sums, Exact Determinant-b Möbius Scaling in Padded Continued Fractions, and Zero-Run Amplification on Metallic Numbers</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25512596">doi:10.5281/zenodo.25512596</a></div></li><li class="pub-item"><div class="pub-title">7. Arithmetic Dynamics of Integral Sphere Packings: Modular Extinction Filters, Eisenstein Collapse, and Continued-Fraction Seismographs for Local–Global Completeness</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25512595">doi:10.5281/zenodo.25512595</a></div></li><li class="pub-item"><div class="pub-title">8. Reciprocal Semiprime Zeros of the Möbius–Teichmüller Anti-Sequence g_b(pq) = 0, Triple Modular Obstructions, and Mersenne-Factorization Parametrization</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25512591">doi:10.5281/zenodo.25512591</a></div></li><li class="pub-item"><div class="pub-title">9. Polytope Volumes of F_2-Subspace Corner Laws, Exact Arithmetic Borwein Integrals, Geometric Anti-Randomness Invariants, and Eternal Polygon Phase-Locking</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25462832">doi:10.5281/zenodo.25462832</a></div></li><li class="pub-item"><div class="pub-title">10. Prime-Power Residue Invariance, Vandermonde Conservation Laws, and One-Dimensional Matrix Fermat Quotients</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25462827">doi:10.5281/zenodo.25462827</a></div></li><li class="pub-item"><div class="pub-title">11. Möbius-Teichmüller Anti-Sequences of Modular Residue Operators: Exact p-adic Digit Extraction, Wieferich Criteria, and Dirichlet-Cesàro Laws</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25462824">doi:10.5281/zenodo.25462824</a></div></li><li class="pub-item"><div class="pub-title">12. Residues, Resonances, and P_b-adic Extinction: Arithmetic Dynamics of the Concatenation-Residue Operator</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25462816">doi:10.5281/zenodo.25462816</a></div></li><li class="pub-item"><div class="pub-title">13. Doubly-exponential Lüroth traps, Pierce reflection, formal Laurent duality, and divisor-spectrum menu densities</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25462808">doi:10.5281/zenodo.25462808</a></div></li><li class="pub-item"><div class="pub-title">14. Formal Laurent dichotomies, Lüroth perturbations, and m-bonacci remainder chains for concatenation constants</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25462803">doi:10.5281/zenodo.25462803</a></div></li><li class="pub-item"><div class="pub-title">15. Engel and Pierce expansions of concatenation-normal constants</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25462796">doi:10.5281/zenodo.25462796</a></div></li><li class="pub-item"><div class="pub-title">16. Bounded-Precision Decimal Irreducibles D_k^(b), Exact Semiprime Survival Dichotomies, and Algebraic Coalescence of Copeland–Erdős Expansions</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25402144">doi:10.5281/zenodo.25402144</a></div></li><li class="pub-item"><div class="pub-title">17. Positional Zero-Padding Operators, Exact Multiplicative Engel Cascades, Diophantine Liouville Transitions, and Modular Power-Residue Thermometry</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25402140">doi:10.5281/zenodo.25402140</a></div></li><li class="pub-item"><div class="pub-title">18. Highly r-Almost-Prime-Divisible Numbers (tau_r-Records), Decimal-Ring Arithmetic in Z[1/b], and Root Carry-Locking Phase Transitions</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25399920">doi:10.5281/zenodo.25399920</a></div></li><li class="pub-item"><div class="pub-title">19. Transcendence, Irrationality Measures, and Giant Partial Quotients of Multiplicative Fibonacci Concatenations</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25399919">doi:10.5281/zenodo.25399919</a></div></li><li class="pub-item"><div class="pub-title">20. Retrospective Sigma-Delta Duality, Class-I Hyperuniformity of Root Carry Chains, and Zeta-Locked d-th Root Polygonal Stars</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25399915">doi:10.5281/zenodo.25399915</a></div></li><li class="pub-item"><div class="pub-title">21. Carry Phase-Locking in Consecutive Prime-Product Root Chains and Square-Freezing Dichotomies on Powerful and Achilles Numbers</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25389880">doi:10.5281/zenodo.25389880</a></div></li><li class="pub-item"><div class="pub-title">22. Prime-Square-Root Rationalizations, Richaud-Degert Collapse Laws, and Multi-Sequence Remainder Chains across Five Expansion Maps</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25389849">doi:10.5281/zenodo.25389849</a></div></li><li class="pub-item"><div class="pub-title">23. Carry-Free Radical Embeddings into the Copeland–Erdős Scale: Arithmetic Cantor Sets, Prime-Ratio Transcendence, and Spectral Hyperuniformity</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25389818">doi:10.5281/zenodo.25389818</a></div></li><li class="pub-item"><div class="pub-title">24. Universal Modulo-2^k Expansions of k-Almost Prime Concatenation Constants and Non-Monotonic LCM Extinction</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25389802">doi:10.5281/zenodo.25389802</a></div></li><li class="pub-item"><div class="pub-title">25. Inverse, Higher-Order, Fractional, and Vectorial Modular Residue Operators</div><div class="meta">Nicolás León Parra · 2026-12 · Zenodo Preprint · <a href="https://doi.org/10.5281/zenodo.25388300">doi:10.5281/zenodo.25388300</a></div></li>
+      </ul>
+    </section>
+
+    <footer>
+      © 2026 Nicolás León Parra · ORCID <a href="https://orcid.org/0009-0004-0498-426X">0009-0004-0498-426X</a> ·
+      <a href="https://github.com/Nicolas11Leon">GitHub</a> · <a href="sitemap.xml">Sitemap</a>
+    </footer>
+  </main>
+</body>
+</html>
