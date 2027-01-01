@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper C Interactive Lab — d-Dimensional Knight Balls in Z^d | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d' (DOI 10.5281/zenodo.25802375) by Nicolás León Parra: 2D vs 3D auxiliary-lane comparator, rotatable 3D base-move viewer, live constructive induction solver, BigInt polytope counter, Benson period-1 onset n0(d)=d, and unique volume maximum at d=6." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/paper-c.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/30" />
+  <meta name="citation_doi" content="10.5281/zenodo.25802375" />
+  <meta name="citation_pdf_url" content="https://nicolas11leon.github.io/papers/d-dimensional-knight-balls.pdf" />
+  <meta name="citation_abstract_html_url" content="https://nicolas11leon.github.io/papers/d-dimensional-knight-balls.html" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-30",
+    "sameAs": "https://doi.org/10.5281/zenodo.25802375",
+    "url": "https://nicolas11leon.github.io/labs/paper-c.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .board-grid {
+      display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px;
+      max-width: 420px; margin: 0 auto;
+    }
+    .board-cell {
+      aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.72rem; line-height: 1.15; padding: 2px;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .board-cell:hover { transform: scale(1.06); border-color: var(--accent); z-index: 2; }
+    .board-cell.origin { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); font-weight: 700; }
+    .board-cell.shorter3d { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); font-weight: 700; }
+    .board-cell.exc3 { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); font-weight: 700; }
+    .board-cell.selected { outline: 2.5px solid var(--accent); outline-offset: 1px; z-index: 3; }
+    .cell-coord { font-size: 0.62rem; opacity: 0.72; }
+    .cell-dist { font-weight: 700; font-size: 0.78rem; }
+
+    .step-list { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-direction: column; gap: 0.45rem; }
+    .step-item {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.58rem 0.78rem; font-size: 0.85rem;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.38rem; margin: 0.5rem 0; }
+    .slider-group { display: flex; flex-direction: column; gap: 0.25rem; }
+    .slider-group label { font-size: 0.84rem; font-weight: 600; display: flex; justify-content: space-between; }
+    .slider-group input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
+    .qa-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.95rem 1.05rem;
+    }
+    .qa-card h4 { margin: 0 0 0.35rem; font-size: 0.92rem; color: var(--text); }
+    .qa-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.78rem; color: var(--muted); margin-top: 0.65rem; justify-content: center; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · Paper C" data-en="Mathematical Observatory · Paper C">Observatorio Matemático · Paper C</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="../papers/d-dimensional-knight-balls.pdf" target="_blank" rel="noopener">PDF (9 pp.)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25802375" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● PAPER #1 EN VIVO · 6 MODELOS EXACTOS" data-en="● LIVE PAPER #1 · 6 EXACT MODELS">● PAPER #1 EN VIVO · 6 MODELOS EXACTOS</span>
+        <span class="badge lean">Lean 4: W4.1–W4.7 (7/7 CI)</span>
+        <span class="badge oeis">Cf. OEIS A018836, A018842</span>
+      </div>
+      <h1>Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the <em>d</em>-Dimensional Knight in ℤ<sup><em>d</em></sup></h1>
+      <p class="lead" data-es="¿Cuántas casillas puede alcanzar un caballo de ajedrez si le das un tablero infinito en <strong>3, 4, 6 o 100 dimensiones</strong>? Este laboratorio demuestra —de forma visual, intuitiva y con aritmética exacta <code>BigInt</code>— por qué a partir de 3D la geometría se vuelve completamente transparente, por qué el polinomio exacto nace justo en <strong>n = d</strong> y por qué el volumen de sus saltos alcanza su pico único en <strong>dimensión 6</strong>." data-en="How many lattice points can a chess knight reach on an infinite board in <strong>3, 4, 6, or 100 dimensions</strong>? This interactive laboratory lets you explore — visually, intuitively, and with exact <code>BigInt</code> arithmetic — why geometry snaps into perfect crystal order from 3D upward, why the exact growth polynomial starts sharply at <strong>n = d</strong>, and why the move-polytope volume peaks uniquely in <strong>dimension 6</strong>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25802375" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25802375</a>
+        <a class="badge" href="../papers/d-dimensional-knight-balls.pdf" target="_blank" rel="noopener" data-es="📄 Descargar Paper Formal (PDF)" data-en="📄 Download Formal Paper (PDF)">📄 Descargar Paper Formal (PDF)</a>
+        <a class="badge" href="../papers/d-dimensional-knight-balls.html" data-es="🔖 Ficha Académica &amp; BibTeX" data-en="🔖 Academic Summary &amp; Citation">🔖 Ficha Académica &amp; BibTeX</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener" data-es="✓ Verificado en Lean 4 (sin sorry)" data-en="✓ Lean 4 Kernel-Verified (zero sorry)">✓ Verificado en Lean 4 (sin sorry)</a>
+        <a class="badge oeis" href="https://oeis.org/A018836" target="_blank" rel="noopener">OEIS A018836 (2D)</a>
+        <a class="badge oeis" href="https://oeis.org/A018842" target="_blank" rel="noopener">OEIS A018842</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. El Carril Fantasma (2D vs 3D &amp; 13 Base)" data-en="1. The Ghost Lane (2D vs 3D &amp; 13 Base)">1. El Carril Fantasma (2D vs 3D &amp; 13 Base)</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Constructor de Rutas &amp; Distancia Exacta" data-en="2. Constructive Path Builder &amp; Distance">2. Constructor de Rutas &amp; Distancia Exacta</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Diamante Recortado &amp; Conteo BigInt" data-en="3. Trimmed Diamond &amp; BigInt Counter">3. Diamante Recortado &amp; Conteo BigInt</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Periodo 1 en Benson &amp; Factor (1+x)" data-en="4. Benson Period 1 &amp; (1+x) Factor">4. Periodo 1 en Benson &amp; Factor (1+x)</button>
+        <button class="obs-btn" data-tab="t5" data-es="5. Pico Único en 6D &amp; Defensa Formal" data-en="5. Unique 6D Peak &amp; Referee Q&amp;A">5. Pico Único en 6D &amp; Defensa Formal</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: 2D vs 3D & BASE 13 ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué un caballo 3D hace trampa donde uno 2D se atasca?" data-en="Why does a 3D knight glide right past a 2D roadblock?">¿Por qué un caballo 3D hace trampa donde uno 2D se atasca?</h2>
+          <p data-es="Imagina que el caballo quiere saltar a la diagonal <strong>(2, 2)</strong> en un tablero plano de ajedrez (2D). Está atrapado: cada salto en «L» mueve 2 en un eje y 1 en el otro, así que en 2D necesita un rodeo largo de <strong>4 saltos</strong>. Pero dale un <em>tercer eje libre</em> (arriba/abajo): da un salto bajando 1 piso <code>(−1, 2, 0)</code> y otro subiendo 1 piso <code>(+1, 0, 2)</code>. ¡El −1 y el +1 se cancelan como un carril fantasma y llega a <strong>(0, 2, 2) en solo 2 saltos</strong>!" data-en="Imagine a chess knight trying to reach the close diagonal <strong>(2, 2)</strong> on a flat 2D chessboard. It is boxed in: every L-shaped jump shifts one coordinate by 2 and another by 1, forcing a clumsy <strong>4-move detour</strong>. Now hand the knight a <em>third axis</em> (up/down): step one floor down <code>(−1, 2, 0)</code> and immediately step one floor back up <code>(+1, 0, 2)</code>. The −1 and +1 cancel cleanly like a ghost lane, landing on <strong>(0, 2, 2) in just 2 moves</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica 2D?" data-en="⚖️ What changes vs. classical 2D theory?">⚖️ ¿Qué cambia frente a la teoría clásica 2D?</div>
+          <h2 data-es="Desaparece (2, 2); solo sobrevive la excepción ±eᵢ" data-en="(2, 2) vanishes; only the unit vectors ±eᵢ remain">Desaparece (2, 2); solo sobrevive la excepción ±eᵢ</h2>
+          <p data-es="En el plano clásico 2D (<a href='https://oeis.org/A018836' target='_blank' rel='noopener'>OEIS A018836</a>), la fórmula de distancia tiene excepciones irregulares: <code>(1,0)</code> tarda 3, <code>(2,2)</code> tarda 4 y el tablero se comporta distinto al borde. A partir de <strong>d ≥ 3</strong>, la excepción <code>(2,2)</code> desaparece por completo. Más sorprendente aún: para <em>n = 2</em>, sin importar si estás en 3D o en 1000 dimensiones, un punto alcanzable tiene a lo sumo <strong>4 coordenadas no nulas</strong>, así que bastan <strong>13 órbitas finitas</strong> para cubrir todas las dimensiones a la vez." data-en="On the classical 2D board (<a href='https://oeis.org/A018836' target='_blank' rel='noopener'>OEIS A018836</a>), the distance formula suffers from irregular exceptions such as <code>(2,2)</code> taking 4 moves. For every <strong>d ≥ 3</strong>, the <code>(2,2)</code> anomaly disappears completely! Even better: at radius <em>n = 2</em>, whether in 3D or 1,000 dimensions, any reachable point has at most <strong>4 nonzero entries</strong>, so just <strong>13 explicit orbits</strong> verify the base case for all dimensions simultaneously."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Lema 2.1 &amp; Teorema 1.1" data-en="📐 Formal Theory · Lemma 2.1 &amp; Theorem 1.1">📐 Teoría Formal · Lema 2.1 &amp; Teorema 1.1</div>
+          <h2 data-es="Restricciones necesarias y las 13 órbitas base" data-en="Necessary invariants and the 13 base orbits">Restricciones necesarias y las 13 órbitas base</h2>
+          <div class="math-formula">
+            M<sub>d</sub> = { signed permutations of (2, 1, 0, …, 0) }, &nbsp; |M<sub>d</sub>| = 4d(d − 1)<br/>
+            F<sub>n</sub><sup>(d)</sup> := { x ∈ ℤ<sup>d</sup> : ‖x‖<sub>∞</sub> ≤ 2n, &nbsp; ‖x‖<sub>1</sub> ≤ 3n, &nbsp; o(x) ≤ n, &nbsp; o(x) ≡ n (mod 2) }
+          </div>
+          <p data-es="Cada salto tiene ‖v‖<sub>∞</sub> = 2, ‖v‖<sub>1</sub> = 3 y cambia la paridad de exactamente <strong>una</strong> coordenada (la que recibe ±1). Por eso el número de coordenadas impares <em>o(x)</em> cumple o(x) ≤ k y o(x) ≡ k (mod 2). Verificado en Lean 4: <code>W4.1</code> y <code>W4.2</code>." data-en="Every knight move satisfies ‖v‖<sub>∞</sub> = 2, ‖v‖<sub>1</sub> = 3, and flips the parity of exactly <strong>one</strong> coordinate (the ±1 entry). Hence the odd-coordinate count <em>o(x)</em> satisfies o(x) ≤ k and o(x) ≡ k (mod 2). Kernel-verified in Lean 4: <code>W4.1</code> &amp; <code>W4.2</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: 2D vs 3D Clickable Board Comparator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Comparador Interactivo 2D vs 3D (haz clic en cualquier casilla)" data-en="Model 1 · Interactive 2D vs 3D Board Comparator (click any square)">Modelo 1 · Comparador Interactivo 2D vs 3D</h3>
+            <p data-es="Compara la distancia mínima del caballo en el plano (x, y) frente al espacio (0, x, y). Las casillas verdes son donde el carril fantasma 3D aplasta a 2D; las doradas son la excepción universal ±eᵢ (distancia 3 en TODA dimensión)." data-en="Compare minimum knight distance on the flat plane (x, y) versus 3D space (0, x, y). Emerald squares show where the 3D ghost lane beats 2D; amber squares are the universal unit-vector exceptions ±eᵢ (distance 3 in EVERY dimension)."></p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="obs-btn" id="m1-btn-22" data-es="Ver (2, 2) ★" data-en="Inspect (2, 2) ★">Ver (2, 2) ★</button>
+            <button class="obs-btn" id="m1-btn-10" data-es="Ver (1, 0) = e₁" data-en="Inspect (1, 0) = e₁">Ver (1, 0) = e₁</button>
+            <button class="obs-btn" id="m1-btn-11" data-es="Ver (1, 1)" data-en="Inspect (1, 1)">Ver (1, 1)</button>
+          </div>
+        </div>
+
+        <div class="lab-grid-2">
+          <div>
+            <div class="board-grid" id="board-2d3d"></div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:var(--accent)"></i><span data-es="Origen (0,0)" data-en="Origin (0,0)">Origen (0,0)</span></span>
+              <span><i class="legend-dot" style="background:var(--diff-text)"></i><span data-es="3D más corto que 2D: (±2, ±2)" data-en="3D shorter than 2D: (±2, ±2)">3D más corto que 2D: (±2, ±2)</span></span>
+              <span><i class="legend-dot" style="background:var(--creative-text)"></i><span data-es="Excepción ±eᵢ (dist = 3)" data-en="Exception ±eᵢ (dist = 3)">Excepción ±eᵢ (dist = 3)</span></span>
+            </div>
+          </div>
+          <div>
+            <div class="kpi-grid" id="m1-kpis"></div>
+            <div id="m1-paths" style="font-size:0.88rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model 2: 3D Rotatable Canvas of All 13 Base Moves -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Visor 3D Rotable de las 13 Órbitas Base (n = 2, ∀ d ≥ 3)" data-en="Model 2 · 3D Rotatable Viewer of All 13 Base Orbits (n = 2, ∀ d ≥ 3)">Modelo 2 · Visor 3D Rotable de las 13 Órbitas Base</h3>
+            <p data-es="Arrastra el lienzo 3D para rotar la cámara y selecciona cualquiera de los 13 casos base. Cada punto x ∈ F₂⁽ᵈ⁾ se descompone exactamente como v₁ + v₂." data-en="Drag the 3D canvas to orbit the camera and click any of the 13 base orbits. Every point x ∈ F₂⁽ᵈ⁾ decomposes cleanly as v₁ + v₂."></p>
+          </div>
+          <button class="obs-btn" id="m2-auto" data-es="⏸ Pausar giro" data-en="⏸ Pause spin">⏸ Pausar giro</button>
+        </div>
+
+        <div class="pill-row" id="m2-buttons"></div>
+
+        <div class="lab-split-7-5" style="margin-top:0.75rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-3d" height="330" style="cursor:grab;"></canvas>
+          </div>
+          <div>
+            <div class="kpi-grid" id="m2-kpis"></div>
+            <div class="step-item" id="m2-note" style="font-size:0.88rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: INDUCTION & DISTANCE ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="El juego de «encoger la montaña» paso a paso" data-en="The game of shrinking the mountain one jump at a time">El juego de «encoger la montaña» paso a paso</h2>
+          <p data-es="¿Cómo pruebas que un caballo puede llegar a un punto a 10 saltos de distancia en 7 dimensiones sin perderte? <strong>Juega al revés</strong>: ordena las coordenadas del destino de menor a mayor y réstale un solo salto del caballo que recorte las más grandes (como bajar un escalón de la montaña, de nivel <em>n</em> a <em>n − 1</em>). Cuando bajas hasta <em>n = 2</em>, ¡ya te sabes los 13 trucos de memoria!" data-en="How do you prove a knight can reach a point 10 moves away in 7 dimensions without getting lost? <strong>Play backwards</strong>: sort the destination's coordinates from smallest to largest and subtract a single knight jump that trims the tallest coordinates (stepping down from altitude <em>n</em> to <em>n − 1</em>). Once you reach <em>n = 2</em>, you land inside one of the 13 known base cases!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ La trampa oculta en d ≥ 4: Caso B₂" data-en="⚖️ The hidden trap in d ≥ 4: Case B₂">⚖️ La trampa oculta en d ≥ 4: Caso B₂</div>
+          <h2 data-es="¿Qué pasa si todas las coordenadas son 1, como (1, 1, 1, 1)?" data-en="What if all coordinates are 1, such as (1, 1, 1, 1)?">¿Qué pasa si todas las coordenadas son 1, como (1, 1, 1, 1)?</h2>
+          <p data-es="En 3D basta restar <code>(0, 1, 2)</code>. Pero en 4D aparece un vector plano de puros unos: <code>(1, 1, 1, 1)</code> tiene <em>o(x) = 4 = n</em> y su coordenada máxima es apenas 1. Si restas <code>(0, 0, 1, 2)</code>, la coordenada <code>1</code> pasa a <code>−1</code> (¡sigue impar!) y la otra <code>1</code> pasa a <code>0</code> (se vuelve par), bajando el conteo de impares de 4 a 3 limpiamente sin romper ninguna cota." data-en="In 3D you can always subtract <code>(0, 1, 2)</code>. Starting in 4D, flat all-ones vectors like <code>(1, 1, 1, 1)</code> appear with <em>o(x) = 4 = n</em> and max entry 1. Subtracting <code>(0, 0, 1, 2)</code> flips one <code>1</code> to <code>−1</code> (still odd!) and drops the other <code>1</code> to <code>0</code> (now even!), cleanly lowering the odd count from 4 to 3 without violating any bound."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 1.1 &amp; Corolario 1.2 · Lean 4 W4.3" data-en="📐 Theorem 1.1 &amp; Corollary 1.2 · Lean 4 W4.3">📐 Teorema 1.1 &amp; Corolario 1.2</div>
+          <h2 data-es="Fórmula cerrada universal de la distancia" data-en="Universal closed-form distance formula">Fórmula cerrada universal de la distancia</h2>
+          <div class="math-formula">
+            B<sub>d</sub>(n) = F<sub>n</sub><sup>(d)</sup> ⊔ F<sub>n−1</sub><sup>(d)</sup> &nbsp; (∀ n ≥ 3), &nbsp; m(x) := max(⌈‖x‖<sub>∞</sub>/2⌉, ⌈‖x‖<sub>1</sub>/3⌉, o(x))<br/>
+            dist<sub>d</sub>(0, ±e<sub>i</sub>) = 3; &nbsp; otherwise dist<sub>d</sub>(0, x) = m(x) if m(x) ≡ ‖x‖<sub>1</sub> (mod 2), else m(x) + 1.
+          </div>
+          <p data-es="Con 0 ≤ x₁ ≤ … ≤ x<sub>d</sub>, se cumple automáticamente x<sub>d−1</sub> ≤ ⌊3n/2⌋ ≤ 2n − 2 para todo n ≥ 3. Los 3 casos (A: o(x) ≤ n − 2; B₁: o(x) = n, x<sub>d</sub> ≥ 2; B₂: o(x) = n, x<sub>d</sub> ≤ 1) son exhaustivos y están probados formalmente en Lean 4 (<code>W4.3</code>)." data-en="Sorted as 0 ≤ x₁ ≤ … ≤ x<sub>d</sub>, we automatically have x<sub>d−1</sub> ≤ ⌊3n/2⌋ ≤ 2n − 2 for all n ≥ 3. The 3 cases (A: o(x) ≤ n − 2; B₁: o(x) = n, x<sub>d</sub> ≥ 2; B₂: o(x) = n, x<sub>d</sub> ≤ 1) are exhaustive and formally proved in Lean 4 (<code>W4.3</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Constructive Induction Path Builder -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Constructor Interactivo de Caminos Óptimos (ℤ³ a ℤ⁷)" data-en="Model 3 · Live Constructive Optimal-Path Builder (ℤ³ to ℤ⁷)">Modelo 3 · Constructor Interactivo de Caminos Óptimos</h3>
+            <p data-es="Escribe cualquier vector entero con 3 a 7 coordenadas (o elige un caso de prueba del paper) y observa la reducción inductiva exacta paso a paso hasta llegar al origen." data-en="Enter any integer vector with 3 to 7 coordinates (or pick a benchmark case from the paper) and watch the exact inductive reduction run step by step back to the origin."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-presets">
+          <button class="obs-btn" data-vec="0,1,0" data-es="Excepción e₂ = (0,1,0)" data-en="Exception e₂ = (0,1,0)">Excepción e₂ = (0,1,0)</button>
+          <button class="obs-btn" data-vec="0,2,2" data-es="Carril 3D (0,2,2)" data-en="3D Lane (0,2,2)">Carril 3D (0,2,2)</button>
+          <button class="obs-btn" data-vec="0,2,6" data-es="Caso A: (0,2,6)" data-en="Case A: (0,2,6)">Caso A: (0,2,6)</button>
+          <button class="obs-btn" data-vec="1,1,1,3" data-es="Caso B₁: (1,1,1,3)" data-en="Case B₁: (1,1,1,3)">Caso B₁: (1,1,1,3)</button>
+          <button class="obs-btn" data-vec="1,1,1,1" data-es="Caso B₂: (1,1,1,1)" data-en="Case B₂: (1,1,1,1)">Caso B₂: (1,1,1,1)</button>
+          <button class="obs-btn" data-vec="-3,5,2,-4,1" data-es="5D mixto (−3,5,2,−4,1)" data-en="5D mixed (−3,5,2,−4,1)">5D mixto (−3,5,2,−4,1)</button>
+          <button class="obs-btn" data-vec="1,1,1,1,1,1,1" data-es="7D todo-unos (1⁷)" data-en="7D all-ones (1⁷)">7D todo-unos (1⁷)</button>
+        </div>
+
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.75rem 0 1rem;">
+          <input id="m3-input" class="obs-input mono" style="max-width:340px;" value="1, 1, 1, 1" aria-label="Target vector" />
+          <button id="m3-solve" class="obs-btn primary" data-es="Construir camino óptimo" data-en="Build optimal path">Construir camino óptimo</button>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+        <div id="m3-error" style="color:var(--creative-text);font-weight:600;margin-bottom:0.5rem;"></div>
+        <div class="lab-grid-2">
+          <div>
+            <h4 style="margin:0 0 0.4rem;" data-es="Descenso inductivo (n → n − 1 → … → 2)" data-en="Inductive descent (n → n − 1 → … → 2)">Descenso inductivo</h4>
+            <ul class="step-list" id="m3-steps"></ul>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.4rem;" data-es="Secuencia final de saltos desde 0 hasta x (verificada)" data-en="Verified forward jump sequence from 0 to x">Secuencia final de saltos</h4>
+            <ul class="step-list" id="m3-moves"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: POLYTOPE & BIGINT COUNT ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Recortar las puntas de un diamante sin que choquen nunca" data-en="Trimming the sharp tips of a diamond that can never overlap">Recortar las puntas de un diamante sin que choquen nunca</h2>
+          <p data-es="Para contar cuántas casillas caben en la capa <em>n</em>, empieza con un gran diamante gigante (donde la suma de pasos es ≤ 3n). Luego corta sus <strong>2d puntas afiladas</strong> donde un solo eje supera el límite 2n. ¡El milagro geométrico es que <strong>dos puntas jamás pueden tocarse</strong>! Porque tener dos ejes mayores que 2n exigiría una suma mayor que 4n, imposible dentro de un diamante de tamaño 3n. Así no necesitas complicadas restas dobles: restas las 2d puntas una sola vez." data-en="To count how many lattice points live in layer <em>n</em>, start with a giant diamond (where coordinates sum to ≤ 3n). Then slice off its <strong>2d sharp tips</strong> where a single axis exceeds 2n. The geometric miracle is that <strong>no two tips can ever touch</strong>! Exceeding 2n on two axes would force a total sum above 4n, impossible inside a diamond of radius 3n. So you never need higher-order inclusion–exclusion — you simply subtract the 2d identical tips once."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ El Defecto Impar (y por qué desaparece)" data-en="⚖️ The Odd-Coordinate Defect (and why it vanishes)">⚖️ El Defecto Impar</div>
+          <h2 data-es="¿Por qué no basta el diamante recortado cuando n es pequeño?" data-en="Why isn't the trimmed diamond enough for small n?">¿Por qué no basta el diamante recortado cuando n es pequeño?</h2>
+          <p data-es="El diamante recortado <em>E<sub>n</sub></em> incluye puntos válidos en forma y paridad, pero con <strong>demasiadas coordenadas impares</strong> (<em>o(x) ≥ n + 2</em>): como el caballo solo cambia una paridad por salto, es imposible fabricar más de <em>n</em> impares en <em>n</em> saltos. Además, un punto del defecto <strong>nunca cae en una punta</strong> porque <em>(2n+1) + (n+1) = 3n + 2 &gt; 3n</em>. ¡Todo encaja con precisión quirúrgica!" data-en="The trimmed diamond <em>E<sub>n</sub></em> still contains points of the right shape and parity that have <strong>too many odd coordinates</strong> (<em>o(x) ≥ n + 2</em>): since each move flips only one parity, you cannot create more than <em>n</em> odd entries in <em>n</em> moves. Best of all, a defect point can <strong>never land inside a tip</strong> because <em>(2n+1) + (n+1) = 3n + 2 &gt; 3n</em> — making the defect sum completely clean!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 1.3 · Fórmulas Binomiales Exactas" data-en="📐 Theorem 1.3 · Exact Closed-Form Binomial Formulas">📐 Teorema 1.3 · Fórmulas Binomiales Exactas</div>
+          <h2 data-es="Conteo cerrado para todo (d, n) sin aproximaciones" data-en="Closed-form count for every (d, n) with zero approximations">Conteo cerrado para todo (d, n)</h2>
+          <div class="math-formula">
+            |E<sub>n</sub><sup>(d)</sup>| = Σ<sub>j=0..d−1</sub> C(d−1,j) C(3n+d−j, d) − 2d Σ<sub>j=0..d−2</sub> C(d−2,j) C(n+d−1−j, d)<br/>
+            |E<sub>n</sub><sup>(d)</sup> \ F<sub>n</sub><sup>(d)</sup>| = Σ<sub>k≥n+2, k≡n(2)</sub> 2<sup>k</sup> C(d,k) Σ<sub>j=0..d−k</sub> C(d−k,j) C((3n−k)/2 − j + d, d)
+          </div>
+          <p data-es="La disjunción de las 2d puntas está certificada en Lean 4 (<code>W4.5</code>) y la fórmula exacta coincide con BFS exhaustivo hasta 2 millones de puntos. Debajo corre en <strong>BigInt exacto</strong> en tu navegador." data-en="Pairwise disjointness of the 2d tips is kernel-verified in Lean 4 (<code>W4.5</code>), and the exact binomial count matches exhaustive BFS across millions of points. Below it runs in live exact <strong>BigInt</strong> right inside your browser."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Polytope Tip Cutter & Exact BigInt Counter -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Cortador Geométrico de 2d Puntas &amp; Contador Exacto BigInt" data-en="Model 4 · Geometric 2d-Tip Cutter &amp; Exact BigInt Counter">Modelo 4 · Cortador Geométrico &amp; Contador BigInt</h3>
+            <p data-es="Mueve la dimensión d y el radio n para ver en vivo el diamante recortado, el defecto impar término a término y el conteo exacto |B_d(n)|." data-en="Slide dimension d and radius n to inspect the trimmed cross-polytope, each odd-defect term, and the exact BigInt ball size |B_d(n)|."></p>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-bottom:1rem;">
+          <div class="slider-group">
+            <label><span data-es="Dimensión d" data-en="Dimension d">Dimensión d</span><span class="mono" id="m4-d-val">d = 4</span></label>
+            <input type="range" id="m4-d" min="3" max="10" value="4" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Radio de saltos n" data-en="Move radius n">Radio de saltos n</span><span class="mono" id="m4-n-val">n = 3</span></label>
+            <input type="range" id="m4-n" min="1" max="12" value="3" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m4-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-polytope" height="320"></canvas>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Desglose del Defecto Impar E_n \ F_n" data-en="Odd-Coordinate Defect Breakdown E_n \ F_n">Desglose del Defecto Impar</h4>
+            <div id="m4-defect-box" style="font-size:0.87rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: BENSON PERIOD 1 & (1+x) ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="El momento exacto en que se acaban las excepciones: n = d" data-en="The exact birthday when exceptions run out: n = d">El momento exacto en que se acaban las excepciones: n = d</h2>
+          <p data-es="En un espacio de <em>d</em> dimensiones, un punto solo tiene <em>d</em> coordenadas, así que <strong>nunca</strong> puede tener más de <em>d</em> números impares. Desde el paso <strong>n = d − 1</strong>, la regla «máximo n impares» se vuelve automática (un punto con todos impares tendría la paridad equivocada). Como una bola junta la capa <em>n</em> y la capa <em>n − 1</em>, justo en <strong>n = d</strong> ambas capas quedan limpias y el conteo obedece un único polinomio para siempre. Un paso antes (en <em>n = d − 1</em>) SIEMPRE falta exactamente un bloque Δ<sub>d</sub>." data-en="In a <em>d</em>-dimensional space, a point only has <em>d</em> coordinates, so it can <strong>never</strong> hold more than <em>d</em> odd numbers. Starting at <strong>n = d − 1</strong>, the cap «at most n odd coordinates» becomes automatic (all-odd has the wrong parity!). Since a ball combines layer <em>n</em> and layer <em>n − 1</em>, right at <strong>n = d</strong> both layers are saturated and the size locks onto a single polynomial forever. One step earlier (at <em>n = d − 1</em>), it ALWAYS falls short by a sharp positive deficit Δ<sub>d</sub>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué mejora frente al Teorema de Benson (1983)?" data-en="⚖️ What does this sharpen in Benson's Theorem (1983)?">⚖️ Mejora frente a Benson (1983)</div>
+          <h2 data-es="De «algún cuasipolinomio algún día» a periodo 1 desde n = d" data-en="From 'eventually quasi-polynomial' to period 1 starting sharply at n = d">De cuasipolinomio eventual a periodo 1 exacto</h2>
+          <p data-es="El teorema clásico de Benson asegura que las bolas en ℤ<sup>d</sup> acaban siguiendo un <em>cuasipolinomio</em> (que puede alternar fórmulas periódicamente) a partir de cierto umbral desconocido. Aquí demostramos que para el caballo <em>d</em>-dimensional: (1) el periodo eventual colapsa a <strong>1</strong> (un solo polinomio, sin alternancia par/impar), (2) el umbral exacto es <strong>n₀(d) = d</strong>, y (3) la serie generadora siempre factoriza un factor universal <strong>(1 + x)</strong>." data-en="Benson's celebrated theorem guarantees that word-metric balls in ℤ<sup>d</sup> are eventually <em>quasi-polynomial</em> (potentially cycling through periodic formulas) past some unspecified threshold. Here we prove that for the <em>d</em>-dimensional knight: (1) the eventual period collapses to <strong>1</strong> (one single polynomial, no parity oscillation), (2) the exact sharp onset is <strong>n₀(d) = d</strong>, and (3) the rational generating function always pulls out a universal <strong>(1 + x)</strong> factor."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 1.4 · Lean 4 W4.4 &amp; W4.6" data-en="📐 Theorem 1.4 · Lean 4 W4.4 &amp; W4.6">📐 Teorema 1.4</div>
+          <h2 data-es="Fórmula de déficit Δ_d y factorización universal" data-en="Sharp shortfall Δ_d and universal factorization">Déficit Δ<sub>d</sub> y factorización universal</h2>
+          <div class="math-formula">
+            |B<sub>d</sub>(n)| = Q<sub>d</sub>(n) + Q<sub>d</sub>(n − 1) &nbsp; (∀ n ≥ d), &nbsp; Δ<sub>3</sub> = 14, &nbsp; Δ<sub>d</sub> = 2<sup>d</sup> C(2d − 3, d) &nbsp; (d ≥ 4)<br/>
+            G<sub>d</sub>(x) = Σ<sub>n≥0</sub> |B<sub>d</sub>(n)| x<sup>n</sup> = (1 + x) P<sub>d</sub>(x) / (1 − x)<sup>d+1</sup>, &nbsp; deg P<sub>d</sub> = 2d − 1, &nbsp; [x<sup>2d−1</sup>] P<sub>d</sub> = (−1)<sup>d</sup> Δ<sub>d</sub>
+          </div>
+          <p data-es="El signo alternante del coeficiente líder de P<sub>d</sub>(x) codifica directamente el déficit exacto Δ<sub>d</sub> del último escalón pre-polinomial." data-en="The alternating leading coefficient of P<sub>d</sub>(x) directly encodes the exact shortfall Δ<sub>d</sub> at the final pre-polynomial step n = d − 1."></p>
+        </article>
+      </div>
+
+      <!-- Model 5: Threshold n0(d)=d, Shortfalls & P_d(x) Spectrum -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 5 · Umbral Óptimo n₀(d) = d, Déficits Δ_d y Espectro de P_d(x)" data-en="Model 5 · Sharp Threshold n₀(d) = d, Shortfalls Δ_d &amp; P_d(x) Spectrum">Modelo 5 · Umbral Óptimo &amp; Espectro de P<sub>d</sub>(x)</h3>
+            <p data-es="Elige una dimensión d = 3..7 para inspeccionar su polinomio exacto, los coeficientes con signo de P_d(x) y la tabla donde |B_d(n)| se engancha exactamente al polinomio en n = d." data-en="Select dimension d = 3..7 to inspect its exact growth polynomial, the signed coefficients of P_d(x), and the table showing |B_d(n)| locking onto the polynomial precisely at n = d."></p>
+          </div>
+          <div class="pill-row" id="m5-dim-btns" style="margin:0;"></div>
+        </div>
+
+        <div class="math-formula mono" id="m5-poly-box"></div>
+        <div class="kpi-grid" id="m5-kpis"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-pd" height="270"></canvas>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="obs-table mono" id="m5-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 5: VOLUME PEAK AT d=6 & Q&A ======================== -->
+    <section class="obs-panel" id="panel-t5">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué un caballo reina en dimensión 6 y luego se encoge?" data-en="Why does the knight polytope peak in dimension 6 and then shrink to zero?">¿Por qué el volumen del caballo alcanza su techo en 6D?</h2>
+          <p data-es="A medida que subes de dimensión, el caballo gana muchísimas direcciones nuevas (el numerador crece exponencialmente como <code>6<sup>d</sup></code>). Pero el espacio de altas dimensiones tiene una paradoja famosa: las esquinas de los cubos crecen muchísimo más rápido que los diamantes, así que dividir por el factorial <code>d!</code> acaba frenando al caballo. Hasta <strong>d = 6</strong> gana el caballo (<code>V₆ = 964/15 ≈ 64.27</code>); desde <strong>d = 7</strong> en adelante gana <code>d!</code> y el volumen se desploma hacia cero." data-en="As you climb in dimension, the knight gains exponentially more jump directions (growing like <code>6<sup>d</sup></code>). Yet high-dimensional geometry hides a classic twist: dividing by <code>d!</code> for simplex volumes eventually overwhelms any fixed exponential! Up to <strong>d = 6</strong>, the knight wins (peaking at <code>V₆ = 964/15 ≈ 64.27</code>); from <strong>d = 7</strong> onward, <code>d!</code> takes over and the volume collapses toward zero."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Comparación con la bola euclidiana clásica" data-en="⚖️ Comparison with the classical Euclidean ball">⚖️ Comparación con la bola euclidiana</div>
+          <h2 data-es="La esfera euclidiana hace pico en d = 5; el caballo hace pico en d = 6" data-en="The unit Euclidean ball peaks at d = 5; the knight polytope peaks at d = 6">Esfera en 5D vs Caballo en 6D</h2>
+          <p data-es="En geometría clásica es célebre que el volumen de la esfera unitaria B² alcanza su máximo en dimensión <strong>5</strong> (<code>8π²/15 ≈ 5.26</code>). El politopo de movimientos del caballo <code>P<sub>d</sub> = conv(M<sub>d</sub>)</code> —que además da exactamente el coeficiente líder del polinomio de crecimiento— desplaza ese máximo a dimensión <strong>6</strong>, con un valor racional exacto <strong>V₆ = 964/15</strong>." data-en="In classical geometry, the unit Euclidean ball famously maximizes its volume in dimension <strong>5</strong> (<code>8π²/15 ≈ 5.26</code>). The knight move-polytope <code>P<sub>d</sub> = conv(M<sub>d</sub>)</code> — whose volume is literally the leading coefficient of the knight's growth polynomial — shifts that unique global maximum to dimension <strong>6</strong>, with exact rational value <strong>V₆ = 964/15</strong>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 1.5 · Lean 4 W4.7" data-en="📐 Theorem 1.5 · Lean 4 W4.7">📐 Teorema 1.5</div>
+          <h2 data-es="Volumen exacto del politopo y prueba de unicidad en d = 6" data-en="Exact polytope volume and proof of unique maximum at d = 6">Volumen exacto y unicidad en d = 6</h2>
+          <div class="math-formula">
+            P<sub>d</sub> = conv(M<sub>d</sub>) = { x ∈ ℝ<sup>d</sup> : ‖x‖<sub>∞</sub> ≤ 2, ‖x‖<sub>1</sub> ≤ 3 }, &nbsp; V<sub>d</sub> = Vol(P<sub>d</sub>) = 2<sup>d</sup>(3<sup>d</sup> − d) / d!<br/>
+            ∀ d ≥ 7: &nbsp; V<sub>d</sub> / V<sub>d−1</sub> = (6/d) · (1 − d/3<sup>d</sup>) / (1 − (d−1)/3<sup>d−1</sup>) &lt; (6/7) · (729/723) = 1458/1687 &lt; 1
+          </div>
+          <p data-es="En el ortante positivo, P<sub>d</sub><sup>+</sup> es el símplex de lado 3 (volumen 3<sup>d</sup>/d!) menos <em>d</em> esquinas disjuntas isométricas al símplex unitario (cada una de volumen 1/d!). Verificado formalmente en Lean 4 (<code>W4.7</code>)." data-en="In the positive orthant, P<sub>d</sub><sup>+</sup> is the radius-3 simplex (volume 3<sup>d</sup>/d!) minus <em>d</em> disjoint corners isometric to the unit simplex (each of volume 1/d!). Kernel-verified in Lean 4 (<code>W4.7</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 6: Volume Curve & Ratio Chart -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 6 · Curva Exacta de Volumen V_d y Cociente V_d / V_{d−1} (d = 1..15)" data-en="Model 6 · Exact Volume Curve V_d &amp; Ratio V_d / V_{d−1} (d = 1..15)">Modelo 6 · Curva Exacta de Volumen V<sub>d</sub></h3>
+            <p data-es="Explora cada dimensión con el deslizador para ver la fracción irreducible exacta de V_d, su valor decimal y el cruce del cociente por y = 1 entre d = 6 y d = 7." data-en="Slide through dimensions d = 1..15 to inspect the exact reduced fraction V_d, its decimal expansion, and the ratio crossing y = 1 cleanly between d = 6 and d = 7."></p>
+          </div>
+        </div>
+
+        <div class="slider-group" style="max-width:440px;margin-bottom:0.9rem;">
+          <label><span data-es="Dimensión inspeccionada d" data-en="Inspected dimension d">Dimensión inspeccionada d</span><span class="mono" id="m6-d-val">d = 6 (★ MAX)</span></label>
+          <input type="range" id="m6-d" min="1" max="15" value="6" />
+        </div>
+
+        <div class="kpi-grid" id="m6-kpis"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-vol" height="270"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-ratio" height="270"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Referee Q&A & Lean 4 Audit Table -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Mapa de Auditoría Formal (Lean 4 Wave 4) &amp; Preguntas Clave de Referato" data-en="Formal Verification Map (Lean 4 Wave 4) &amp; Key Referee Questions">Mapa de Auditoría Formal &amp; Preguntas de Referato</h3>
+            <p data-es="Cada afirmación clave del artículo está respaldada tanto por pruebas constructivas humanas como por verificación automática en Lean 4 (v4.37.1, 0 sorry, CI en verde)." data-en="Every core claim of the paper is backed by both direct human proofs and machine-checked Lean 4 verification (v4.37.1, zero sorry, green CI)."></p>
+          </div>
+        </div>
+        <div class="qa-grid">
+          <div class="qa-card">
+            <h4 data-es="¿Por qué d = 2 queda fuera del Teorema 1.1?" data-en="Why is d = 2 excluded from Theorem 1.1?">¿Por qué d = 2 queda fuera?</h4>
+            <p data-es="Porque en ℤ² el punto (2,2) cumple todas las desigualdades de F₂⁽²⁾ pero requiere 4 saltos. En cuanto existe una tercera coordenada (d ≥ 3), (−1,2,0)+(1,0,2)=(0,2,2) elimina esa única obstrucción." data-en="Because in ℤ² the point (2,2) satisfies all inequalities of F₂⁽²⁾ yet requires 4 moves. As soon as a third coordinate exists (d ≥ 3), (−1,2,0)+(1,0,2)=(0,2,2) removes that sole obstruction."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué basta verificar 13 órbitas en n = 2 para TODO d ≥ 3?" data-en="Why do 13 base orbits at n = 2 suffice for ALL d ≥ 3?">¿Por qué bastan 13 órbitas?</h4>
+            <p data-es="En F₂⁽ᵈ⁾ tenemos ‖x‖₁ ≤ 6 y o(x) ∈ {0, 2}. Si o(x)=0 caben ≤ 3 pares no nulos; si o(x)=2 quedan ≤ 4 unidades para pares (≤ 2 pares), dando máximo 4 coordenadas no nulas en cualquier dimensión d." data-en="In F₂⁽ᵈ⁾ we have ‖x‖₁ ≤ 6 and o(x) ∈ {0, 2}. If o(x)=0 at most 3 nonzero evens fit; if o(x)=2 at most 4 units remain for evens (≤ 2 evens), yielding at most 4 nonzero entries in any dimension d."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué Q_d(n) es un único polinomio desde n = 0?" data-en="Why is Q_d(n) a single polynomial for all n ≥ 0?">¿Por qué Q<sub>d</sub>(n) es un solo polinomio?</h4>
+            <p data-es="En la fórmula cerrada de |E_n|, todos los argumentos superiores 3n+d−j y n+d−1−j son enteros ≥ 1 para todo n ≥ 0, donde el polinomio factorial descendente coincide exactamente con C(X, d)." data-en="In the closed formula for |E_n|, every upper argument 3n+d−j and n+d−1−j is an integer ≥ 1 for all n ≥ 0, where the falling factorial polynomial coincides identically with C(X, d)."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Qué prueba exactamente cada teorema Lean 4 W4.1–W4.7?" data-en="What does each Lean 4 theorem W4.1–W4.7 verify?">¿Qué verifica Lean 4 W4.1–W4.7?</h4>
+            <p data-es="W4.1: invariantes de salto · W4.2: 13 casos base · W4.3: inducción universal ∀ d ≥ 3, n ≥ 3 · W4.4: saturación y umbral n₀(d)=d · W4.5: puntas disjuntas · W4.6: polinomio exacto 3D · W4.7: pico único V₆ = 964/15." data-en="W4.1: move invariants · W4.2: all 13 base orbits · W4.3: universal induction ∀ d ≥ 3, n ≥ 3 · W4.4: saturation &amp; sharp onset n₀(d)=d · W4.5: disjoint tips · W4.6: exact 3D polynomial · W4.7: unique peak V₆ = 964/15."></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25802375" target="_blank" rel="noopener">10.5281/zenodo.25802375</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import {
+      KNIGHT_BASE13,
+      KNIGHT_PD,
+      fmtBig,
+      knightOctSize,
+      knightTipSize,
+      knightESize,
+      knightDefectTerms,
+      knightFSize,
+      knightBSize,
+      knightPolyBSize,
+      knightVolExact,
+      knightExactDistance,
+      solveKnightPath,
+      l1Norm,
+      linfNorm,
+      oddCount,
+    } from './core/math-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+    const fmtVec = (v) => '(' + v.map(c => c < 0 ? '−' + Math.abs(c) : String(c)).join(', ') + ')';
+
+    /* ==================== MODEL 1: 2D vs 3D EXACT BFS COMPARATOR ==================== */
+    const MOVES_2D = [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]];
+    const bfs2D = new Map();
+    {
+      const q = [[0, 0]];
+      bfs2D.set('0,0', { dist: 0, path: [] });
+      while (q.length) {
+        const [x, y] = q.shift();
+        const cur = bfs2D.get(`${x},${y}`);
+        if (cur.dist >= 6) continue;
+        for (const [dx, dy] of MOVES_2D) {
+          const nx = x + dx, ny = y + dy;
+          if (Math.abs(nx) > 7 || Math.abs(ny) > 7) continue;
+          const key = `${nx},${ny}`;
+          if (!bfs2D.has(key)) {
+            bfs2D.set(key, { dist: cur.dist + 1, path: cur.path.concat([[dx, dy]]) });
+            q.push([nx, ny]);
+          }
+        }
+      }
+    }
+
+    let sel2D = [2, 2];
+
+    function renderModel1() {
+      const board = document.getElementById('board-2d3d');
+      board.innerHTML = '';
+      for (let y = 4; y >= -4; y--) {
+        for (let x = -4; x <= 4; x++) {
+          const d2 = bfs2D.get(`${x},${y}`).dist;
+          const d3 = knightExactDistance([0, x, y]).dist;
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          let cls = 'board-cell';
+          if (x === 0 && y === 0) cls += ' origin';
+          else if (d3 < d2) cls += ' shorter3d';
+          else if (Math.abs(x) + Math.abs(y) === 1) cls += ' exc3';
+          if (x === sel2D[0] && y === sel2D[1]) cls += ' selected';
+          cell.className = cls;
+          cell.innerHTML = `<span class="cell-coord">${x},${y}</span><span class="cell-dist mono">${d2 === d3 ? d2 : `${d2}→${d3}`}</span>`;
+          cell.title = `(${x}, ${y}) — 2D: ${d2}, 3D: ${d3}`;
+          cell.addEventListener('click', () => { sel2D = [x, y]; renderModel1(); });
+          board.appendChild(cell);
+        }
+      }
+
+      const [sx, sy] = sel2D;
+      const r2 = bfs2D.get(`${sx},${sy}`);
+      const r3 = solveKnightPath([0, sx, sy]);
+      const diff = r2.dist - r3.dist;
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Casilla seleccionada', 'Selected square')}</div><div class="kpi-value mono">(${sx}, ${sy}) → (0, ${sx}, ${sy})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Distancia en 2D', '2D distance')}</div><div class="kpi-value mono">${r2.dist} ${t('saltos', 'moves')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Distancia en 3D (d ≥ 3)', '3D distance (d ≥ 3)')}</div><div class="kpi-value mono" style="color:${diff > 0 ? 'var(--diff-text)' : 'inherit'}">${r3.dist} ${t('saltos', 'moves')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Ventaja del eje extra', 'Extra-axis gain')}</div><div class="kpi-value mono">${diff > 0 ? `−${diff} ${t('saltos (¡carril 3D!)', 'moves (3D lane!)')}` : (Math.abs(sx)+Math.abs(sy)===1 ? t('Excepción ±eᵢ', '±eᵢ exception') : t('Igual (0)', 'Same (0)'))}</div></div>
+      `;
+
+      const p2Str = r2.path.length ? r2.path.map(v => fmtVec(v)).join(' + ') : '(0, 0)';
+      const p3Str = r3.moves.length ? r3.moves.map(v => fmtVec(v)).join(' + ') : '(0, 0, 0)';
+      document.getElementById('m1-paths').innerHTML = `
+        <div class="step-item" style="margin-bottom:0.5rem;">
+          <strong>${t('Ruta óptima en 2D', 'Optimal 2D path')}:</strong><br/>
+          <span class="mono">${p2Str} = ${fmtVec([sx, sy])}</span>
+        </div>
+        <div class="step-item" style="${diff > 0 ? 'border-color:var(--diff-border);background:var(--diff-bg);' : ''}">
+          <strong>${t('Ruta óptima en 3D (con carril x₁)', 'Optimal 3D path (using x₁ lane)')}:</strong><br/>
+          <span class="mono">${p3Str} = ${fmtVec([0, sx, sy])}</span>
+          ${diff > 0 ? `<div style="margin-top:0.35rem;color:var(--diff-text);font-weight:600;">${t('Observa cómo el primer eje x₁ sale del plano y vuelve a 0, ahorrando 2 saltos enteros.', 'Notice how the extra axis x₁ steps out of the plane and cancels back to 0, saving 2 full moves.')}</div>` : ''}
+        </div>
+      `;
+    }
+
+    document.getElementById('m1-btn-22').addEventListener('click', () => { sel2D = [2, 2]; renderModel1(); });
+    document.getElementById('m1-btn-10').addEventListener('click', () => { sel2D = [1, 0]; renderModel1(); });
+    document.getElementById('m1-btn-11').addEventListener('click', () => { sel2D = [1, 1]; renderModel1(); });
+
+    /* ==================== MODEL 2: 3D ROTATABLE BASE-13 VIEWER ==================== */
+    let activeBaseIdx = 5; // Default to (0,2,2) — the 3D key!
+    let rotY = 0.62, rotX = 0.36;
+    let autoSpin = true;
+    let isDragging = false, lastX = 0, lastY = 0;
+
+    function buildBaseButtons() {
+      const box = document.getElementById('m2-buttons');
+      box.innerHTML = '';
+      KNIGHT_BASE13.forEach((row, idx) => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn mono' + (idx === activeBaseIdx ? ' active' : '');
+        b.textContent = `#${row.id} ${fmtVec(row.x)}`;
+        b.addEventListener('click', () => {
+          activeBaseIdx = idx;
+          buildBaseButtons();
+          updateBaseInfo();
+          draw3DBase();
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function updateBaseInfo() {
+      const row = KNIGHT_BASE13[activeBaseIdx];
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Destino x ∈ F₂', 'Target x ∈ F₂')}</div><div class="kpi-value mono">${fmtVec(row.x)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Salto v₁', 'Jump v₁')}</div><div class="kpi-value mono" style="color:var(--accent)">${fmtVec(row.v1)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Salto v₂', 'Jump v₂')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${fmtVec(row.v2)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Verificación v₁ + v₂', 'Check v₁ + v₂')}</div><div class="kpi-value mono">✓ = ${fmtVec(row.x)}</div></div>
+      `;
+      document.getElementById('m2-note').innerHTML = `<strong>#${row.id}:</strong> ${currentLang === 'es' ? row.es : row.en}`;
+    }
+
+    function project3D(p, cx, cy, scale) {
+      const [x, y, z] = p;
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const persp = 9.5 / (9.5 - z2 * 0.45);
+      return [cx + x1 * scale * persp, cy - y2 * scale * persp, z2];
+    }
+
+    function drawArrow(ctx, a, b, color, width = 2.6) {
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      const len = 9;
+      ctx.beginPath();
+      ctx.moveTo(b[0], b[1]);
+      ctx.lineTo(b[0] - len * Math.cos(ang - 0.36), b[1] - len * Math.sin(ang - 0.36));
+      ctx.lineTo(b[0] - len * Math.cos(ang + 0.36), b[1] - len * Math.sin(ang + 0.36));
+      ctx.closePath(); ctx.fill();
+    }
+
+    function draw3DBase() {
+      const canvas = document.getElementById('canvas-3d');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 330);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.5, cy = h * 0.54, scale = Math.min(w, h) * 0.115;
+      const row = KNIGHT_BASE13[activeBaseIdx];
+      const v1 = row.v1.slice(0, 3);
+      const xEnd = row.x.slice(0, 3);
+
+      // Floor grid on x1 = 0 plane (axes x2, x3)
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let g = -3; g <= 4; g++) {
+        const a1 = project3D([0, g, -2], cx, cy, scale);
+        const b1 = project3D([0, g, 4], cx, cy, scale);
+        ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke();
+        const a2 = project3D([0, -2, g], cx, cy, scale);
+        const b2 = project3D([0, 4, g], cx, cy, scale);
+        ctx.beginPath(); ctx.moveTo(a2[0], a2[1]); ctx.lineTo(b2[0], b2[1]); ctx.stroke();
+      }
+
+      // Coordinate axes
+      const O = project3D([0, 0, 0], cx, cy, scale);
+      const axes = [
+        { p: [3.2, 0, 0], label: 'x₁', color: pal.amber },
+        { p: [0, 3.6, 0], label: 'x₂', color: pal.axis },
+        { p: [0, 0, 4.3], label: 'x₃', color: pal.axis }
+      ];
+      axes.forEach(ax => {
+        const q = project3D(ax.p, cx, cy, scale);
+        ctx.strokeStyle = ax.color; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(O[0], O[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+        ctx.fillStyle = ax.color; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(ax.label, q[0] + 4, q[1] - 4);
+      });
+
+      const P1 = project3D(v1, cx, cy, scale);
+      const P2 = project3D(xEnd, cx, cy, scale);
+
+      // Dashed drop-line showing x1 excursion
+      if (v1[0] !== 0) {
+        const shadow1 = project3D([0, v1[1], v1[2]], cx, cy, scale);
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(P1[0], P1[1]); ctx.lineTo(shadow1[0], shadow1[1]); ctx.stroke();
+        ctx.restore();
+      }
+
+      drawArrow(ctx, O, P1, pal.blue, 3);
+      drawArrow(ctx, P1, P2, pal.green, 3);
+
+      // Points
+      [[O, '0', pal.text], [P1, 'v₁', pal.blue], [P2, 'x = v₁+v₂', pal.green]].forEach(([pt, lbl, col]) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], 5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(lbl, pt[0] + 8, pt[1] - 6);
+      });
+    }
+
+    const c3d = document.getElementById('canvas-3d');
+    c3d.addEventListener('pointerdown', e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; c3d.style.cursor = 'grabbing'; });
+    window.addEventListener('pointerup', () => { isDragging = false; c3d.style.cursor = 'grab'; });
+    window.addEventListener('pointermove', e => {
+      if (!isDragging) return;
+      rotY += (e.clientX - lastX) * 0.01;
+      rotX = Math.max(-1.2, Math.min(1.2, rotX + (e.clientY - lastY) * 0.01));
+      lastX = e.clientX; lastY = e.clientY;
+      draw3DBase();
+    });
+    document.getElementById('m2-auto').addEventListener('click', () => {
+      autoSpin = !autoSpin;
+      document.getElementById('m2-auto').textContent = autoSpin ? t('⏸ Pausar giro', '⏸ Pause spin') : t('▶ Reanudar giro', '▶ Resume spin');
+    });
+    function animLoop() {
+      if (autoSpin && !isDragging && activeTab === 't1') {
+        rotY += 0.006;
+        draw3DBase();
+      }
+      requestAnimationFrame(animLoop);
+    }
+
+    /* ==================== MODEL 3: CONSTRUCTIVE INDUCTION SOLVER ==================== */
+    function runModel3() {
+      const raw = document.getElementById('m3-input').value;
+      const parts = raw.split(/[,\s]+/).filter(Boolean).map(Number);
+      const errBox = document.getElementById('m3-error');
+      if (parts.length < 3 || parts.length > 7 || parts.some(v => !Number.isInteger(v) || Math.abs(v) > 30)) {
+        errBox.textContent = t('Ingresa entre 3 y 7 enteros (entre −30 y 30), separados por comas.', 'Enter 3 to 7 integers (between −30 and 30), separated by commas.');
+        return;
+      }
+      errBox.textContent = '';
+      const res = solveKnightPath(parts);
+      const d = parts.length;
+      const l1 = l1Norm(parts), linf = linfNorm(parts), o = oddCount(parts);
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Dimensión &amp; normas', 'Dimension &amp; norms')}</div><div class="kpi-value mono">d=${d} · ‖x‖<sub>∞</sub>=${linf} · ‖x‖₁=${l1}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Impares o(x) &amp; m(x)', 'Odd o(x) &amp; m(x)')}</div><div class="kpi-value mono">o=${o} · m=${res.m}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Distancia exacta', 'Exact distance')}</div><div class="kpi-value mono" style="color:var(--accent)">${res.dist} ${res.exc ? '(±eᵢ!)' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Verificación Σv = x', 'Sum check Σv = x')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${res.verified ? '✓ PASS' : '✗'}</div></div>
+      `;
+
+      const stepsUl = document.getElementById('m3-steps');
+      const items = [];
+      res.steps.forEach(st => {
+        const label = st.kind === 'A'
+          ? t('Caso A (o ≤ n−2): resta 2e_d + e_{d−1}', 'Case A (o ≤ n−2): subtract 2e_d + e_{d−1}')
+          : st.kind === 'B1'
+          ? t('Caso B₁ (o = n, x_d ≥ 2): resta 2e_d + e_j impar', 'Case B₁ (o = n, x_d ≥ 2): subtract 2e_d + odd e_j')
+          : t('Caso B₂ (o = n, x_d ≤ 1): gira un 1→−1 y baja otro 1→0', 'Case B₂ (o = n, x_d ≤ 1): flip 1→−1 and drop 1→0');
+        items.push(`<li class="step-item"><strong>n=${st.n} → ${st.n-1}</strong> · <span style="color:var(--accent)">${label}</span><br/><span class="mono">${fmtVec(st.cur)} − ${fmtVec(st.v)} = ${fmtVec(st.next)}</span></li>`);
+      });
+      if (res.base) {
+        items.push(`<li class="step-item" style="border-color:var(--diff-border);background:var(--diff-bg);"><strong>${t('Base n = 2 · Órbita', 'Base n = 2 · Orbit')} #${res.base.row.id}</strong><br/><span class="mono">${fmtVec(res.base.v1)} + ${fmtVec(res.base.v2)}</span></li>`);
+      } else if (res.dist <= 1) {
+        items.push(`<li class="step-item">${t('Caso directo (distancia ≤ 1).', 'Direct case (distance ≤ 1).')}</li>`);
+      }
+      stepsUl.innerHTML = items.join('');
+
+      const movesUl = document.getElementById('m3-moves');
+      let acc = new Array(d).fill(0);
+      movesUl.innerHTML = res.moves.length === 0
+        ? `<li class="step-item mono">0 = ${fmtVec(acc)}</li>`
+        : res.moves.map((mv, i) => {
+            acc = acc.map((v, k) => v + mv[k]);
+            return `<li class="step-item mono"><strong>#${i+1}</strong> +${fmtVec(mv)} → <strong>${fmtVec(acc)}</strong></li>`;
+          }).join('');
+    }
+
+    document.querySelectorAll('#m3-presets button').forEach(b => {
+      b.addEventListener('click', () => {
+        document.getElementById('m3-input').value = b.getAttribute('data-vec');
+        runModel3();
+      });
+    });
+    document.getElementById('m3-solve').addEventListener('click', runModel3);
+
+    /* ==================== MODEL 4: POLYTOPE CUTTER & BIGINT COUNTER ==================== */
+    function renderModel4() {
+      const d = parseInt(document.getElementById('m4-d').value, 10);
+      const n = parseInt(document.getElementById('m4-n').value, 10);
+      document.getElementById('m4-d-val').textContent = `d = ${d}`;
+      document.getElementById('m4-n-val').textContent = `n = ${n}`;
+
+      const oct = knightOctSize(d, n);
+      const tip = knightTipSize(d, n);
+      const allTips = BigInt(2 * d) * tip;
+      const eSize = knightESize(d, n);
+      const defTerms = knightDefectTerms(d, n);
+      const defTotal = defTerms.reduce((a, x) => a + x.val, 0n);
+      const fSize = knightFSize(d, n);
+      const bSize = knightBSize(d, n);
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">|O<sub>3n</sub><sup>(${d})</sup>| (${t('octaedro', 'octahedron')})</div><div class="kpi-value mono">${fmtBig(oct)}</div></div>
+        <div class="kpi"><div class="kpi-label">− 2d·|T<sub>1,+</sub>| (${2*d} ${t('puntas', 'tips')})</div><div class="kpi-value mono" style="color:var(--creative-text)">−${fmtBig(allTips)}</div></div>
+        <div class="kpi"><div class="kpi-label">|E<sub>${n}</sub><sup>(${d})</sup>| (${t('recortado', 'trimmed')})</div><div class="kpi-value mono">${fmtBig(eSize)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Defecto impar', 'Odd defect')}</div><div class="kpi-value mono">${defTotal === 0n ? '0 (' + t('¡saturado!', 'saturated!') + ')' : '−' + fmtBig(defTotal)}</div></div>
+        <div class="kpi"><div class="kpi-label">|F<sub>${n}</sub><sup>(${d})</sup>| (${t('capa', 'layer')})</div><div class="kpi-value mono">${fmtBig(fSize)}</div></div>
+        <div class="kpi"><div class="kpi-label">|B<sub>${d}</sub>(${n})| (${t('bola exacta', 'exact ball')})</div><div class="kpi-value mono" style="color:var(--accent)">${fmtBig(bSize)}</div></div>
+      `;
+
+      const defBox = document.getElementById('m4-defect-box');
+      if (defTerms.length === 0) {
+        defBox.innerHTML = `<div class="step-item" style="border-color:var(--diff-border);background:var(--diff-bg);"><strong>${t('Defecto = 0 (capa saturada)', 'Defect = 0 (saturated layer)')}</strong><br/>${t(`Como n = ${n} ≥ d − 1 = ${d - 1}, ningún punto en ℤ^${d} puede tener k ≥ n + 2 coordenadas impares con la paridad correcta. Por eso F_${n} = E_${n}.`, `Since n = ${n} ≥ d − 1 = ${d - 1}, no point in ℤ^${d} can have k ≥ n + 2 odd coordinates of matching parity. Hence F_${n} = E_${n}.`)}</div>`;
+      } else {
+        defBox.innerHTML = defTerms.map(dt => `
+          <div class="step-item" style="margin-bottom:0.45rem;">
+            <strong class="mono">k = ${dt.k}</strong> (${t('impares', 'odd coords')}, M = ${dt.M}) → <strong class="mono">${fmtBig(dt.val)}</strong> ${t('puntos descartados', 'excluded points')}
+          </div>
+        `).join('') + `<div class="step-item"><strong>${t('Total excluido', 'Total excluded')}:</strong> <span class="mono">${fmtBig(defTotal)}</span></div>`;
+      }
+
+      drawPolytopeSlice(n);
+    }
+
+    function drawPolytopeSlice(n) {
+      const canvas = document.getElementById('canvas-polytope');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 320);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2, cy = h / 2;
+      const scale = Math.min(w, h) / (7.4 * n);
+      const toXY = (x, y) => [cx + x * scale, cy - y * scale];
+
+      // Axes
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(w - 20, cy); ctx.moveTo(cx, 16); ctx.lineTo(cx, h - 16); ctx.stroke();
+
+      // Octahedron |x| + |y| <= 3n
+      const octPts = [[3*n, 0], [0, 3*n], [-3*n, 0], [0, -3*n]].map(([x, y]) => toXY(x, y));
+      ctx.fillStyle = pal.redFill; ctx.strokeStyle = pal.red; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(...octPts[0]); octPts.slice(1).forEach(p => ctx.lineTo(...p)); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Truncated octagon n*P: |x|+|y|<=3n and max(|x|,|y|)<=2n
+      const polyPts = [
+        [2*n, n], [n, 2*n], [-n, 2*n], [-2*n, n],
+        [-2*n, -n], [-n, -2*n], [n, -2*n], [2*n, -n]
+      ].map(([x, y]) => toXY(x, y));
+      ctx.fillStyle = pal.blueFill; ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(...polyPts[0]); polyPts.slice(1).forEach(p => ctx.lineTo(...p)); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Dashed lines |x| = 2n, |y| = 2n
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.green; ctx.lineWidth = 1.3;
+      const b1 = toXY(-2*n, 2*n), b2 = toXY(2*n, -2*n);
+      ctx.strokeRect(b1[0], b1[1], b2[0] - b1[0], b2[1] - b1[1]);
+      ctx.restore();
+
+      // Labels
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(`n·P (‖x‖∞ ≤ ${2*n}, ‖x‖₁ ≤ ${3*n})`, 14, 22);
+      ctx.fillStyle = pal.red;
+      ctx.fillText(t('Rojo = 2d puntas disjuntas', 'Red = 2d disjoint tips'), 14, h - 14);
+      ctx.fillStyle = pal.green;
+      ctx.fillText(`±2n = ±${2*n}`, b2[0] + 6, cy - 6);
+    }
+
+    document.getElementById('m4-d').addEventListener('input', renderModel4);
+    document.getElementById('m4-n').addEventListener('input', renderModel4);
+
+    /* ==================== MODEL 5: BENSON PERIOD 1 & P_d(x) SPECTRUM ==================== */
+    let activeDim5 = 3;
+
+    function buildDim5Buttons() {
+      const box = document.getElementById('m5-dim-btns');
+      box.innerHTML = '';
+      [3, 4, 5, 6, 7].forEach(d => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn mono' + (d === activeDim5 ? ' active' : '');
+        b.textContent = `d = ${d}`;
+        b.addEventListener('click', () => { activeDim5 = d; buildDim5Buttons(); renderModel5(); });
+        box.appendChild(b);
+      });
+    }
+
+    function renderModel5() {
+      const d = activeDim5;
+      const info = KNIGHT_PD[d];
+      document.getElementById('m5-poly-box').innerHTML = `|B<sub>${d}</sub>(n)| = ${info.poly} &nbsp;&nbsp; (∀ n ≥ ${d})`;
+      document.getElementById('m5-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Umbral exacto n₀(d)', 'Sharp onset n₀(d)')}</div><div class="kpi-value mono">n₀(${d}) = ${d}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Déficit en n = d − 1', 'Shortfall at n = d − 1')}</div><div class="kpi-value mono" style="color:var(--creative-text)">Δ<sub>${d}</sub> = ${info.delta.toLocaleString('en-US')}</div></div>
+        <div class="kpi"><div class="kpi-label">deg P<sub>${d}</sub>(x)</div><div class="kpi-value mono">${2*d - 1}</div></div>
+        <div class="kpi"><div class="kpi-label">[x<sup>${2*d-1}</sup>] P<sub>${d}</sub>(x)</div><div class="kpi-value mono">${info.P[info.P.length - 1].toLocaleString('en-US')}</div></div>
+      `;
+
+      // Comparison table n = 0 .. d + 2
+      let rows = `<thead><tr><th>n</th><th>|B<sub>${d}</sub>(n)|</th><th>Q<sub>${d}</sub>(n)+Q<sub>${d}</sub>(n−1)</th><th>${t('Déficit', 'Shortfall')}</th></tr></thead><tbody>`;
+      for (let n = 0; n <= d + 2; n++) {
+        const actual = knightBSize(d, n);
+        const poly = knightPolyBSize(d, n);
+        const diff = poly - actual;
+        const hl = n === d - 1 ? 'background:var(--creative-bg);font-weight:700;' : n === d ? 'background:var(--diff-bg);font-weight:700;' : '';
+        rows += `<tr style="${hl}"><td>${n}${n === d - 1 ? ' ★' : n === d ? ' ✓' : ''}</td><td>${fmtBig(actual)}</td><td>${fmtBig(poly)}</td><td>${diff === 0n ? '0' : fmtBig(diff)}</td></tr>`;
+      }
+      rows += '</tbody>';
+      document.getElementById('m5-table').innerHTML = rows;
+
+      drawPdSpectrum(d);
+    }
+
+    function drawPdSpectrum(d) {
+      const canvas = document.getElementById('canvas-pd');
+      if (!canvas || activeTab !== 't4') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const coeffs = KNIGHT_PD[d].P;
+      const maxAbs = Math.max(...coeffs.map(Math.abs));
+      const padL = 18, padR = 16, padT = 32, padB = 30;
+      const midY = padT + (h - padT - padB) / 2;
+      const plotW = w - padL - padR;
+      const barW = Math.max(8, plotW / coeffs.length - 6);
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(w - padR, midY); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText(`P_${d}(x) ${t('coeficientes (x⁰ .. x^' + (coeffs.length - 1) + ')', 'coefficients (x⁰ .. x^' + (coeffs.length - 1) + ')')}`, padL, 18);
+
+      coeffs.forEach((c, i) => {
+        const x = padL + i * (plotW / coeffs.length) + 3;
+        const bh = (Math.abs(c) / maxAbs) * ((h - padT - padB) * 0.44);
+        ctx.fillStyle = c >= 0 ? pal.blue : pal.red;
+        ctx.fillRect(x, c >= 0 ? midY - bh : midY, barW, Math.max(2, bh));
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`x${i}`, x, h - 10);
+      });
+    }
+
+    /* ==================== MODEL 6: VOLUME PEAK AT d=6 & RATIO CURVE ==================== */
+    function renderModel6() {
+      const selD = parseInt(document.getElementById('m6-d').value, 10);
+      document.getElementById('m6-d-val').textContent = selD === 6 ? 'd = 6 (★ GLOBAL MAX)' : `d = ${selD}`;
+      const vCur = knightVolExact(selD);
+      const vPrev = selD > 1 ? knightVolExact(selD - 1) : null;
+      const ratio = vPrev ? (vCur.val / vPrev.val) : null;
+
+      document.getElementById('m6-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Fracción irreducible V_d', 'Exact fraction V_d')}</div><div class="kpi-value mono" style="color:${selD === 6 ? 'var(--diff-text)' : 'var(--accent)'}">${fmtBig(vCur.rn)} / ${fmtBig(vCur.rd)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Valor decimal', 'Decimal value')}</div><div class="kpi-value mono">${vCur.val.toFixed(6)}</div></div>
+        <div class="kpi"><div class="kpi-label">V<sub>${selD}</sub> / V<sub>${selD - 1}</sub></div><div class="kpi-value mono">${ratio ? ratio.toFixed(5) + (ratio > 1 ? ' (> 1 ↑)' : ' (< 1 ↓)') : '—'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Estado global', 'Global status')}</div><div class="kpi-value mono">${selD === 6 ? '★ ' + t('Máximo único', 'Unique max') : selD < 6 ? t('Creciente', 'Rising') : t('Decreciente → 0', 'Falling → 0')}</div></div>
+      `;
+
+      drawVolumeCharts(selD);
+    }
+
+    function drawVolumeCharts(selD) {
+      if (activeTab !== 't5') return;
+      const pal = getCanvasPalette();
+
+      // Chart 1: V_d for d = 1..15
+      {
+        const canvas = document.getElementById('canvas-vol');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+        const vals = Array.from({ length: 15 }, (_, i) => knightVolExact(i + 1).val);
+        const maxV = Math.max(...vals);
+        const padL = 36, padR = 14, padT = 32, padB = 30;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const step = plotW / 15;
+
+        ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(t('Volumen V_d (d = 1..15) · Pico único en d = 6', 'Volume V_d (d = 1..15) · Unique peak at d = 6'), padL, 18);
+
+        vals.forEach((v, idx) => {
+          const d = idx + 1;
+          const bh = (v / maxV) * plotH;
+          const x = padL + idx * step + 3;
+          ctx.fillStyle = d === selD ? pal.amber : (d === 6 ? pal.green : pal.blue);
+          ctx.fillRect(x, padT + plotH - bh, Math.max(8, step - 6), bh);
+          ctx.fillStyle = d === 6 ? pal.green : pal.muted;
+          ctx.font = d === 6 ? '700 11px ui-monospace, monospace' : '10px ui-monospace, monospace';
+          ctx.fillText(String(d), x + 2, h - 10);
+        });
+      }
+
+      // Chart 2: Ratio V_d / V_{d-1} for d = 2..15 with threshold y = 1
+      {
+        const canvas = document.getElementById('canvas-ratio');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+        const ratios = Array.from({ length: 14 }, (_, i) => {
+          const d = i + 2;
+          return { d, r: knightVolExact(d).val / knightVolExact(d - 1).val };
+        });
+        const maxR = 3.8;
+        const padL = 38, padR = 16, padT = 32, padB = 30;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const toX = d => padL + ((d - 2) / 13) * plotW;
+        const toY = r => padT + plotH * (1 - Math.min(r, maxR) / maxR);
+
+        // Reference line y = 1
+        const y1 = toY(1);
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.red; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padL, y1); ctx.lineTo(w - padR, y1); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.red; ctx.font = '600 11px ui-monospace, monospace';
+        ctx.fillText('y = 1', w - padR - 36, y1 - 5);
+
+        ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText(t('Cociente V_d / V_{d−1} (cruza y = 1 entre d=6 y d=7)', 'Ratio V_d / V_{d−1} (crosses y = 1 between d=6 & d=7)'), padL, 18);
+
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ratios.forEach((pt, i) => {
+          const px = toX(pt.d), py = toY(pt.r);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        ratios.forEach(pt => {
+          const px = toX(pt.d), py = toY(pt.r);
+          ctx.fillStyle = pt.d === selD ? pal.amber : (pt.r > 1 ? pal.green : pal.red);
+          ctx.beginPath(); ctx.arc(px, py, pt.d === selD ? 5.5 : 3.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(String(pt.d), px - 4, h - 10);
+        });
+      }
+    }
+
+    document.getElementById('m6-d').addEventListener('input', renderModel6);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { renderModel1(); updateBaseInfo(); draw3DBase(); }
+      else if (activeTab === 't2') { runModel3(); }
+      else if (activeTab === 't3') { renderModel4(); }
+      else if (activeTab === 't4') { renderModel5(); }
+      else if (activeTab === 't5') { renderModel6(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        document.getElementById('m2-auto').textContent = autoSpin ? t('⏸ Pausar giro', '⏸ Pause spin') : t('▶ Reanudar giro', '▶ Resume spin');
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    buildBaseButtons();
+    buildDim5Buttons();
+    renderModel1();
+    updateBaseInfo();
+    draw3DBase();
+    runModel3();
+    renderModel4();
+    renderModel5();
+    renderModel6();
+    requestAnimationFrame(animLoop);
+  </script>
+</body>
+</html>

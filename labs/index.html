@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematical Observatory — Interactive Research Labs | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratories for every paper by Nicolás León Parra (ORCID 0009-0004-0498-426X): intuitive creative explanations, formal theorems, Lean 4 proofs, Zenodo DOIs, and live exact-arithmetic models." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/" />
+  <link rel="stylesheet" href="core/observatory.css" />
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="../index.html">
+        <span class="obs-brand-dot"></span>
+        <span>Nicolás León Parra · Mathematical Observatory</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="../index.html" data-es="← Portada Académica" data-en="← Academic Home">← Portada Académica</a>
+        <a class="obs-btn" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4 (35/35)</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="Observatorio Vivo · Paper por Paper" data-en="Live Observatory · Paper by Paper">Observatorio Vivo · Paper por Paper</span>
+        <span class="badge doi" data-es="31 Papers en Backlog · ~155 Modelos" data-en="31 Papers in Backlog · ~155 Models">31 Papers en Backlog · ~155 Modelos</span>
+        <span class="badge lean" data-es="35 Teoremas en Lean 4 CI" data-en="35 Theorems in Lean 4 CI">35 Teoremas en Lean 4 CI</span>
+      </div>
+      <h1 data-es="Observatorio Matemático Interactivo" data-en="Interactive Mathematical Observatory">Observatorio Matemático Interactivo</h1>
+      <p class="lead" data-es="Cada artículo de mi investigación explicado en tres capas: <strong>intuición creativa</strong> (clara incluso para un estudiante curioso de 12 años, explicando en qué se diferencia de la teoría clásica), <strong>teoría formal rigurosa</strong> (con DOIs de Zenodo, OEIS y pruebas en Lean 4) y <strong>modelos interactivos reales</strong> con aritmética exacta en el navegador." data-en="Every paper in my research suite explained in three layers: <strong>creative intuition</strong> (accessible even to a curious 12-year-old, highlighting what differs from classical theory), <strong>rigorous formal theory</strong> (with Zenodo DOIs, OEIS records, and Lean 4 proofs), and <strong>live exact-arithmetic interactive models</strong> running in your browser."></p>
+
+      <div class="kpi-grid" id="hub-kpis"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-top:1rem;">
+        <input id="search-input" class="obs-input" style="max-width:340px;" type="search" placeholder="Buscar paper, teorema, DOI, OEIS..." />
+        <div id="filter-row" style="display:flex;flex-wrap:wrap;gap:0.4rem;"></div>
+      </div>
+    </section>
+
+    <section class="catalog-grid" id="catalog-grid"></section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · Pontificia Universidad Javeriana, Bogotá · ORCID <a href="https://orcid.org/0009-0004-0498-426X">0009-0004-0498-426X</a></div>
+      <div><a href="https://github.com/Nicolas11Leon/Nicolas11Leon.github.io/blob/main/OBSERVATORY_BACKLOG.md" target="_blank" rel="noopener" data-es="Ver Backlog Completo en GitHub →" data-en="View Full Backlog on GitHub →">Ver Backlog Completo en GitHub →</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell } from './core/lab-shell.js';
+
+    const CATALOG = [
+      {
+        id: 'Paper C', status: 'live', area: 'combinatorics', url: 'paper-c.html', models: 6,
+        title: 'Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d',
+        es: 'Bolas, distancia exacta, periodo 1 en Benson (umbral d), factorización (1+x) y volumen máximo único en dimensión 6 para el caballo en Z^d (∀ d ≥ 3).',
+        en: 'Exact balls, distance formula, period-1 Benson theorem (sharp onset d), (1+x) generating-function factorization, and unique volume maximum in dimension 6 (∀ d ≥ 3).',
+        doi: '10.5281/zenodo.25802375', pdf: '../papers/d-dimensional-knight-balls.pdf',
+        lean: 'W4.1–W4.7 (7/7)', oeis: 'Cf. A018836, A018842', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
+      },
+      {
+        id: 'P01', status: 'next', area: 'expansions', url: null, models: 5,
+        title: 'Engel and Pierce expansions of concatenation-normal constants',
+        es: 'Constante de Copeland–Erdős, expansiones de Engel y Pierce, teoremas de estabilidad y salto bajo perturbación de 1 dígito, y secuencia publicada OEIS A403095.',
+        en: 'Copeland–Erdős constant, Engel & Pierce expansions, stability-and-jump perturbation theorems, and published sequence OEIS A403095.',
+        doi: '10.5281/zenodo.25462796', oeis: 'A403095', oeisUrl: 'https://oeis.org/A403095', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P02', status: 'queued', area: 'expansions', url: null, models: 4,
+        title: 'Formal Laurent dichotomies, Lüroth perturbations, and m-bonacci remainder chains',
+        es: 'Series formales de Laurent Q((t)), perturbaciones de Lüroth, dicotomías de salto/corrida y cadenas de restos m-bonacci.',
+        en: 'Formal Laurent series Q((t)), Lüroth perturbations, jump/run dichotomies, and m-bonacci remainder chains.',
+        doi: '10.5281/zenodo.25462803', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P03', status: 'queued', area: 'expansions', url: null, models: 4,
+        title: 'Doubly-exponential Lüroth traps, Pierce reflection, formal Laurent duality, and divisor-spectrum menu densities',
+        es: 'Variedad invariante de Lüroth doblemente exponencial, obstrucción 2-ádica, reflexión de Pierce y dualidad t → it.',
+        en: 'Doubly-exponential Lüroth invariant manifold, 2-adic obstruction, Pierce reflection, and t → it formal duality.',
+        doi: '10.5281/zenodo.25462808', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P04', status: 'queued', area: 'modular', url: null, models: 4,
+        title: 'Residues, Resonances, and P_b-adic Extinction: Arithmetic Dynamics of the Concatenation-Residue Operator',
+        es: 'Dinámica aritmética de f_b(n) = b^n mod n, descenso estricto, expulsión de primos en S_b(n) y extinción P_b-ádica.',
+        en: 'Arithmetic dynamics of f_b(n) = b^n mod n, strict descent, prime expulsion in S_b(n), and P_b-adic extinction.',
+        doi: '10.5281/zenodo.25462816', lean: 'W2.6–W2.8', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P05', status: 'queued', area: 'software', url: null, models: 4,
+        title: 'ceexp: Interval-Certified Expansions and Precision Benchmarks of Concatenation-Normal Constants',
+        es: 'Motor abierto en Rust + ASM + Python para certificaciones por intervalos sin redondeos silenciosos, certificados Merkle .ceexp y benchmarks multi-ISA.',
+        en: 'Open-source Rust + ASM + Python engine for outward-rounded interval certification, Merkle .ceexp certificates, and multi-ISA benchmarks.',
+        doi: '10.5281/zenodo.24693622', oeis: 'A403095', oeisUrl: 'https://oeis.org/A403095', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P06', status: 'queued', area: 'expansions', url: null, models: 3,
+        title: 'Prime-Square-Root Rationalizations, Richaud–Degert Collapse Laws, and Multi-Sequence Remainder Chains',
+        es: 'Leyes de colapso Richaud–Degert en fracciones continuas cuadráticas y cadenas de restos en 5 mapas de expansión.',
+        en: 'Richaud–Degert quadratic CF collapse laws and multi-sequence remainder chains across five expansion maps.',
+        doi: '10.5281/zenodo.25389849', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P07', status: 'queued', area: 'modular', url: null, models: 3,
+        title: 'Inverse, Higher-Order, Fractional, and Vectorial Modular Residue Operators',
+        es: 'Fibras inversas, órbitas iteradas de orden superior y retratos de fase vectoriales del operador de residuo modular.',
+        en: 'Inverse fibers, higher-order iterated orbits, and vectorial phase portraits of modular residue operators.',
+        doi: '10.5281/zenodo.25388300', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P08', status: 'queued', area: 'modular', url: null, models: 4,
+        title: 'Möbius–Teichmüller Anti-Sequences of Modular Residue Operators: Exact p-adic Digit Extraction & Wieferich Criteria',
+        es: 'Extracción exacta de dígitos p-ádicos de Teichmüller vía transformada de Möbius g_b(p^r) y criterios de Wieferich (p = 1093, 3511).',
+        en: 'Exact p-adic Teichmüller digit extraction via Möbius inversion g_b(p^r) and Wieferich criteria (p = 1093, 3511).',
+        doi: '10.5281/zenodo.25462824', oeis: 'Cf. A015910', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P09', status: 'queued', area: 'geometry', url: null, models: 4,
+        title: 'Retrospective Sigma–Delta Duality, Class-I Hyperuniformity of Root Carry Chains, and Polygonal Stars',
+        es: 'Cadenas de acarreos de raíces, hiperuniformidad espectral Clase-I y estrellas poligonales ligadas a zeta.',
+        en: 'Root carry chains, Class-I spectral hyperuniformity, and zeta-locked d-th root polygonal stars.',
+        doi: '10.5281/zenodo.25399915', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P10', status: 'queued', area: 'expansions', url: null, models: 3,
+        title: 'Universal Modulo-2^k Expansions of k-Almost Prime Concatenation Constants and Non-Monotonic LCM Extinction',
+        es: 'Constantes de concatenación de k-casi-primos, estabilidad mod 2^k y extinción no monótona del mcm.',
+        en: 'k-almost prime concatenation constants, universal modulo-2^k expansions, and non-monotonic LCM extinction.',
+        doi: '10.5281/zenodo.25389802', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P11', status: 'queued', area: 'expansions', url: null, models: 3,
+        title: 'Transcendence, Irrationality Measures, and Giant Partial Quotients of Multiplicative Fibonacci Concatenations',
+        es: 'Concatenaciones multiplicativas de Fibonacci, cocientes parciales gigantes en fracciones continuas y medidas de irracionalidad.',
+        en: 'Multiplicative Fibonacci concatenations, giant CF partial quotients, and irrationality measures.',
+        doi: '10.5281/zenodo.25399919', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P12', status: 'queued', area: 'modular', url: null, models: 3,
+        title: 'Prime-Power Residue Invariance, Vandermonde Conservation Laws, and One-Dimensional Matrix Fermat Quotients',
+        es: 'Invariancia de residuos en potencias primas, leyes de conservación de Vandermonde y cocientes de Fermat matriciales.',
+        en: 'Prime-power residue invariance, Vandermonde conservation laws, and rank-1 matrix Fermat quotients.',
+        doi: '10.5281/zenodo.25462827', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P13', status: 'queued', area: 'geometry', url: null, models: 3,
+        title: 'Carry Phase-Locking in Consecutive Prime-Product Root Chains and Square-Freezing Dichotomies',
+        es: 'Bloqueo de fase en cadenas de acarreos de productos de primos y dicotomías en números poderosos y de Aquiles.',
+        en: 'Carry phase-locking in prime-product root chains and square-freezing dichotomies on powerful and Achilles numbers.',
+        doi: '10.5281/zenodo.25389880', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P14', status: 'queued', area: 'geometry', url: null, models: 3,
+        title: 'Polytope Volumes of F_2-Subspace Corner Laws, Exact Arithmetic Borwein Integrals, and Eternal Polygons',
+        es: 'Integrales aritméticas exactas de Borwein, politopos de esquinas F_2 y bloqueo de fase de polígonos eternos.',
+        en: 'Exact arithmetic Borwein integrals, F_2-subspace corner polytope volumes, and eternal polygon phase-locking.',
+        doi: '10.5281/zenodo.25462832', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P15', status: 'queued', area: 'expansions', url: null, models: 4,
+        title: 'Carry-Free Radical Embeddings into the Copeland–Erdős Scale: Arithmetic Cantor Sets & Spectral Hyperuniformity',
+        es: 'Mapa radical sin acarreos Φ_b(n), conjunto de Cantor aritmético de dimensión Hausdorff cero y espectro DFT exacto.',
+        en: 'Carry-free radical map Φ_b(n), zero-Hausdorff-dimension arithmetic Cantor sets, and exact DFT spectrum.',
+        doi: '10.5281/zenodo.25389818', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P16', status: 'queued', area: 'irreducibles', url: null, models: 3,
+        title: 'Highly r-Almost-Prime-Divisible Numbers (tau_r-Records) and Decimal-Ring Arithmetic in Z[1/b]',
+        es: 'Teorema del Doble Primorial para récords τ_2 y aritmética de anillos localizados Z[1/b].',
+        en: 'Double-Primorial Theorem for τ_2-records, exponent rigidity, and localized ring arithmetic in Z[1/b].',
+        doi: '10.5281/zenodo.25399920', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P17', status: 'queued', area: 'expansions', url: null, models: 3,
+        title: 'Positional Zero-Padding Operators, Exact Multiplicative Engel Cascades, and Liouville Transitions',
+        es: 'Operadores de relleno posicional de ceros, cascadas multiplicativas exactas de Engel y transiciones de Liouville.',
+        en: 'Positional zero-padding operators, exact multiplicative Engel cascades, and Liouville transitions.',
+        doi: '10.5281/zenodo.25402140', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P18', status: 'queued', area: 'irreducibles', url: null, models: 3,
+        title: 'Bounded-Precision Decimal Irreducibles D_k^(b), Semiprime Survival Dichotomies, and Algebraic Coalescence',
+        es: 'Nacimiento de los irreducibles de precisión acotada D_k^(b), criterio de intervalo de divisores y coalescencia algebraica.',
+        en: 'Bounded-precision irreducibles D_k^(b), exact divisor-interval criterion, semiprime dichotomy, and coalescence.',
+        doi: '10.5281/zenodo.25402144', lean: 'W1.1, W1.3', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P19', status: 'queued', area: 'modular', url: null, models: 3,
+        title: 'Reciprocal Semiprime Zeros of the Möbius–Teichmüller Anti-Sequence g_b(pq) = 0',
+        es: 'Criterio de congruencia recíproca ord_p(2) | (q−2) ∧ ord_q(2) | (p−2), 8 ceros conocidos y obstrucción triple.',
+        en: 'Reciprocal congruence criterion ord_p(2) | (q−2) ∧ ord_q(2) | (p−2), 8 known base-2 zeros, and triple obstruction.',
+        doi: '10.5281/zenodo.25512591', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P20', status: 'queued', area: 'geometry', url: null, models: 3,
+        title: 'Arithmetic Dynamics of Integral Sphere Packings, Eisenstein Collapse, and R^{2,1} Euler Bricks',
+        es: 'Empaquetamientos apolonianos integrales, filtro mod 24, colapso de Soddy–Eisenstein y ladrillo de Euler–Lorentz.',
+        en: 'Integral Apollonian sphere packings, mod-24 filters, Soddy–Eisenstein collapse, and R^{2,1} Euler bricks.',
+        doi: '10.5281/zenodo.25512595', lean: 'W1.6', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P21', status: 'queued', area: 'expansions', url: null, models: 3,
+        title: 'Diophantine Rigidity of Super-Exponential Power-Tower Sums and Determinant-b Möbius Scaling',
+        es: 'Torres de potencias super-exponenciales, escalado de Möbius de determinante b y amplificación en números metálicos.',
+        en: 'Super-exponential power-tower sums, determinant-b Möbius scaling in padded CFs, and metallic zero-run amplification.',
+        doi: '10.5281/zenodo.25512596', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'P22', status: 'queued', area: 'irreducibles', url: null, models: 4,
+        title: 'Prime-Purity Windows in Bounded-Precision Base-b Irreducibles: Fermat-Prime Frontiers & Prime-Base Collapse',
+        es: 'Ventanas de pureza prima en D_k^(b), colapso en base prima, barrera p^p ∈ D_{p+1}^(p) y aniquilación de potencias.',
+        en: 'Prime-purity windows in D_k^(b), prime-base collapse, p^p barrier family, and perfect-power annihilation.',
+        doi: '10.5281/zenodo.25512599', lean: 'W1.1, W1.3, W1.7, W2.1–W2.2', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
+      },
+      {
+        id: 'P23', status: 'queued', area: 'irreducibles', url: null, models: 4,
+        title: 'Graded Base-b Irreducibles Across the Unit Mirror: Mersenne-Prime Frontiers & Sharp Upper Walls',
+        es: 'Espejo unitario M_k^(b), universalidad de primos en toda base, muro superior exacto W_k(b) y frontera de Mersenne.',
+        en: 'Super-unit mirror M_k^(b), universal prime preservation across all bases, sharp upper wall W_k(b), and Mersenne frontiers.',
+        doi: '10.5281/zenodo.25512605', lean: 'W1.2, W1.8, W3.5', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
+      },
+      {
+        id: 'P24', status: 'queued', area: 'irreducibles', url: null, models: 4,
+        title: 'Bilateral Near-Unit Barriers, Hereditary Truncatable Trees, and Bounded-Factorization Antiprimes',
+        es: 'Árboles truncables hereditarios T_k^(b), supervivencia b^j − 1 ∈ D_j^(b) y separación prima/coprima en b = 273.',
+        en: 'Hereditary truncatable trees T_k^(b), near-unit survival b^j − 1 ∈ D_j^(b), and prime/coprime separation at b = 273.',
+        doi: '10.5281/zenodo.25512608', lean: 'W2.3–W2.4', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
+      },
+      {
+        id: 'P25', status: 'queued', area: 'modular', url: null, models: 3,
+        title: 'Universal Liouville Transcendence of Semi-Antiprime Power-Tower Sums & Carmichael Laws on HCN',
+        es: 'Números altamente compuestos (A002182), ley inversa de Carmichael, trampa diagonal de Fermat y picos de Mersenne.',
+        en: 'Highly composite numbers (A002182), Carmichael inverse laws, Fermat diagonal trap, and q_1-adic Mersenne peaks.',
+        doi: '10.5281/zenodo.25512613', oeis: 'Cf. A002182, A002322', repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      },
+      {
+        id: 'Paper A', status: 'queued', area: 'irreducibles', url: null, models: 6,
+        title: 'Carry Sieves, No-Carry Polytopes, and Bounded-Precision Irreducibles (Consolidated Flagship)',
+        es: 'Cribas continuas en bases reales (3/2, φ, 1+√2, π), politopo Vol(P_k)=2^-(k-1), escalera diádica alternante y gigante CF a_9.',
+        en: 'Real-base carry sieves, no-carry polytope Vol(P_k)=2^-(k-1), alternating dyadic ladder, bilateral swap, and giant CF a_9.',
+        lean: 'W3.1, W3.5', oeis: 'Cf. A355514, A355515', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
+      },
+      {
+        id: 'Paper B', status: 'queued', area: 'modular', url: null, models: 6,
+        title: 'Möbius–Teichmüller Zeros, Z[√2] Knights, and Penney-Base Gaussian Norms (Consolidated Flagship)',
+        es: 'Ausencia de ceros gemelos, caballos coprimos en Z[√2] (ley 2^(ω-1)), plano complejo de Penney (-1+i) y partición Fermat + Gauss–Mersenne.',
+        en: 'No regular twin-prime zeros, Z[√2] coprime knights (2^(ω-1) law), Penney complex plane (-1+i), and Fermat + Gaussian–Mersenne split.',
+        lean: 'W2.9, W3.2, W3.6–W3.7', oeis: 'Cf. A019434, A182300', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
+      },
+      {
+        id: 'P33', status: 'queued', area: 'music', url: null, models: 5,
+        title: 'Musical Sturmian Constants, Universal Sturm–Pierce Locking, and Bilateral p-Limit Windows',
+        es: 'Sintetizador WebAudio real de afinaciones EDO y p-limit, palabras sturmianas, ruptura Sturm–Pierce N(α) y ley afín maestra.',
+        en: 'Live WebAudio EDO & p-limit synthesizer, Sturmian standard words, universal Sturm–Pierce breakdown N(α), and master affine law.',
+        lean: 'W3.3–W3.4, W3.8', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
+      },
+      {
+        id: 'P30–P32', status: 'queued', area: 'geometry', url: null, models: 6,
+        title: 'Elliptic Divisibility Cascades, CM Knights on Congruent-Number Curves E_n(F_p), & Euler Phases',
+        es: 'Secuencias de divisibilidad elíptica (EDS), grafos de Cayley de los 8 saltos CM [±2±i]P en E_n(F_p), Mordell periodo 6 y fases de Euler.',
+        en: 'Elliptic divisibility sequences (EDS), 8-step CM knight Cayley graphs on E_n(F_p), Mordell period-6 equivalences, and Euler phases.',
+        lean: 'W2.10–W2.12', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
+      },
+      {
+        id: 'ATLAS', status: 'queued', area: 'software', url: null, models: 4,
+        title: '33×33 Cross-Paper Theorem Graph & Live ceexp.wasm Console (v4.3.0)',
+        es: 'Mapa interactivo completo de relaciones entre los 33+ papers y consola WebAssembly en vivo de ceexp v4.3.0.',
+        en: 'Complete interactive 33×33 cross-paper theorem graph and live browser WebAssembly console powered by ceexp v4.3.0.',
+        repo: 'https://github.com/Nicolas11Leon/copeland-erdos-expansions'
+      }
+    ];
+
+    const AREAS = [
+      { id: 'all', es: 'Todos (31)', en: 'All (31)' },
+      { id: 'live', es: 'En vivo hoy', en: 'Live Now' },
+      { id: 'combinatorics', es: 'Combinatoria Z^d', en: 'Lattice Combinatorics' },
+      { id: 'irreducibles', es: 'Irreducibles D_k / M_k', en: 'Irreducibles D_k / M_k' },
+      { id: 'expansions', es: 'Engel / Pierce / CF', en: 'Engel / Pierce / CF' },
+      { id: 'modular', es: 'Dinámica Modular & Z[i]', en: 'Modular Dynamics & Z[i]' },
+      { id: 'geometry', es: 'Geometría & Elípticas', en: 'Geometry & Elliptic' },
+      { id: 'music', es: 'Música & Sturmian', en: 'Music & Sturmian' },
+      { id: 'software', es: 'Software & WASM', en: 'Software & WASM' }
+    ];
+
+    let activeArea = 'all';
+    let query = '';
+    let currentLang = 'es';
+
+    function renderKPIs() {
+      const liveCount = CATALOG.filter(c => c.status === 'live').length;
+      const totalModels = CATALOG.reduce((s, c) => s + c.models, 0);
+      const liveModels = CATALOG.filter(c => c.status === 'live').reduce((s, c) => s + c.models, 0);
+      const doiCount = CATALOG.filter(c => c.doi).length;
+      document.getElementById('hub-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${currentLang === 'es' ? 'Papers en vivo' : 'Live Paper Labs'}</div><div class="kpi-value mono">${liveCount} / ${CATALOG.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${currentLang === 'es' ? 'Modelos interactivos' : 'Interactive Models'}</div><div class="kpi-value mono">${liveModels} live · ${totalModels} plan</div></div>
+        <div class="kpi"><div class="kpi-label">${currentLang === 'es' ? 'DOIs Zenodo enlazados' : 'Linked Zenodo DOIs'}</div><div class="kpi-value mono">${doiCount}</div></div>
+        <div class="kpi"><div class="kpi-label">${currentLang === 'es' ? 'Próximo en cola' : 'Next Up'}</div><div class="kpi-value mono">P01 (OEIS A403095)</div></div>
+      `;
+    }
+
+    function renderFilters() {
+      const row = document.getElementById('filter-row');
+      row.innerHTML = '';
+      AREAS.forEach(a => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn' + (activeArea === a.id ? ' active' : '');
+        b.textContent = currentLang === 'es' ? a.es : a.en;
+        b.addEventListener('click', () => { activeArea = a.id; renderFilters(); renderGrid(); });
+        row.appendChild(b);
+      });
+    }
+
+    function renderGrid() {
+      const q = query.trim().toLowerCase();
+      const filtered = CATALOG.filter(c => {
+        if (activeArea === 'live' && c.status !== 'live') return false;
+        if (activeArea !== 'all' && activeArea !== 'live' && c.area !== activeArea) return false;
+        if (!q) return true;
+        return `${c.id} ${c.title} ${c.es} ${c.en} ${c.doi || ''} ${c.oeis || ''} ${c.lean || ''}`.toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById('catalog-grid');
+      grid.innerHTML = filtered.map(c => {
+        const statusBadge = c.status === 'live'
+          ? `<span class="badge live">${currentLang === 'es' ? '● EN VIVO' : '● LIVE'}</span>`
+          : c.status === 'next'
+          ? `<span class="badge oeis">${currentLang === 'es' ? '→ SIGUIENTE' : '→ NEXT UP'}</span>`
+          : `<span class="badge">${currentLang === 'es' ? 'En Backlog' : 'In Backlog'}</span>`;
+
+        const links = [];
+        if (c.url) links.push(`<a class="obs-btn primary" href="${c.url}">${currentLang === 'es' ? 'Abrir Laboratorio →' : 'Open Lab →'}</a>`);
+        if (c.doi) links.push(`<a class="obs-btn" href="https://doi.org/${c.doi}" target="_blank" rel="noopener">DOI</a>`);
+        if (c.pdf) links.push(`<a class="obs-btn" href="${c.pdf}" target="_blank" rel="noopener">PDF</a>`);
+        if (c.oeisUrl) links.push(`<a class="obs-btn" href="${c.oeisUrl}" target="_blank" rel="noopener">OEIS ${c.oeis}</a>`);
+        if (c.repo) links.push(`<a class="obs-btn" href="${c.repo}" target="_blank" rel="noopener">GitHub</a>`);
+
+        return `
+          <article class="paper-card ${c.status === 'live' ? 'is-live' : ''}">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;margin-bottom:0.4rem;">
+                <span class="badge doi mono">${c.id}</span>
+                ${statusBadge}
+                <span class="badge mono">${c.models} ${currentLang === 'es' ? 'modelos' : 'models'}</span>
+                ${c.lean ? `<span class="badge lean">Lean 4: ${c.lean}</span>` : ''}
+                ${c.oeis && !c.oeisUrl ? `<span class="badge oeis">${c.oeis}</span>` : ''}
+              </div>
+              <h3>${c.title}</h3>
+              <p>${currentLang === 'es' ? c.es : c.en}</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;padding-top:0.5rem;border-top:1px solid var(--border);">
+              ${links.join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      query = e.target.value;
+      renderGrid();
+    });
+
+    const shell = initShell({
+      onLangChange: (l) => {
+        currentLang = l;
+        renderKPIs();
+        renderFilters();
+        renderGrid();
+      }
+    });
+    currentLang = shell.getLang();
+    renderKPIs();
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
