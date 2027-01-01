@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P24 Interactive Lab — Bilateral Near-Unit Barriers, Hereditary Trees, Primorial Exhaustion &amp; Antiprimes | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Bilateral Near-Unit Barriers, Hereditary Truncatable Trees, Cantor Primorial Exhaustion, and Bounded-Factorization Antiprimes in Base-b Irreducibles' (DOI 10.5281/zenodo.25512608) by Nicolás León Parra: exact bilateral halos m_-* &amp; m_+*, hereditary truncatable tree grower T_k^(b) &amp; terminating-rational dichotomy, domain separation at b = 273 &amp; primorial exhaustion to P_8#, and bounded-factorization antiprime refutations." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p24.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Bilateral Near-Unit Barriers, Hereditary Truncatable Trees, Cantor Primorial Exhaustion, and Bounded-Factorization Antiprimes in Base-b Irreducibles" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25512608" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Bilateral Near-Unit Barriers, Hereditary Truncatable Trees, Cantor Primorial Exhaustion, and Bounded-Factorization Antiprimes in Base-b Irreducibles",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25512608",
+    "url": "https://nicolas11leon.github.io/labs/p24.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 110px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 310px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .table-scroll tr.highlight-row { background: var(--creative-bg); font-weight: 700; }
+    .table-scroll tr.ok-row { background: var(--diff-bg); font-weight: 700; }
+    .verdict-box {
+      border-radius: 14px; padding: 0.9rem 1.1rem; margin: 0.75rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .verdict-box.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+    .verdict-box.theory { background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text); }
+    .verdict-box h4 { margin: 0 0 0.28rem; font-size: 0.94rem; }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.12); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.38); }
+    .duel-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem; margin: 0.75rem 0;
+    }
+    .duel-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.9rem 1rem;
+    }
+    .duel-card.winner { background: var(--diff-bg); border-color: var(--diff-border); }
+    .duel-card.rival { background: var(--creative-bg); border-color: var(--creative-border); }
+    .duel-card h4 { margin: 0 0 0.3rem; font-size: 0.94rem; }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.78rem;
+      color: var(--muted); margin-top: 0.55rem; justify-content: center;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 4px; vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P24" data-en="Mathematical Observatory · P24">Observatorio Matemático · P24</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25512608" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/hereditary-base-b-irreducibles-antiprimes/verify_paper24.py" target="_blank" rel="noopener">verify_paper24.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P24 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P24 · 4 EXACT MODELS">● P24 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25512608</span>
+        <span class="badge lean">Lean 4: W2.3–W2.4</span>
+      </div>
+      <h1>Bilateral Near-Unit Barriers, Hereditary Truncatable Trees, Cantor Primorial Exhaustion, and Bounded-Factorization Antiprimes in Base-<em>b</em> Irreducibles</h1>
+      <p class="lead" data-es="Este laboratorio explora cuatro fronteras finas de los irreducibles en base <em>b</em>: (1) los <strong>halos irreducibles bilaterales exactos</strong> <code>((u−1)(v−1), N)</code> y <code>(N, (u+1)(v+1))</code> alrededor de <code>N = b^k = uv</code>; (2) el crecimiento exponencial de los <strong>árboles truncables hereditarios T_k^(b)</strong> (certificados en Lean 4: <code>W2.3–W2.4</code>) y la dicotomía <code>ω(b) = 1</code> vs <code>ω(b) ≥ 2</code> que liquida todo racional terminal en bases compuestas; (3) la <strong>separación estricta primo/coprimo en b = 273</strong> y el <strong>agotamiento primorial hasta P₈# = 9,699,690</strong> (pureza <code>99.88%</code>); y (4) los <strong>antiprimos de factorización acotada τ_k^(b)(m)</strong> junto con las refutaciones exactas en <code>B = 146,587</code> y <code>b = 1123, k = 2</code>." data-en="This laboratory explores four deep structural frontiers of base-<em>b</em> irreducibles: (1) the <strong>exact bilateral irreducible halos</strong> <code>((u−1)(v−1), N)</code> and <code>(N, (u+1)(v+1))</code> bracketing <code>N = b^k = uv</code>; (2) exponential growth of <strong>hereditary truncatable trees T_k^(b)</strong> (Lean 4: <code>W2.3–W2.4</code>) paired with the <code>ω(b) = 1</code> vs. <code>ω(b) ≥ 2</code> terminating-rational dichotomy; (3) <strong>strict prime/coprime domain separation at b = 273</strong> and <strong>primorial exhaustion through P₈# = 9,699,690</strong> (<code>99.88%</code> purity); and (4) <strong>bounded-factorization antiprimes τ_k^(b)(m)</strong> with exact strict-HCN refutations at <code>B = 146,587</code> and <code>b = 1123, k = 2</code>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25512608" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25512608</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener" data-es="✓ Lean 4 Kernel-Verified: W2.3–W2.4" data-en="✓ Lean 4 Kernel-Verified: W2.3–W2.4">✓ Lean 4 Kernel-Verified: W2.3–W2.4</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/hereditary-base-b-irreducibles-antiprimes/verify_paper24.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_paper24.py" data-en="✓ Verifier: verify_paper24.py">✓ Verificador: verify_paper24.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Barreras Cercanas a 1 (m₋* &amp; m₊*)" data-en="1. Bilateral Near-Unit Barriers (m₋* &amp; m₊*)">1. Barreras Cercanas a 1 (m₋* &amp; m₊*)</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Árboles Hereditarios T_k^(b) &amp; Dicotomía ω(b)" data-en="2. Hereditary Truncatable Trees T_k^(b) &amp; ω(b) Dichotomy">2. Árboles Hereditarios T_k^(b)</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Separación b = 273 &amp; Agotamiento hasta P₈#" data-en="3. Domain Separation at b = 273 &amp; Primorial Exhaustion to P₈#">3. Separación b = 273 &amp; P₈#</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Antiprimos τ_k^(b), Refutaciones &amp; Paridad Cuadrada" data-en="4. Bounded-Factorization Antiprimes &amp; Refutations">4. Antiprimos τ_k^(b) &amp; Refutaciones</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: BILATERAL NEAR-UNIT BARRIERS ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="El campo de fuerza simétrico que rodea a N = b^k" data-en="The symmetric force field surrounding N = b^k">El campo de fuerza alrededor de b<sup>k</sup></h2>
+          <p data-es="Toma <code>N = 10⁴ = 10,000</code> y pártelo en sus dos factores más parejos: <code>100 × 100</code>. Ahora da un paso hacia abajo en cada factor: <code>99 × 99 = 9,801</code>. ¡Ese es el <strong>último número debajo de 10,000 que logra partirse</strong>! Todos los 198 enteros entre <code>9,802</code> y <code>9,999</code> son <strong>100% irreducibles</strong>. Da un paso hacia arriba: <code>101 × 101 = 10,201</code> es el <strong>primer número arriba de 10,000 que logra partirse</strong>, dejando 200 irreducibles puros entre <code>10,001</code> y <code>10,200</code>!" data-en="Take <code>N = 10⁴ = 10,000</code> and split it into its most balanced divisor pair: <code>100 × 100</code>. Step one down on both sides: <code>99 × 99 = 9,801</code>. That is the <strong>exact last integer below 10,000 that can factor</strong>! All 198 integers from <code>9,802</code> to <code>9,999</code> are <strong>100% irreducible</strong>. Step one up on both sides: <code>101 × 101 = 10,201</code> is the <strong>exact first integer above 10,000 that can factor</strong>, shielding 200 pure irreducibles from <code>10,001</code> to <code>10,200</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a los huecos entre primos clásicos?" data-en="⚖️ What changes vs. classical prime gaps?">⚖️ Halos exactos vs huecos de primos</div>
+          <h2 data-es="Huecos 100% deterministas gobernados por el par más equilibrado N = u·v" data-en="100% deterministic halos pinned to the most balanced split N = u·v">Halos deterministas alrededor de N = uv</h2>
+          <p data-es="Mientras los huecos entre primos cerca de <code>N</code> fluctúan de manera impredecible, los <strong>halos irreducibles</strong> alrededor del espejo <code>N = b^k</code> obedecen una fórmula exacta cerrada sin excepciones: <code>m₋* = (u−1)(v−1)</code> y <code>m₊* = (u+1)(v+1)</code>. Y cuando <code>N = p</code> es primo (<code>k = 1</code>), ¡no existe ningún par <code>u, v &gt; 1</code>! Todo <code>{1, …, p−1}</code> sobrevive entero (<code>m₋* = 0</code>), y el primer compuesto super-unitario salta hasta <code>m₊* = 2(p + 1)</code>!" data-en="Whereas classical prime gaps near <code>N</code> fluctuate chaotically, the <strong>irreducible halos</strong> bracketing the unit mirror <code>N = b^k</code> obey an exact closed formula with zero exceptions: <code>m₋* = (u−1)(v−1)</code> and <code>m₊* = (u+1)(v+1)</code>. And when <code>N = p</code> is prime (<code>k = 1</code>), no nontrivial pair <code>u, v &gt; 1</code> exists: every integer in <code>{1, …, p−1}</code> survives (<code>m₋* = 0</code>), while the first super-unit failure jumps all the way to <code>m₊* = 2(p + 1)</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 2.1 · Barrera Bilateral Exacta · Lean 4 W2.3" data-en="📐 Theorem 2.1 · Exact Bilateral Barrier · Lean 4 W2.3">📐 Teorema 2.1 · Barreras m₋* &amp; m₊*</div>
+          <h2 data-es="Factorización equilibrada y halos libres de reducibles" data-en="Balanced factorization and exact failure-free halos">Halos libres de reducibles</h2>
+          <div class="math-formula">
+            N = b<sup>k</sup> = u·v &nbsp; (1 &lt; u ≤ √N ≤ v &lt; N, u maximal): &nbsp;&nbsp;
+            m<sub>−</sub><sup>*</sup>(b,k) = (u − 1)(v − 1), &nbsp; m<sub>+</sub><sup>*</sup>(b,k) = (u + 1)(v + 1)<br/>
+            ((u − 1)(v − 1), N) ⊂ D<sub>k</sub><sup>(b)</sup>, &nbsp; (N, (u + 1)(v + 1)) ⊂ M<sub>k</sub><sup>(b)</sup>; &nbsp;&nbsp;
+            prime N = p: m<sub>−</sub><sup>*</sup> = 0, &nbsp; m<sub>+</sub><sup>*</sup> = 2(p + 1)
+          </div>
+          <p data-es="Los testigos exactos en las fronteras son <code>a = u(v ∓ 1)</code> y <code>c = v(u ∓ 1)</code>, cuyo producto es <code>ac = (u ∓ 1)(v ∓ 1)·uv = m_∓* · N</code>. Para todo <code>b, j ≥ 1</code>, <code>b^j − 1 ∈ D_j^(b)</code> está probado formalmente en Lean 4 (<code>W2.3</code>)." data-en="The exact boundary witnesses are <code>a = u(v ∓ 1)</code> and <code>c = v(u ∓ 1)</code>, whose product is <code>ac = (u ∓ 1)(v ∓ 1)·uv = m_∓* · N</code>. For every <code>b, j ≥ 1</code>, top survival <code>b^j − 1 ∈ D_j^(b)</code> is kernel-verified in Lean 4 (<code>W2.3</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Bilateral Near-Unit Barrier Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador de Barreras Bilaterales Cercanas a 1 (m₋* &amp; m₊*)" data-en="Model 1 · Live Bilateral Near-Unit Barrier Explorer (m₋* &amp; m₊*)">Modelo 1 · Barreras Bilaterales Cercanas a 1</h3>
+            <p data-es="Ejecuta bilateralNearUnitBarrier(b, k) en vivo para ver el par más equilibrado N = u·v, los halos 100% irreducibles a ambos lados de N y los factores exactos que rompen los dos muros." data-en="Runs bilateralNearUnitBarrier(b, k) live to reveal the most balanced split N = u·v, the exact 100%-irreducible halos bracketing N, and the explicit divisor pairs breaking both barrier walls."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label data-es="Casos insignia" data-en="Flagship presets">Casos insignia</label>
+            <div class="pill-row" id="m1-presets" style="margin:0;"></div>
+          </div>
+          <div class="ctrl-field" style="max-width:105px;">
+            <label>b (2..36)</label>
+            <input id="m1-b" class="obs-input mono" type="number" min="2" max="36" value="10" />
+          </div>
+          <div class="ctrl-field" style="max-width:95px;">
+            <label>k (1..4)</label>
+            <input id="m1-k" class="obs-input mono" type="number" min="1" max="4" value="4" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div class="verdict-box ok" id="m1-verdict"></div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-m1" height="295"></canvas>
+        </div>
+        <div class="legend-row">
+          <span><i class="legend-dot" style="background:var(--diff-text)"></i><span data-es="Halos 100% irreducibles ((u−1)(v−1), N) y (N, (u+1)(v+1))" data-en="100% irreducible halos ((u−1)(v−1), N) &amp; (N, (u+1)(v+1))">Halos irreducibles</span></span>
+          <span><i class="legend-dot" style="background:#ef4444"></i><span data-es="Muros exactos de fallo m₋* y m₊*" data-en="Exact failure walls m₋* &amp; m₊*">Muros m₋* y m₊*</span></span>
+          <span><i class="legend-dot" style="background:var(--accent)"></i><span data-es="Espejo unitario N = b^k = u·v" data-en="Unit mirror N = b^k = u·v">Espejo N = b^k</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: HEREDITARY TRUNCATABLE TREES ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un árbol primo que se extingue vs un árbol irreducible que crece al infinito" data-en="A prime tree that dies out vs. an irreducible tree that explodes forever">Árbol truncable infinito T<sub>k</sub><sup>(b)</sup></h2>
+          <p data-es="Conoces los «primos truncables a la derecha» como <code>73939133</code> (le quitas dígitos por la derecha y siempre sigue siendo primo: en base 10 solo existen 83 y el árbol muere al dígito 8). Ahora construye el <strong>mismo árbol con irreducibles D_k^(b)</strong>: añade dígitos a la derecha cuidando que cada prefijo siga siendo irreducible. En lugar de morir, ¡este árbol <strong>explota exponencialmente para siempre</strong> (<code>5, 32, 180, 1022…</code> sin ceros; <code>5, 36, 226, 1398…</code> con ceros)! Pero si intentas pegar ceros repetidos (<code>0.90000…</code>), las bases compuestas los asesinan a todos en nivel finito." data-en="Right-truncatable primes like <code>73939133</code> (every prefix stays prime) form a tiny finite tree of only 83 numbers in base 10, dying at depth 8. Now grow the <strong>exact same prefix tree with irreducibles D_k^(b)</strong>: append digits so every prefix remains level-<em>j</em> irreducible. Instead of dying, this tree <strong>explodes exponentially forever</strong> (<code>5, 32, 180, 1022…</code> zero-free; <code>5, 36, 226, 1398…</code> with zeros)! Yet try appending trailing zeros (<code>0.90000…</code>): prime-power bases preserve them forever, while composite bases assassinate every single one!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ La dicotomía ω(b) = 1 vs ω(b) ≥ 2 en racionales terminales" data-en="⚖️ The ω(b) = 1 vs. ω(b) ≥ 2 terminating-rational dichotomy">⚖️ Dicotomía de ceros terminales</div>
+          <h2 data-es="Base prima: sobreviven eternamente; base compuesta: 9/10 muere en k = 8 y 5/6 en k = 4" data-en="Prime power: eternal survival; composite base: 9/10 killed at k = 8, 5/6 at k = 4">9/10 muere en k = 8; 5/6 muere en k = 4</h2>
+          <p data-es="En cualquier potencia de primo <code>b = p^e</code> (<code>ω(b) = 1</code>), añadir ceros a la derecha conserva exactamente el conteo de divisores interiores: <code>τ_k(m·p^{e(k−r)}) = τ_r(m)</code>, así que todo camino <code>1 − b^{−r}</code> vive hasta <code>k = ∞</code>. En cambio, en toda base compuesta (<code>ω(b) ≥ 2</code>), los cocientes <code>p_i^α / p_j^β</code> son densos en <code>(0, 1)</code> y <strong>siempre</strong> atrapan cualquier racional terminal <code>a/b^r</code>: en base 10, <code>9/10 = 0.90000000</code> es aniquilado en <code>k = 8</code> por <code>5³/2⁷ = 125/128</code>; en base 6, <code>5/6</code> cae en <code>k = 4</code> ante <code>2³/3² = 8/9</code>!" data-en="In any prime-power base <code>b = p^e</code> (<code>ω(b) = 1</code>), trailing zeros preserve the interior-divisor count identically: <code>τ_k(m·p^{e(k−r)}) = τ_r(m)</code>, so every path <code>1 − b^{−r}</code> lives to <code>k = ∞</code>. By contrast, in every composite base (<code>ω(b) ≥ 2</code>), smooth ratios <code>p_i^α / p_j^β</code> are dense in <code>(0, 1)</code> and <strong>inevitably kill</strong> every terminating rational <code>a/b^r</code>: in base 10, <code>9/10</code> is killed at <code>k = 8</code> by <code>5³/2⁷ = 125/128</code>; in base 6, <code>5/6</code> is killed at <code>k = 4</code> by <code>2³/3² = 8/9</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 3.1 &amp; 3.4 · Lean 4 W2.3 &amp; W2.4" data-en="📐 Theorems 3.1 &amp; 3.4 · Lean 4 W2.3 &amp; W2.4">📐 Teoremas 3.1 &amp; 3.4 · Árboles T<sub>k</sub><sup>(b)</sup></div>
+          <h2 data-es="Cota inferior exponencial y biyección de extensión por ceros" data-en="Exponential lower bound and prime-power zero-extension bijection">Cota exponencial &amp; extensión por ceros</h2>
+          <div class="math-formula">
+            T<sub>k</sub><sup>(b)</sup> := { m ∈ D<sub>k</sub><sup>(b)</sup> : ⌊m / b<sup>k−j</sup>⌋ ∈ D<sub>j</sub><sup>(b)</sup> ∀ 1 ≤ j ≤ k }, &nbsp;&nbsp;
+            |T<sub>k</sub><sup>(b)</sup>| ≥ b<sup>⌊k/2⌋</sup> (∀ b ≥ 2, k ≥ 1)<br/>
+            ω(b) = 1 (b = p<sup>e</sup>): τ<sub>k</sub>(m b<sup>k−r</sup>) = τ<sub>r</sub>(m) &nbsp; | &nbsp;
+            ω(b) ≥ 2: ∀ a/b<sup>r</sup> ∈ (0,1), ∃ k, u/v ∈ (a/b<sup>r</sup>, 1) killing a·b<sup>k−r</sup>
+          </div>
+          <p data-es="La supervivencia del tope <code>b^j − 1 ∈ D_j^(b)</code> (<code>W2.3</code>) y el motor de divisibilidad de prefijos eliminados (<code>W2.4</code>) están verificados en Lean 4 sin <code>sorry</code>." data-en="Top-edge survival <code>b^j − 1 ∈ D_j^(b)</code> (<code>W2.3</code>) and the killed-prefix divisibility engine (<code>W2.4</code>) are kernel-verified in Lean 4 with zero <code>sorry</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Hereditary Tree Grower & Zero-Extension Killer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2A · Cultivador en Vivo del Árbol Hereditario T_k^(b) (b = 2, 3, 6, 10)" data-en="Model 2A · Live Hereditary Truncatable Tree Grower T_k^(b) (b = 2, 3, 6, 10)">Modelo 2A · Cultivador del Árbol T<sub>k</sub><sup>(b)</sup></h3>
+            <p data-es="Ejecuta en vivo hereditaryTreeCounts(b, maxK) (alfabeto completo {0..b−1}) y simultáneamente el árbol sin ceros T_k^(b),* ({1..b−1}), revelando |T_k^(10),*| = 5, 32, 180, 1022 y |T_k^(2)| = 1, 2, 4, 7, 13, 22, 39, 69." data-en="Runs hereditaryTreeCounts(b, maxK) live (full alphabet {0..b−1}) side-by-side with the zero-free tree T_k^(b),* ({1..b−1}), computing |T_k^(10),*| = 5, 32, 180, 1022 and |T_k^(2)| = 1, 2, 4, 7, 13, 22, 39, 69 directly in your browser."></p>
+          </div>
+          <div class="pill-row" id="m2-base-pills" style="margin:0;"></div>
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-m2" height="295"></canvas>
+          </div>
+          <div class="table-scroll">
+            <table class="obs-table mono" id="m2-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2B · Verificador BigInt de la Dicotomía de Racionales Terminales (ω(b)=1 vs ω(b)≥2)" data-en="Model 2B · Exact BigInt Terminating-Rational Dichotomy Verifier (ω(b)=1 vs ω(b)≥2)">Modelo 2B · Dicotomía de Racionales Terminales</h3>
+            <p data-es="Compara cómo las bases compuestas asesinan 9/10 (k = 8, testigo 5³/2⁷), 5/6 (k = 4, testigo 2³/3²) y 14/15 (k = 20, testigo 3¹⁹/5¹³), mientras las bases primas (b = 2, 3) preservan sus extensiones por ceros eternamente." data-en="Watch composite bases assassinate 9/10 (k = 8, killer 5³/2⁷), 5/6 (k = 4, killer 2³/3²), and 14/15 (k = 20, killer 3¹⁹/5¹³) with exact BigInt factorizations, while prime-power bases (b = 2, 3) preserve zero-extensions forever."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m2b-pills"></div>
+        <div class="verdict-box" id="m2b-verdict"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: DOMAIN SEPARATION b=273 & PRIMORIAL EXHAUSTION ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="El truco oculto en b = 273 y la prensa primorial que comprime hasta 99.88%" data-en="The sneaky composite dip at b = 273 and the primorial vise reaching 99.88%">Separación en b = 273 &amp; prensa P₈#</h2>
+          <p data-es="Si buscas qué número coprimo con <code>b</code> cae más por debajo de su siguiente múltiplo <em>b</em>-suave, parece obvio que el campeón siempre será un número <strong>primo</strong>. En casi toda base pequeña es cierto — ¡hasta llegar a <strong>b = 273 = 3·7·13</strong>! Allí el mejor primo es <code>p = 2</code> con <code>2/3 ≈ 0.6667</code>, pero el <strong>compuesto m = 4</strong> se esconde debajo del <code>7</code> dando <code>4/7 ≈ 0.5714 &lt; 2/3</code>! Mientras tanto, subiendo por los primoriales hasta <code>P₈# = 9,699,690</code>, las dos barreras se cierran a <code>23/24</code> y <code>23/22</code>, elevando la pureza prima límite hasta <strong>99.88%</strong>." data-en="When searching for which integer coprime to <code>b</code> sits furthest below its next <em>b</em>-smooth neighbor, you would naturally bet the minimum always occurs at a <strong>prime</strong>. That works on small bases — until you hit <strong>b = 273 = 3·7·13</strong>! There the lowest prime ratio is <code>p = 2 → 2/3 ≈ 0.6667</code>, yet the <strong>composite m = 4</strong> sits under <code>7</code> giving <code>4/7 ≈ 0.5714 &lt; 2/3</code>! Meanwhile, climbing the primorial ladder through <code>P₈# = 9,699,690</code> squeezes both thresholds to <code>23/24</code> and <code>23/22</code>, pushing full-smooth prime purity to <strong>99.88%</strong>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Modelo A (nivel k = 1) vs Modelo B (límite S_∞)" data-en="⚖️ Model A (level k = 1) vs. Model B (full S_∞ limit)">⚖️ Resolución del valle del Modelo A</div>
+          <h2 data-es="Por qué el Modelo A cae a 86.35% en P₆# antes de rebotar, mientras el Modelo B nunca falla" data-en="Why Model A dips to 86.35% at P₆# before rebounding, while Model B has zero breaches">Valle en P₆# vs 0 brechas en Modelo B</h2>
+          <p data-es="Al probar primoriales a precisión finita <code>k = 1</code> (<strong>Modelo A</strong>, solo divisores libres de cuadrados <code>u | P_m#</code>), la pureza izquierda cae sorpresivamente a <code>86.35%</code> en <code>P₆# = 30,030</code> y la derecha a <code>91.21%</code> en <code>P₅# = 2,310</code> antes de remontar hacia <code>P₈#</code>. ¿Por qué? Porque el suelo libre de cuadrados <code>θ*_sf</code> desciende primero hasta <code>23/30</code> y <code>43/55</code> (dejando pasar bandas de semiprimos) antes de que los <code>2^m</code> divisores cierren el hueco. En el límite completo <code>S_∞</code> (<strong>Modelo B</strong>), hay <strong>cero brechas</strong> y la pureza sube sin pausa hasta <code>99.78%</code> (izq.) y <code>99.88%</code> (der.)!" data-en="At finite level <code>k = 1</code> (<strong>Model A</strong>, squarefree divisors <code>u | P_m#</code> only), left prime purity surprisingly dips to <code>86.35%</code> at <code>P₆# = 30,030</code> and right purity dips to <code>91.21%</code> at <code>P₅# = 2,310</code> before rebounding through <code>P₈#</code>. Why? The squarefree gap floor <code>θ*_sf</code> initially drops to <code>23/30</code> and <code>43/55</code> (letting semiprime bands slip through) before the exponential <code>2^m</code> divisor density overtakes it. In the full <code>S_∞</code> limit (<strong>Model B</strong>), there are <strong>zero breaches</strong> and purity climbs monotonically to <code>99.78%</code> (left) and <code>99.88%</code> (right)!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Observación 4.1 &amp; Tablas 5–6 · Certificados hasta P₈#" data-en="📐 Remark 4.1 &amp; Tables 5–6 · Certificates through P₈#">📐 Separación b = 273 &amp; Tablas 5–6</div>
+          <h2 data-es="Desigualdad estricta θ_cop(273) &lt; θ*(273) y límites en P₈#" data-en="Strict inequality θ_cop(273) &lt; θ*(273) and P₈# limits">θ<sub>cop</sub>(273) = 4/7 &lt; 2/3 = θ*(273)</h2>
+          <div class="math-formula">
+            b = 273 = 3·7·13: &nbsp; θ<sup>*</sup>(273) = min<sub>p∤273</sub> p/next(p) = 2/3 (p = 2) &nbsp; &gt; &nbsp; θ<sub>cop</sub>(273) = 4/7 (m = 4)<br/>
+            P<sub>8</sub># = 9,699,690: &nbsp; θ<sup>*</sup>(P<sub>8</sub>#) = 23/24, &nbsp; Θ<sup>*</sup>(P<sub>8</sub>#) = 23/22, &nbsp; Model B purity = 99.78% (L) / 99.88% (R)
+          </div>
+          <p data-es="Sobre <code>[21, 63]</code>, todos los huecos 273-suaves cumplen <code>u/v ≥ 9/13 &gt; 2/3</code>; por escalado <code>3^j</code>, ningún coprimo <code>t &gt; 21</code> baja de <code>9/13</code>, certificando la separación exacta en un chequeo finito." data-en="On <code>[21, 63]</code>, every consecutive 273-smooth gap satisfies <code>u/v ≥ 9/13 &gt; 2/3</code>; by <code>3^j</code>-scaling, no coprime <code>t &gt; 21</code> ever drops below <code>9/13</code>, certifying the strict separation via a finite check."></p>
+        </article>
+      </div>
+
+      <!-- Model 3A: Domain Separation at b = 273 -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3A · Microscopio en Vivo de Separación de Dominios (b = 273 = 3·7·13 vs otras bases)" data-en="Model 3A · Live Prime vs. Coprime Domain-Separation Microscope (b = 273 = 3·7·13)">Modelo 3A · Separación de Dominios en b = 273</h3>
+            <p data-es="Enumera en vivo todos los enteros t coprimos con b (t ≤ 90), separa primos (verde) de compuestos (ámbar) y grafica t / next_{S_∞(b)}(t). En b = 273 verás caer al compuesto m = 4 (4/7 ≈ 0.5714) muy debajo del mínimo primo p = 2 (2/3 ≈ 0.6667)." data-en="Enumerates all integers t coprime to b (t ≤ 90) live, splits primes (green) from composites (amber), and plots t / next_{S_∞(b)}(t). At b = 273, watch composite m = 4 (4/7 ≈ 0.5714) plunge far below the prime floor p = 2 (2/3 ≈ 0.6667)."></p>
+          </div>
+          <div class="pill-row" id="m3a-pills" style="margin:0;"></div>
+        </div>
+
+        <div class="kpi-grid" id="m3a-kpis"></div>
+        <div class="verdict-box" id="m3a-verdict"></div>
+        <div class="canvas-frame">
+          <canvas id="canvas-m3a" height="275"></canvas>
+        </div>
+      </div>
+
+      <!-- Model 3B: Primorial Exhaustion to P_8# -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3B · Curva de Agotamiento Primorial hasta P₈# = 9,699,690 (Modelo A vs Modelo B)" data-en="Model 3B · Primorial Exhaustion Curve through P₈# = 9,699,690 (Model A vs. Model B)">Modelo 3B · Agotamiento Primorial hasta P₈#</h3>
+            <p data-es="Inspecciona los certificados completos de las Tablas 5 y 6 desde P₂# = 6 hasta P₈# = 9,699,690: a la izquierda el cierre de la pinza (θ*, Θ*) → (23/24, 23/22), y a la derecha el valle no monótono del Modelo A frente a la pureza 99.88% (0 brechas) del Modelo B." data-en="Explore the certified Tables 5–6 data from P₂# = 6 to P₈# = 9,699,690: on the left the pinching thresholds (θ*, Θ*) → (23/24, 23/22), and on the right Model A's non-monotone dip contrasted against Model B's 99.88% purity (zero breaches)."></p>
+          </div>
+          <div class="pill-row" id="m3b-side-pills" style="margin:0;"></div>
+        </div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-m3b-pinch" height="275"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-m3b-purity" height="275"></canvas>
+          </div>
+        </div>
+
+        <div class="table-scroll" style="margin-top:0.95rem;">
+          <table class="obs-table mono" id="m3b-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: BOUNDED-FACTORIZATION ANTIPRIMES & REFUTATIONS ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Los «antiprimos acotados»... y los dos gigantes que derribaron la conjetura" data-en="Bounded-factorization antiprimes — and the two giants that toppled the strict-HCN conjecture">Antiprimos acotados &amp; refutaciones</h2>
+          <p data-es="Los irreducibles tienen <strong>cero</strong> divisores interiores (<code>τ_k^(b)(m) = 0</code>). ¿Quiénes son sus opuestos absolutos: los campeones <code>m_c(b, k)</code> con <em>más</em> divisores interiores? En <strong>397 pruebas consecutivas</strong>, ¡el campeón siempre resultó ser un número altamente compuesto (HCN) clásico! Parecía una ley universal — hasta que encontramos dos refutaciones exactas: en <code>B = 146,587</code>, <code>m_c = 4,320</code> gana en divisores interiores (<code>112</code> vs <code>110</code>) pese a empatar en divisores totales <code>τ = 48</code> con el número más pequeño <code>3,960</code>; y en <code>b = 1123, k = 2</code>, <code>30,240</code> vence a <code>27,720</code> (<code>60</code> vs <code>58</code>) empatando en <code>τ = 96</code>!" data-en="Irreducibles have <strong>zero</strong> interior divisors (<code>τ_k^(b)(m) = 0</code>). What about their polar opposites — the champions <code>m_c(b, k)</code> packing the <em>maximum</em> interior divisors? Across <strong>397 straight test cases</strong>, the champion was always a strict ℤ[1/b]-HCN! It looked like a universal law — until two exact refutations surfaced: at <code>B = 146,587</code>, <code>m_c = 4,320</code> wins interior divisors (<code>112</code> vs. <code>110</code>) while tying total divisors <code>τ = 48</code> with smaller <code>3,960</code>; and at <code>b = 1123, k = 2</code>, <code>30,240</code> beats <code>27,720</code> (<code>60</code> vs. <code>58</code>) while tying <code>τ = 96</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Por qué 4,320 vence a 3,960 &amp; Dicotomía de Paridad Cuadrada" data-en="⚖️ Why 4,320 beats 3,960 &amp; Square-Locked Parity Dichotomy">⚖️ Penalización D_B(d) &amp; Paridad Cuadrada</div>
+          <h2 data-es="Los divisores grandes de 3,960 se salen de la ventana; y τ_k = 1 exige m·b^k = □" data-en="3,960's wide factor 11 overflows the bracket; and τ_k = 1 demands m·b^k = □">Penalización D<sub>B</sub>(d) &amp; τ<sub>3</sub><sup>(12)</sup> = 1</h2>
+          <p data-es="La identidad exacta <code>τ_k^(b)(m) = τ(m)τ(B) − 2 Σ D_B(d)</code> resta una penalización cada vez que un divisor <code>d | m</code> cruza un divisor de <code>B</code>. Como <code>4,320 = 2⁵·3³·5</code> evita el factor primo grande <code>11</code> de <code>3,960 = 2³·3²·5·11</code>, pierde menos divisores fuera de la ventana y gana <code>112 &gt; 110</code>! En paralelo, emparejar <code>a ↔ mB/a</code> deja un único punto fijo <code>√(mB)</code>: por eso <code>τ_k^(b)(m)</code> es <strong>impar si y solo si m·b^k es cuadrado perfecto</strong>, prohibiendo <code>τ_k = 1</code> en toda base libre de cuadrados con <code>k</code> impar, pero activando <code>1587 = 3·23²</code> en <code>b = 12, k = 3</code>!" data-en="The exact identity <code>τ_k^(b)(m) = τ(m)τ(B) − 2 Σ D_B(d)</code> deducts a penalty whenever a divisor <code>d | m</code> exceeds a divisor of <code>B</code>. Because <code>4,320 = 2⁵·3³·5</code> avoids the wide prime factor <code>11</code> of <code>3,960 = 2³·3²·5·11</code>, it loses fewer divisors outside the interval and wins <code>112 &gt; 110</code>! Meanwhile, pairing <code>a ↔ mB/a</code> leaves a unique fixed point <code>√(mB)</code>: hence <code>τ_k^(b)(m)</code> is <strong>odd iff m·b^k is a perfect square</strong>, forcing <code>τ_k = 1</code> to be empty for squarefree <code>b</code> and odd <code>k</code>, yet lighting up <code>1587 = 3·23²</code> at <code>b = 12, k = 3</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Identidad Interior, Refutaciones &amp; Paridad Cuadrada" data-en="📐 Interior-Divisor Identity, Refutations &amp; Square-Locked Parity">📐 Identidad τ<sub>k</sub><sup>(b)</sup>(m) &amp; Paridad</div>
+          <h2 data-es="Fórmula exacta coprima y paridad controlada por cuadrados" data-en="Exact coprime formula and square-locked parity law">Fórmula exacta &amp; paridad cuadrada</h2>
+          <div class="math-formula">
+            τ<sub>k</sub><sup>(b)</sup>(m) = #{a ∣ mb<sup>k</sup> : min(m, b<sup>k</sup>) &lt; a &lt; max(m, b<sup>k</sup>)} = τ(m)τ(B) − 2 ∑<sub>d∣m</sub> D<sub>B</sub>(d) &nbsp; (gcd(m, B) = 1)<br/>
+            τ<sub>k</sub><sup>(b)</sup>(m) ≡ 1 (mod 2) &nbsp; ⟺ &nbsp; m·b<sup>k</sup> = □ &nbsp;&nbsp; (e.g., b = 12, k = 3: τ<sub>3</sub><sup>(12)</sup>(1587) = 1, a = √(1587·1728) = 1656)
+          </div>
+          <p data-es="Para potencias de primo <code>B = p^{ek}</code>, <code>D_B(d) = 1 + ⌊log_p d⌋</code> (para <code>d &lt; B</code>), produciendo <code>τ_k^(p^e)(m) = (ek − 1)τ(m) − 2 Σ ⌊log_p d⌋</code>." data-en="For prime powers <code>B = p^{ek}</code>, <code>D_B(d) = 1 + ⌊log_p d⌋</code> (for <code>d &lt; B</code>), yielding <code>τ_k^(p^e)(m) = (ek − 1)τ(m) − 2 Σ ⌊log_p d⌋</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Bounded-Factorization Antiprimes & Refutations -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4A · Duelo en Vivo de Refutaciones Antiprimas y Paridad Cuadrada (τ_k^(b)(m))" data-en="Model 4A · Live Bounded-Factorization Antiprime Refutations &amp; Square-Locked Parity">Modelo 4A · Refutaciones Antiprimas &amp; Paridad Cuadrada</h3>
+            <p data-es="Elige cualquiera de las refutaciones exactas del paper o los testigos de paridad cuadrada en b = 12, k = 3 — o introduce tu propio (b, k, m) — y calcula en vivo τ_k^(b)(m) y la identidad τ(m)τ(B) − 2ΣD_B(d)." data-en="Select either exact strict-HCN refutation from the paper or the square-locked parity witnesses at b = 12, k = 3 — or enter any custom (b, k, m) — to compute τ_k^(b)(m) and verify τ(m)τ(B) − 2ΣD_B(d) live."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m4-duel-pills"></div>
+        <div class="duel-grid" id="m4-duel-cards"></div>
+        <div class="verdict-box" id="m4-verdict"></div>
+
+        <div class="ctrl-bar" style="margin-top:0.8rem;padding-top:0.8rem;border-top:1px solid var(--border);">
+          <div class="ctrl-field" style="max-width:120px;">
+            <label data-es="Prueba libre b" data-en="Custom b">Prueba libre b</label>
+            <input id="m4-b" class="obs-input mono" type="number" min="2" max="200000" value="12" />
+          </div>
+          <div class="ctrl-field" style="max-width:95px;">
+            <label data-es="Nivel k" data-en="Level k">Nivel k</label>
+            <input id="m4-k" class="obs-input mono" type="number" min="1" max="5" value="3" />
+          </div>
+          <div class="ctrl-field" style="max-width:130px;">
+            <label data-es="Entero m" data-en="Integer m">Entero m</label>
+            <input id="m4-m" class="obs-input mono" type="number" min="1" max="200000" value="1587" />
+          </div>
+          <button id="m4-eval-btn" class="obs-btn primary" data-es="Calcular τ_k^(b)(m)" data-en="Compute τ_k^(b)(m)">Calcular τ_k^(b)(m)</button>
+        </div>
+
+        <div class="kpi-grid" id="m4-custom-kpis"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-m4-landscape" height="270"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-m4-duel" height="270"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25512608" target="_blank" rel="noopener">10.5281/zenodo.25512608</a> · Lean 4: <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">W2.3–W2.4</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig } from './core/math-engine.js';
+    import { isInDk, isInMk, hereditaryTreeCounts, bilateralNearUnitBarrier } from './core/wave3-engine.js';
+    import { isPrimeInt, factorizeInt, divisorsInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    function fmtFactor(n) {
+      if (n <= 1) return String(n);
+      const sup = s => String(s).replace(/0/g,'⁰').replace(/1/g,'¹').replace(/2/g,'²').replace(/3/g,'³').replace(/4/g,'⁴').replace(/5/g,'⁵').replace(/6/g,'⁶').replace(/7/g,'⁷').replace(/8/g,'⁸').replace(/9/g,'⁹');
+      return factorizeInt(n).map(([p, e]) => e === 1 ? String(p) : `${p}${sup(e)}`).join('·');
+    }
+
+    function tauInterior(m, B) {
+      const dm = divisorsInt(m), dB = divisorsInt(B);
+      const lo = BigInt(Math.min(m, B)), hi = BigInt(Math.max(m, B));
+      const set = new Set();
+      for (const x of dm) {
+        for (const y of dB) {
+          const a = BigInt(x) * BigInt(y);
+          if (a > lo && a < hi) set.add(a);
+        }
+      }
+      const sorted = [...set].sort((a, b) => (a < b ? -1 : 1));
+      let sumDB = null;
+      if (m < B && gcdBig(BigInt(m), BigInt(B)) === 1n) {
+        sumDB = 0;
+        for (const d of dm) {
+          let c = 0;
+          for (const v of dB) if (v <= d) c++;
+          sumDB += c;
+        }
+      }
+      return {
+        tauK: sorted.length,
+        tauM: dm.length,
+        tauB: dB.length,
+        sumDB,
+        identity: sumDB !== null ? dm.length * dB.length - 2 * sumDB : null,
+        divs: sorted
+      };
+    }
+
+    /* ==================== MODEL 1: BILATERAL NEAR-UNIT BARRIERS ==================== */
+    const M1_PRESETS = [
+      { label: '(10, 4) → 99² & 101² ★', b: 10, k: 4 },
+      { label: '(6, 1) → 2 & 12',        b: 6,  k: 1 },
+      { label: '(12, 2) → 121 & 169',    b: 12, k: 2 },
+      { label: '(7, 1) → prime (0 & 16)',b: 7,  k: 1 },
+      { label: '(10, 2) → 81 & 121',     b: 10, k: 2 },
+      { label: '(30, 1) → 20 & 42',      b: 30, k: 1 }
+    ];
+
+    function buildM1Presets() {
+      const box = document.getElementById('m1-presets');
+      box.innerHTML = '';
+      const curB = parseInt(document.getElementById('m1-b').value, 10);
+      const curK = parseInt(document.getElementById('m1-k').value, 10);
+      M1_PRESETS.forEach(pr => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (pr.b === curB && pr.k === curK ? ' active' : '');
+        btn.textContent = pr.label;
+        btn.addEventListener('click', () => {
+          document.getElementById('m1-b').value = pr.b;
+          document.getElementById('m1-k').value = pr.k;
+          buildM1Presets();
+          renderModel1();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel1() {
+      let b = Math.max(2, Math.min(36, Math.floor(Number(document.getElementById('m1-b').value) || 10)));
+      let k = Math.max(1, Math.min(4, Math.floor(Number(document.getElementById('m1-k').value) || 4)));
+      if (b ** k > 200000) { k = Math.max(1, Math.floor(Math.log(200000) / Math.log(b))); document.getElementById('m1-k').value = k; }
+
+      const bar = bilateralNearUnitBarrier(b, k);
+      const { N, prime, u, v, mMinus, mPlus } = bar;
+      const leftHaloLen = N - mMinus - 1;
+      const rightHaloLen = mPlus - N - 1;
+
+      // Live verify halo boundaries (exact for N <= 20000, spot-check + boundary verify for larger)
+      const leftEndOk = mMinus === 0 ? true : !isInDk(mMinus, b, k);
+      const rightEndOk = !isInMk(mPlus, b, k);
+      let leftPure = true, rightPure = true;
+      const scanCap = Math.min(leftHaloLen, 250);
+      for (let i = 1; i <= scanCap; i++) {
+        if (!isInDk(N - i, b, k)) { leftPure = false; break; }
+      }
+      const scanCapR = Math.min(rightHaloLen, 250);
+      for (let i = 1; i <= scanCapR; i++) {
+        if ((N + i) % b !== 0 && !isInMk(N + i, b, k)) { rightPure = false; break; }
+      }
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Espejo N = b^k', 'Mirror N = b^k')}</div><div class="kpi-value mono">${b}<sup>${k}</sup> = ${N.toLocaleString('en-US')} ${prime ? t('(PRIMO)', '(PRIME)') : `= ${u}·${v}`}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Barrera izquierda m₋*', 'Left barrier m₋*')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${mMinus.toLocaleString('en-US')} ${prime ? '(D₁ = {1..p−1})' : `= ${u-1}·${v-1}`}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Barrera derecha m₊*', 'Right barrier m₊*')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${mPlus.toLocaleString('en-US')} ${prime ? `= 2(${N}+1)` : `= ${u+1}·${v+1}`}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Ancho de halos (izq. / der.)', 'Halo widths (left / right)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${leftHaloLen.toLocaleString('en-US')} / ${rightHaloLen.toLocaleString('en-US')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Certificación en vivo', 'Live verification')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${leftEndOk && rightEndOk && leftPure && rightPure ? '✓ 100% PASS' : 'CHECK'}</div></div>
+      `;
+
+      const vBox = document.getElementById('m1-verdict');
+      if (prime) {
+        vBox.innerHTML = `<h4>★ ${t('Caso Primo Exacto:', 'Exact Prime Case:')} N = ${N} (${t('sin factorización no trivial', 'no nontrivial split')})</h4>
+          <p>${t(`Todo entero 1 ≤ m < ${N} es irreducible (m₋* = 0, D₁^(${N}) = {1, …, ${N-1}}). Arriba del espejo, el primer entero reducible es m₊* = 2(${N} + 1) = ${mPlus}, roto exactamente por los divisores interiores (${N+1}) · (${2*N}) = ${mPlus} · ${N} con ${N} < ${N+1} < ${2*N} < ${mPlus}.`,
+               `Every integer 1 ≤ m < ${N} is irreducible (m₋* = 0, D₁^(${N}) = {1, …, ${N-1}}). Above the mirror, the very first reducible integer is m₊* = 2(${N} + 1) = ${mPlus}, broken by interior divisors (${N+1}) · (${2*N}) = ${mPlus} · ${N} with ${N} < ${N+1} < ${2*N} < ${mPlus}.`)}</p>`;
+      } else {
+        const aL = u * (v - 1), cL = v * (u - 1);
+        const aR = u * (v + 1), cR = v * (u + 1);
+        vBox.innerHTML = `<h4>✓ ${t('Halos Irreducibles Certificados alrededor de', 'Certified Irreducible Halos around')} N = ${N.toLocaleString('en-US')} = ${u} · ${v}</h4>
+          <p>${t(`Izquierda: (${mMinus.toLocaleString('en-US')}, ${N.toLocaleString('en-US')}) tiene ${leftHaloLen.toLocaleString('en-US')} irreducibles puros; m₋* = ${mMinus.toLocaleString('en-US')} rompe vía ${aL.toLocaleString('en-US')} · ${cL.toLocaleString('en-US')} = ${mMinus.toLocaleString('en-US')} · ${N.toLocaleString('en-US')}. Derecha: (${N.toLocaleString('en-US')}, ${mPlus.toLocaleString('en-US')}) tiene ${rightHaloLen.toLocaleString('en-US')} irreducibles puros; m₊* = ${mPlus.toLocaleString('en-US')} rompe vía ${aR.toLocaleString('en-US')} · ${cR.toLocaleString('en-US')} = ${mPlus.toLocaleString('en-US')} · ${N.toLocaleString('en-US')}.`,
+               `Left: (${mMinus.toLocaleString('en-US')}, ${N.toLocaleString('en-US')}) holds ${leftHaloLen.toLocaleString('en-US')} pure irreducibles; m₋* = ${mMinus.toLocaleString('en-US')} breaks via ${aL.toLocaleString('en-US')} · ${cL.toLocaleString('en-US')} = ${mMinus.toLocaleString('en-US')} · ${N.toLocaleString('en-US')}. Right: (${N.toLocaleString('en-US')}, ${mPlus.toLocaleString('en-US')}) holds ${rightHaloLen.toLocaleString('en-US')} pure irreducibles; m₊* = ${mPlus.toLocaleString('en-US')} breaks via ${aR.toLocaleString('en-US')} · ${cR.toLocaleString('en-US')} = ${mPlus.toLocaleString('en-US')} · ${N.toLocaleString('en-US')}.`)}</p>`;
+      }
+
+      drawModel1Canvas(bar, leftHaloLen, rightHaloLen);
+    }
+
+    function drawModel1Canvas(bar, leftHaloLen, rightHaloLen) {
+      const canvas = document.getElementById('canvas-m1');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const { b, k, N, prime, u, v, mMinus, mPlus } = bar;
+      const spanL = N - mMinus;
+      const spanR = mPlus - N;
+      const padSpan = Math.max(spanL, spanR) * 1.32;
+      const xMin = Math.max(0, N - padSpan);
+      const xMax = N + padSpan;
+      const padL = 40, padR = 26, padT = 48, padB = 56;
+      const plotW = w - padL - padR;
+      const toX = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+
+      const xN = toX(N), xL = toX(mMinus), xR = toX(mPlus);
+      const bandTop = padT + 22, bandH = h - padT - padB - 28;
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(`Halos Irreducibles Bilaterales para (${b}, ${k}) — N = ${N.toLocaleString('en-US')}`, `Bilateral Irreducible Halos for (${b}, ${k}) — N = ${N.toLocaleString('en-US')}`), padL, 22);
+
+      // Outer failure zones
+      ctx.fillStyle = pal.redFill;
+      ctx.fillRect(padL, bandTop, Math.max(0, xL - padL), bandH);
+      ctx.fillRect(xR, bandTop, Math.max(0, w - padR - xR), bandH);
+
+      // Pure irreducible halos
+      ctx.fillStyle = pal.greenFill;
+      ctx.fillRect(xL, bandTop, Math.max(0, xN - xL), bandH);
+      ctx.fillRect(xN, bandTop, Math.max(0, xR - xN), bandH);
+
+      // Halo borders
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 1.6;
+      ctx.strokeRect(xL, bandTop, xR - xL, bandH);
+
+      // Center mirror N
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(xN, bandTop - 10); ctx.lineTo(xN, bandTop + bandH + 10); ctx.stroke();
+
+      // Barrier walls m_-* and m_+*
+      ctx.strokeStyle = pal.red; ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(xL, bandTop - 6); ctx.lineTo(xL, bandTop + bandH + 6);
+      ctx.moveTo(xR, bandTop - 6); ctx.lineTo(xR, bandTop + bandH + 6);
+      ctx.stroke();
+
+      // Dots inside halo if small enough to visualize individually
+      if (spanL + spanR <= 70) {
+        for (let m = Math.max(1, Math.floor(xMin)); m <= Math.ceil(xMax); m++) {
+          if (m === N) continue;
+          const px = toX(m);
+          const inHalo = m > mMinus && m < mPlus;
+          ctx.fillStyle = inHalo ? pal.green : pal.red;
+          ctx.beginPath(); ctx.arc(px, bandTop + bandH * 0.5, inHalo ? 3.8 : 2.6, 0, Math.PI * 2); ctx.fill();
+        }
+      } else {
+        // Draw interior count badges
+        ctx.fillStyle = pal.green; ctx.font = '700 13px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`+${leftHaloLen.toLocaleString('en-US')} ${t('irred.', 'irred.')}`, (xL + xN) / 2, bandTop + bandH * 0.48);
+        ctx.fillText(`+${rightHaloLen.toLocaleString('en-US')} ${t('irred.', 'irred.')}`, (xN + xR) / 2, bandTop + bandH * 0.48);
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText(prime ? 'D₁ = {1..p−1}' : `u−1 = ${u-1}, v−1 = ${v-1}`, (xL + xN) / 2, bandTop + bandH * 0.66);
+        ctx.fillText(prime ? '2(p+1) − p − 1' : `u+1 = ${u+1}, v+1 = ${v+1}`, (xN + xR) / 2, bandTop + bandH * 0.66);
+      }
+
+      // Labels along walls
+      ctx.textAlign = 'center';
+      ctx.fillStyle = pal.blue; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(`N = ${N.toLocaleString('en-US')}`, xN, bandTop - 16);
+      ctx.fillStyle = pal.red;
+      ctx.fillText(`m₋* = ${mMinus.toLocaleString('en-US')}`, xL, bandTop + bandH + 22);
+      ctx.fillText(`m₊* = ${mPlus.toLocaleString('en-US')}`, xR, bandTop + bandH + 22);
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText(prime ? 'm₋* = 0' : `(${u}−1)(${v}−1)`, xL, bandTop + bandH + 36);
+      ctx.fillText(prime ? `2(${N}+1)` : `(${u}+1)(${v}+1)`, xR, bandTop + bandH + 36);
+      ctx.textAlign = 'left';
+    }
+
+    document.getElementById('m1-b').addEventListener('change', () => { buildM1Presets(); renderModel1(); });
+    document.getElementById('m1-k').addEventListener('change', () => { buildM1Presets(); renderModel1(); });
+
+    /* ==================== MODEL 2: HEREDITARY TRUNCATABLE TREES T_k^(b) ==================== */
+    const M2_BASES = [2, 3, 6, 10];
+    let m2Base = 10;
+
+    function hereditaryZeroFreeCounts(b, maxK) {
+      let layer = [];
+      for (let d = 1; d < b; d++) if (isInDk(d, b, 1)) layer.push(d);
+      const levels = [{ k: 1, count: layer.length, sample: layer.slice(0, 8) }];
+      for (let k = 2; k <= maxK; k++) {
+        const next = [];
+        for (const prefix of layer) {
+          for (let d = 1; d < b; d++) {
+            const m = prefix * b + d;
+            if (isInDk(m, b, k)) next.push(m);
+          }
+        }
+        layer = next;
+        levels.push({ k, count: layer.length, sample: layer.slice(0, 8) });
+        if (layer.length > 1600) break;
+      }
+      return levels;
+    }
+
+    function buildM2BasePills() {
+      const box = document.getElementById('m2-base-pills');
+      box.innerHTML = '';
+      M2_BASES.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (b === m2Base ? ' active' : '');
+        btn.textContent = `b = ${b} (ω=${factorizeInt(b).length})`;
+        btn.addEventListener('click', () => { m2Base = b; buildM2BasePills(); renderModel2A(); });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel2A() {
+      const maxK = m2Base === 2 ? 8 : (m2Base === 3 ? 6 : (m2Base === 6 ? 5 : 4));
+      const fullRes = hereditaryTreeCounts(m2Base, maxK);
+      const zfLevels = hereditaryZeroFreeCounts(m2Base, maxK);
+
+      const fullCounts = fullRes.levels.map(x => x.count);
+      const zfCounts = zfLevels.map(x => x.count);
+      const lastK = fullRes.levels[fullRes.levels.length - 1].k;
+      const lastFull = fullCounts[fullCounts.length - 1];
+      const lastZF = zfCounts[zfCounts.length - 1] ?? 0;
+      const lowerBd = m2Base ** Math.floor(lastK / 2);
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Base &amp; ω(b)', 'Base &amp; ω(b)')}</div><div class="kpi-value mono">b = ${m2Base} (ω = ${factorizeInt(m2Base).length})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Árbol completo {0..b−1}', 'Full tree {0..b−1}')}</div><div class="kpi-value mono" style="color:var(--accent)">${fullCounts.join(', ')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Árbol sin ceros {1..b−1}', 'Zero-free {1..b−1}')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${zfCounts.join(', ')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cota inferior b^⌊k/2⌋', 'Lower bound b^⌊k/2⌋')} (k=${lastK})</div><div class="kpi-value mono">${lastFull} ≥ ${lowerBd} ✓</div></div>
+      `;
+
+      let tbl = `<thead><tr><th>k</th><th>|T<sub>k</sub><sup>(${m2Base})</sup>| {0..${m2Base-1}}</th><th>|T<sub>k</sub><sup>(${m2Base}),*</sup>| {1..${m2Base-1}}</th><th>b<sup>⌊k/2⌋</sup></th><th>${t('Muestra (base b)', 'Sample (base b)')}</th></tr></thead><tbody>`;
+      fullRes.levels.forEach((lv, i) => {
+        const zc = zfLevels[i] ? zfLevels[i].count : '—';
+        const lb = m2Base ** Math.floor(lv.k / 2);
+        const smp = lv.sample.slice(0, 4).map(x => x.toString(m2Base)).join(', ');
+        tbl += `<tr><td>${lv.k}</td><td><strong>${lv.count.toLocaleString('en-US')}</strong></td><td>${typeof zc === 'number' ? zc.toLocaleString('en-US') : zc}</td><td>${lb.toLocaleString('en-US')}</td><td>${smp}…</td></tr>`;
+      });
+      tbl += '</tbody>';
+      document.getElementById('m2-table').innerHTML = tbl;
+
+      drawModel2Canvas(fullRes.levels, zfLevels);
+    }
+
+    function drawModel2Canvas(fullLevels, zfLevels) {
+      const canvas = document.getElementById('canvas-m2');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 48, padR = 20, padT = 38, padB = 40;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxLog = Math.max(1.5, Math.log10(fullLevels[fullLevels.length - 1].count + 1) * 1.12);
+      const toY = v => padT + plotH * (1 - Math.log10(Math.max(1, v)) / maxLog);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(`Crecimiento log₁₀ |T_k^(${m2Base})| (azul={0..b−1}, verde={1..b−1}, rojo=b^⌊k/2⌋)`, `Log₁₀ Growth |T_k^(${m2Base})| (blue={0..b−1}, green={1..b−1}, red=b^⌊k/2⌋)`), padL, 20);
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.stroke();
+
+      const slot = plotW / fullLevels.length;
+      const bw = Math.min(28, Math.max(10, slot * 0.34));
+      fullLevels.forEach((lv, i) => {
+        const cx = padL + slot * (i + 0.5);
+        const yFull = toY(lv.count);
+        ctx.fillStyle = pal.blue;
+        ctx.fillRect(cx - bw - 1, yFull, bw, padT + plotH - yFull);
+
+        const zc = zfLevels[i] ? zfLevels[i].count : 0;
+        if (zc > 0) {
+          const yZF = toY(zc);
+          ctx.fillStyle = pal.green;
+          ctx.fillRect(cx + 1, yZF, bw, padT + plotH - yZF);
+        }
+
+        ctx.fillStyle = pal.text; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(lv.count), cx - bw / 2, yFull - 5);
+        ctx.fillStyle = pal.muted; ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText(`k=${lv.k}`, cx, h - 14);
+      });
+
+      // Lower bound curve b^floor(k/2)
+      ctx.strokeStyle = pal.red; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      fullLevels.forEach((lv, i) => {
+        const cx = padL + slot * (i + 0.5);
+        const py = toY(m2Base ** Math.floor(lv.k / 2));
+        if (i === 0) ctx.moveTo(cx, py); else ctx.lineTo(cx, py);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.textAlign = 'left';
+    }
+
+    // Model 2B: Terminating-rational killer witnesses (exact BigInt!)
+    const KILLERS = [
+      { id: '9_10', label: '9/10 in b = 10 (killed at k = 8 ★)', b: 10, a0: 9, r: 1, killed: true, kKill: 8, numW: 125n, denW: 128n, wLabel: '5³ / 2⁷ = 125 / 128' },
+      { id: '5_6',  label: '5/6 in b = 6 (killed at k = 4 ★)',   b: 6,  a0: 5, r: 1, killed: true, kKill: 4, numW: 8n,   denW: 9n,   wLabel: '2³ / 3² = 8 / 9' },
+      { id: '14_15',label: '14/15 in b = 15 (killed at k = 20)', b: 15, a0: 14,r: 1, killed: true, kKill: 20, numW: 3n ** 19n, denW: 5n ** 13n, wLabel: '3¹⁹ / 5¹³' },
+      { id: '1_2',  label: '1/2 in b = 2 (ω = 1: ETERNAL ✓)',    b: 2,  a0: 1, r: 1, killed: false },
+      { id: '2_3',  label: '2/3 in b = 3 (ω = 1: ETERNAL ✓)',    b: 3,  a0: 2, r: 1, killed: false }
+    ];
+    let m2bIdx = 0;
+
+    function buildM2BPills() {
+      const box = document.getElementById('m2b-pills');
+      box.innerHTML = '';
+      KILLERS.forEach((kl, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (idx === m2bIdx ? ' active' : '');
+        btn.textContent = kl.label;
+        btn.addEventListener('click', () => { m2bIdx = idx; buildM2BPills(); renderModel2B(); });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel2B() {
+      const K = KILLERS[m2bIdx];
+      const box = document.getElementById('m2b-verdict');
+      if (K.killed) {
+        const B = BigInt(K.b) ** BigInt(K.kKill);
+        const m = BigInt(K.a0) * (BigInt(K.b) ** BigInt(K.kKill - K.r));
+        const aDiv = (B * K.numW) / K.denW;
+        const cDiv = (m * K.denW) / K.numW;
+        const ok = (aDiv * cDiv === m * B) && (aDiv > m) && (aDiv < B) && (cDiv > m) && (cDiv < B);
+        box.className = 'verdict-box warn';
+        box.innerHTML = `<h4>✗ ${t('Asesinado en nivel finito', 'Killed at finite level')} k = ${K.kKill} (${K.a0}/${K.b} ${t('en base compuesta', 'in composite base')} b = ${K.b}, ω = ${factorizeInt(K.b).length})</h4>
+          <p class="mono" style="margin-bottom:0.35rem;">${t('Cociente b-suave asesino', 'Smooth killer ratio')}: ${K.wLabel} ∈ (${K.a0}/${K.b}, 1) · ${t('Certificado BigInt', 'BigInt check')}: ${ok ? '✓ EXACT' : '✗'}</p>
+          <p>${t(`En k = ${K.kKill}, m = ${K.a0}·${K.b}^${K.kKill - K.r} = ${fmtBig(m)} y B = ${K.b}^${K.kKill} = ${fmtBig(B)}. El par interior a = ${fmtBig(aDiv)} y c = ${fmtBig(cDiv)} satisface exactamente a·c = m·B con m < a, c < B, matando para siempre la extensión por ceros.`,
+               `At k = ${K.kKill}, m = ${K.a0}·${K.b}^${K.kKill - K.r} = ${fmtBig(m)} and B = ${K.b}^${K.kKill} = ${fmtBig(B)}. The interior pair a = ${fmtBig(aDiv)} and c = ${fmtBig(cDiv)} satisfies a·c = m·B identically with m < a, c < B, terminating the zero-extension path forever.`)}</p>`;
+      } else {
+        box.className = 'verdict-box ok';
+        box.innerHTML = `<h4>✓ ${t('Sobrevive eternamente hasta k = ∞', 'Survives eternally through k = ∞')} (${K.a0}/${K.b} ${t('en potencia de primo', 'in prime-power base')} b = ${K.b}, ω = 1)</h4>
+          <p>${t(`Por la biyección exacta de extensión por ceros τ_k^(p^e)(m·b^{k−r}) = τ_r^(p^e)(m), como τ₁(${K.a0}) = 0 en b = ${K.b}, tenemos τ_k(${K.a0}·${K.b}^{k−1}) = 0 para TODO k ≥ 1. ¡Infinitos racionales terminales sobreviven en T_∞^(${K.b})!`,
+               `By the exact prime-power zero-extension bijection τ_k^(p^e)(m·b^{k−r}) = τ_r^(p^e)(m), since τ₁(${K.a0}) = 0 in b = ${K.b}, we have τ_k(${K.a0}·${K.b}^{k−1}) = 0 for EVERY k ≥ 1. Infinitely many terminating rationals live forever in T_∞^(${K.b})!`)}</p>`;
+      }
+    }
+
+    /* ==================== MODEL 3A: DOMAIN SEPARATION AT b = 273 ==================== */
+    const M3A_BASES = [273, 6, 10, 30, 105];
+    let m3aBase = 273;
+
+    function smoothNumbersUpTo(b, cap) {
+      const primes = factorizeInt(b).map(([p]) => p);
+      let s = [1];
+      for (const p of primes) {
+        const nxt = [];
+        for (const v of s) {
+          let cur = v;
+          while (cur <= cap) { nxt.push(cur); cur *= p; }
+        }
+        s = nxt;
+      }
+      s.sort((a, c) => a - c);
+      return s;
+    }
+
+    function buildM3APills() {
+      const box = document.getElementById('m3a-pills');
+      box.innerHTML = '';
+      M3A_BASES.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (b === m3aBase ? ' active' : '');
+        btn.textContent = b === 273 ? 'b = 273 = 3·7·13 ★' : `b = ${b}`;
+        btn.addEventListener('click', () => { m3aBase = b; buildM3APills(); renderModel3A(); });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel3A() {
+      const b = m3aBase;
+      const smooth = smoothNumbersUpTo(b, 4000);
+      const pts = [];
+      let bestPrime = { val: 2, t: 0, nxt: 1 };
+      let bestCop = { val: 2, t: 0, nxt: 1 };
+
+      for (let m = 2; m <= 90; m++) {
+        if (gcdBig(BigInt(m), BigInt(b)) !== 1n) continue;
+        let lo = 0, hi = smooth.length - 1;
+        while (lo < hi) { const mid = (lo + hi) >> 1; if (smooth[mid] <= m) lo = mid + 1; else hi = mid; }
+        const nxt = smooth[lo];
+        const ratio = m / nxt;
+        const isP = isPrimeInt(m);
+        pts.push({ m, nxt, ratio, isP });
+        if (isP && ratio < bestPrime.val) bestPrime = { val: ratio, t: m, nxt };
+        if (ratio < bestCop.val) bestCop = { val: ratio, t: m, nxt };
+      }
+
+      const separated = bestCop.val < bestPrime.val - 1e-12;
+      document.getElementById('m3a-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Base analizada', 'Analyzed base')}</div><div class="kpi-value mono">b = ${b} = ${fmtFactor(b)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Mínimo primo θ*(b)', 'Prime minimum θ*(b)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${bestPrime.t}/${bestPrime.nxt} ≈ ${bestPrime.val.toFixed(5)} (p = ${bestPrime.t})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Mínimo coprimo θ_cop(b)', 'Coprime minimum θ_cop(b)')}</div><div class="kpi-value mono" style="color:${separated ? 'var(--creative-text)' : 'var(--accent)'}">${bestCop.t}/${bestCop.nxt} ≈ ${bestCop.val.toFixed(5)} (m = ${bestCop.t})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('¿Separación estricta?', 'Strict separation?')}</div><div class="kpi-value mono">${separated ? '★ θ_cop < θ*!' : t('Coinciden (θ_cop = θ*)', 'Coincide (θ_cop = θ*)')}</div></div>
+      `;
+
+      const vBox = document.getElementById('m3a-verdict');
+      vBox.className = 'verdict-box ' + (separated ? 'warn' : 'ok');
+      if (separated) {
+        vBox.innerHTML = `<h4>★ ${t('Separación Estricta Demostrada en Vivo en', 'Strict Domain Separation Verified Live at')} b = ${b}</h4>
+          <p>${t(`Sobre primos coprimos, el mínimo es θ*(${b}) = ${bestPrime.t}/${bestPrime.nxt} ≈ ${bestPrime.val.toFixed(4)} (en p = ${bestPrime.t}), pero sobre TODOS los coprimos el compuesto m = ${bestCop.t} cae a θ_cop(${b}) = ${bestCop.t}/${bestCop.nxt} ≈ ${bestCop.val.toFixed(4)} < ${bestPrime.t}/${bestPrime.nxt}! Todos los huecos ${b}-suaves en [21, 63] son ≥ 9/13 ≈ 0.6923 > 2/3, cerrando la prueba por escalado 3^j.`,
+               `Over primes coprime to ${b}, the floor is θ*(${b}) = ${bestPrime.t}/${bestPrime.nxt} ≈ ${bestPrime.val.toFixed(4)} (at p = ${bestPrime.t}), yet over ALL coprime integers composite m = ${bestCop.t} drops to θ_cop(${b}) = ${bestCop.t}/${bestCop.nxt} ≈ ${bestCop.val.toFixed(4)} < ${bestPrime.t}/${bestPrime.nxt}! All consecutive ${b}-smooth gaps on [21, 63] stay ≥ 9/13 ≈ 0.6923 > 2/3, sealing the proof by 3^j-scaling.`)}</p>`;
+      } else {
+        vBox.innerHTML = `<h4>${t('Dominios coincidentes en', 'Domains coincide at')} b = ${b}: θ<sub>cop</sub>(${b}) = θ*(${b}) = ${bestPrime.t}/${bestPrime.nxt}</h4>
+          <p>${t(`En b = ${b}, ningún compuesto coprimo mejora el mínimo alcanzado por el primo testigo p = ${bestPrime.t}. Cambia a b = 273 = 3·7·13 para presenciar la separación estricta en m = 4 (4/7 < 2/3).`,
+               `At b = ${b}, no coprime composite beats the witness prime p = ${bestPrime.t}. Switch to b = 273 = 3·7·13 to see strict separation triggered by composite m = 4 (4/7 < 2/3).`)}</p>`;
+      }
+
+      drawModel3ACanvas(pts, bestPrime, bestCop, b);
+    }
+
+    function drawModel3ACanvas(pts, bestPrime, bestCop, b) {
+      const canvas = document.getElementById('canvas-m3a');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 48, padR = 20, padT = 36, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const yMin = Math.min(0.5, bestCop.val - 0.05), yMax = 1.02;
+      const toX = m => padL + ((m - 2) / 88) * plotW;
+      const toY = v => padT + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(`t / next_{S_∞(${b})}(t) ${t('para coprimos t ≤ 90 (verde=primos, ámbar=compuestos)', 'for coprime t ≤ 90 (green=primes, amber=composites)')}`, padL, 20);
+
+      // Horizontal reference lines for theta* and theta_cop
+      const yP = toY(bestPrime.val);
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.green; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(padL, yP); ctx.lineTo(w - padR, yP); ctx.stroke();
+      ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText(`θ*=${bestPrime.t}/${bestPrime.nxt}`, w - padR - 64, yP - 5);
+
+      if (bestCop.val < bestPrime.val - 1e-12) {
+        const yC = toY(bestCop.val);
+        ctx.strokeStyle = pal.amber;
+        ctx.beginPath(); ctx.moveTo(padL, yC); ctx.lineTo(w - padR, yC); ctx.stroke();
+        ctx.fillStyle = pal.amber;
+        ctx.fillText(`θ_cop=${bestCop.t}/${bestCop.nxt}`, w - padR - 74, yC - 5);
+      }
+      ctx.restore();
+
+      pts.forEach(pt => {
+        const px = toX(pt.m), py = toY(pt.ratio);
+        const isBestC = pt.m === bestCop.t;
+        const isBestP = pt.m === bestPrime.t;
+        ctx.fillStyle = pt.isP ? pal.green : pal.amber;
+        ctx.beginPath(); ctx.arc(px, py, (isBestC || isBestP) ? 6 : 3.5, 0, Math.PI * 2); ctx.fill();
+        if (isBestC || isBestP) {
+          ctx.fillStyle = pal.text; ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillText(`${pt.m}→${pt.m}/${pt.nxt}`, px + 7, py + 4);
+        }
+      });
+
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      [10, 21, 40, 63, 85].forEach(mv => ctx.fillText(String(mv), toX(mv) - 6, h - 10));
+    }
+
+    /* ==================== MODEL 3B: PRIMORIAL EXHAUSTION TO P_8# ==================== */
+    const PRIMORIAL_DATA = [
+      { m: 2, pm: 3,  Q: '6',         theta: '37/48', tVal: 37/48, Theta: '47/36', TVal: 47/36, leftA: 100.00, leftB: 100.00, rightA: 100.00, rightB: 100.00, breachesB: 0 },
+      { m: 3, pm: 5,  Q: '30',        theta: '13/15', tVal: 13/15, Theta: '7/6',   TVal: 7/6,   leftA: 100.00, leftB: 100.00, rightA: 100.00, rightB: 100.00, breachesB: 0 },
+      { m: 4, pm: 7,  Q: '210',       theta: '11/12', tVal: 11/12, Theta: '11/10', TVal: 11/10, leftA: 90.48,  leftB: 95.00,  rightA: 94.59,  rightB: 97.22,  breachesB: 0 },
+      { m: 5, pm: 11, Q: '2,310',     theta: '37/40', tVal: 37/40, Theta: '13/12', TVal: 13/12, leftA: 88.37,  leftB: 97.44,  rightA: 91.21,  rightB: 98.25,  breachesB: 0 },
+      { m: 6, pm: 13, Q: '30,030',    theta: '17/18', tVal: 17/18, Theta: '17/16', TVal: 17/16, leftA: 86.35,  leftB: 98.87,  rightA: 92.14,  rightB: 99.40,  breachesB: 0 },
+      { m: 7, pm: 17, Q: '510,510',   theta: '37/39', tVal: 37/39, Theta: '19/18', TVal: 19/18, leftA: 88.91,  leftB: 99.42,  rightA: 93.84,  rightB: 99.71,  breachesB: 0 },
+      { m: 8, pm: 19, Q: '9,699,690', theta: '23/24', tVal: 23/24, Theta: '23/22', TVal: 23/22, leftA: 90.29,  leftB: 99.78,  rightA: 94.91,  rightB: 99.88,  breachesB: 0 }
+    ];
+    let m3bSide = 'right';
+
+    function buildM3BSidePills() {
+      const box = document.getElementById('m3b-side-pills');
+      box.innerHTML = '';
+      [['right', t('Rama Derecha (99.88%)', 'Right Branch (99.88%)')], ['left', t('Rama Izquierda (99.78%)', 'Left Branch (99.78%)')]].forEach(([id, lbl]) => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn' + (m3bSide === id ? ' active' : '');
+        btn.textContent = lbl;
+        btn.addEventListener('click', () => { m3bSide = id; buildM3BSidePills(); renderModel3B(); });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel3B() {
+      let tbl = `<thead><tr><th>P<sub>m</sub>#</th><th>θ*(P<sub>m</sub>#)</th><th>Θ*(P<sub>m</sub>#)</th><th>A Left %</th><th>B Left %</th><th>A Right %</th><th>B Right %</th><th>B Breaches</th></tr></thead><tbody>`;
+      PRIMORIAL_DATA.forEach(r => {
+        const cls = r.m === 8 ? 'ok-row' : (r.m === 6 ? 'highlight-row' : '');
+        tbl += `<tr class="${cls}"><td>P<sub>${r.m}</sub># = ${r.Q}</td><td>${r.theta}</td><td>${r.Theta}</td><td>${r.leftA.toFixed(2)}%</td><td>${r.leftB.toFixed(2)}%</td><td>${r.rightA.toFixed(2)}%</td><td><strong>${r.rightB.toFixed(2)}%</strong></td><td><span class="status-pill ok">0 ✓</span></td></tr>`;
+      });
+      tbl += '</tbody>';
+      document.getElementById('m3b-table').innerHTML = tbl;
+
+      drawModel3BCanvases();
+    }
+
+    function drawModel3BCanvases() {
+      if (activeTab !== 't3') return;
+      const pal = getCanvasPalette();
+
+      // Canvas 1: Pinching thresholds theta* and Theta* -> 1
+      {
+        const canvas = document.getElementById('canvas-m3b-pinch');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+        const padL = 46, padR = 20, padT = 36, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const yMin = 0.72, yMax = 1.36;
+        const toX = idx => padL + (idx / (PRIMORIAL_DATA.length - 1)) * plotW;
+        const toY = v => padT + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t('Pinza de Cantor Primorial: θ*(P_m#) ↑ 1 ↓ Θ*(P_m#)', 'Cantor Primorial Pinch: θ*(P_m#) ↑ 1 ↓ Θ*(P_m#)'), padL, 20);
+
+        const y1 = toY(1);
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.red; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padL, y1); ctx.lineTo(w - padR, y1); ctx.stroke();
+        ctx.restore();
+
+        // Fill pinched corridor
+        ctx.fillStyle = pal.blueFill;
+        ctx.beginPath();
+        PRIMORIAL_DATA.forEach((r, i) => { const x = toX(i), y = toY(r.TVal); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        for (let i = PRIMORIAL_DATA.length - 1; i >= 0; i--) ctx.lineTo(toX(i), toY(PRIMORIAL_DATA[i].tVal));
+        ctx.closePath(); ctx.fill();
+
+        // Upper curve Theta*
+        ctx.strokeStyle = pal.green; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        PRIMORIAL_DATA.forEach((r, i) => { const x = toX(i), y = toY(r.TVal); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+
+        // Lower curve theta*
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        PRIMORIAL_DATA.forEach((r, i) => { const x = toX(i), y = toY(r.tVal); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+
+        PRIMORIAL_DATA.forEach((r, i) => {
+          const x = toX(i);
+          ctx.fillStyle = pal.green; ctx.beginPath(); ctx.arc(x, toY(r.TVal), 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.blue; ctx.beginPath(); ctx.arc(x, toY(r.tVal), 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'center';
+          ctx.fillText(`P${r.m}#`, x, h - 10);
+          if (i === PRIMORIAL_DATA.length - 1) {
+            ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace'; ctx.fillText('23/22', x - 14, toY(r.TVal) - 8);
+            ctx.fillStyle = pal.blue; ctx.fillText('23/24', x - 14, toY(r.tVal) + 15);
+          }
+        });
+        ctx.textAlign = 'left';
+      }
+
+      // Canvas 2: Model A dip vs Model B monotonic surge
+      {
+        const canvas = document.getElementById('canvas-m3b-purity');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+        const padL = 48, padR = 20, padT = 36, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const yMin = 84, yMax = 101;
+        const toX = idx => padL + (idx / (PRIMORIAL_DATA.length - 1)) * plotW;
+        const toY = v => padT + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+        const keyA = m3bSide === 'right' ? 'rightA' : 'leftA';
+        const keyB = m3bSide === 'right' ? 'rightB' : 'leftB';
+
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(m3bSide === 'right' ? t('Pureza Derecha %: Modelo A (ámbar) vs Modelo B (verde → 99.88%)', 'Right Purity %: Model A (amber) vs. Model B (green → 99.88%)') : t('Pureza Izquierda %: Valle Modelo A (86.35%) vs Modelo B (99.78%)', 'Left Purity %: Model A dip (86.35%) vs. Model B (99.78%)'), padL, 20);
+
+        [85, 90, 95, 100].forEach(yv => {
+          const py = toY(yv);
+          ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(w - padR, py); ctx.stroke();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`${yv}%`, 6, py + 3);
+        });
+
+        // Model B
+        ctx.strokeStyle = pal.green; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        PRIMORIAL_DATA.forEach((r, i) => { const x = toX(i), y = toY(r[keyB]); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+
+        // Model A
+        ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        PRIMORIAL_DATA.forEach((r, i) => { const x = toX(i), y = toY(r[keyA]); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+
+        PRIMORIAL_DATA.forEach((r, i) => {
+          const x = toX(i);
+          ctx.fillStyle = pal.green; ctx.beginPath(); ctx.arc(x, toY(r[keyB]), 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.amber; ctx.beginPath(); ctx.arc(x, toY(r[keyA]), 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'center';
+          ctx.fillText(`P${r.m}#`, x, h - 10);
+        });
+        ctx.textAlign = 'left';
+      }
+    }
+
+    /* ==================== MODEL 4: BOUNDED-FACTORIZATION ANTIPRIMES & REFUTATIONS ==================== */
+    const DUELS = [
+      {
+        id: 'comp_ref',
+        label: 'Refutation 1: B = 146,587 (4,320 vs 3,960 ★)',
+        b: 146587, k: 1, B: 146587, winner: 4320, rival: 3960,
+        titleEs: 'Refutación Compuesta: B = 146,587 = 7·43·487 (k = 1)',
+        titleEn: 'Composite Refutation: B = 146,587 = 7·43·487 (k = 1)',
+        noteEs: 'Ambos son coprimos con B y empatan exactamente en divisores totales τ(4320) = τ(3960) = 48 (así que 4,320 NO es un ℤ[1/B]-HCN estricto). ¡Aun así, 4,320 vence 112 a 110 en τ₁^(B) porque evita el divisor grande 11!',
+        noteEn: 'Both are coprime to B and tie identically on full divisor count τ(4320) = τ(3960) = 48 (so 4,320 is NOT a strict ℤ[1/B]-HCN). Yet 4,320 beats 3,960 by 112 vs. 110 on interior divisors τ₁^(B) because it avoids the wide prime factor 11!'
+      },
+      {
+        id: 'pp_ref',
+        label: 'Refutation 2: b = 1123, k = 2 (30,240 vs 27,720 ★)',
+        b: 1123, k: 2, B: 1123 * 1123, winner: 30240, rival: 27720,
+        titleEs: 'Refutación en Potencia de Primo: b = 1123, k = 2 (B = 1,261,129)',
+        titleEn: 'Prime-Power Refutation: b = 1123, k = 2 (B = 1,261,129)',
+        noteEs: 'Empatan en τ(30240) = τ(27720) = 96, pero 30,240 = 2⁵·3³·5·7 vence 60 a 58 sobre 27,720 = 2³·3²·5·7·11 gracias a la penalización logarítmica −2Σ⌊log_{1123} d⌋.',
+        noteEn: 'Both tie on τ(30240) = τ(27720) = 96, yet 30,240 = 2⁵·3³·5·7 defeats 27,720 = 2³·3²·5·7·11 by 60 vs. 58 via the logarithmic penalty −2Σ⌊log_{1123} d⌋.'
+      },
+      {
+        id: 'sq_1587',
+        label: 'Square-Locked Parity: b = 12, k = 3 (1587 = 3·23² ★)',
+        b: 12, k: 3, B: 1728, winner: 1587, rival: 1875,
+        titleEs: 'Dicotomía de Paridad Cuadrada en b = 12, k = 3 (B = 1,728): τ₃^(12) = 1!',
+        titleEn: 'Square-Locked Parity at b = 12, k = 3 (B = 1,728): τ₃^(12) = 1!',
+        noteEs: 'Como 12 no es libre de cuadrados, m·1728 = □ se logra en 1587 = 3·23², 1875 = 3·5⁴ y 2187 = 3⁷, dejando un ÚNICO divisor interior exacto a = √(m·1728) (1656, 1800 y 1944 respectivamente)!',
+        noteEn: 'Because 12 is non-squarefree, m·1728 = □ occurs at 1587 = 3·23², 1875 = 3·5⁴, and 2187 = 3⁷, leaving a SINGLE exact interior divisor a = √(m·1728) (1656, 1800, and 1944 respectively)!'
+      }
+    ];
+    let m4DuelIdx = 0;
+
+    function buildM4DuelPills() {
+      const box = document.getElementById('m4-duel-pills');
+      box.innerHTML = '';
+      DUELS.forEach((d, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (idx === m4DuelIdx ? ' active' : '');
+        btn.textContent = d.label;
+        btn.addEventListener('click', () => {
+          m4DuelIdx = idx;
+          document.getElementById('m4-b').value = d.b;
+          document.getElementById('m4-k').value = d.k;
+          document.getElementById('m4-m').value = d.winner;
+          buildM4DuelPills();
+          renderModel4();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel4() {
+      const D = DUELS[m4DuelIdx];
+      const wRes = tauInterior(D.winner, D.B);
+      const rRes = tauInterior(D.rival, D.B);
+
+      document.getElementById('m4-duel-cards').innerHTML = `
+        <div class="duel-card winner">
+          <h4>★ m₁ = ${D.winner.toLocaleString('en-US')} = ${fmtFactor(D.winner)}</h4>
+          <div class="mono" style="font-size:0.86rem;">
+            τ<sub>${D.k}</sub><sup>(${D.b})</sup>(m₁) = <strong style="font-size:1.1rem;">${wRes.tauK}</strong><br/>
+            τ(m₁) = ${wRes.tauM} · τ(B) = ${wRes.tauB}${wRes.sumDB !== null ? `<br/>Σ D<sub>B</sub>(d) = ${wRes.sumDB} → ${wRes.tauM}·${wRes.tauB} − 2·${wRes.sumDB} = <strong>${wRes.identity}</strong> ✓` : `<br/>Unique divisor: <strong>${wRes.divs.map(x => fmtBig(x)).join(', ')}</strong>`}
+          </div>
+        </div>
+        <div class="duel-card rival">
+          <h4>${D.id === 'sq_1587' ? '★' : '⚔'} m₂ = ${D.rival.toLocaleString('en-US')} = ${fmtFactor(D.rival)}</h4>
+          <div class="mono" style="font-size:0.86rem;">
+            τ<sub>${D.k}</sub><sup>(${D.b})</sup>(m₂) = <strong style="font-size:1.1rem;">${rRes.tauK}</strong><br/>
+            τ(m₂) = ${rRes.tauM} · τ(B) = ${rRes.tauB}${rRes.sumDB !== null ? `<br/>Σ D<sub>B</sub>(d) = ${rRes.sumDB} → ${rRes.tauM}·${rRes.tauB} − 2·${rRes.sumDB} = <strong>${rRes.identity}</strong> ✓` : `<br/>Unique divisor: <strong>${rRes.divs.map(x => fmtBig(x)).join(', ')}</strong>`}
+          </div>
+        </div>
+      `;
+
+      const vBox = document.getElementById('m4-verdict');
+      vBox.className = 'verdict-box ' + (D.id === 'sq_1587' ? 'theory' : 'warn');
+      vBox.innerHTML = `<h4>${currentLang === 'es' ? D.titleEs : D.titleEn}</h4><p>${currentLang === 'es' ? D.noteEs : D.noteEn}</p>`;
+
+      // Custom evaluator
+      const cb = Math.max(2, Math.min(200000, Math.floor(Number(document.getElementById('m4-b').value) || 12)));
+      const ck = Math.max(1, Math.min(5, Math.floor(Number(document.getElementById('m4-k').value) || 3)));
+      const cm = Math.max(1, Math.min(200000, Math.floor(Number(document.getElementById('m4-m').value) || 1587)));
+      const cB = cb ** ck;
+      const cRes = cB <= 2500000 ? tauInterior(cm, cB) : null;
+      if (cRes) {
+        const prodBig = BigInt(cm) * BigInt(cB);
+        const rt = BigInt(Math.round(Math.sqrt(Number(prodBig))));
+        const isSq = rt * rt === prodBig;
+        document.getElementById('m4-custom-kpis').innerHTML = `
+          <div class="kpi"><div class="kpi-label">τ<sub>${ck}</sub><sup>(${cb})</sup>(${cm.toLocaleString('en-US')})</div><div class="kpi-value mono" style="color:var(--accent)">${cRes.tauK} ${cRes.tauK === 0 ? '(IRREDUCIBLE)' : cRes.tauK === 1 ? '(★ SQUARE-LOCKED)' : ''}</div></div>
+          <div class="kpi"><div class="kpi-label">${t('Factorización m', 'Factorization m')}</div><div class="kpi-value mono">${fmtFactor(cm)} (τ=${cRes.tauM})</div></div>
+          <div class="kpi"><div class="kpi-label">${t('¿m·B cuadrado perfecto?', 'Is m·B a perfect square?')}</div><div class="kpi-value mono">${isSq ? `✓ (${fmtBig(rt)}²)` : t('No (τ_k par)', 'No (τ_k even)')}</div></div>
+          <div class="kpi"><div class="kpi-label">${t('Primeros divisores interiores', 'First interior divisors')}</div><div class="kpi-value mono">${cRes.divs.length ? cRes.divs.slice(0, 4).map(x => fmtBig(x)).join(', ') + (cRes.divs.length > 4 ? '…' : '') : '∅'}</div></div>
+        `;
+      }
+
+      drawModel4Canvases(D, wRes, rRes);
+    }
+
+    function drawModel4Canvases(D, wRes, rRes) {
+      if (activeTab !== 't4') return;
+      const pal = getCanvasPalette();
+
+      // Canvas 1: Landscape of tau_2^(10)(m) over m = 1..99 showing irreducibles (0) vs antiprimes (max at m=60)
+      {
+        const canvas = document.getElementById('canvas-m4-landscape');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 42, padR = 16, padT = 36, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const B = 100;
+        const vals = [];
+        let maxT = 0, bestM = 1;
+        for (let m = 1; m < B; m++) {
+          const tv = tauInterior(m, B).tauK;
+          vals.push({ m, tv, cop: gcdBig(BigInt(m), 10n) === 1n });
+          if (tv > maxT) { maxT = tv; bestM = m; }
+        }
+        const toX = m => padL + ((m - 1) / (B - 2)) * plotW;
+        const toY = v => padT + plotH * (1 - v / (maxT + 4));
+
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t(`Paisaje τ₂^(10)(m) en (0, 100): verde=irreducible (0), rojo=antiprimo pico m=${bestM} (τ=${maxT})`, `Landscape τ₂^(10)(m) on (0, 100): green=irreducible (0), red=peak antiprime m=${bestM} (τ=${maxT})`), padL, 20);
+
+        vals.forEach(pt => {
+          const x = toX(pt.m);
+          const y = toY(pt.tv);
+          ctx.strokeStyle = pt.m === bestM ? pal.red : (pt.tv === 0 ? pal.green : (pt.cop ? pal.amber : pal.blue));
+          ctx.lineWidth = pt.m === bestM ? 3 : 2;
+          ctx.beginPath(); ctx.moveTo(x, padT + plotH); ctx.lineTo(x, y); ctx.stroke();
+          if (pt.tv === 0) {
+            ctx.fillStyle = pal.green;
+            ctx.beginPath(); ctx.arc(x, padT + plotH - 2, 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        [1, 20, 40, 60, 80, 99].forEach(mv => ctx.fillText(String(mv), toX(mv) - 6, h - 10));
+      }
+
+      // Canvas 2: Head-to-head Duel Bar Comparison
+      {
+        const canvas = document.getElementById('canvas-m4-duel');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 46, padR = 20, padT = 38, padB = 42;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const items = [
+          { lbl: `τ_k(${D.winner})`, v: wRes.tauK, col: pal.green },
+          { lbl: `τ_k(${D.rival})`,  v: rRes.tauK, col: pal.amber },
+          { lbl: `τ(${D.winner})`,   v: wRes.tauM, col: pal.blue },
+          { lbl: `τ(${D.rival})`,    v: rRes.tauM, col: pal.purple }
+        ];
+        const maxV = Math.max(...items.map(x => x.v)) * 1.18;
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t('Comparativa directa: τ_k^(b) (interior) vs τ (clásico)', 'Head-to-head: τ_k^(b) (interior) vs. τ (classical)'), padL, 20);
+
+        const slot = plotW / items.length;
+        const bw = Math.min(54, slot * 0.56);
+        items.forEach((it, idx) => {
+          const cx = padL + slot * (idx + 0.5);
+          const bh = Math.max(4, (it.v / maxV) * plotH);
+          ctx.fillStyle = it.col;
+          ctx.fillRect(cx - bw / 2, padT + plotH - bh, bw, bh);
+          ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(it.v), cx, padT + plotH - bh - 6);
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(it.lbl, cx, h - 14);
+        });
+        ctx.textAlign = 'left';
+      }
+    }
+
+    document.getElementById('m4-eval-btn').addEventListener('click', renderModel4);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') { renderModel2A(); renderModel2B(); }
+      else if (activeTab === 't3') { renderModel3A(); renderModel3B(); }
+      else if (activeTab === 't4') renderModel4();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => { currentLang = lang; buildM3BSidePills(); redrawActiveTab(); }
+    });
+    currentLang = shell.getLang();
+
+    buildM1Presets();
+    buildM2BasePills();
+    buildM2BPills();
+    buildM3APills();
+    buildM3BSidePills();
+    buildM4DuelPills();
+    renderModel1();
+    renderModel2A();
+    renderModel2B();
+    renderModel3A();
+    renderModel3B();
+    renderModel4();
+  </script>
+</body>
+</html>

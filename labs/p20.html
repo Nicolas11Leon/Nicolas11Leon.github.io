@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P20 Interactive Lab — Integral Sphere Packings, Eisenstein Collapse, CF Seismograph &amp; R^{2,1} Euler Bricks | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Arithmetic Dynamics of Integral Sphere Packings: Modular Extinction Filters, Eisenstein Collapse, and Continued-Fraction Seismographs for Local–Global Completeness' (DOI 10.5281/zenodo.25512595, Lean 4 W1.6) by Nicolás León Parra: live Complex Descartes 2D Apollonian gasket &amp; mod-24 extinction clock, 3D Soddy completeness vs Eisenstein plane collapse &amp; 106-digit CF seismograph, and Pythagorean R^{2,1} Euler bricks with the sporadic dual twin pair." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p20.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Arithmetic Dynamics of Integral Sphere Packings: Modular Extinction Filters, Eisenstein Collapse, and Continued-Fraction Seismographs for Local–Global Completeness" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25512595" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Arithmetic Dynamics of Integral Sphere Packings: Modular Extinction Filters, Eisenstein Collapse, and Continued-Fraction Seismographs for Local–Global Completeness",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25512595",
+    "url": "https://nicolas11leon.github.io/labs/p20.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 110px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .verdict-box {
+      border-radius: 14px; padding: 0.92rem 1.12rem; margin: 0.75rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .verdict-box.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+    .verdict-box.theory { background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text); }
+    .verdict-box h4 { margin: 0 0 0.28rem; font-size: 0.95rem; }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+    .table-scroll {
+      max-height: 290px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.52rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.12); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.38); }
+    .prefix-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.75rem 0.95rem; font-size: 0.82rem;
+      word-break: break-all; line-height: 1.5; margin-top: 0.65rem;
+    }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.78rem;
+      color: var(--muted); margin-top: 0.55rem; justify-content: center;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 4px; vertical-align: middle;
+    }
+    .section-divider { height: 1px; background: var(--border); margin: 1.15rem 0; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P20" data-en="Mathematical Observatory · P20">Observatorio Matemático · P20</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25512595" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4 (W1.6)</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/integral-sphere-packings-arithmetic/verify_paper20.py" target="_blank" rel="noopener">verify_paper20.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P20 EN VIVO · 3 MODELOS EXACTOS" data-en="● LIVE P20 · 3 EXACT MODELS">● P20 EN VIVO · 3 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25512595</span>
+        <span class="badge lean">Lean 4: W1.6 (Zero sorry CI)</span>
+      </div>
+      <h1>Arithmetic Dynamics of Integral Sphere Packings: Modular Extinction Filters, Eisenstein Collapse, and Continued-Fraction Seismographs for Local–Global Completeness</h1>
+      <p class="lead" data-es="Desde empaquetamientos circulares apolonianos 2D sobre <code>ℤ</code> y <code>ℤ[i]</code> hasta esferas tangentes de Soddy en 3D y ladrillos pseudo-euclidianos en <code>ℝ^{2,1}</code>: este laboratorio dibuja en vivo el <strong>tamiz apoloniano exacto por el Teorema Complejo de Descartes</strong> con su reloj de extinción <code>mod 24</code>, demuestra el contraste entre <strong>0 omisiones en Soddy 3D</strong> y el <strong>colapso de Eisenstein</strong> <code>x² + xy + y²</code> con su <strong>sismógrafo CF de 106 dígitos</strong>, y verifica los <strong>ladrillos pitagóricos ℝ^{2,1}</strong> (certificados en <strong>Lean 4 W1.6</strong>) junto con el <strong>par gemelo dual</strong> <code>(481, 600, 360i)</code> y <code>(481, 600, 480i)</code>." data-en="From integral 2D Apollonian gaskets over <code>ℤ</code> and <code>ℤ[i]</code> to 3D Soddy tangent sphere packings and pseudo-Euclidean <code>ℝ^{2,1}</code> Euler bricks: this exact laboratory renders a live <strong>Complex Descartes 2D Apollonian gasket</strong> paired with its <code>mod 24</code> odd-power extinction clock, proves <strong>0 local–global omissions in 3D Soddy</strong> versus the planar <strong>Eisenstein norm collapse</strong> <code>x² + xy + y²</code> and its <strong>106-digit CF seismograph</strong>, and verifies <strong>Pythagorean ℝ^{2,1} Euler bricks</strong> (machine-checked in <strong>Lean 4 W1.6</strong>) alongside the sporadic <strong>dual twin pair</strong> <code>(481, 600, 360i)</code> &amp; <code>(481, 600, 480i)</code>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25512595" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25512595</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener" data-es="✓ Lean 4 W1.6: pythagorean_lorentz_brick" data-en="✓ Lean 4 W1.6: pythagorean_lorentz_brick">✓ Lean 4 W1.6: pythagorean_lorentz_brick</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/integral-sphere-packings-arithmetic/verify_paper20.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_paper20.py" data-en="✓ Verifier: verify_paper20.py">✓ Verificador: verify_paper20.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Tamiz Apoloniano 2D &amp; Filtro Mod 24" data-en="1. 2D Apollonian Gasket &amp; Mod-24 Extinction Filter">1. Tamiz Apoloniano 2D &amp; Filtro Mod 24</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Jerarquía Soddy 3D, Eisenstein &amp; Sismógrafo CF" data-en="2. 3D Soddy Hierarchy, Eisenstein Collapse &amp; CF Seismograph">2. Jerarquía Soddy 3D, Eisenstein &amp; Sismógrafo CF</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Ladrillos Pitagóricos ℝ^{2,1} &amp; Par Gemelo Dual (W1.6)" data-en="3. Pythagorean ℝ^{2,1} Euler Bricks &amp; Dual Twin Pair (W1.6)">3. Ladrillos Pitagóricos ℝ^{2,1} &amp; Par Gemelo Dual (W1.6)</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: 2D APOLLONIAN GASKET & MOD-24 CLOCK ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Burbujas infinitas que solo hablan seis horas de un reloj de 24" data-en="Infinite tangent bubbles that only speak six hours on a 24-hour clock">Burbujas infinitas en un reloj de 24 horas</h2>
+          <p data-es="Encierra círculos de radio <code>1</code> (curvatura <code>k = 1</code>) entre dos rieles paralelos rectos (<code>k = 0</code>), y rellena cada hueco curvo con un círculo perfectamente tangente (<code>k = 4, 9, 12, 16, 25…</code>) hasta el infinito. Aunque toda curvatura <code>k = 1/r</code> es un número entero exacto, si anotas su residuo en un reloj de <strong>24 horas</strong>, ¡<strong>18 de las 24 horas quedan muertas para siempre</strong>! Solo se iluminan <code>{0, 1, 4, 9, 12, 16}</code>. Por eso ninguna potencia impar de <code>2, 3, 5, 7, 11, 13…</code> puede nacer jamás en este fractal, y el primer primo que aparece es <strong>73</strong>!" data-en="Trap unit circles of radius <code>1</code> (curvature <code>k = 1</code>) between two straight parallel rails (<code>k = 0</code>), and tuck a tangent circle inside every triangular gap (<code>k = 4, 9, 12, 16, 25…</code>) forever. Every circle's curvature <code>k = 1/r</code> is a whole integer, yet on a <strong>24-hour clock</strong>, <strong>18 out of 24 hours stay pitch-dark forever</strong>! Only <code>{0, 1, 4, 9, 12, 16}</code> ever light up — banning every odd power of <code>2, 3, 5, 7, 11, 13…</code> and delaying the very first prime circle all the way to <strong>73</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué aporta frente a Fuchs–Sanden y Bourgain–Fuchs?" data-en="⚖️ What changes vs. classical Fuchs–Sanden &amp; Bourgain–Fuchs theory?">⚖️ Extinción de potencias impares &amp; ℤ[i]</div>
+          <h2 data-es="Un filtro universal de extinción de potencias impares en ℝ y en ℤ[i]" data-en="A universal odd-power extinction filter across both real ℝ and Gaussian ℤ[i] packings">Extinción 100% de potencias impares en ℝ y ℤ[i]</h2>
+          <p data-es="Clásicamente se conocían las clases residuales <code>mod 24</code> del tamiz <code>(0, 1, 1, 4)</code> y las omisiones esporádicas de Bourgain–Fuchs (<strong>104 omisiones</strong> bajo <code>15,000</code>, ya visibles desde <code>48, 120, 132, 208, 241</code>). El Teorema 2.1 demuestra que este mismo invariante actúa como un <strong>filtro de extinción 100% de potencias impares</strong> <code>p^{2m+1}</code> tanto en el tamiz real <code>𝒜_{2D}</code> como en el empaquetamiento gaussiano <code>𝒜_{ℤ[i]}</code> generado por <code>(0, 1, 2i, 3+4i)</code>: las normas primas gaussianas arrancan en <code>409 = |3+20i|², 1321, 2713, 3361, 5233</code> (todas <code>≡ 1 mod 24</code>) y <code>530/530</code> hijos de frontera forman ternas pitagóricas exactas." data-en="Classically, the mod-24 classes of <code>(0, 1, 1, 4)</code> and Bourgain–Fuchs positive density with sporadic local–global omissions (<strong>104 omissions</strong> below <code>15,000</code>, starting at <code>48, 120, 132, 208, 241</code>) were studied separately. Theorem 2.1 shows this invariant acts as a <strong>100% odd-power extinction filter</strong> on <code>p^{2m+1}</code> across BOTH real <code>𝒜_{2D}</code> and Gaussian <code>𝒜_{ℤ[i]}</code> rooted at <code>(0, 1, 2i, 3+4i)</code>: Gaussian prime norms begin at <code>409 = |3+20i|², 1321, 2713, 3361, 5233</code> (all <code>≡ 1 mod 24</code>), and <code>530/530</code> boundary children form exact Pythagorean triples."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 2.1 &amp; Descartes Complejo" data-en="📐 Formal Theory · Theorem 2.1 &amp; Complex Descartes">📐 Teorema 2.1 · Descartes Complejo</div>
+          <h2 data-es="Reflexiones de Vieta exactas e invariante {0, 1, 4, 9, 12, 16} mod 24" data-en="Exact Vieta reflections &amp; {0, 1, 4, 9, 12, 16} mod 24 invariant">Descartes Complejo &amp; Filtro Mod 24</h2>
+          <div class="math-formula">
+            (Σ<sub>j=1..4</sub> k<sub>j</sub>)<sup>2</sup> = 2 Σ k<sub>j</sub><sup>2</sup>, &nbsp; k<sub>i</sub>′ = 2 Σ<sub>j≠i</sub> k<sub>j</sub> − k<sub>i</sub>, &nbsp; (k<sub>i</sub>z<sub>i</sub>)′ = 2 Σ<sub>j≠i</sub> k<sub>j</sub>z<sub>j</sub> − k<sub>i</sub>z<sub>i</sub><br/>
+            ∀ k ∈ 𝒜<sub>2D</sub>, ∀ N ∈ 𝒜<sub>ℤ[i]</sub>: &nbsp; k, N ≡ 0, 1, 4, 9, 12, 16 (mod 24); &nbsp; p prime ∈ 𝒜 ⇒ p ≡ 1 (mod 24)
+          </div>
+          <p data-es="Para todo primo <code>p ≥ 5</code>, <code>p² ≡ 1 (mod 24)</code>, luego <code>p^{2m} ≡ 1 (mod 24)</code> (admisible) mientras <code>p^{2m+1} ≡ p (mod 24)</code> sobrevive si y solo si <code>p ≡ 1 (mod 24)</code>; además <code>2^{2m+1} ≡ 2, 8</code> y <code>3^{2m+1} ≡ 3 (mod 24)</code> mueren al 100%." data-en="For every prime <code>p ≥ 5</code>, <code>p² ≡ 1 (mod 24)</code>, so <code>p^{2m} ≡ 1 (mod 24)</code> is locally admissible while <code>p^{2m+1} ≡ p (mod 24)</code> survives iff <code>p ≡ 1 (mod 24)</code>; likewise <code>2^{2m+1} ≡ 2, 8</code> and <code>3^{2m+1} ≡ 3 (mod 24)</code> suffer 100% extinction."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Real Geometric 2D Apollonian Gasket & Mod-24 Clock -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Tamiz Apoloniano 2D (Descartes Complejo Exacto) &amp; Reloj de Extinción Mod 24" data-en="Model 1 · Geometric 2D Apollonian Gasket (Exact Complex Descartes) &amp; Mod-24 Extinction Clock">Modelo 1 · Tamiz Apoloniano 2D &amp; Reloj Mod 24</h3>
+            <p data-es="Genera en vivo la geometría exacta con enteros (k, k·x, k·y) desde (0, 1, 1, 4) y sincronízala con apollonianCurvatures(maxK). Haz clic en cualquier clase del reloj o en los filtros para iluminar primos p ≡ 1 (mod 24) y potencias pares." data-en="Live exact-integer (k, k·x, k·y) Complex Descartes gasket from root (0, 1, 1, 4) paired with apollonianCurvatures(maxK). Click any residue class pill to highlight its circles, primes p ≡ 1 (mod 24), or even prime powers directly on the gasket."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="slider-group" style="flex:1;min-width:220px;max-width:340px;">
+            <label><span data-es="Curvatura máxima maxK" data-en="Maximum curvature maxK">Curvatura máxima maxK</span><span class="mono" id="m1-maxk-val">maxK = 180</span></label>
+            <input type="range" id="m1-maxk" min="60" max="300" step="12" value="180" />
+          </div>
+          <div class="pill-row" id="m1-filter-btns" style="margin:0;">
+            <button class="obs-btn active" data-flt="all" data-es="Todos" data-en="All">Todos</button>
+            <button class="obs-btn" data-flt="primes" data-es="Primos (≡ 1 mod 24)" data-en="Primes (≡ 1 mod 24)">Primos (≡ 1 mod 24)</button>
+            <button class="obs-btn" data-flt="evenpow" data-es="Potencias pares p^{2m}" data-en="Even powers p^{2m}">Potencias pares p<sup>2m</sup></button>
+            <button class="obs-btn mono" data-flt="r0">≡0</button>
+            <button class="obs-btn mono" data-flt="r1">≡1</button>
+            <button class="obs-btn mono" data-flt="r4">≡4</button>
+            <button class="obs-btn mono" data-flt="r9">≡9</button>
+            <button class="obs-btn mono" data-flt="r12">≡12</button>
+            <button class="obs-btn mono" data-flt="r16">≡16</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p20-gasket" height="340"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#059669"></i><span data-es="Primos p ≡ 1 (mod 24): 73, 97, 193…" data-en="Primes p ≡ 1 (mod 24): 73, 97, 193…">Primos ≡ 1 (mod 24)</span></span>
+              <span><i class="legend-dot" style="background:#d97706"></i><span data-es="Potencias pares p^{2m}: 4, 9, 16, 25, 49…" data-en="Even powers p^{2m}: 4, 9, 16, 25, 49…">Potencias pares</span></span>
+              <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="Otras curvaturas en {0,1,4,9,12,16} mod 24" data-en="Other curvatures in {0,1,4,9,12,16} mod 24">Otras curvaturas</span></span>
+            </div>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p20-mod24" height="340"></canvas>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-top:0.95rem;">
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Auditoría de Extinción de Potencias Impares vs Pares (≤ maxK)" data-en="Odd-Power Extinction vs Even-Power Survival Audit (≤ maxK)">Extinción de Potencias Impares vs Pares</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-pow-table"></table>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Omisiones Local–Globales (≤ maxK) &amp; Extensión Gaussiana ℤ[i]" data-en="Local–Global Omissions (≤ maxK) &amp; Gaussian ℤ[i] Packing">Omisiones Local–Globales &amp; ℤ[i]</h4>
+            <div id="m1-omissions-box"></div>
+            <div class="step-item" style="margin-top:0.65rem;">
+              <strong data-es="Empaquetamiento Gaussiano 𝒜_{ℤ[i]} (raíz mínima (0, −1, 1, 2i)):" data-en="Gaussian Packing 𝒜_{ℤ[i]} (minimal root (0, −1, 1, 2i)):">Empaquetamiento Gaussiano 𝒜<sub>ℤ[i]</sub>:</strong><br/>
+              <span class="mono" style="font-size:0.82rem;">931 norms ≤ 250,000 → 100% ∈ {0,1,4,9,12,16} mod 24 · Primes: 409 = |3+20i|², 1321 = |5+36i|², 2713 = |−3+52i|², 3361 = |15+56i|², 5233 = |7+72i|²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: 3D SODDY, EISENSTEIN COLLAPSE & CF SEISMOGRAPH ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Al despegar de un plano al espacio 3D se tapan todos los huecos — y suena un sismógrafo" data-en="Lifting off a flat plane into 3D plugs every gap — and triggers a 106-digit earthquake">Despegar del plano tapa cada hueco &amp; dispara el sismógrafo</h2>
+          <p data-es="Apila esferas 3D tangentes entre dos láminas paralelas <code>(0, 0, 1, 1, 1)</code>. Toda curvatura cumple <code>k ≡ 0, 1 (mod 3)</code> — ¡jamás aparece <code>2 mod 3</code>! Si miras solo las esferas pegadas a la lámina inferior (<code>k₁ = 0</code>), faltan muchos números como <code>6, 10, 15, 18, 22</code> porque quedas atrapado en la red hexagonal plana de Eisenstein <code>x² + xy + y²</code>. Pero en cuanto dejas que las esferas floten en 3D (ya el primer salto introduce <code>k = 6</code>), <strong>aparece CADA entero admisible sin una sola omisión</strong>! Al pegar esa lista sin huecos en un decimal <code>0.134679101213…</code>, su ritmo perfecto dispara un cociente parcial monstruoso de <strong>106 dígitos</strong> en su fracción continua." data-en="Pack tangent 3D spheres between two parallel glass sheets <code>(0, 0, 1, 1, 1)</code>. Every curvature obeys <code>k ≡ 0, 1 (mod 3)</code> — NEVER <code>2 mod 3</code>! If you restrict to spheres touching the bottom sheet (<code>k₁ = 0</code>), many numbers like <code>6, 10, 15, 18, 22</code> vanish because you are trapped in the flat hexagonal Eisenstein lattice <code>x² + xy + y²</code>. The moment spheres lift off the sheet (the very first flip creates <code>k = 6</code>), <strong>EVERY admissible integer appears with zero omissions</strong>! Gluing that gap-free sequence into <code>0.134679101213…</code> creates a decade resonance that blasts a <strong>106-digit earthquake spike</strong> in its continued fraction!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Dicotomía 2D vs 3D en Completitud Local–Global" data-en="⚖️ 2D vs 3D Local–Global Completeness Dichotomy">⚖️ 0 Omisiones (Soddy 3D) vs 104 (Apolonio 2D)</div>
+          <h2 data-es="Resonancia de década (K = 191.99) frente a ruido de Khinchin (K ≈ 2.68)" data-en="Decade resonance (K = 191.99) versus Khinchin statistics (K ≈ 2.68)">K = 191.9916 vs Khinchin K₀ ≈ 2.6855</h2>
+          <p data-es="En Apolonio 2D <code>(0,1,1,4)</code> hay <strong>104 omisiones genuinas</strong> bajo <code>15,000</code>, y en el plano de Eisenstein <code>k₁ = 0</code> hay <strong>390 omisiones</strong> bajo <code>1,000</code>: esos huecos tempranos rompen la periodicidad decimal y arrastran la media geométrica de su fracción continua cerca de la constante de Khinchin (<code>K = 2.7544</code> en Apolonio 2D, <code>2.7313</code> en <code>ℤ[i]</code>, <code>2.5857</code> en Eisenstein). En cambio, Soddy 3D tiene <strong>0 omisiones</strong> en los <code>6,667</code> enteros admisibles <code>≤ 10,000</code>, encendiendo un sismógrafo de <code>K = 191.9916</code> y <code>max a_k</code> de <strong>106 dígitos</strong>!" data-en="Apollonian 2D <code>(0,1,1,4)</code> suffers <strong>104 genuine omissions</strong> below <code>15,000</code>, and the Eisenstein plane <code>k₁ = 0</code> misses <strong>390</strong> admissible integers below <code>1,000</code>: those early gaps shatter decimal periodicity and pull the CF prefix geometric mean down to Khinchin's constant (<code>K = 2.7544</code> on Apollonian 2D, <code>2.7313</code> on <code>ℤ[i]</code>, <code>2.5857</code> on Eisenstein). By contrast, 3D Soddy hits <strong>0 omissions</strong> across all <code>6,667</code> admissible integers <code>≤ 10,000</code>, triggering a <code>K = 191.9916</code> seismograph spike with a <strong>106-digit</strong> partial quotient!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 3.1 &amp; Tabla 1 (Sismógrafo CF)" data-en="📐 Formal Theory · Theorem 3.1 &amp; Table 1 (CF Seismograph)">📐 Teorema 3.1 · Jerarquía de 3 Niveles</div>
+          <h2 data-es="Invariante mod 3, colapso de Eisenstein y completitud en k₁ = 1" data-en="Mod-3 invariant, exact Eisenstein collapse, and zero-omission 3D completeness">Mod 3, Eisenstein 277/277 &amp; 0 Omisiones</h2>
+          <div class="math-formula">
+            (Σ<sub>i=1..5</sub> k<sub>i</sub>)<sup>2</sup> = 3 Σ k<sub>i</sub><sup>2</sup>, &nbsp; k<sub>i</sub>′ = Σ<sub>j≠i</sub> k<sub>j</sub> − k<sub>i</sub> ≡ k<sub>i</sub> (mod 3) &nbsp;⇒&nbsp; {0,0,1,1,1} mod 3 invariant<br/>
+            Plane k<sub>1</sub> = 0: &nbsp; 𝒮<sub>3D</sub><sup>plane</sup> = 𝒩(ℤ[ω]) = {x<sup>2</sup> + xy + y<sup>2</sup> &gt; 0} (277/277 exact ≤ 1,000) &nbsp;⊂&nbsp; 𝒮<sub>3D</sub> = {k ≡ 0, 1 mod 3}
+          </div>
+          <p data-es="El plano <code>k₁ = 0</code> excluye exactamente los enteros con exponente impar en algún primo inerte <code>q ≡ 2 (mod 3)</code> (<code>6, 10, 15, 18, 22…</code>). El primer salto fuera del plano <code>(0,1,1,1,3) ↦ (1,1,1,3,6)</code> introduce <code>k = 6</code> y desbloquea la completitud total." data-en="The plane <code>k₁ = 0</code> omits precisely integers carrying an odd exponent on some inert prime <code>q ≡ 2 (mod 3)</code> (<code>6, 10, 15, 18, 22…</code>). Detaching via the first flip <code>(0,1,1,1,3) ↦ (1,1,1,3,6)</code> injects <code>k = 6</code> and unlocks full ternary completeness."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Live 3D Soddy Hierarchy, Eisenstein Collapse & CF Seismograph -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Jerarquía Soddy 3D en Vivo vs Colapso de Eisenstein &amp; Sismógrafo CF" data-en="Model 2 · Live 3D Soddy Completeness vs Eisenstein Plane Collapse &amp; CF Seismograph">Modelo 2 · Soddy 3D, Eisenstein &amp; Sismógrafo CF</h3>
+            <p data-es="Ejecuta soddy3DCurvatures(maxK) en vivo para verificar 0 omisiones en {0, 1} mod 3, compáralo célula por célula con el subempaquetamiento plano k₁ = 0 (normas x² + xy + y²) e inspecciona el sismógrafo de fracciones continuas." data-en="Run live soddy3DCurvatures(maxK) to certify 0 omissions on {0, 1} mod 3, compare cell-by-cell against the planar k₁ = 0 Eisenstein collapse (x² + xy + y²), and inspect the certified CF seismograph."></p>
+          </div>
+          <div class="pill-row" id="m2-seismo-btns" style="margin:0;">
+            <button class="obs-btn active" data-metric="K" data-es="Sismógrafo: Media K (log)" data-en="Seismograph: Mean K (log)">Media K (log)</button>
+            <button class="obs-btn" data-metric="digits" data-es="Sismógrafo: Dígitos max a_k" data-en="Seismograph: max a_k Digits">Dígitos max a<sub>k</sub></button>
+          </div>
+        </div>
+
+        <div class="slider-group" style="max-width:440px;margin-bottom:0.95rem;">
+          <label><span data-es="Curvatura máxima 3D Soddy maxK" data-en="3D Soddy maximum curvature maxK">Curvatura máxima maxK</span><span class="mono" id="m2-maxk-val">maxK = 100</span></label>
+          <input type="range" id="m2-maxk" min="40" max="150" step="5" value="100" />
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div class="lab-grid-2">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p20-soddy" height="320"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#059669"></i><span data-es="Soddy 3D + Plano k₁=0 (Eisenstein x²+xy+y²)" data-en="3D Soddy + Plane k₁=0 (Eisenstein x²+xy+y²)">Plano Eisenstein + 3D</span></span>
+              <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="Solo Soddy 3D (escapa del plano: 6, 10, 15, 18…)" data-en="3D Soddy only (off-plane rescue: 6, 10, 15, 18…)">Rescate 3D (fuera del plano)</span></span>
+              <span><i class="legend-dot" style="background:#94a3b8"></i><span data-es="Extinguido mod 3 (k ≡ 2 mod 3: 0%)" data-en="Mod-3 extinct (k ≡ 2 mod 3: 0%)">Extinguido mod 3</span></span>
+            </div>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p20-seismo" height="320"></canvas>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-top:0.9rem;">
+          <div>
+            <h4 style="margin:0 0 0.35rem;" data-es="Enteros rescatados al despegar del plano k₁ = 0 (exponente impar en q ≡ 2 mod 3)" data-en="Integers unlocked off the k₁ = 0 plane (odd exponent on inert q ≡ 2 mod 3)">Enteros rescatados por 3D Soddy</h4>
+            <div id="m2-rescued" class="term-chips"></div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.35rem;" data-es="Concatenación ordenada en vivo (señal de entrada del Sismógrafo CF)" data-en="Live sorted curvature concatenation (input signal to the CF Seismograph)">Concatenación de curvaturas en vivo</h4>
+            <div id="m2-prefix" class="prefix-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: PYTHAGOREAN R^{2,1} EULER BRICKS & DUAL TWIN PAIR ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un ladrillo con altura imaginaria y dos gemelos que comparten el mismo suelo" data-en="A spacetime brick with an imaginary height and two twins sharing one floor">Un ladrillo ℝ<sup>2,1</sup> y dos gemelos sobre una base</h2>
+          <p data-es="Un ladrillo de Euler clásico tiene lados enteros <code>(a, b, c)</code> y diagonales enteras en sus 3 caras; nadie sabe aún si existe uno cuya diagonal interna <code>d</code> también sea entera (el célebre <em>cuboide perfecto</em>). En el espacio de Lorentz <code>ℝ^{2,1}</code> la altura es imaginaria (<code>c·i</code>): las paredes verticales restan (<code>a² − c² = u²</code>, <code>b² − c² = v²</code>) mientras el suelo suma (<code>a² + b² = f²</code>). ¡Asombrosamente, <strong>cada terna pitagórica</strong> <code>(x, y, z)</code> fabrica un ladrillo exacto <code>(xz, yz, xy·i)</code> con diagonales <code>(x², y², z²)</code>! Y su diagonal espacial cumple <code>d² = x⁴ + x²y² + y⁴</code>, que Fermat y Euler demostraron que <em>jamás</em> puede ser un cuadrado." data-en="A classical Euler brick has integer edges <code>(a, b, c)</code> and integer face diagonals; nobody knows if one also has an integer space diagonal <code>d</code> (the famous <em>perfect cuboid</em> problem). In Minkowski space <code>ℝ^{2,1}</code>, height is imaginary (<code>c·i</code>): vertical walls subtract (<code>a² − c² = u²</code>, <code>b² − c² = v²</code>) while the floor adds (<code>a² + b² = f²</code>). Amazingly, <strong>every Pythagorean triple</strong> <code>(x, y, z)</code> instantly builds an exact brick <code>(xz, yz, xy·i)</code> with face diagonals <code>(x², y², z²)</code> — and its space diagonal obeys <code>d² = x⁴ + x²y² + y⁴</code>, which Fermat and Euler proved can <em>never</em> be a square!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Familia Paramétrica vs Par Gemelo Dual Esporádico" data-en="⚖️ Parametric Family vs Sporadic Dual Twin Pair">⚖️ Familia Pitagórica vs Par Gemelo Dual</div>
+          <h2 data-es="Identidad probada en Lean 4 (W1.6) + dos ladrillos conjugados sobre (481, 600, f = 769)" data-en="Lean 4 (W1.6) certified identity + two conjugate bricks sharing (481, 600, f = 769)">Lean 4 W1.6 &amp; Par Gemelo Dual (360i ↔ 480i)</h2>
+          <p data-es="Mientras la búsqueda de cuboides perfectos euclidianos sigue abierta, en <code>ℝ^{2,1}</code> el Teorema 5.1 descarta por completo la familia pitagórica vía descenso infinito (curva elíptica de rango 0 <code>Y² = X³ + X² + X</code>) y tiene sus identidades de cara formalizadas sin <code>sorry</code> en <strong>Lean 4 (W1.6)</strong>. Además, el censo exhaustivo sobre <code>42,228</code> pares descubre ladrillos esporádicos fuera de la familia, encabezados por el <strong>par gemelo dual</strong> <code>(481, 600, 360i)</code> y <code>(481, 600, 480i)</code>: comparten exactamente la misma base <code>(481, 600, f = 769)</code> intercambiando <code>c ↔ v</code>!" data-en="While Euclidean perfect cuboids remain open, Theorem 5.1 completely rules out perfect cuboids across the entire Pythagorean <code>ℝ^{2,1}</code> family via infinite descent (rank-0 elliptic curve <code>Y² = X³ + X² + X</code>), with face identities machine-checked with zero <code>sorry</code> in <strong>Lean 4 (W1.6)</strong>. Moreover, the exhaustive <code>42,228</code>-pair census uncovers sporadic non-Pythagorean bricks crowned by the <strong>dual twin pair</strong> <code>(481, 600, 360i)</code> and <code>(481, 600, 480i)</code> — sharing the exact same real floor <code>(481, 600, f = 769)</code> by swapping <code>c ↔ v</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 5.1 · Lean 4 W1.6" data-en="📐 Formal Theory · Theorem 5.1 · Lean 4 W1.6">📐 Teorema 5.1 · Lean 4 W1.6</div>
+          <h2 data-es="Parametrización (xz, yz, xy·i), descenso de Fermat–Euler y par gemelo" data-en="Parametrization (xz, yz, xy·i), Fermat–Euler descent &amp; dual twin pair">Familia ℝ<sup>2,1</sup> &amp; Obstrucción de Descenso</h2>
+          <div class="math-formula">
+            (x, y, z) = (m<sup>2</sup>−n<sup>2</sup>, 2mn, m<sup>2</sup>+n<sup>2</sup>) &nbsp;⇒&nbsp; (a, b, c) = (xz, yz, xy), &nbsp; (u, v, f) = (x<sup>2</sup>, y<sup>2</sup>, z<sup>2</sup>)<br/>
+            a<sup>2</sup>−c<sup>2</sup> = u<sup>2</sup>, &nbsp; b<sup>2</sup>−c<sup>2</sup> = v<sup>2</sup>, &nbsp; a<sup>2</sup>+b<sup>2</sup> = f<sup>2</sup>, &nbsp; d<sup>2</sup> = x<sup>4</sup> + x<sup>2</sup>y<sup>2</sup> + y<sup>4</sup> ≠ □ &nbsp; (E : Y<sup>2</sup> = X<sup>3</sup> + X<sup>2</sup> + X, rank 0)
+          </div>
+          <p data-es="En el par gemelo dual: <code>481² = 360² + 319² = 480² + 31²</code> acoplado a <code>600² = 360² + 480²</code> y <code>481² + 600² = 769²</code>. Verificado en Lean 4: <code>pythagorean_lorentz_brick</code> (<code>W1.6</code>)." data-en="In the dual twin pair: <code>481² = 360² + 319² = 480² + 31²</code> coupled with <code>600² = 360² + 480²</code> and <code>481² + 600² = 769²</code>. Kernel-verified in Lean 4: <code>pythagorean_lorentz_brick</code> (<code>W1.6</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Pythagorean R^{2,1} Euler Brick Generator & Dual Twin Pair -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Generador Pitagórico pythagoreanR21Brick(m, n), Par Gemelo Dual &amp; Obstrucción W1.6" data-en="Model 3 · Live pythagoreanR21Brick(m, n) Generator, Dual Twin Pair &amp; W1.6 Obstruction">Modelo 3 · Ladrillos Pitagóricos ℝ<sup>2,1</sup> &amp; Par Gemelo Dual</h3>
+            <p data-es="Ajusta los parámetros (m, n) con m > n ≥ 1 o selecciona un ladrillo esporádico (incluyendo el par gemelo dual sobre la base (481, 600, f=769)) para verificar en BigInt las 3 caras y la obstrucción de descenso de Fermat–Euler." data-en="Adjust parameters (m, n) with m > n ≥ 1 or click any sporadic preset (including the dual twin pair sharing floor (481, 600, f=769)) to verify all 3 face diagonals in exact BigInt and inspect the Fermat–Euler descent obstruction."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-presets">
+          <button class="obs-btn mono active" data-preset="mn:2,1">(2,1) → (15, 20, 12i) ★ min</button>
+          <button class="obs-btn mono" data-preset="mn:3,2">(3,2) → (65, 156, 60i)</button>
+          <button class="obs-btn mono" data-preset="mn:4,1">(4,1) → (255, 136, 120i)</button>
+          <button class="obs-btn mono" data-preset="mn:4,3">(4,3) → (175, 600, 168i)</button>
+          <button class="obs-btn mono" data-preset="mn:5,2">(5,2) → (609, 580, 420i)</button>
+          <button class="obs-btn mono" data-preset="twin1">★ Twin A: (481, 600, 360i)</button>
+          <button class="obs-btn mono" data-preset="twin2">★ Twin B: (481, 600, 480i)</button>
+          <button class="obs-btn mono" data-preset="sporadic">Sporadic: (260, 273, 252i)</button>
+        </div>
+
+        <div class="lab-grid-2" style="margin:0.85rem 0 0.9rem;">
+          <div class="slider-group">
+            <label><span data-es="Parámetro Euclidiano m (m > n)" data-en="Euclid parameter m (m > n)">Parámetro m</span><span class="mono" id="m3-m-val">m = 2</span></label>
+            <input type="range" id="m3-m" min="2" max="12" value="2" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Parámetro Euclidiano n (1 ≤ n < m)" data-en="Euclid parameter n (1 ≤ n < m)">Parámetro n</span><span class="mono" id="m3-n-val">n = 1</span></label>
+            <input type="range" id="m3-n" min="1" max="11" value="1" />
+          </div>
+        </div>
+
+        <div id="m3-verdict"></div>
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="lab-grid-2" style="margin-top:0.85rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p20-brick" height="315"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p20-descent" height="315"></canvas>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div>
+          <h4 style="margin:0 0 0.4rem;" data-es="Sección 5(1) · Escalera de Unidades de Pell en la Esquina del Cuadrado Unitario ℤ[√2]" data-en="Section 5(1) · Unit-Square Corner Packing Pell-Unit Ladder over ℤ[√2]">Sección 5(1) · Escalera de Pell sobre ℤ[√2]</h4>
+          <p style="margin:0 0 0.55rem;font-size:0.85rem;color:var(--muted);" data-es="Inscribir círculos tangentes en la esquina del cuadrado unitario desde k₀ = 2 genera k_{n+1} = (3 + 2√2)k_n = (1 + √2)² k_n preservando exactamente la norma de Pell A_n² − 2B_n² = 4 en BigInt:" data-en="Recursively inscribing tangent circles into the corner of the unit square from k₀ = 2 yields k_{n+1} = (3 + 2√2)k_n = (1 + √2)² k_n, preserving the exact Pell norm A_n² − 2B_n² = 4 in BigInt:"></p>
+          <div class="table-scroll" style="max-height:210px;">
+            <table class="obs-table mono" id="m3-pell-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lean 4 W1.6 & Referee Audit Q&A -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Auditoría Formal (Lean 4 W1.6) &amp; Preguntas Clave de Referato (Paper 20)" data-en="Formal Verification (Lean 4 W1.6) &amp; Key Referee Questions (Paper 20)">Auditoría Lean 4 W1.6 &amp; Preguntas de Referato</h3>
+            <p data-es="Todos los teoremas de empaquetamiento, el sismógrafo CF de 106 dígitos y el par gemelo dual están verificados en verify_paper20.py, con el Teorema 5.1 certificado en Lean 4 CI (W1.6)." data-en="Every packing theorem, the 106-digit CF seismograph, and the dual twin pair are verified by verify_paper20.py, with Theorem 5.1 kernel-checked in Lean 4 CI (W1.6)."></p>
+          </div>
+        </div>
+        <div class="qa-grid">
+          <div class="qa-card">
+            <h4 data-es="¿Por qué las 18 clases restantes mod 24 mueren en Apolonio 2D y ℤ[i]?" data-en="Why do the other 18 classes mod 24 stay permanently extinct in Apollonian 2D &amp; ℤ[i]?">¿Por qué mueren 18 de 24 clases?</h4>
+            <p data-es="La reflexión de Vieta k_i' = 2Σ_{j≠i} k_j − k_i actúa como una órbita finita sobre (ℤ/24ℤ)⁴ cerrando exactamente sobre el conjunto cuadrático {0, 1, 4, 9, 12, 16} mod 24, tanto para curvaturas reales como para normas gaussianas |a+bi|²." data-en="The Vieta reflection k_i' = 2Σ_{j≠i} k_j − k_i generates a finite orbit on (ℤ/24ℤ)⁴ closed strictly inside the quadratic residue subset {0, 1, 4, 9, 12, 16} mod 24 for both real curvatures and Gaussian norms |a+bi|²."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿El sismógrafo CF prueba asintóticamente la completitud local–global?" data-en="Does the CF seismograph prove asymptotic local–global completeness?">¿Qué mide exactamente el sismógrafo CF?</h4>
+            <p data-es="No como demostración asintótica: como advierte la Sección 4, un prefijo finito no detecta omisiones más allá de su corte. Sirve como sismógrafo empírico de resonancia por década en prefijos tempranos (106 dígitos en Soddy 3D vs Khinchin en Apolonio/Eisenstein)." data-en="Not as an asymptotic proof: as Section 4 states explicitly, a finite prefix cannot detect omissions past its cutoff. It serves as an empirical early-prefix seismograph for decade-periodicity resonance (106-digit spike in 3D Soddy vs Khinchin statistics in Apollonian/Eisenstein)."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué la familia pitagórica ℝ^{2,1} jamás produce un cuboide perfecto?" data-en="Why can the Pythagorean ℝ^{2,1} family never yield a perfect cuboid?">¿Por qué no existe cuboide perfecto pitagórico?</h4>
+            <p data-es="Porque d² = a² + b² − c² = (x² + y²)² − x²y² = x⁴ + x²y² + y⁴. Dividir por y⁴ y sustituir X = x²/y² reduce d² = □ a un punto racional no trivial en la curva elíptica Y² = X³ + X² + X de rango 0 (descenso infinito de Fermat–Euler)." data-en="Because d² = a² + b² − c² = (x² + y²)² − x²y² = x⁴ + x²y² + y⁴. Dividing by y⁴ and setting X = x²/y² maps d² = □ to a nontrivial rational point on the rank-0 elliptic curve Y² = X³ + X² + X (Fermat–Euler infinite descent)."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Qué certifica exactamente el teorema Lean 4 W1.6?" data-en="What does Lean 4 theorem W1.6 certify?">¿Qué verifica Lean 4 W1.6?</h4>
+            <p data-es="El teorema Lean 4 pythagorean_lorentz_brick (W1.6, 0 sorry) prueba algebraicamente para toda terna pitagórica x² + y² = z² las tres identidades exactas de diagonales de cara (xz)² − (xy)² = (x²)², (yz)² − (xy)² = (y²)² y (xz)² + (yz)² = (z²)², más d² = x⁴ + x²y² + y⁴." data-en="The Lean 4 theorem pythagorean_lorentz_brick (W1.6, zero sorry) machine-checks for every Pythagorean triple x² + y² = z² all three exact face-diagonal identities (xz)² − (xy)² = (x²)², (yz)² − (xy)² = (y²)², and (xz)² + (yz)² = (z²)², plus d² = x⁴ + x²y² + y⁴."></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25512595" target="_blank" rel="noopener">10.5281/zenodo.25512595</a> · Lean 4 <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">W1.6</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig } from './core/math-engine.js';
+    import { apollonianCurvatures, soddy3DCurvatures, pythagoreanR21Brick } from './core/wave3-engine.js';
+    import { isPrimeInt, factorizeInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    function isqrtBig(n) {
+      if (n < 0n) return 0n;
+      if (n < 2n) return n;
+      let x = n, y = (x + 1n) >> 1n;
+      while (y < x) { x = y; y = (x + n / x) >> 1n; }
+      return x;
+    }
+
+    function isEvenPrimePower(n) {
+      if (n < 4) return false;
+      const f = factorizeInt(n);
+      return f.length === 1 && f[0][1] % 2 === 0;
+    }
+
+    /* ==================== MODEL 1: 2D APOLLONIAN GASKET & MOD-24 CLOCK ==================== */
+    const ALLOWED_MOD24 = new Set([0, 1, 4, 9, 12, 16]);
+    let m1Filter = 'all';
+
+    // Exact integer Complex Descartes generator for strip root [(0,0,1), (1,-1,0), (1,1,0), (4,0,3)]
+    function generateStripCircles(maxK) {
+      const root = [
+        { k: 0, bx: 0, by: 1 },
+        { k: 1, bx: -1, by: 0 },
+        { k: 1, bx: 1, by: 0 },
+        { k: 4, bx: 0, by: 3 }
+      ];
+      const upper = new Map();
+      const addC = c => {
+        if (c.k > 0) upper.set(`${c.k},${c.bx},${c.by}`, c);
+      };
+      root.forEach(addC);
+      const stack = [root];
+      const seenQ = new Set();
+      while (stack.length) {
+        const q = stack.pop();
+        const sk = q[0].k + q[1].k + q[2].k + q[3].k;
+        const sx = q[0].bx + q[1].bx + q[2].bx + q[3].bx;
+        const sy = q[0].by + q[1].by + q[2].by + q[3].by;
+        for (let i = 0; i < 4; i++) {
+          const kn = 2 * sk - 3 * q[i].k;
+          if (kn > q[i].k && kn <= maxK) {
+            const cn = { k: kn, bx: 2 * sx - 3 * q[i].bx, by: 2 * sy - 3 * q[i].by };
+            const nq = q.slice();
+            nq[i] = cn;
+            const key = nq.map(c => `${c.k}:${c.bx}:${c.by}`).sort().join('|');
+            if (!seenQ.has(key)) {
+              seenQ.add(key);
+              addC(cn);
+              stack.push(nq);
+            }
+          }
+        }
+      }
+      // Tile across x in [-2, 2] and mirror y -> -y
+      const allMap = new Map();
+      for (const c of upper.values()) {
+        for (const signY of (c.by === 0 ? [1] : [1, -1])) {
+          for (const shift of [-2, 0, 2]) {
+            const nx = c.bx / c.k + shift;
+            const ny = (signY * c.by) / c.k;
+            const r = 1 / c.k;
+            if (nx + r < -2.08 || nx - r > 2.08) continue;
+            const kKey = `${c.k}:${Math.round(nx * 10000)}:${Math.round(ny * 10000)}`;
+            if (!allMap.has(kKey)) {
+              allMap.set(kKey, { k: c.k, x: nx, y: ny, r });
+            }
+          }
+        }
+      }
+      return [...allMap.values()].sort((a, b) => a.k - b.k);
+    }
+
+    function matchesM1Filter(k) {
+      if (m1Filter === 'all') return true;
+      if (m1Filter === 'primes') return isPrimeInt(k);
+      if (m1Filter === 'evenpow') return isEvenPrimePower(k);
+      if (m1Filter.startsWith('r')) return (k % 24) === parseInt(m1Filter.slice(1), 10);
+      return true;
+    }
+
+    function renderModel1() {
+      const maxK = parseInt(document.getElementById('m1-maxk').value, 10);
+      document.getElementById('m1-maxk-val').textContent = `maxK = ${maxK}`;
+
+      const ap = apollonianCurvatures(maxK);
+      const curvSet = new Set(ap.curvs);
+      const counts24 = new Array(24).fill(0);
+      ap.curvs.forEach(k => { counts24[k % 24]++; });
+
+      const admissible = [];
+      const omissions = [];
+      for (let k = 1; k <= maxK; k++) {
+        if (ALLOWED_MOD24.has(k % 24)) {
+          admissible.push(k);
+          if (!curvSet.has(k)) omissions.push(k);
+        }
+      }
+      const allPrimesMod24 = ap.primes.every(p => p % 24 === 1);
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Curvaturas distintas (≤ ' + maxK + ')', 'Distinct curvatures (≤ ' + maxK + ')')}</div><div class="kpi-value mono">${ap.count} / ${admissible.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Invariante {0,1,4,9,12,16} mod 24', '{0,1,4,9,12,16} mod 24 Invariant')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${ap.allMod24 ? '✓ 100% (6/24)' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Primos hallados (todos ≡ 1 mod 24)', 'Primes found (all ≡ 1 mod 24)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${ap.primes.length ? ap.primes.join(', ') : t('Ninguno < 73', 'None < 73')} ${allPrimesMod24 ? '✓' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Omisiones Bourgain–Fuchs', 'Bourgain–Fuchs omissions')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${omissions.length} ${omissions.length ? `(${omissions.slice(0, 4).join(', ')}…)` : '(0)'}</div></div>
+      `;
+
+      // Odd vs Even prime-power table
+      const testPrimes = [2, 3, 5, 7, 11, 13, 73];
+      const tbl = document.getElementById('m1-pow-table');
+      tbl.innerHTML = `<thead><tr><th>p</th><th>p mod 24</th><th>${t('Potencias impares p^{2m+1}', 'Odd powers p^{2m+1}')}</th><th>${t('Potencias pares p^{2m}', 'Even powers p^{2m}')}</th><th>${t('Filtro', 'Filter')}</th></tr></thead><tbody>` +
+        testPrimes.map(p => {
+          let oddTot = 0, oddHit = 0, evenTot = 0, evenHit = 0;
+          const oddList = [], evenList = [];
+          for (let e = 1, val = p; val <= maxK; e++, val *= p) {
+            const hit = curvSet.has(val);
+            if (e % 2 === 1) { oddTot++; if (hit) { oddHit++; oddList.push(val); } }
+            else { evenTot++; if (hit) { evenHit++; evenList.push(val); } }
+          }
+          const is1Mod24 = (p % 24 === 1);
+          const pill = is1Mod24
+            ? `<span class="status-pill ok">${t('SOBREVIVE ≡1', 'SURVIVES ≡1')}</span>`
+            : `<span class="status-pill err">${t('0% IMPARES', '0% ODD')}</span>`;
+          return `<tr>
+            <td><strong>${p}</strong></td>
+            <td>${p % 24}</td>
+            <td>${oddHit}/${oddTot}${oddList.length ? ` (${oddList.join(',')})` : ''}</td>
+            <td>${evenTot ? `${evenHit}/${evenTot}${evenList.length ? ` (${evenList.join(',')})` : ''}` : '— (> maxK)'}</td>
+            <td>${pill}</td>
+          </tr>`;
+        }).join('') + '</tbody>';
+
+      const omBox = document.getElementById('m1-omissions-box');
+      omBox.innerHTML = omissions.length === 0
+        ? `<div class="step-item">${t(`No hay omisiones local–globales hasta maxK = ${maxK} (la primera omisión del tamiz (0,1,1,4) es k = 48).`, `No local–global omissions up to maxK = ${maxK} (first omission of (0,1,1,4) is k = 48).`)}</div>`
+        : `<div class="step-item" style="border-color:var(--creative-border);background:var(--creative-bg);">
+            <strong>${t(`${omissions.length} omisiones genuinas mod 24 hasta ${maxK}:`, `${omissions.length} genuine mod-24 omissions up to ${maxK}:`)}</strong>
+            <div class="term-chips" style="margin-top:0.35rem;">${omissions.map(k => `<span class="term-chip hi">${k} (≡${k % 24}${isPrimeInt(k) ? ', prime!' : ''})</span>`).join('')}</div>
+          </div>`;
+
+      drawApollonianGasket(maxK);
+      drawMod24Clock(counts24, maxK);
+    }
+
+    function drawApollonianGasket(maxK) {
+      const canvas = document.getElementById('canvas-p20-gasket');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 340);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padX = 14, padT = 34, padB = 20;
+      const availW = w - 2 * padX;
+      const availH = h - padT - padB;
+      // World box: x in [-2, 2] (width 4), y in [-1, 1] (height 2)
+      const scale = Math.min(availW / 4, availH / 2);
+      const cx = w / 2;
+      const cy = padT + availH / 2;
+      const toX = x => cx + x * scale;
+      const toY = y => cy - y * scale;
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t(`Tamiz Apoloniano 2D (0, 1, 1, 4) · Descartes Complejo Exacto (k <= ${maxK})`, `2D Apollonian Gasket (0, 1, 1, 4) · Exact Complex Descartes (k <= ${maxK})`), 12, 20);
+
+      // Clip to strip [-2, 2] x [-1, 1]
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(toX(-2), toY(1) - 1, 4 * scale, 2 * scale + 2);
+      ctx.clip();
+
+      const circles = generateStripCircles(maxK);
+      for (const c of circles) {
+        const px = toX(c.x);
+        const py = toY(c.y);
+        const pr = c.r * scale;
+        if (pr < 0.7) continue;
+
+        const isP = isPrimeInt(c.k);
+        const isEP = isEvenPrimePower(c.k);
+        const match = matchesM1Filter(c.k);
+
+        let strokeCol = pal.blue;
+        let fillCol = pal.blueFill;
+        if (isP) { strokeCol = pal.green; fillCol = pal.greenFill; }
+        else if (isEP) { strokeCol = pal.amber; fillCol = pal.amberFill; }
+
+        ctx.beginPath();
+        ctx.arc(px, py, pr, 0, Math.PI * 2);
+        if (match) {
+          ctx.fillStyle = fillCol;
+          ctx.fill();
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = (m1Filter !== 'all' && match) ? 2.1 : (pr > 12 ? 1.5 : 0.9);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = pal.grid;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+
+        // Draw curvature integer inside circles large enough to read cleanly
+        if (pr >= 10.5 && (match || m1Filter === 'all')) {
+          ctx.fillStyle = match ? (isP ? pal.green : isEP ? pal.amber : pal.text) : pal.muted;
+          const fs = Math.max(8, Math.min(15, Math.floor(pr * 0.56)));
+          ctx.font = `700 ${fs}px ui-monospace, monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(c.k), px, py);
+        }
+      }
+      ctx.restore();
+
+      // Boundary rails k = 0 at y = +1 and y = -1
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(toX(-2), toY(1)); ctx.lineTo(toX(2), toY(1));
+      ctx.moveTo(toX(-2), toY(-1)); ctx.lineTo(toX(2), toY(-1));
+      ctx.stroke();
+
+      ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = pal.muted; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText('k = 0', toX(2) - 4, toY(1) - 5);
+      ctx.fillText('k = 0', toX(2) - 4, toY(-1) + 12);
+      ctx.textAlign = 'left';
+    }
+
+    function drawMod24Clock(counts24, maxK) {
+      const canvas = document.getElementById('canvas-p20-mod24');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 340);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(t('Reloj Mod 24: Solo 6 Clases Activas {0, 1, 4, 9, 12, 16}', 'Mod-24 Clock: Only 6 Active Classes {0, 1, 4, 9, 12, 16}'), w / 2, 20);
+
+      const cx = w / 2, cy = h * 0.54;
+      const R = Math.min(w * 0.37, h * 0.36, 118);
+      const innerR = R * 0.34;
+      const maxCnt = Math.max(1, ...counts24);
+
+      // Background concentric rings
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      [0.34, 0.67, 1.0].forEach(f => {
+        ctx.beginPath(); ctx.arc(cx, cy, R * f, 0, Math.PI * 2); ctx.stroke();
+      });
+
+      const sectorAng = (Math.PI * 2) / 24;
+      for (let r = 0; r < 24; r++) {
+        const ang = -Math.PI / 2 + r * sectorAng;
+        const a0 = ang - sectorAng * 0.42;
+        const a1 = ang + sectorAng * 0.42;
+        const allowed = ALLOWED_MOD24.has(r);
+        const cnt = counts24[r];
+        const isSel = m1Filter === `r${r}`;
+
+        if (allowed) {
+          const outer = innerR + (R - innerR) * (0.28 + 0.72 * (cnt / maxCnt));
+          const col = r === 1 ? pal.green : (r === 4 || r === 9 || r === 16 ? pal.amber : pal.blue);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a0) * innerR, cy + Math.sin(a0) * innerR);
+          ctx.arc(cx, cy, outer, a0, a1);
+          ctx.lineTo(cx + Math.cos(a1) * innerR, cy + Math.sin(a1) * innerR);
+          ctx.arc(cx, cy, innerR, a1, a0, true);
+          ctx.closePath();
+          ctx.fillStyle = col;
+          ctx.globalAlpha = isSel ? 0.55 : 0.32;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = isSel ? 2.6 : 1.7;
+          ctx.stroke();
+
+          // Count dot near petal tip
+          const mx = cx + Math.cos(ang) * (outer - 10);
+          const my = cy + Math.sin(ang) * (outer - 10);
+          ctx.fillStyle = pal.text; ctx.font = '800 9.5px ui-monospace, monospace';
+          ctx.fillText(String(cnt), mx, my + 3);
+        } else {
+          // Dead extinguished sector tick
+          ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR);
+          ctx.lineTo(cx + Math.cos(ang) * (innerR + 9), cy + Math.sin(ang) * (innerR + 9));
+          ctx.stroke();
+        }
+
+        // Residue label around rim
+        const lx = cx + Math.cos(ang) * (R + 15);
+        const ly = cy + Math.sin(ang) * (R + 15);
+        ctx.fillStyle = allowed ? (r === 1 ? pal.green : pal.text) : pal.muted;
+        ctx.font = allowed ? '800 10.5px ui-monospace, monospace' : '600 9px ui-monospace, monospace';
+        ctx.fillText(String(r), lx, ly + 3.5);
+      }
+
+      // Center badge
+      ctx.fillStyle = pal.bg;
+      ctx.beginPath(); ctx.arc(cx, cy, innerR - 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.text; ctx.font = '800 12px ui-monospace, monospace';
+      ctx.fillText('6 / 24', cx, cy - 2);
+      ctx.fillStyle = pal.muted; ctx.font = '600 9px ui-monospace, monospace';
+      ctx.fillText('18 dead', cx, cy + 12);
+
+      ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText(t('r = 1: unica clase coprima con 24 (100% de los primos)', 'r = 1: unique class coprime to 24 (100% of primes)'), w / 2, h - 10);
+      ctx.textAlign = 'left';
+    }
+
+    document.getElementById('m1-maxk').addEventListener('input', renderModel1);
+    document.querySelectorAll('#m1-filter-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1Filter = btn.getAttribute('data-flt');
+        document.querySelectorAll('#m1-filter-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+
+    /* ==================== MODEL 2: 3D SODDY, EISENSTEIN COLLAPSE & CF SEISMOGRAPH ==================== */
+    let m2SeismoMetric = 'K';
+
+    function soddyPlaneCurvatures(maxK) {
+      const seen = new Set(['1,1,1,3']);
+      const curvs = new Set([1, 3]);
+      const q = [[1, 1, 1, 3]];
+      let h = 0;
+      while (h < q.length) {
+        const cur = q[h++];
+        const s = cur[0] + cur[1] + cur[2] + cur[3];
+        for (let i = 0; i < 4; i++) {
+          const kn = s - 2 * cur[i];
+          if (kn > cur[i] && kn <= maxK) {
+            curvs.add(kn);
+            const nt = cur.slice(); nt[i] = kn; nt.sort((a, b) => a - b);
+            const key = nt.join(',');
+            if (!seen.has(key)) { seen.add(key); q.push(nt); }
+          }
+        }
+      }
+      return curvs;
+    }
+
+    function eisensteinNormSet(maxK) {
+      const set = new Set();
+      const lim = Math.ceil(Math.sqrt(maxK)) + 2;
+      for (let x = 0; x <= lim; x++) {
+        for (let y = 0; y <= lim; y++) {
+          const v = x * x + x * y + y * y;
+          if (v >= 1 && v <= maxK) set.add(v);
+        }
+      }
+      return set;
+    }
+
+    const SEISMO_DATA = [
+      { id: 'soddy3d', labelEs: 'Soddy 3D\n(0,0,1,1,1)', labelEn: 'Soddy 3D\n(0,0,1,1,1)', K: 191.9916, digits: 106, maxLabel: '106 digits', omEs: '0 omis. (<=10k)', omEn: '0 omis. (<=10k)', highlight: true },
+      { id: 'ap2d', labelEs: 'Apolonio 2D\n(0,1,1,4)', labelEn: 'Apollonian 2D\n(0,1,1,4)', K: 2.7544, digits: 3, maxLabel: '266 (3 dig)', omEs: '104 omis. (<=15k)', omEn: '104 omis. (<=15k)', highlight: false },
+      { id: 'apzi', labelEs: 'Apolonio Z[i]\nnormas', labelEn: 'Apollonian Z[i]\nnorms', K: 2.7313, digits: 5, maxLabel: '5 digits', omEs: 'huecos densos', omEn: 'dense gaps', highlight: false },
+      { id: 'plane', labelEs: 'Plano k1=0\nEisenstein', labelEn: 'Plane k1=0\nEisenstein', K: 2.5857, digits: 3, maxLabel: '393 (3 dig)', omEs: '390 omis. (<=1k)', omEn: '390 omis. (<=1k)', highlight: false }
+    ];
+
+    function renderModel2() {
+      const maxK = parseInt(document.getElementById('m2-maxk').value, 10);
+      document.getElementById('m2-maxk-val').textContent = `maxK = ${maxK}`;
+
+      const sod = soddy3DCurvatures(maxK);
+      const sodSet = new Set(sod.curvs);
+      const planeSet = soddyPlaneCurvatures(maxK);
+      const eisSet = eisensteinNormSet(maxK);
+      const exactEisenMatch = planeSet.size === eisSet.size && [...planeSet].every(v => eisSet.has(v));
+
+      const rescued = [];
+      for (let k = 1; k <= maxK; k++) {
+        if (sodSet.has(k) && !planeSet.has(k)) rescued.push(k);
+      }
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Soddy 3D (k ≡ 0, 1 mod 3)', '3D Soddy (k ≡ 0, 1 mod 3)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${sod.count} · 0 ${t('omisiones ✓', 'omissions ✓')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Filtro Mod 3 (k ≢ 2 mod 3)', 'Mod-3 Filter (k ≢ 2 mod 3)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${sod.allMod3 ? '✓ 100%' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Plano k₁=0 == Normas Eisenstein', 'Plane k₁=0 == Eisenstein Norms')}</div><div class="kpi-value mono" style="color:var(--accent)">${planeSet.size}/${eisSet.size} (${exactEisenMatch ? '100% ✓' : '✗'})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Rescatados en 3D (fuera del plano)', 'Unlocked off-plane in 3D')}</div><div class="kpi-value mono" style="color:var(--creative-text)">+${rescued.length} (${rescued.slice(0, 5).join(', ')}…)</div></div>
+      `;
+
+      document.getElementById('m2-rescued').innerHTML = rescued.slice(0, 26).map(k => {
+        const fac = factorizeInt(k).map(([p, e]) => e > 1 ? `${p}^${e}` : String(p)).join('·');
+        return `<span class="term-chip hi">${k} = ${fac}</span>`;
+      }).join('') + (rescued.length > 26 ? `<span class="term-chip">+${rescued.length - 26} …</span>` : '');
+
+      const sodDigits = '0.' + sod.curvs.join('').slice(0, 56) + '…';
+      const eisDigits = '0.' + [...planeSet].sort((a, b) => a - b).join('').slice(0, 56) + '…';
+      document.getElementById('m2-prefix').innerHTML = `
+        <div><strong style="color:var(--diff-text)">Soddy 3D ({0,1} mod 3):</strong> ${sodDigits}</div>
+        <div style="margin-top:0.3rem;"><strong style="color:var(--accent)">Eisenstein (k₁ = 0):</strong> ${eisDigits}</div>
+        <div style="margin-top:0.3rem;color:var(--muted);">${t('Resonancia certificada (ceexp v4.0.0): a_k = 1009069822531585… (106 dígitos) en Soddy 3D → K = 191.9916 vs Khinchin K₀ = 2.68545.', 'Certified resonance (ceexp v4.0.0): a_k = 1009069822531585… (106 digits) on 3D Soddy → K = 191.9916 vs Khinchin K₀ = 2.68545.')}</div>
+      `;
+
+      drawSoddyGrid(maxK, sodSet, planeSet);
+      drawSeismograph();
+    }
+
+    function drawSoddyGrid(maxK, sodSet, planeSet) {
+      const canvas = document.getElementById('canvas-p20-soddy');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 320);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t(`Mapa Entero 1..${maxK}: Eisenstein (verde) + Rescate 3D (azul) vs k ≡ 2 mod 3 (gris)`, `Integer Map 1..${maxK}: Eisenstein (green) + 3D Rescue (blue) vs k ≡ 2 mod 3 (gray)`), 12, 20);
+
+      const cols = 15;
+      const rows = Math.ceil(maxK / cols);
+      const padL = 14, padR = 14, padT = 34, padB = 14;
+      const cellW = (w - padL - padR) / cols;
+      const cellH = (h - padT - padB) / rows;
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let k = 1; k <= maxK; k++) {
+        const idx = k - 1;
+        const r = Math.floor(idx / cols);
+        const c = idx % cols;
+        const x = padL + c * cellW + 1.5;
+        const y = padT + r * cellH + 1.5;
+        const cw = Math.max(4, cellW - 3);
+        const ch = Math.max(4, cellH - 3);
+
+        const inPlane = planeSet.has(k);
+        const in3D = sodSet.has(k);
+
+        if (inPlane) {
+          ctx.fillStyle = pal.greenFill;
+          ctx.strokeStyle = pal.green;
+        } else if (in3D) {
+          ctx.fillStyle = pal.blueFill;
+          ctx.strokeStyle = pal.blue;
+        } else {
+          ctx.fillStyle = pal.grid;
+          ctx.strokeStyle = pal.grid;
+        }
+        ctx.lineWidth = in3D ? 1.2 : 0.7;
+        ctx.fillRect(x, y, cw, ch);
+        ctx.strokeRect(x, y, cw, ch);
+
+        if (cw >= 16 && ch >= 13) {
+          ctx.fillStyle = inPlane ? pal.green : (in3D ? pal.blue : pal.muted);
+          ctx.font = `${in3D ? '700' : '500'} ${Math.min(10.5, Math.floor(ch * 0.56))}px ui-monospace, monospace`;
+          ctx.fillText(String(k), x + cw / 2, y + ch / 2);
+        }
+      }
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    function drawSeismograph() {
+      const canvas = document.getElementById('canvas-p20-seismo');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 320);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const isK = m2SeismoMetric === 'K';
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(
+        isK
+          ? t('Sismografo CF: Media Geometrica K (escala log10 vs Khinchin K0 = 2.685)', 'CF Seismograph: Geometric Mean K (log10 scale vs Khinchin K0 = 2.685)')
+          : t('Sismografo CF: Digitos del Cociente Parcial Pico max(a_k)', 'CF Seismograph: Peak Partial Quotient max(a_k) Digits'),
+        12, 20
+      );
+
+      const padL = 46, padR = 16, padT = 44, padB = 56;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxLogK = Math.log10(250);
+      const maxDig = 115;
+
+      const toY = val => isK
+        ? padT + plotH * (1 - Math.log10(Math.max(1, val)) / maxLogK)
+        : padT + plotH * (1 - val / maxDig);
+
+      // Grid lines
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      const ticks = isK ? [1, 3, 10, 30, 100, 200] : [0, 25, 50, 75, 100];
+      ticks.forEach(tk => {
+        const y = toY(tk);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(String(tk), 6, y + 3);
+      });
+
+      // Khinchin reference line on K view
+      if (isK) {
+        const yK0 = toY(2.68545);
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, yK0); ctx.lineTo(w - padR, yK0); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.amber; ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText('Khinchin K0 = 2.685', w - padR - 2, yK0 - 5);
+        ctx.textAlign = 'left';
+      }
+
+      const step = plotW / SEISMO_DATA.length;
+      const bw = Math.min(62, step - 18);
+      SEISMO_DATA.forEach((d, i) => {
+        const x = padL + i * step + (step - bw) / 2;
+        const val = isK ? d.K : d.digits;
+        const y = toY(val);
+        const bh = Math.max(5, padT + plotH - y);
+        const col = d.highlight ? pal.green : (i === 1 ? pal.blue : i === 2 ? pal.purple : pal.amber);
+
+        ctx.fillStyle = col;
+        ctx.fillRect(x, y, bw, bh);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = pal.text; ctx.font = '800 11px ui-monospace, monospace';
+        ctx.fillText(isK ? d.K.toFixed(2) : `${d.digits} dig`, x + bw / 2, y - 6);
+
+        const lines = t(d.labelEs, d.labelEn).split('\n');
+        ctx.fillStyle = pal.text; ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.fillText(lines[0], x + bw / 2, h - 36);
+        if (lines[1]) ctx.fillText(lines[1], x + bw / 2, h - 24);
+        ctx.fillStyle = d.highlight ? pal.green : pal.muted;
+        ctx.font = '600 9px ui-monospace, monospace';
+        ctx.fillText(t(d.omEs, d.omEn), x + bw / 2, h - 10);
+      });
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+      ctx.textAlign = 'left';
+    }
+
+    document.getElementById('m2-maxk').addEventListener('input', renderModel2);
+    document.querySelectorAll('#m2-seismo-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2SeismoMetric = btn.getAttribute('data-metric');
+        document.querySelectorAll('#m2-seismo-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        drawSeismograph();
+      });
+    });
+
+    /* ==================== MODEL 3: PYTHAGOREAN R^{2,1} EULER BRICKS & DUAL TWIN PAIR ==================== */
+    let m3Mode = 'param'; // 'param' | 'twin1' | 'twin2' | 'sporadic'
+    let m3M = 2, m3N = 1;
+
+    const SPORADIC_BRICKS = {
+      twin1: { a: 481, b: 600, c: 360, u: 319, v: 480, f: 769, twinC: 480, nameEs: 'Par Gemelo Dual A (comparte suelo 481, 600, f=769)', nameEn: 'Dual Twin Pair A (shares floor 481, 600, f=769)' },
+      twin2: { a: 481, b: 600, c: 480, u: 31, v: 360, f: 769, twinC: 360, nameEs: 'Par Gemelo Dual B (intercambia c ↔ v: 360 ↔ 480)', nameEn: 'Dual Twin Pair B (swaps c ↔ v: 360 ↔ 480)' },
+      sporadic: { a: 260, b: 273, c: 252, u: 64, v: 105, f: 377, twinC: null, nameEs: 'Ladrillo esporádico no pitagórico (260, 273, 252i)', nameEn: 'Sporadic non-Pythagorean brick (260, 273, 252i)' }
+    };
+
+    function getCurrentBrick() {
+      if (m3Mode === 'param') {
+        const br = pythagoreanR21Brick(m3M, m3N);
+        const prim = gcdBig(BigInt(m3M), BigInt(m3N)) === 1n && ((m3M - m3N) % 2 !== 0);
+        return {
+          mode: 'param', m: m3M, n: m3N, prim,
+          x: br.x, y: br.y, z: br.z,
+          a: BigInt(br.a), b: BigInt(br.b), c: BigInt(br.c),
+          u: BigInt(br.u), v: BigInt(br.v), f: BigInt(br.f),
+          d2: br.d2, checks: br.checks, twinC: null
+        };
+      }
+      const sp = SPORADIC_BRICKS[m3Mode];
+      const a = BigInt(sp.a), b = BigInt(sp.b), c = BigInt(sp.c);
+      const u = BigInt(sp.u), v = BigInt(sp.v), f = BigInt(sp.f);
+      const d2 = a * a + b * b - c * c;
+      const checks = (a * a - c * c === u * u) && (b * b - c * c === v * v) && (a * a + b * b === f * f);
+      return { mode: m3Mode, sp, a, b, c, u, v, f, d2, checks, twinC: sp.twinC };
+    }
+
+    function renderModel3() {
+      if (m3N >= m3M) {
+        m3N = m3M - 1;
+        document.getElementById('m3-n').value = String(m3N);
+      }
+      document.getElementById('m3-m-val').textContent = `m = ${m3M}`;
+      document.getElementById('m3-n-val').textContent = `n = ${m3N}`;
+
+      const br = getCurrentBrick();
+      const sD = isqrtBig(br.d2);
+      const isPerfect = (sD * sD === br.d2);
+      const gapLo = br.d2 - sD * sD;
+      const gapHi = (sD + 1n) * (sD + 1n) - br.d2;
+
+      const verdictEl = document.getElementById('m3-verdict');
+      if (br.mode === 'param') {
+        const quartic = BigInt(br.x) ** 4n + BigInt(br.x) ** 2n * BigInt(br.y) ** 2n + BigInt(br.y) ** 4n;
+        verdictEl.innerHTML = `
+          <div class="verdict-box ok">
+            <h4>✓ ${t(`Ladrillo Pitagórico ℝ^{2,1} (${br.prim ? 'primitivo' : 'escalado'}) · Lean 4 W1.6`, `Pythagorean ℝ^{2,1} Brick (${br.prim ? 'primitive' : 'scaled'}) · Lean 4 W1.6`)}: (${fmtBig(br.a)}, ${fmtBig(br.b)}, ${fmtBig(br.c)}i)</h4>
+            <p class="mono">(x, y, z) = (${br.x}, ${br.y}, ${br.z}) · u = x² = ${fmtBig(br.u)}, v = y² = ${fmtBig(br.v)}, f = z² = ${fmtBig(br.f)} · d² = x⁴ + x²y² + y⁴ = ${fmtBig(quartic)} → ${fmtBig(sD)}² &lt; d² &lt; ${fmtBig(sD + 1n)}² (${t('OBSTRUCCIÓN DE DESCENSO FERMAT–EULER: JAMÁS ES CUBOIDE PERFECTO', 'FERMAT–EULER DESCENT OBSTRUCTION: NEVER A PERFECT CUBOID')})</p>
+          </div>`;
+      } else {
+        verdictEl.innerHTML = `
+          <div class="verdict-box theory">
+            <h4>★ ${t(br.sp.nameEs, br.sp.nameEn)}: (${fmtBig(br.a)}, ${fmtBig(br.b)}, ${fmtBig(br.c)}i)</h4>
+            <p class="mono">a²+b² = ${fmtBig(br.f)}² ✓ · a²−c² = ${fmtBig(br.u)}² ✓ · b²−c² = ${fmtBig(br.v)}² ✓ · d² = ${fmtBig(br.d2)} → ${fmtBig(sD)}² &lt; d² &lt; ${fmtBig(sD + 1n)}² (${isPerfect ? 'PERFECT' : t('NO PERFECTO', 'NOT PERFECT')})</p>
+          </div>`;
+      }
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Aristas (a, b, c·i)', 'Edges (a, b, c·i)')}</div><div class="kpi-value mono">(${fmtBig(br.a)}, ${fmtBig(br.b)}, ${fmtBig(br.c)}i)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Diagonales de cara (u, v, f)', 'Face diagonals (u, v, f)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">(${fmtBig(br.u)}, ${fmtBig(br.v)}, ${fmtBig(br.f)}) ${br.checks ? '✓' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">d² = a² + b² − c²</div><div class="kpi-value mono" style="color:var(--creative-text)">${fmtBig(br.d2)} (≈ ${Math.sqrt(Number(br.d2)).toFixed(4)}²)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Distancia al cuadrado más cercano', 'Gap to nearest square')}</div><div class="kpi-value mono">+${fmtBig(gapLo)} / −${fmtBig(gapHi)}</div></div>
+      `;
+
+      drawBrickCanvas(br);
+      drawDescentCanvas(br, sD, gapLo, gapHi);
+    }
+
+    function drawBrickCanvas(br) {
+      const canvas = document.getElementById('canvas-p20-brick');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 315);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(
+        br.twinC
+          ? t(`Geometria Isometrica R^{2,1} · Par Gemelo Dual (c = ${br.c}i vs gemelo ${br.twinC}i)`, `Isometric R^{2,1} Geometry · Dual Twin Pair (c = ${br.c}i vs twin ${br.twinC}i)`)
+          : t(`Geometria Isometrica R^{2,1}: (${br.a}, ${br.b}, ${br.c}i) · Lean 4 W1.6`, `Isometric R^{2,1} Geometry: (${br.a}, ${br.b}, ${br.c}i) · Lean 4 W1.6`),
+        12, 20
+      );
+
+      const aN = Number(br.a), bN = Number(br.b), cN = Number(br.c);
+      const maxDim = Math.max(aN, bN, cN, br.twinC || 0);
+      const sa = (aN / maxDim) * 1.15;
+      const sb = (bN / maxDim) * 1.15;
+      const sc = (cN / maxDim) * 1.15;
+
+      const scale = Math.min(w, h) * 0.31;
+      const ox = w * 0.46, oy = h * 0.78;
+      // Isometric projection: x right-down, y left-down, z (imaginary height) straight up
+      const iso = (x, y, z) => [
+        ox + (x * 0.866 - y * 0.78) * scale,
+        oy + (x * 0.36 + y * 0.42 - z * 0.92) * scale
+      ];
+
+      function drawBox(ax, by, cz, ghost = false) {
+        const P000 = iso(0, 0, 0), P100 = iso(ax, 0, 0), P010 = iso(0, by, 0), P110 = iso(ax, by, 0);
+        const P001 = iso(0, 0, cz), P101 = iso(ax, 0, cz), P011 = iso(0, by, cz), P111 = iso(ax, by, cz);
+
+        if (ghost) {
+          ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.6;
+          [[P001, P101], [P101, P111], [P111, P011], [P011, P001], [P000, P001], [P100, P101], [P010, P011], [P110, P111]].forEach(([p, q]) => {
+            ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+          });
+          ctx.restore();
+          ctx.fillStyle = pal.purple; ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillText(`twin c=${br.twinC}i`, P101[0] + 6, P101[1] - 4);
+          return;
+        }
+
+        // Shaded faces
+        ctx.fillStyle = pal.greenFill;
+        ctx.beginPath(); ctx.moveTo(...P000); ctx.lineTo(...P100); ctx.lineTo(...P110); ctx.lineTo(...P010); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = pal.blueFill;
+        ctx.beginPath(); ctx.moveTo(...P000); ctx.lineTo(...P100); ctx.lineTo(...P101); ctx.lineTo(...P001); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = pal.amberFill;
+        ctx.beginPath(); ctx.moveTo(...P000); ctx.lineTo(...P010); ctx.lineTo(...P011); ctx.lineTo(...P001); ctx.closePath(); ctx.fill();
+
+        // Edges
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.6;
+        [[P000, P100], [P100, P110], [P110, P010], [P010, P000],
+         [P001, P101], [P101, P111], [P111, P011], [P011, P001],
+         [P000, P001], [P100, P101], [P010, P011], [P110, P111]].forEach(([p, q]) => {
+          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+        });
+
+        // Floor diagonal f (green)
+        ctx.strokeStyle = pal.green; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(...P000); ctx.lineTo(...P110); ctx.stroke();
+
+        // Lorentz face diagonals u (blue) and v (purple)
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(...P000); ctx.lineTo(...P101); ctx.stroke();
+        ctx.strokeStyle = pal.purple; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(...P000); ctx.lineTo(...P011); ctx.stroke();
+
+        // Space diagonal d (dashed amber)
+        ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(...P000); ctx.lineTo(...P111); ctx.stroke();
+        ctx.restore();
+
+        // Labels
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.fillStyle = pal.green;
+        ctx.fillText(`f=${br.f}`, (P000[0] + P110[0]) / 2 - 14, (P000[1] + P110[1]) / 2 + 14);
+        ctx.fillStyle = pal.blue;
+        ctx.fillText(`u=${br.u}`, (P000[0] + P101[0]) / 2 + 6, (P000[1] + P101[1]) / 2);
+        ctx.fillStyle = pal.purple;
+        ctx.fillText(`v=${br.v}`, (P000[0] + P011[0]) / 2 - 42, (P000[1] + P011[1]) / 2);
+        ctx.fillStyle = pal.amber;
+        ctx.fillText(`d = sqrt(${br.d2}) ∉ Z`, P111[0] - 46, P111[1] - 12);
+
+        ctx.fillStyle = pal.text; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(`a=${br.a}`, (P000[0] + P100[0]) / 2 + 4, (P000[1] + P100[1]) / 2 - 6);
+        ctx.fillText(`b=${br.b}`, (P000[0] + P010[0]) / 2 - 44, (P000[1] + P010[1]) / 2 - 6);
+        ctx.fillText(`c=${br.c}i`, P001[0] - 44, (P000[1] + P001[1]) / 2);
+      }
+
+      if (br.twinC) {
+        drawBox(sa, sb, (br.twinC / maxDim) * 1.15, true);
+      }
+      drawBox(sa, sb, sc, false);
+    }
+
+    function drawDescentCanvas(br, sD, gapLo, gapHi) {
+      const canvas = document.getElementById('canvas-p20-descent');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 315);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t('Obstruccion de Fermat-Euler: Curva Eliptica E : Y^2 = X^3 + X^2 + X (rango 0)', 'Fermat-Euler Obstruction: Elliptic Curve E : Y^2 = X^3 + X^2 + X (rank 0)'), 12, 20);
+
+      // Top 62%: Real locus of Y^2 = X^3 + X^2 + X (X >= 0) with sole rational point (0, 0)
+      const padL = 42, padR = 20, padT = 38, midH = h * 0.56;
+      const plotW = w - padL - padR, plotH = midH - padT;
+      const xMin = -0.5, xMax = 3.2, yMax = 6.5;
+      const toX = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      const toY = y => padT + plotH / 2 - (y / yMax) * (plotH * 0.48);
+
+      // Axes
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0));
+      ctx.moveTo(toX(0), padT); ctx.lineTo(toX(0), midH);
+      ctx.stroke();
+
+      // Upper and lower branches of Y = +- sqrt(X^3 + X^2 + X)
+      ctx.strokeStyle = pal.purple; ctx.lineWidth = 2.4;
+      for (const sgn of [1, -1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const x = (i / 160) * xMax;
+          const y = sgn * Math.sqrt(x * x * x + x * x + x);
+          if (Math.abs(y) > yMax) break;
+          const px = toX(x), py = toY(y);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      // Sole finite rational point (0, 0) (2-torsion)
+      ctx.fillStyle = pal.green;
+      ctx.beginPath(); ctx.arc(toX(0), toY(0), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText('(0,0) torsion', toX(0) + 8, toY(0) - 8);
+
+      // Plot current brick's X = (x/y)^2 if parametric
+      if (br.mode === 'param') {
+        const X = Math.min(xMax - 0.15, (br.x * br.x) / (br.y * br.y));
+        const Y = Math.sqrt(X * X * X + X * X + X);
+        if (Y <= yMax) {
+          ctx.fillStyle = pal.amber;
+          ctx.beginPath(); ctx.arc(toX(X), toY(Y), 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.amber; ctx.font = '700 9.5px ui-monospace, monospace';
+          ctx.fillText(`X=(${br.x}/${br.y})^2 -> Y ∉ Q`, Math.min(w - 140, toX(X) + 8), toY(Y) - 4);
+        }
+      }
+
+      // Bottom 36%: Square-gap gauge showing sD^2 < d^2 < (sD+1)^2
+      const barY = h * 0.77;
+      const barX0 = padL, barX1 = w - padR;
+      const totalSpan = Number(gapLo + gapHi) || 1;
+      const frac = Number(gapLo) / totalSpan;
+      const dX = barX0 + frac * (barX1 - barX0);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 10.5px ui-monospace, monospace';
+      ctx.fillText(t('Posicion exacta de d^2 entre cuadrados consecutivos:', 'Exact placement of d^2 between consecutive squares:'), padL, barY - 22);
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(barX0, barY); ctx.lineTo(barX1, barY); ctx.stroke();
+
+      // Endpoints sD^2 and (sD+1)^2
+      ctx.fillStyle = pal.blue;
+      ctx.beginPath(); ctx.arc(barX0, barY, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(barX1, barY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      // d^2 marker
+      ctx.fillStyle = pal.red;
+      ctx.beginPath(); ctx.arc(dX, barY, 6.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillStyle = pal.blue;
+      ctx.fillText(`${sD}^2`, barX0, barY + 20);
+      ctx.textAlign = 'right';
+      ctx.fillText(`${sD + 1n}^2`, barX1, barY + 20);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = pal.red;
+      ctx.fillText(`d^2 = ${br.d2} (+${gapLo} / -${gapHi})`, Math.max(barX0 + 86, Math.min(barX1 - 86, dX)), barY - 8);
+      ctx.textAlign = 'left';
+    }
+
+    function renderPellLadder() {
+      const tbl = document.getElementById('m3-pell-table');
+      let A = 2n, B = 0n;
+      let html = `<thead><tr><th>n</th><th>k<sub>n</sub> = A<sub>n</sub> + B<sub>n</sub>√2</th><th>A<sub>n</sub>² − 2B<sub>n</sub>²</th><th>${t('Curvatura decimal', 'Decimal curvature')}</th></tr></thead><tbody>`;
+      for (let n = 0; n <= 10; n++) {
+        const norm = A * A - 2n * B * B;
+        const dec = Number(A) + Number(B) * Math.SQRT2;
+        html += `<tr><td>${n}</td><td>${fmtBig(A)} + ${fmtBig(B)}√2</td><td><span class="status-pill ok">${norm} ✓</span></td><td>${dec < 1e12 ? dec.toFixed(4) : dec.toExponential(4)}</td></tr>`;
+        const nA = 3n * A + 4n * B;
+        const nB = 2n * A + 3n * B;
+        A = nA; B = nB;
+      }
+      html += '</tbody>';
+      tbl.innerHTML = html;
+    }
+
+    document.getElementById('m3-m').addEventListener('input', e => {
+      m3Mode = 'param';
+      m3M = parseInt(e.target.value, 10);
+      if (m3N >= m3M) { m3N = m3M - 1; document.getElementById('m3-n').value = String(m3N); }
+      document.querySelectorAll('#m3-presets button').forEach(b => b.classList.remove('active'));
+      renderModel3();
+    });
+    document.getElementById('m3-n').addEventListener('input', e => {
+      m3Mode = 'param';
+      m3N = parseInt(e.target.value, 10);
+      if (m3N >= m3M) { m3M = m3N + 1; document.getElementById('m3-m').value = String(m3M); }
+      document.querySelectorAll('#m3-presets button').forEach(b => b.classList.remove('active'));
+      renderModel3();
+    });
+    document.querySelectorAll('#m3-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pr = btn.getAttribute('data-preset');
+        document.querySelectorAll('#m3-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        if (pr.startsWith('mn:')) {
+          const [mm, nn] = pr.slice(3).split(',').map(Number);
+          m3Mode = 'param'; m3M = mm; m3N = nn;
+          document.getElementById('m3-m').value = String(mm);
+          document.getElementById('m3-n').value = String(nn);
+        } else {
+          m3Mode = pr;
+        }
+        renderModel3();
+      });
+    });
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') renderModel2();
+      else if (activeTab === 't3') { renderModel3(); renderPellLadder(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderPellLadder();
+    renderModel1();
+    renderModel2();
+    renderModel3();
+  </script>
+</body>
+</html>

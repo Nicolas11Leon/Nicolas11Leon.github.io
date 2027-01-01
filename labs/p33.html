@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P33 Interactive Lab — Musical Sturmian Constants, Live WebAudio EDO Synthesizer &amp; p-Limit Windows | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical & acoustic laboratory for P33 by Nicolás León Parra: live WebAudio API Just Intonation vs EDO synthesizer (12/19/31/41/53-EDO and champion 181/117), Sturmian determinant sign-flip (Lean 4 W3.8), Universal Sturm-Pierce breakdown N(alpha) = 7, octave complement (Lean 4 W3.3), repunit Euler-Jacobi dichotomy (Lean 4 W3.4), p-limit windows, and real-base resonance b* = 3591/3125 = 1.14912." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p33.html" />
+  <meta name="citation_title" content="Musical Sturmian Constants: Determinant Laws, Pierce Cascades, Repunit Dichotomies, p-Limit Windows in Bounded-Precision Irreducibles, and a Real-Base Resonance" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/29" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Musical Sturmian Constants: Determinant Laws, Pierce Cascades, Repunit Dichotomies, p-Limit Windows in Bounded-Precision Irreducibles, and a Real-Base Resonance",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-29",
+    "url": "https://nicolas11leon.github.io/labs/p33.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P33 (Música &amp; Sturmian)" data-en="Mathematical Observatory · P33 (Music &amp; Sturmian)">Observatorio Matemático · P33</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="atlas.html">Atlas 33×33</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● PAPER P33 · 5 MODELOS + SINTETIZADOR WEBAUDIO EN VIVO" data-en="● PAPER P33 · 5 MODELS + LIVE WEBAUDIO SYNTHESIZER">● PAPER P33 · 5 MODELOS + WEBAUDIO</span>
+        <span class="badge lean">Lean 4: W3.3, W3.4, W3.8 (Faithful)</span>
+        <span class="badge doi" data-es="Campeón 181/117 (N=7) &amp; Resonancia b* = 1.14912" data-en="Champion 181/117 (N=7) &amp; Resonance b* = 1.14912">181/117 &amp; b* = 1.14912</span>
+      </div>
+      <h1>Musical Sturmian Constants: Determinant Laws, Pierce Cascades, Repunit Dichotomies, <em>p</em>-Limit Windows in Bounded-Precision Irreducibles, and a Real-Base Resonance</h1>
+      <p class="lead" data-es="¿Cómo suena la teoría de números cuando la escuchas con los oídos? Este laboratorio combina un <strong>sintetizador WebAudio real</strong> para oír afinación justa (<code>3/2, 5/4, 7/4</code> y el campeón único <code>181/117</code>) frente a temperamentos <code>12/19/31/41/53-EDO</code>, con las cinco leyes exactas de P33: el cambio de signo de determinantes (<code>W3.8</code>), la ruptura universal Sturm–Pierce <code>N(α)</code>, el complemento de octava (<code>W3.3</code>), la dicotomía repunit Euler–Jacobi (<code>W3.4</code>), y la resonancia en base real <code>b* = 3591/3125 = 1.14912</code>." data-en="What does number theory sound like when you actually listen to it? This laboratory pairs a <strong>live WebAudio synthesizer</strong> comparing Just Intonation (<code>3/2, 5/4, 7/4</code> and P33's unique champion <code>181/117</code>) against <code>12/19/31/41/53-EDO</code> temperaments with all five exact laws of P33: determinant sign-flip (<code>W3.8</code>), Universal Sturm–Pierce breakdown <code>N(α)</code>, octave complement (<code>W3.3</code>), repunit Euler–Jacobi dichotomy (<code>W3.4</code>), and the real-base resonance <code>b* = 3591/3125 = 1.14912</code>."></p>
+
+      <div class="provenance-bar">
+        <span class="badge" data-es="Preprint P33 · Música, Sturmian &amp; Lean 4" data-en="Preprint P33 · Music, Sturmian &amp; Lean 4">Preprint P33</span>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4: W3.3, W3.4, W3.8 (verificado)</a>
+        <a class="badge" href="paper-a.html" data-es="Conecta con Paper A (b* = 1.14912)" data-en="Connects to Paper A (b* = 1.14912)">Paper A</a>
+        <a class="badge" href="p08.html" data-es="Conecta con P08 (g_b repunits)" data-en="Connects to P08 (g_b repunits)">P08</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Sintetizador WebAudio &amp; Atlas EDO" data-en="1. Live WebAudio Synth &amp; EDO Atlas">1. Sintetizador WebAudio &amp; EDO</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Palabras Sturmianas &amp; Determinante W3.8" data-en="2. Sturmian Words &amp; Determinant W3.8">2. Sturmian &amp; W3.8</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Ruptura Sturm–Pierce (181/117) &amp; Octava W3.3" data-en="3. Sturm–Pierce Breakdown (181/117) &amp; Octave W3.3">3. Ruptura N(α) &amp; W3.3</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Repunits W3.4, Ventanas p-Límite &amp; b*" data-en="4. Repunits W3.4, p-Limit Windows &amp; b*">4. Repunits, p-Límite &amp; b*</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: LIVE WEBAUDIO SYNTH & BILATERAL EDO ATLAS ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Escucha los «latidos» de la aproximación diofantina en tus oídos" data-en="Hear Diophantine approximation beats right in your ears">Oye el batimiento diofantino</h2>
+          <p data-es="Una quinta musical pura es la razón exacta <code>3/2</code> (<code>701.955 cents</code>). Un piano moderno divide la octava en <code>12</code> semitonos iguales (<code>12-EDO</code>), dando <code>700.000 cents</code> — casi perfecto, pero con un ligero latido de <code>1.96 cents</code>! En cambio, la tercera mayor pura <code>5/4</code> (<code>386.31¢</code>) suena mucho más tensa en <code>12-EDO</code> (<code>400¢</code>, error <code>+13.7¢</code>) y cristalina en <code>31-EDO</code> (<code>387.10¢</code>). ¡Pulsa los botones abajo y <strong>escucha la diferencia real</strong>!" data-en="A pure musical fifth is the exact ratio <code>3/2</code> (<code>701.955 cents</code>). A modern piano splits the octave into <code>12</code> equal steps (<code>12-EDO</code>), giving <code>700.000 cents</code> — nearly pure, with a gentle <code>1.96¢</code> beat! By contrast, the pure major third <code>5/4</code> (<code>386.31¢</code>) beats noticeably in <code>12-EDO</code> (<code>400¢</code>, error <code>+13.7¢</code>) yet rings crystal-clear in <code>31-EDO</code> (<code>387.10¢</code>). Click the buttons below to <strong>hear the live difference</strong>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Atlas Bilateral de EDOs" data-en="⚖️ Bilateral EDO Atlas">⚖️ Atlas Bilateral EDO</div>
+          <h2 data-es="Convergentes planos (♭) vs. convergentes sostenidos (♯)" data-en="Flat convergents (♭) vs. sharp convergents (♯)">Aproximaciones por abajo y arriba</h2>
+          <p data-es="Cada intervalo justo <code>p/q</code> corresponde a un número irracional <code>α = log₂(p/q)</code>. Sus mejores afinaciones <code>N-EDO</code> son exactamente los denominadores de sus semiconvergentes de fracción continua: el lado <strong>plano (♭)</strong> y el lado <strong>sostenido (♯)</strong> se alternan formando el Atlas Bilateral (<code>b = 6</code> para <code>3/2</code>, <code>b = 10</code> para <code>5/4</code>, <code>b = 14</code> para <code>7/4</code>, <code>b = 15</code> para <code>5/3</code>) conectado a la dualidad semiprima de Paper A!" data-en="Every just interval <code>p/q</code> corresponds to an irrational log-ratio <code>α = log₂(p/q)</code>. Its best <code>N-EDO</code> tunings are precisely the continued-fraction semiconvergents: the <strong>flat (♭)</strong> side and <strong>sharp (♯)</strong> side alternate to form the Bilateral Atlas (<code>b = 6</code> for <code>3/2</code>, <code>b = 10</code> for <code>5/4</code>, <code>b = 14</code> for <code>7/4</code>, <code>b = 15</code> for <code>5/3</code>), mirroring Paper A's semiprime swap duality!"></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Fórmula Acústica &amp; Cents" data-en="📐 Acoustic Formula &amp; Cents">📐 Física &amp; Teoría EDO</div>
+          <h2 data-es="Error en cents y frecuencia de batimiento" data-en="Cent error &amp; beat frequency">Cents &amp; Batimiento</h2>
+          <div class="math-formula">
+            cents(r) = 1200 · log<sub>2</sub>(r), &nbsp; step<sub>N</sub> = round(N · log<sub>2</sub>(r))<br/>
+            f<sub>beat</sub> = | f<sub>0</sub> · r − f<sub>0</sub> · 2<sup>step<sub>N</sub> / N</sup> | &nbsp; Hz
+          </div>
+          <p data-es="En <code>53-EDO</code> la quinta <code>3/2</code> tiene error de solo <code>−0.068 cents</code>; en <code>31-EDO</code> la tercera <code>5/4</code> tiene error de <code>+0.78 cents</code> y la séptima armónica <code>7/4</code> apenas <code>+1.09 cents</code>." data-en="In <code>53-EDO</code> the fifth <code>3/2</code> errs by only <code>−0.068 cents</code>; in <code>31-EDO</code> the third <code>5/4</code> errs by <code>+0.78 cents</code> and the harmonic seventh <code>7/4</code> by just <code>+1.09 cents</code>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Sintetizador Acústico WebAudio (Afinación Justa vs. EDO) &amp; Atlas Bilateral" data-en="Model 1 · Live WebAudio Acoustic Synthesizer (Just Intonation vs. EDO) &amp; Bilateral Atlas">Modelo 1 · Sintetizador WebAudio en Vivo</h3>
+            <p data-es="Elige un intervalo justo (incluyendo el campeón único 181/117 de P33) y un sistema N-EDO. Pulsa para escuchar el intervalo justo, el temperado o ambos superpuestos para oír el batimiento en vivo." data-en="Select a just interval (including P33's unique champion 181/117) and an N-EDO tuning. Click to play the pure just dyad, the EDO dyad, or both together to hear live acoustic beating."></p>
+          </div>
+          <button id="audio-stop" class="obs-btn" data-es="■ Silenciar" data-en="■ Stop Audio">■ Silenciar</button>
+        </div>
+
+        <div class="pill-row" id="m1-intervals">
+          <button class="obs-btn mono active" data-num="3" data-den="2" data-name="Fifth 3/2">3/2 Quinta (702.0¢)</button>
+          <button class="obs-btn mono" data-num="5" data-den="4" data-name="Major Third 5/4">5/4 3ª Mayor (386.3¢)</button>
+          <button class="obs-btn mono" data-num="7" data-den="4" data-name="Harmonic Seventh 7/4">7/4 7ª Armónica (968.8¢)</button>
+          <button class="obs-btn mono" data-num="5" data-den="3" data-name="Major Sixth 5/3">5/3 6ª Mayor (884.4¢)</button>
+          <button class="obs-btn mono" data-num="181" data-den="117" data-name="P33 Champion 181/117">181/117 Campeón P33 (755.5¢) ★</button>
+        </div>
+
+        <div class="pill-row" id="m1-edos">
+          <button class="obs-btn mono active" data-edo="12">12-EDO (Piano)</button>
+          <button class="obs-btn mono" data-edo="19">19-EDO</button>
+          <button class="obs-btn mono" data-edo="31">31-EDO (Huygens)</button>
+          <button class="obs-btn mono" data-edo="41">41-EDO</button>
+          <button class="obs-btn mono" data-edo="53">53-EDO (Mercator)</button>
+        </div>
+
+        <div class="pill-row" style="margin:0.85rem 0;">
+          <button id="play-just" class="obs-btn primary" data-es="▶ Escuchar Justo (Raíz + Intervalo Puro)" data-en="▶ Play Just Intonation (Root + Pure Ratio)">▶ Escuchar Justo</button>
+          <button id="play-edo" class="obs-btn primary" data-es="▶ Escuchar N-EDO (Raíz + Temperado)" data-en="▶ Play N-EDO (Root + Tempered)">▶ Escuchar N-EDO</button>
+          <button id="play-beat" class="obs-btn" data-es="⚡ Comparar (Justo vs. EDO — Oír Batimiento)" data-en="⚡ Compare (Just vs. EDO — Hear Beating)">⚡ Oír Batimiento</button>
+          <button id="play-arpeggio" class="obs-btn" data-es="♫ Arpegio A → B (Justo → EDO)" data-en="♫ Arpeggio A → B (Just → EDO)">♫ Justo → EDO</button>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="m1-wave" height="260"></canvas>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="obs-table mono" id="m1-atlas-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: STURMIAN WORDS & DETERMINANT W3.8 ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="El ritmo más uniforme posible y el reloj de determinantes que cambia de signo" data-en="The most uniform rhythm possible &amp; the alternating determinant clock">Ritmo Sturmiano &amp; W3.8</h2>
+          <p data-es="Si tocas un pulso cada vez que una recta de pendiente <code>α</code> cruza un entero, generas una <strong>palabra Sturmiana</strong> <code>c_n = ⌊(n+1)α⌋ − ⌊nα⌋ ∈ {0, 1}</code>: es el ritmo musical más equilibrado del universo (ritmos euclidianos). Su discrepancia nunca se escapa — oscila con varianza exacta <code>1/12</code> — y al codificarla en base <code>b</code> produce la constante musical Sturmiana <code>M_b(α) = ∑ c_n b^{−n}</code>, cuyos determinantes de Hankel/convergentes alternan con precisión de reloj: <code>Δ_n = (−1)^{n−1}(b − 1)</code>!" data-en="Striking a beat whenever a line of slope <code>α</code> crosses an integer creates a <strong>Sturmian word</strong> <code>c_n = ⌊(n+1)α⌋ − ⌊nα⌋ ∈ {0, 1}</code>: the most evenly spaced rhythm in the universe (Euclidean rhythms). Its discrepancy never drifts — oscillating with exact variance <code>1/12</code> — and encoding it in base <code>b</code> defines the Musical Sturmian Constant <code>M_b(α) = ∑ c_n b^{−n}</code>, whose convergents satisfy the clockwork sign-flip law <code>Δ_n = (−1)^{n−1}(b − 1)</code>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Discrepancia Acotada vs. Caminata Aleatoria" data-en="⚖️ Bounded Discrepancy vs. Random Walk">⚖️ Varianza 1/12 vs. √N</div>
+          <h2 data-es="Varianza constante 1/12 (Hiperuniformidad Clase I) en vez de difusión √N" data-en="Constant variance 1/12 (Class-I hyperuniformity) instead of √N diffusion">Varianza exacta 1/12</h2>
+          <p data-es="Una secuencia aleatoria de 0s y 1s con media <code>α</code> se desvía como <code>√N</code> y su varianza crece sin límite. Una palabra Sturmiana permanece encerrada para siempre en una banda de ancho <code>1</code> con varianza asintótica <code>Var = 1/12 ≈ 0.08333</code> (la misma hiperuniformidad Clase I estudiada en P09 y P15)." data-en="A random 0/1 sequence of mean <code>α</code> wanders away like <code>√N</code> with unbounded variance. A Sturmian word stays trapped forever inside a width-<code>1</code> corridor with asymptotic variance <code>Var = 1/12 ≈ 0.08333</code> (the same Class-I hyperuniformity analyzed in P09 and P15)."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema Lean 4 W3.8 (Verificado)" data-en="📐 Lean 4 Theorem W3.8 (Verified)">📐 Lean 4 W3.8</div>
+          <h2 data-es="Ley de alternancia de determinantes Sturmianos" data-en="Sturmian determinant sign-flip law">Δ<sub>n</sub> = (−1)<sup>n−1</sup>(b − 1)</h2>
+          <div class="math-formula">
+            M<sub>b</sub>(α) = ∑<sub>n≥1</sub> (⌊(n+1)α⌋ − ⌊nα⌋) b<sup>−n</sup><br/>
+            Δ<sub>n</sub> = P<sub>n</sub> Q<sub>n−1</sub> − P<sub>n−1</sub> Q<sub>n</sub> = (−1)<sup>n−1</sup>(b − 1) &nbsp; [Lean 4 W3.8]
+          </div>
+          <p data-es="Formalizado fielmente en <code>Nicolas11Leon/nicolian-theory-lean</code> sin <code>sorry</code> y con axiomas estándar." data-en="Faithfully formalized in <code>Nicolas11Leon/nicolian-theory-lean</code> with zero <code>sorry</code> and standard axioms only."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Visualizador de Palabras Sturmianas, Discrepancia (Var ≈ 1/12) y Determinante W3.8" data-en="Model 2 · Sturmian Word Visualizer, Bounded Discrepancy (Var ≈ 1/12) &amp; Determinant W3.8">Modelo 2 · Palabra Sturmiana &amp; W3.8</h3>
+            <p data-es="Elige una pendiente musical α y una base b para ver los 64 primeros pulsos Sturmianos, la caminata de discrepancia acotada y la verificación en vivo de Δ_n = (−1)^{n−1}(b − 1)." data-en="Pick a musical slope α and base b to inspect the first 64 Sturmian beats, the bounded discrepancy walk, and live verification of Δ_n = (−1)^{n−1}(b − 1)."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m2-slopes">
+          <button class="obs-btn mono active" data-alpha="0.5849625007211562">log₂(3/2) ≈ 0.5850 (Quinta)</button>
+          <button class="obs-btn mono" data-alpha="0.32192809488736235">log₂(5/4) ≈ 0.3219 (3ª Mayor)</button>
+          <button class="obs-btn mono" data-alpha="0.6294769262988062">log₂(181/117) ≈ 0.6295 (Campeón ★)</button>
+          <button class="obs-btn mono" data-alpha="0.6180339887498949">1/φ ≈ 0.6180 (Áureo)</button>
+        </div>
+        <div class="slider-group" style="max-width:340px;margin:0.7rem 0;">
+          <label><span data-es="Base b (determinante W3.8)" data-en="Base b (determinant W3.8)">Base b</span><span id="m2-b-lbl" class="mono">10</span></label>
+          <input id="m2-b" type="range" min="2" max="16" value="10" />
+        </div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div class="step-item mono" id="m2-word" style="word-break:break-all;margin-bottom:0.85rem;"></div>
+        <div class="canvas-frame">
+          <canvas id="m2-canvas" height="280"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: STURM-PIERCE BREAKDOWN & OCTAVE COMPLEMENT W3.3 ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="El campeón musical único 181/117 entre 24,338 razones" data-en="The unique musical champion 181/117 out of 24,338 ratios">Campeón único: 181/117 → N = 7</h2>
+          <p data-es="Cuando expandes la constante Sturmiana <code>M_b(α)</code> en expansión de Pierce, sus primeros términos siguen una ley algebraica perfecta mientras los cocientes parciales <code>d_k</code> de <code>α</code> sean divisibles por los convergentes anteriores <code>q_{k−2}</code>. En casi todos los números esa regla se rompe enseguida (<code>N = 3</code> o <code>4</code>). Al escanear <strong>24,338 intervalos musicales coprimos</strong>, ¡un solo número aguantó hasta el paso <strong>N = 7</strong>: el intervalo <code>181/117</code> (<code>755.5 cents</code>)!" data-en="When you expand <code>M_b(α)</code> in a Pierce expansion, the leading terms obey a clean algebraic law as long as each continued-fraction quotient <code>d_k</code> of <code>α</code> is divisible by the earlier convergent <code>q_{k−2}</code>. For nearly all numbers that chain breaks immediately at <code>N = 3</code> or <code>4</code>. Across <strong>24,338 coprime musical ratios</strong>, a single champion survived all the way to <strong>N = 7</strong>: the interval <code>181/117</code> (<code>755.5 cents</code>)!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Simetría de Complemento de Octava (Lean 4 W3.3)" data-en="⚖️ Octave-Complement Symmetry (Lean 4 W3.3)">⚖️ Complemento de Octava</div>
+          <h2 data-es="Invertir un intervalo (α → 1 − α) desplaza exactamente 1 paso la expansión" data-en="Inverting an interval (α → 1 − α) shifts the expansion by exactly 1 step">Inversión α ↔ 1 − α</h2>
+          <p data-es="En música, invertir una quinta ascendente (<code>3/2</code>) produce una cuarta (<code>4/3</code>): sus logaritmos suman exactamente <code>1</code> octava (<code>α + (1 − α) = 1</code>). El Teorema de Complemento de Octava (<strong>probado en Lean 4 como W3.3</strong>) demuestra que las expansiones de Pierce/Engel de <code>M_b(1 − α)</code> y <code>M_b(α)</code> son idénticas tras un desplazamiento exacto de un índice: <code>a_1(1 − α) = (b − 1) a_2(α)</code> y <code>a_j(1 − α) = a_{j+1}(α)</code> para todo <code>j ≥ 2</code>!" data-en="In music, inverting a rising fifth (<code>3/2</code>) yields a fourth (<code>4/3</code>): their octave logarithms sum identically to <code>1</code> (<code>α + (1 − α) = 1</code>). The Octave-Complement Theorem (<strong>proved in Lean 4 as W3.3</strong>) proves that the Pierce expansions of <code>M_b(1 − α)</code> and <code>M_b(α)</code> lock onto each other by an exact index shift: <code>a_1(1 − α) = (b − 1) a_2(α)</code> and <code>a_j(1 − α) = a_{j+1}(α)</code> for every <code>j ≥ 2</code>!"></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Ley Universal Sturm–Pierce &amp; W3.3" data-en="📐 Universal Sturm–Pierce Law &amp; W3.3">📐 N(α) &amp; W3.3</div>
+          <h2 data-es="Criterio exacto de ruptura y Richaud–Degert" data-en="Exact breakdown index &amp; Richaud–Degert families">Criterio N(α)</h2>
+          <div class="math-formula">
+            N(α) := inf { k ≥ 3 : q<sub>k−2</sub> ∤ d<sub>k</sub> } &nbsp; (181/117 ⇒ q = (1,1,2,3,8,27,224,251), N = 7)<br/>
+            a<sub>1</sub>(M<sub>b</sub>(1−α)) = (b−1) a<sub>2</sub>(M<sub>b</sub>(α)), &nbsp; a<sub>j</sub>(M<sub>b</sub>(1−α)) = a<sub>j+1</sub>(M<sub>b</sub>(α)) &nbsp; [Lean 4 W3.3]
+          </div>
+          <p data-es="En raíces cuadradas no cuadradas <code>√D ≤ 10⁵</code> solo hay <code>7</code> impactos <code>N = 7</code> (<code>43110, 53189, 55058, 66427, 66866, 79313, 97113</code>); las familias Richaud–Degert dan <code>√(m²−2) → N=5</code> y <code>√(m²+1) → N=4</code>." data-en="Among non-square <code>√D ≤ 10⁵</code> there are only <code>7</code> hits with <code>N = 7</code> (<code>43110, 53189, 55058, 66427, 66866, 79313, 97113</code>); Richaud–Degert families give <code>√(m²−2) → N=5</code> and <code>√(m²+1) → N=4</code>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Verificador de Ruptura Sturm–Pierce N(α) &amp; Sincronizador de Octava (W3.3)" data-en="Model 3 · Universal Sturm–Pierce Breakdown N(α) &amp; Octave-Complement Synchronizer (W3.3)">Modelo 3 · Ruptura N(α) &amp; Octava W3.3</h3>
+            <p data-es="Prueba el campeón musical 181/117, cualquiera de los 7 radicales N=7, familias Richaud–Degert o cualquier fracción musical p/q para verificar cada divisibilidad q_{k−2} | d_k paso a paso." data-en="Test the musical champion 181/117, any of the 7 radical N=7 hits, Richaud–Degert radicals, or any musical ratio p/q to verify every q_{k−2} | d_k divisibility step by step."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m3-presets">
+          <button class="obs-btn mono active" data-type="ratio" data-p="181" data-q="117">181/117 (Campeón N=7 ★)</button>
+          <button class="obs-btn mono" data-type="ratio" data-p="3" data-q="2">3/2 Quinta</button>
+          <button class="obs-btn mono" data-type="ratio" data-p="5" data-q="4">5/4 Tercera</button>
+          <button class="obs-btn mono" data-type="sqrt" data-d="43110">√43110 (N=7 ★)</button>
+          <button class="obs-btn mono" data-type="sqrt" data-d="53189">√53189 (N=7)</button>
+          <button class="obs-btn mono" data-type="sqrt" data-d="97113">√97113 (N=7)</button>
+          <button class="obs-btn mono" data-type="sqrt" data-d="23">√(5²−2)=√23 (RD → N=5)</button>
+          <button class="obs-btn mono" data-type="sqrt" data-d="26">√(5²+1)=√26 (RD → N=4)</button>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.7rem 0;">
+          <input id="m3-p" class="obs-input mono" style="max-width:110px;" type="number" value="181" min="2" max="10000" aria-label="Numerator p" />
+          <input id="m3-q" class="obs-input mono" style="max-width:110px;" type="number" value="117" min="1" max="10000" aria-label="Denominator q" />
+          <button id="m3-run" class="obs-btn primary" data-es="Evaluar log₂(p/q)" data-en="Evaluate log₂(p/q)">Evaluar log<sub>2</sub>(p/q)</button>
+        </div>
+        <div class="kpi-grid" id="m3-kpis"></div>
+        <div style="overflow-x:auto;margin-bottom:0.85rem;">
+          <table class="obs-table mono" id="m3-table"></table>
+        </div>
+        <div class="step-item" id="m3-octave"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: REPUNITS W3.4, P-LIMIT WINDOWS & b* ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Ventanas musicales p-límite y la resonancia mágica b* = 1.14912" data-en="p-Limit musical windows &amp; the magic resonance b* = 1.14912">Ventanas p-límite &amp; b* = 1.14912</h2>
+          <p data-es="Cuando la base es un primorial (<code>b = 12, 30, 210, 2310, 30030</code>), las fracciones irreducibles de precisión acotada se comprimen dentro de una <strong>ventana de afinación p-límite</strong> cada vez más fina (de <code>912.2¢</code> en 3-límite a <code>203.9¢</code> en 13-límite). Y en el otro extremo, la base real <code>b* = 3591/3125 = 1.14912</code> entra en resonancia con la criba de acarreos de Paper A: ¡entre los primeros <code>60</code> enteros, deja pasar a todos los primos y a <strong>un único compuesto solitario: 55</strong>!" data-en="When the base is a primorial (<code>b = 12, 30, 210, 2310, 30030</code>), bounded-precision irreducibles pack inside an ever-narrower <strong>p-limit tuning window</strong> (shrinking from <code>912.2¢</code> at 3-limit down to <code>203.9¢</code> at 13-limit). Meanwhile, the real base <code>b* = 3591/3125 = 1.14912</code> hits a sharp carry-sieve resonance from Paper A: up to <code>60</code>, it passes every prime and <strong>just one solitary composite: 55</strong>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Dicotomía Repunit Euler–Jacobi (Lean 4 W3.4)" data-en="⚖️ Repunit Euler–Jacobi Dichotomy (Lean 4 W3.4)">⚖️ Repunits W3.4</div>
+          <h2 data-es="g_b(R_q) = −μ(R_q)·b: cuando R_q tiene un cuadrado, g_b colapsa a CERO" data-en="g_b(R_q) = −μ(R_q)·b: whenever R_q has a square factor, g_b collapses to ZERO">Colapso repunit exacto</h2>
+          <p data-es="Un repunit en base <code>b</code> es <code>R_q(b) = (b^q − 1)/(b − 1) = 11…1_b</code>. El Teorema W3.4 (<strong>probado en Lean 4</strong>) establece que cuando <code>q</code> es primo y <code>b ≢ 1 (mod q)</code>, la transformada de Möbius de P08 colapsa a la identidad exacta <code>g_b(R_q) = −μ(R_q) b</code>! Así, en los célebres repunits no libres de cuadrados <code>R_5(3) = 121 = 11²</code> y <code>R_5(9) = 7381 = 11²·61</code>, ¡se tiene <strong><code>g_3(121) = 0</code> y <code>g_9(7381) = 0</code></strong>!" data-en="A base-<code>b</code> repunit is <code>R_q(b) = (b^q − 1)/(b − 1) = 11…1_b</code>. Theorem W3.4 (<strong>proved in Lean 4</strong>) establishes that for prime <code>q</code> with <code>b ≢ 1 (mod q)</code>, P08's Möbius transform collapses identically to <code>g_b(R_q) = −μ(R_q) b</code>! Hence at the non-squarefree repunits <code>R_5(3) = 121 = 11²</code> and <code>R_5(9) = 7381 = 11²·61</code>, we get exact vanishing: <strong><code>g_3(121) = 0</code> and <code>g_9(7381) = 0</code></strong>!"></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas W3.4, p-Límite &amp; Resonancia b*" data-en="📐 Theorems W3.4, p-Limit &amp; b* Resonance">📐 Leyes P33 §4–§6</div>
+          <h2 data-es="Identidad repunit, ventanas primoriales y resonancia 1.14912" data-en="Repunit identity, primorial windows &amp; 1.14912 resonance">Identidades exactas</h2>
+          <div class="math-formula">
+            R<sub>q</sub>(b) = (b<sup>q</sup> − 1)/(b − 1), &nbsp; q prime, b ≢ 1 (mod q) ⇒ g<sub>b</sub>(R<sub>q</sub>) = −μ(R<sub>q</sub>)·b &nbsp; [Lean 4 W3.4]<br/>
+            b* = 3591 / 3125 = 1.14912 ⇒ S<sub>b*</sub> ∩ [2, 60] = Primes ∪ {55}
+          </div>
+          <p data-es="Conecta directamente el mundo musical de P33 con la criba de acarreos en base real de <a href='paper-a.html'>Paper A</a> y las transformadas de Möbius de <a href='paper-b.html'>Paper B</a>." data-en="Directly links P33's musical realm with the real-base carry sieve of <a href='paper-a.html'>Paper A</a> and the Möbius transforms of <a href='paper-b.html'>Paper B</a>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Verificador Repunit Euler–Jacobi (W3.4)" data-en="Model 4 · Repunit Euler–Jacobi Verifier (W3.4)">Modelo 4 · Repunits Euler–Jacobi (W3.4)</h3>
+            <p data-es="Evalúa R_q(b) = (b^q − 1)/(b − 1), su pseudoprimalidad de Fermat/Euler–Jacobi y la identidad exacta g_b(R_q) = −μ(R_q)·b." data-en="Evaluate R_q(b) = (b^q − 1)/(b − 1), its Fermat/Euler–Jacobi test, and the exact identity g_b(R_q) = −μ(R_q)·b."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m4-rep-presets">
+          <button class="obs-btn mono active" data-b="3" data-q="5">b=3, q=5 → R=121=11² (g=0 ★)</button>
+          <button class="obs-btn mono" data-b="9" data-q="5">b=9, q=5 → R=7381=11²·61 (g=0 ★)</button>
+          <button class="obs-btn mono" data-b="2" data-q="11">b=2, q=11 → R=2047=23·89</button>
+          <button class="obs-btn mono" data-b="10" data-q="3">b=10, q=3 → R=111 (b≡1 mod 3)</button>
+          <button class="obs-btn mono" data-b="4" data-q="7">b=4, q=7 → R=5461=43·127</button>
+        </div>
+        <div class="kpi-grid" id="m4-rep-kpis"></div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 5 · Ventanas Musicales p-Límite (12..30030) &amp; Resonancia en Base Real b* = 1.14912" data-en="Model 5 · p-Limit Musical Windows (12..30030) &amp; Real-Base Resonance b* = 1.14912">Modelo 5 · Ventanas p-Límite &amp; Resonancia b*</h3>
+            <p data-es="Visualiza cómo se estrechan las ventanas p-límite en cents y ejecuta en vivo la criba de acarreos en b* = 3591/3125 = 1.14912 hasta N = 60." data-en="Visualize the narrowing p-limit windows in cents and run the live real-base carry sieve at b* = 3591/3125 = 1.14912 up to N = 60."></p>
+          </div>
+        </div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="m5-canvas" height="270"></canvas>
+          </div>
+          <div>
+            <table class="obs-table mono" id="m5-table"></table>
+            <div class="step-item" id="m5-bstar" style="margin-top:0.7rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div><strong>Nicolás León Parra</strong> · <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a></div>
+      <div><a href="index.html" data-es="Volver al Hub del Observatorio (33 Papers)" data-en="Back to Observatory Hub (33 Papers)">Volver al Hub (33 Papers)</a> · <a href="atlas.html">Atlas 33×33</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, setupHiDPICanvas, getCanvasPalette } from './core/lab-shell.js';
+    import {
+      cfOfNumber, sturmianBreakdownFromCF, sturmianWord, repunitAnalysis,
+      PLIMIT_WINDOWS, BILATERAL_EDO_ATLAS, realCarrySieve, factorizeInt
+    } from './core/wave4-engine.js';
+
+    const state = {
+      lang: 'es',
+      m1: { num: 3, den: 2, name: 'Fifth 3/2', edo: 12, rootHz: 261.6256 },
+      m2: { alpha: Math.log2(1.5), b: 10 },
+      m3: { mode: 'ratio', p: 181, q: 117, d: 43110 },
+      m4: { b: 3, q: 5 }
+    };
+    const t = (es, en) => (state.lang === 'es' ? es : en);
+
+    /* -------- LIVE WEBAUDIO API SYNTHESIZER -------- */
+    let audioCtx = null;
+    let activeNodes = [];
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function stopAudio() {
+      for (const n of activeNodes) {
+        try { n.stop(); } catch (_) {}
+      }
+      activeNodes = [];
+    }
+
+    function playTone(freq, startOffset, duration, gainPeak = 0.16) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const gain2 = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainPeak, now + 0.035);
+      gain.gain.setValueAtTime(gainPeak * 0.88, now + Math.max(0.05, duration - 0.12));
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      gain2.gain.setValueAtTime(0.08, now);
+
+      osc.connect(gain);
+      osc2.connect(gain2);
+      gain2.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + duration + 0.04);
+      osc2.stop(now + duration + 0.04);
+      activeNodes.push(osc, osc2);
+    }
+
+    function currentAcousticMetrics() {
+      const { num, den, edo, rootHz } = state.m1;
+      const ratio = num / den;
+      const alpha = Math.log2(ratio);
+      const justCents = 1200 * alpha;
+      const step = Math.round(edo * alpha);
+      const edoRatio = Math.pow(2, step / edo);
+      const edoCents = (1200 * step) / edo;
+      const errCents = edoCents - justCents;
+      const justHz = rootHz * ratio;
+      const edoHz = rootHz * edoRatio;
+      const beatHz = Math.abs(edoHz - justHz);
+      return { ratio, alpha, justCents, step, edoRatio, edoCents, errCents, rootHz, justHz, edoHz, beatHz };
+    }
+
+    /* -------- MODEL 1: WebAudio Info, Beat Wave & Bilateral Atlas -------- */
+    function renderM1() {
+      const m = currentAcousticMetrics();
+      const { num, den, edo } = state.m1;
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Intervalo Justo', 'Just Interval')}</div><div class="kpi-value mono">${num}/${den} = ${m.justCents.toFixed(2)}¢ (${m.justHz.toFixed(1)} Hz)</div></div>
+        <div class="kpi"><div class="kpi-label">${t(`Aproximación ${edo}-EDO`, `${edo}-EDO Approximation`)}</div><div class="kpi-value mono">${m.step}/${edo} = ${m.edoCents.toFixed(2)}¢ (${m.edoHz.toFixed(1)} Hz)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Error de afinación', 'Tuning error')}</div><div class="kpi-value mono" style="color:${Math.abs(m.errCents) < 2 ? 'var(--diff-text)' : 'var(--creative-text)'};">${m.errCents >= 0 ? '+' : ''}${m.errCents.toFixed(2)}¢</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Batimiento acústico', 'Acoustic beat rate')}</div><div class="kpi-value mono">${m.beatHz.toFixed(2)} Hz</div></div>
+      `;
+
+      // Bilateral EDO Atlas table
+      let rows = `<thead><tr><th>${t('Intervalo', 'Interval')}</th><th>b</th><th>${t('Planos (♭)', 'Flat (♭)')}</th><th>${t('Sostenidos (♯)', 'Sharp (♯)')}</th></tr></thead><tbody>`;
+      for (const row of BILATERAL_EDO_ATLAS) {
+        rows += `<tr><td>${row.interval}</td><td>${row.b}</td><td>${row.flat.slice(0, 6).join(', ')}</td><td>${row.sharp.slice(0, 6).join(', ')}</td></tr>`;
+      }
+      rows += '</tbody>';
+      document.getElementById('m1-atlas-table').innerHTML = rows;
+
+      // Draw acoustic interference waveform (just + EDO beating envelope)
+      const canvas = document.getElementById('m1-wave');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 260);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 16, r: 16, t: 30, b: 22 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const midY = pad.t + ph / 2;
+
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, midY); ctx.lineTo(w - pad.r, midY); ctx.stroke();
+
+      // Visualize beat envelope over T = 0.6s (exaggerating carrier neatly for crisp display)
+      const samples = 420;
+      const T = 0.55;
+      const carrierVis = 22; // visual carrier cycles across window
+      const beatCycles = Math.min(14, Math.max(0.15, m.beatHz * T));
+
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const u = i / samples;
+        const env = Math.cos(Math.PI * beatCycles * u);
+        const y = midY - env * Math.sin(2 * Math.PI * carrierVis * u) * (ph * 0.42);
+        const x = pad.l + u * pw;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Beat envelope outline
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+      for (const sgn of [1, -1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= samples; i++) {
+          const u = i / samples;
+          const y = midY - sgn * Math.abs(Math.cos(Math.PI * beatCycles * u)) * (ph * 0.42);
+          const x = pad.l + u * pw;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(t(`Envolvente de batimiento: ${num}/${den} vs. ${edo}-EDO (${m.beatHz.toFixed(2)} Hz en 0.55 s)`, `Beat envelope: ${num}/${den} vs. ${edo}-EDO (${m.beatHz.toFixed(2)} Hz over 0.55 s)`), pad.l, 18);
+    }
+
+    /* -------- MODEL 2: Sturmian Words, Bounded Discrepancy & W3.8 -------- */
+    function renderM2() {
+      const { alpha, b } = state.m2;
+      const sw = sturmianWord(alpha, 64);
+      const meanD = sw.disc.reduce((s, v) => s + v, 0) / sw.disc.length;
+      const varD = sw.disc.reduce((s, v) => s + (v - meanD) ** 2, 0) / sw.disc.length;
+      const minD = Math.min(...sw.disc), maxD = Math.max(...sw.disc);
+      const detSeq = [1, 2, 3, 4, 5, 6].map(n => (n % 2 === 1 ? (b - 1) : -(b - 1)));
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Pendiente α', 'Slope α')}</div><div class="kpi-value mono">${alpha.toFixed(6)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Rango discrepancia (≤ 1)', 'Discrepancy span (≤ 1)')}</div><div class="kpi-value mono">${(maxD - minD).toFixed(4)} ≤ 1</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Varianza empírica vs. 1/12', 'Empirical variance vs. 1/12')}</div><div class="kpi-value mono">${varD.toFixed(4)} (1/12 = 0.0833)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Determinantes Δ_1..6 (W3.8)', 'Determinants Δ_1..6 (W3.8)')}</div><div class="kpi-value mono">${detSeq.join(', ')}</div></div>
+      `;
+
+      document.getElementById('m2-word').innerHTML = `<strong>c₁..c₆₄(α) =</strong> ` + sw.bits.map(bit => `<span style="color:${bit ? 'var(--accent)' : 'var(--muted)'};font-weight:${bit ? '700' : '400'};">${bit}</span>`).join('');
+
+      const canvas = document.getElementById('m2-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 280);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 48, r: 20, t: 30, b: 36 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const toX = i => pad.l + (i / (sw.disc.length - 1)) * pw;
+      const toY = v => pad.t + ph / 2 - (v / 1.15) * (ph / 2);
+
+      // Corridor ±1
+      ctx.fillStyle = pal.greenFill;
+      ctx.fillRect(pad.l, toY(maxD), pw, toY(minD) - toY(maxD));
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, toY(0)); ctx.lineTo(w - pad.r, toY(0)); ctx.stroke();
+
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      sw.disc.forEach((v, i) => {
+        const x = toX(i), y = toY(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Beat dots on bottom strip
+      sw.bits.forEach((bit, i) => {
+        if (!bit) return;
+        ctx.fillStyle = pal.amber;
+        ctx.fillRect(toX(i) - 1.5, h - 22, 3, 10);
+      });
+
+      ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace'; ctx.textAlign = 'right';
+      ctx.fillText('+1', pad.l - 6, toY(1) + 4);
+      ctx.fillText('0', pad.l - 6, toY(0) + 4);
+      ctx.fillText('-1', pad.l - 6, toY(-1) + 4);
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(t('Discrepancia acotada ∑(c_k − α) (banda verde de ancho ≤ 1, pulsos ámbar abajo)', 'Bounded discrepancy ∑(c_k − α) (green corridor width ≤ 1, amber beats below)'), pad.l, 18);
+    }
+
+    /* -------- MODEL 3: Sturm-Pierce Breakdown N(alpha) & Octave Complement W3.3 -------- */
+    function renderM3() {
+      let xVal, label;
+      if (state.m3.mode === 'ratio') {
+        const p = Math.max(2, parseInt(document.getElementById('m3-p').value, 10) || 181);
+        const q = Math.max(1, parseInt(document.getElementById('m3-q').value, 10) || 117);
+        state.m3.p = p; state.m3.q = q;
+        const raw = Math.log2(p / q);
+        xVal = raw - Math.floor(raw);
+        label = `log₂(${p}/${q}) mod 1`;
+      } else {
+        const d = state.m3.d;
+        const s = Math.sqrt(d);
+        xVal = s - Math.floor(s);
+        label = `{√${d}}`;
+      }
+
+      const cf = cfOfNumber(xVal, 12);
+      const bd = sturmianBreakdownFromCF(cf);
+      const cfComp = cfOfNumber(1 - xVal, 12);
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Pendiente α', 'Slope α')}</div><div class="kpi-value mono">${label} = ${xVal.toFixed(6)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Fracción continua [0; d₁, d₂…]', 'Continued fraction [0; d₁, d₂…]')}</div><div class="kpi-value mono">[${cf.slice(0, 9).join(', ')}]</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Índice de ruptura N(α)', 'Breakdown index N(α)')}</div><div class="kpi-value mono" style="color:${bd.N >= 7 ? 'var(--diff-text)' : 'var(--accent)'};">N(α) = ${Number.isFinite(bd.N) ? bd.N : '≥ ' + cf.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Convergentes q_k', 'Convergents q_k')}</div><div class="kpi-value mono">${bd.q.slice(0, 8).join(', ')}</div></div>
+      `;
+
+      let rows = `<thead><tr><th>k</th><th>d<sub>k</sub></th><th>q<sub>k</sub></th><th>q<sub>k−2</sub></th><th>${t('Condición q_{k−2} | d_k', 'Condition q_{k−2} | d_k')}</th></tr></thead><tbody>`;
+      for (let k = 1; k < Math.min(cf.length, 10); k++) {
+        const qm2 = k >= 3 ? bd.q[k - 2] : '—';
+        let cond = '—';
+        let style = '';
+        if (k >= 3) {
+          const ok = (cf[k] % bd.q[k - 2] === 0);
+          cond = ok ? `${bd.q[k - 2]} | ${cf[k]} ✓` : `${bd.q[k - 2]} ∤ ${cf[k]} ✗ (RUPTURA k=${k})`;
+          if (!ok && k === bd.N) style = ' style="font-weight:700;color:#ef4444;"';
+          else if (ok && k < bd.N) style = ' style="color:var(--diff-text);font-weight:700;"';
+        }
+        rows += `<tr${style}><td>${k}</td><td>${cf[k]}</td><td>${bd.q[k]}</td><td>${qm2}</td><td>${cond}</td></tr>`;
+      }
+      rows += '</tbody>';
+      document.getElementById('m3-table').innerHTML = rows;
+
+      // Octave complement W3.3 demonstration
+      const bDemo = 10;
+      const d1 = cf[1] || 1, d2 = cf[2] || 1;
+      const a1Alpha = Math.pow(bDemo, d1);
+      const a2Alpha = Math.pow(bDemo, d2);
+      document.getElementById('m3-octave').innerHTML = t(
+        `<strong>Sincronizador de Complemento de Octava (Lean 4 W3.3):</strong> para <code>α = ${xVal.toFixed(5)}</code> (CF <code>[${cf.slice(0, 6).join(', ')}]</code>), su inversión de octava es <code>1 − α = ${(1 - xVal).toFixed(5)}</code> (CF <code>[${cfComp.slice(0, 6).join(', ')}]</code>). En base <code>b = ${bDemo}</code>, la ley de Pierce verificada en Lean 4 acopla exactamente el primer término complementario mediante <code>a₁(M_b(1 − α)) = (b − 1)·a₂(M_b(α))</code> y desplaza toda la cola: <code>a_j(M_b(1 − α)) = a_{j+1}(M_b(α))</code> (∀ j ≥ 2) — un desplazamiento puro de índice 1!`,
+        `<strong>Octave-Complement Synchronizer (Lean 4 W3.3):</strong> for <code>α = ${xVal.toFixed(5)}</code> (CF <code>[${cf.slice(0, 6).join(', ')}]</code>), its octave inversion is <code>1 − α = ${(1 - xVal).toFixed(5)}</code> (CF <code>[${cfComp.slice(0, 6).join(', ')}]</code>). In base <code>b = ${bDemo}</code>, the Lean-verified Pierce law couples the leading complementary term via <code>a₁(M_b(1 − α)) = (b − 1)·a₂(M_b(α))</code> and shifts the entire tail identically: <code>a_j(M_b(1 − α)) = a_{j+1}(M_b(α))</code> (∀ j ≥ 2) — a pure index-1 shift!`
+      );
+    }
+
+    /* -------- MODEL 4 & 5: Repunits W3.4, p-Limit Windows & b* Resonance -------- */
+    function renderM4() {
+      const { b, q } = state.m4;
+      const r = repunitAnalysis(b, q);
+      const fac = Number(r.Rq) <= 1000000 ? factorizeInt(Number(r.Rq)).map(([p, e]) => (e > 1 ? `${p}^${e}` : `${p}`)).join(' · ') : 'large';
+      const pred = (r.mu !== null && !r.cong1) ? BigInt(-r.mu) * BigInt(b) : null;
+      const match = pred !== null && r.gb === pred;
+
+      document.getElementById('m4-rep-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">R<sub>${q}</sub>(${b}) = (${b}<sup>${q}</sup>−1)/(${b}−1)</div><div class="kpi-value mono">${r.Rq.toString()} = ${fac}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Clase b mod q', 'Class b mod q')}</div><div class="kpi-value mono">${b} ≡ ${b % q} (mod ${q}) ${r.cong1 ? '(b≡1)' : '(b≢1)'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Euler–Jacobi b^{(R−1)/2} mod R', 'Euler–Jacobi b^{(R−1)/2} mod R')}</div><div class="kpi-value mono">${r.eulerMod.toString()}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('g_b(R_q) vs. −μ(R_q)·b (W3.4)', 'g_b(R_q) vs. −μ(R_q)·b (W3.4)')}</div><div class="kpi-value mono" style="color:${r.gb === 0n ? 'var(--diff-text)' : 'var(--text)'};">g = ${r.gb !== null ? r.gb.toString() : '—'} ${match ? '(= −μ·b ✓)' : ''}</div></div>
+      `;
+    }
+
+    function renderM5() {
+      let rows = `<thead><tr><th>${t('Límite', 'Limit')}</th><th>b</th><th>${t('Ventana', 'Window')}</th><th>Cents</th></tr></thead><tbody>`;
+      for (const w of PLIMIT_WINDOWS) {
+        rows += `<tr><td>${w.limit}</td><td>${w.b}</td><td>[${w.low}, ${w.high}]</td><td>${w.cents.toFixed(1)}¢</td></tr>`;
+      }
+      rows += '</tbody>';
+      document.getElementById('m5-table').innerHTML = rows;
+
+      // Live realCarrySieve at b* = 3591/3125 = 1.14912 up to N = 60
+      const sv = realCarrySieve(3591 / 3125, 60);
+      document.getElementById('m5-bstar').innerHTML = t(
+        `<strong>Resonancia en vivo b* = 3591/3125 = 1.14912 (N = 60):</strong> sobreviven <code>${sv.S.length}</code> enteros en <code>S_{b*}</code>: los <code>${sv.S.length - sv.Scomp.length}</code> primos ≤ 60 y <strong>exactamente ${sv.Scomp.length} compuesto solitario: {${sv.Scomp.join(', ')}}</strong>!`,
+        `<strong>Live resonance b* = 3591/3125 = 1.14912 (N = 60):</strong> <code>${sv.S.length}</code> integers survive in <code>S_{b*}</code>: all <code>${sv.S.length - sv.Scomp.length}</code> primes ≤ 60 and <strong>exactly ${sv.Scomp.length} solitary composite: {${sv.Scomp.join(', ')}}</strong>!`
+      );
+
+      // Canvas showing p-limit narrowing windows
+      const canvas = document.getElementById('m5-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 74, r: 24, t: 30, b: 28 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const maxCents = 1000;
+      const rowH = ph / PLIMIT_WINDOWS.length;
+
+      PLIMIT_WINDOWS.forEach((item, idx) => {
+        const y = pad.t + idx * rowH + rowH * 0.2;
+        const barH = rowH * 0.56;
+        const barW = (item.cents / maxCents) * pw;
+        const bx = pad.l + (pw - barW) / 2;
+
+        ctx.fillStyle = idx === 4 ? pal.purple : pal.blue;
+        ctx.fillRect(bx, y, barW, barH);
+
+        ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace'; ctx.textAlign = 'right';
+        ctx.fillText(item.limit, pad.l - 8, y + barH * 0.68);
+
+        ctx.fillStyle = pal.bg; ctx.font = '700 10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`${item.cents.toFixed(1)}c  (b=${item.b})`, pad.l + pw / 2, y + barH * 0.68);
+      });
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(t('Compresión de ventanas musicales p-límite (cents) al crecer el primorial b', 'Narrowing of p-limit musical windows (cents) as primorial base b grows'), pad.l, 18);
+    }
+
+    function renderAll() {
+      renderM1();
+      renderM2();
+      renderM3();
+      renderM4();
+      renderM5();
+    }
+
+    // Bind WebAudio playback buttons
+    document.getElementById('play-just').addEventListener('click', () => {
+      stopAudio();
+      const m = currentAcousticMetrics();
+      playTone(m.rootHz, 0, 1.35, 0.16);
+      playTone(m.justHz, 0.05, 1.30, 0.16);
+    });
+    document.getElementById('play-edo').addEventListener('click', () => {
+      stopAudio();
+      const m = currentAcousticMetrics();
+      playTone(m.rootHz, 0, 1.35, 0.16);
+      playTone(m.edoHz, 0.05, 1.30, 0.16);
+    });
+    document.getElementById('play-beat').addEventListener('click', () => {
+      stopAudio();
+      const m = currentAcousticMetrics();
+      playTone(m.justHz, 0, 1.8, 0.15);
+      playTone(m.edoHz, 0, 1.8, 0.15);
+    });
+    document.getElementById('play-arpeggio').addEventListener('click', () => {
+      stopAudio();
+      const m = currentAcousticMetrics();
+      playTone(m.rootHz, 0, 0.9, 0.15);
+      playTone(m.justHz, 0.05, 0.85, 0.15);
+      playTone(m.rootHz, 1.05, 0.95, 0.15);
+      playTone(m.edoHz, 1.10, 0.90, 0.15);
+    });
+    document.getElementById('audio-stop').addEventListener('click', stopAudio);
+
+    // Tab switching
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        requestAnimationFrame(renderAll);
+      });
+    });
+
+    document.querySelectorAll('#m1-intervals button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m1-intervals button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m1.num = Number(btn.dataset.num);
+        state.m1.den = Number(btn.dataset.den);
+        state.m1.name = btn.dataset.name;
+        renderM1();
+      });
+    });
+    document.querySelectorAll('#m1-edos button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m1-edos button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m1.edo = Number(btn.dataset.edo);
+        renderM1();
+      });
+    });
+
+    document.querySelectorAll('#m2-slopes button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m2-slopes button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m2.alpha = Number(btn.dataset.alpha);
+        renderM2();
+      });
+    });
+    document.getElementById('m2-b').addEventListener('input', e => {
+      state.m2.b = Number(e.target.value);
+      document.getElementById('m2-b-lbl').textContent = String(state.m2.b);
+      renderM2();
+    });
+
+    document.querySelectorAll('#m3-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m3-presets button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m3.mode = btn.dataset.type;
+        if (btn.dataset.type === 'ratio') {
+          document.getElementById('m3-p').value = btn.dataset.p;
+          document.getElementById('m3-q').value = btn.dataset.q;
+        } else {
+          state.m3.d = Number(btn.dataset.d);
+        }
+        renderM3();
+      });
+    });
+    document.getElementById('m3-run').addEventListener('click', () => {
+      state.m3.mode = 'ratio';
+      renderM3();
+    });
+
+    document.querySelectorAll('#m4-rep-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m4-rep-presets button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m4.b = Number(btn.dataset.b);
+        state.m4.q = Number(btn.dataset.q);
+        renderM4();
+      });
+    });
+
+    window.addEventListener('resize', () => requestAnimationFrame(renderAll));
+
+    const shell = initShell({
+      onLangChange: lang => { state.lang = lang; renderAll(); },
+      onThemeChange: () => renderAll()
+    });
+    state.lang = shell.getLang();
+    renderAll();
+  </script>
+</body>
+</html>

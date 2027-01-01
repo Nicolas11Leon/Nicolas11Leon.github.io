@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATLAS — 33-Node Cross-Paper Discovery Graph, Lean 4 Map &amp; Exact Arithmetic Playground | Nicolás León Parra</title>
+  <meta name="description" content="ATLAS capstone portal of the Mathematical Observatory by Nicolás León Parra (ORCID 0009-0004-0498-426X): interactive 32-paper / 38-edge cross-paper discovery constellation across 7 domains, live browser BigInt exact-arithmetic console (ceexp-style, WASM v4.3.0 ready), honest 35/35 Lean 4 kernel-verified theorem ledger, and chronological research panorama." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/atlas.html" />
+  <meta name="citation_title" content="ATLAS: Complete 33-Node Cross-Paper Discovery Graph, Lean 4 Verification Map, and Live Exact-Arithmetic Playground" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/31" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ATLAS — 33-Node Mathematical Discovery Graph & Exact Arithmetic Playground",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web Browser",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "url": "https://nicolas11leon.github.io/labs/atlas.html",
+    "codeRepository": "https://github.com/Nicolas11Leon/copeland-erdos-expansions",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .atlas-grid-graph {
+      display: grid; grid-template-columns: minmax(0, 7.2fr) minmax(0, 4.8fr);
+      gap: 1rem; align-items: start;
+    }
+    @media (max-width: 920px) { .atlas-grid-graph { grid-template-columns: 1fr; } }
+
+    .domain-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .inspector-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1rem 1.1rem;
+    }
+    .inspector-card h4 { margin: 0.35rem 0 0.4rem; font-size: 1rem; line-height: 1.35; }
+    .inspector-card p { margin: 0 0 0.65rem; font-size: 0.87rem; color: var(--muted); }
+
+    .edge-list { display: flex; flex-direction: column; gap: 0.42rem; margin: 0.4rem 0 0.8rem; }
+    .edge-btn {
+      width: 100%; text-align: left; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 11px; padding: 0.55rem 0.72rem; color: var(--text);
+      transition: border-color 0.15s ease, transform 0.1s ease;
+      font-size: 0.83rem; line-height: 1.38;
+    }
+    .edge-btn:hover { border-color: var(--accent); transform: translateX(2px); }
+    .edge-head { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-weight: 700; margin-bottom: 0.15rem; }
+
+    .console-shell {
+      background: #0b1120; color: #e2e8f0; border: 1px solid #1e293b;
+      border-radius: 14px; padding: 0.9rem 1.05rem; margin-top: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem; line-height: 1.52; overflow-x: auto;
+    }
+    .console-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.5rem; padding-bottom: 0.55rem; margin-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 0.76rem; color: #94a3b8;
+    }
+    .console-pre { margin: 0; white-space: pre-wrap; word-break: break-word; color: #e2e8f0; }
+    .console-ok { color: #34d399; font-weight: 700; }
+    .console-warn { color: #fbbf24; font-weight: 700; }
+    .console-dim { color: #94a3b8; }
+
+    .pg-form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem; align-items: end; margin: 0.75rem 0;
+    }
+    .pg-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .pg-field label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    .pg-select {
+      width: 100%; padding: 0.55rem 0.75rem; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--surface-alt);
+      color: var(--text); font-size: 0.88rem;
+    }
+    .pg-subcard {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.9rem 1rem;
+    }
+    .pg-subcard h4 { margin: 0 0 0.45rem; font-size: 0.94rem; }
+
+    .scope-pill {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.18rem 0.52rem; border-radius: 999px; font-size: 0.73rem; font-weight: 700;
+      white-space: nowrap;
+    }
+    .scope-full { background: var(--diff-bg); border: 1px solid var(--diff-border); color: var(--diff-text); }
+    .scope-kernel { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+    .scope-audit { background: var(--creative-bg); border: 1px solid var(--creative-border); color: var(--creative-text); }
+
+    .audit-callout {
+      background: var(--creative-bg); border: 1.5px solid var(--creative-border);
+      border-radius: 14px; padding: 0.95rem 1.1rem; margin: 0.9rem 0;
+      font-size: 0.88rem;
+    }
+    .audit-callout h4 { margin: 0 0 0.35rem; color: var(--creative-text); font-size: 0.95rem; }
+    .audit-callout p { margin: 0; color: var(--text); }
+
+    .wave-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 0.85rem; margin-top: 0.85rem;
+    }
+    .wave-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.95rem 1.05rem;
+    }
+    .wave-card h4 { margin: 0.2rem 0 0.4rem; font-size: 0.94rem; }
+    .wave-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    .stack-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem; margin: 0.9rem 0;
+    }
+    .stack-tile {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.85rem 0.95rem;
+    }
+    .stack-tile .k { font-size: 0.76rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stack-tile .v { font-size: 1.18rem; font-weight: 800; margin: 0.2rem 0; }
+    .stack-tile .d { font-size: 0.8rem; color: var(--muted); }
+
+    .ledger-wrap { overflow-x: auto; }
+    .ledger-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    .ledger-table th, .ledger-table td {
+      text-align: left; padding: 0.62rem 0.65rem; border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .ledger-table th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .ledger-table tr:hover td { background: var(--surface-alt); }
+    .code-sm { font-size: 0.77rem; word-break: break-word; }
+
+    .domain-paper-pills { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-top: 0.65rem; }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center;
+      font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem;
+    }
+    .err-msg {
+      color: #ef4444; background: rgba(220, 38, 38, 0.10); border: 1px solid rgba(220, 38, 38, 0.35);
+      border-radius: 10px; padding: 0.55rem 0.8rem; font-size: 0.84rem; font-weight: 600; margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · ATLAS (33 Nodos)" data-en="Mathematical Observatory · ATLAS (33 Nodes)">Observatorio Matemático · ATLAS (33 Nodos)</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Hub del Observatorio" data-en="← Observatory Hub">← Hub del Observatorio</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener">ceexp GitHub</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4 (35/35)</a>
+        <a class="obs-btn" href="https://pypi.org/project/ceexp/" target="_blank" rel="noopener">PyPI ceexp</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● PORTAL CAPSTONE · 33 NODOS · 38 PUENTES VERIFICADOS" data-en="● CAPSTONE PORTAL · 33 NODES · 38 VERIFIED BRIDGES">● PORTAL CAPSTONE · 33 NODOS · 38 PUENTES VERIFICADOS</span>
+        <span class="badge lean" data-es="Lean 4 v4.37.1 · 35/35 CI Verde" data-en="Lean 4 v4.37.1 · 35/35 CI Green">Lean 4 v4.37.1 · 35/35 CI Verde</span>
+        <span class="badge doi" data-es="ceexp v4.2.1 · Listo para WASM v4.3.0" data-en="ceexp v4.2.1 · WASM v4.3.0 Ready">ceexp v4.2.1 · Listo para WASM v4.3.0</span>
+        <span class="badge oeis">OEIS A403095</span>
+      </div>
+
+      <h1 data-es="ATLAS: Grafo Interactivo de 33 Nodos, Mapa de Verificación Lean 4 y Consola Exacta en Vivo" data-en="ATLAS: Complete 33-Node Cross-Paper Discovery Graph, Lean 4 Verification Map &amp; Live Exact Arithmetic Playground">ATLAS: Grafo Interactivo de 33 Nodos, Mapa de Verificación Lean 4 y Consola Exacta en Vivo</h1>
+
+      <p class="lead" data-es="El mapa maestro que unifica toda la arquitectura investigativa del Observatorio Matemático: navega las <strong>38 conexiones demostradas</strong> entre los <strong>32 artículos</strong> (+ ATLAS = 33 laboratorios), ejecuta aritmética exacta <code>BigInt</code> en vivo en los 5 motores del ecosistema, audita con rigor honesto los <strong>35 teoremas en Lean 4</strong> y contempla la escala completa de los 7 dominios." data-en="The master synthesis portal unifying the entire Mathematical Observatory architecture: explore all <strong>38 verified theorem bridges</strong> across <strong>32 research papers</strong> (+ ATLAS = 33 labs), run live exact <code>BigInt</code> computations across all 5 mathematical engines, audit all <strong>35 kernel-checked Lean 4 theorems</strong> with strict scope transparency, and survey the full 7-domain research panorama."></p>
+
+      <div class="provenance-bar">
+        <a class="badge live" href="index.html" data-es="🔭 Hub del Observatorio" data-en="🔭 Observatory Hub">🔭 Hub del Observatorio</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+        <a class="badge doi" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener">GitHub: copeland-erdos-expansions</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">GitHub: nicolian-theory-lean (35/35)</a>
+        <a class="badge oeis" href="https://oeis.org/A403095" target="_blank" rel="noopener">OEIS A403095</a>
+        <a class="badge" href="https://pypi.org/project/ceexp/" target="_blank" rel="noopener">PyPI: ceexp v4.2.1</a>
+      </div>
+
+      <div class="obs-tabs" id="atlas-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Grafo de Descubrimiento (33 Nodos · 38 Puentes)" data-en="1. Interactive 33-Paper Discovery Graph">1. Grafo de Descubrimiento (33 Nodos · 38 Puentes)</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Consola Exacta en Vivo (Estilo ceexp)" data-en="2. Live Exact-Arithmetic Playground (ceexp Console)">2. Consola Exacta en Vivo (Estilo ceexp)</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Registro Lean 4 (35/35 CI Verde)" data-en="3. Lean 4 Theorem Ledger (35/35 CI Green)">3. Registro Lean 4 (35/35 CI Verde)</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Panorama y Arquitectura Cronológica" data-en="4. Research Panorama &amp; Chronological Architecture">4. Panorama y Arquitectura Cronológica</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: INTERACTIVE 33-PAPER DISCOVERY GRAPH ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un mapa de metro donde cada riel es un teorema demostrado" data-en="A subway map where every rail line is a proved theorem bridge">Un mapa de metro donde cada riel es un teorema demostrado</h2>
+          <p data-es="A primera vista, los dígitos de los primos (<code>P01</code>), la música microtonal (<code>P33</code>), las curvas elípticas (<code>P30</code>) y un caballo de ajedrez en 6 dimensiones (<code>Paper C</code>) parecen planetas distintos. Pero si sigues los rieles brillantes del grafo verás el recorrido real: una pregunta sobre fracciones unitarias de <code>0.23571113…</code> dispara relojes modulares, éstos abren un tablero en <code>ℤ[√2]</code>, que salta a curvas de números congruentes y desemboca en el volumen único <code>V₆ = 964/15</code>." data-en="At first glance, prime-digit expansions (<code>P01</code>), microtonal tuning (<code>P33</code>), elliptic curves (<code>P30</code>), and a 6D chess knight (<code>Paper C</code>) look like separate planets. Follow the glowing rails across this constellation and the true journey appears: one question about unit fractions of <code>0.23571113…</code> ignites modular clocks, which unlock knights in <code>ℤ[√2]</code>, leap onto congruent-number curves, and land at the unique 6D volume peak <code>V₆ = 964/15</code>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a un archivo clásico de artículos?" data-en="⚖️ What differs from a traditional list of PDFs?">⚖️ ¿Qué cambia frente a un archivo clásico?</div>
+          <h2 data-es="No es una nube de palabras clave: las 38 aristas son puentes algebraicos exactos" data-en="Not a fuzzy keyword cloud: all 38 edges are exact algebraic bridges">No es una nube de palabras clave: 38 puentes exactos</h2>
+          <p data-es="En un índice tradicional, dos artículos solo se conectan si comparten etiquetas vagas. En <strong>ATLAS</strong>, cada una de las <strong>38 aristas dirigidas</strong> de <code>ATLAS_EDGES</code> corresponde a una transferencia técnica concreta (como la identidad de colapso de repunits <code>g_b(R_q) = −μ(R_q)b</code> que une <code>P08 → P33</code>, o la dualidad de semiprimos que une <code>Paper A → P33</code>). Haz clic en cualquier estrella para inspeccionar sus entradas, salidas y abrir su laboratorio en 1 clic." data-en="In a standard archive, papers only cluster by vague keywords. In <strong>ATLAS</strong>, every single one of the <strong>38 directed edges</strong> in <code>ATLAS_EDGES</code> encodes an exact mathematical transfer — such as the repunit collapse <code>g_b(R_q) = −μ(R_q)b</code> linking <code>P08 → P33</code>, or semiprime swap duality linking <code>Paper A → P33</code>. Click any star to inspect its incoming/outgoing bridges and jump straight into its live lab."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Grafo Dirigido G = (V, E)" data-en="📐 Formal Theory · Directed Graph G = (V, E)">📐 Teoría Formal · Grafo G = (V, E)</div>
+          <h2 data-es="Estructura topológica de los 32 nodos y polos de convergencia" data-en="Topological structure of the 32 paper nodes and convergence hubs">Topología de los 32 nodos y polos de convergencia</h2>
+          <div class="math-formula">
+            |V| = 32 papers (+ ATLAS = 33 labs), &nbsp; |E| = 38 verified bridges, &nbsp; 7 domains<br/>
+            Top degree hubs: deg(P33) = 6, &nbsp; deg(P08) = deg(Paper B) = 5, &nbsp; deg(P01) = deg(P05) = deg(Paper A) = deg(P30) = 4
+          </div>
+          <p data-es="Ningún nodo del grafo queda aislado (<code>δ(G) ≥ 1</code>). Los tres nodos de mayor grado (<code>P33</code>, <code>P08</code> y <code>Paper B</code>) actúan como estaciones de transbordo donde colisionan expansiones, aritmética <code>p</code>-ádica, cribas de acarreos y geometría elíptica." data-en="Every single paper node is connected (<code>δ(G) ≥ 1</code>). The three highest-degree hubs (<code>P33</code>, <code>P08</code>, and <code>Paper B</code>) act as grand synthesis junctions where expansions, <code>p</code>-adic arithmetic, carry sieves, and elliptic geometry collide."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Interactive 32-Paper / 38-Edge Discovery Constellation -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Constelación Interactiva de 32 Artículos &amp; 38 Puentes (haz clic en cualquier nodo)" data-en="Model 1 · Interactive 32-Paper &amp; 38-Bridge Discovery Constellation (click any node)">Modelo 1 · Constelación Interactiva de 32 Artículos &amp; 38 Puentes</h3>
+            <p data-es="Filtra por dominio matemático, busca por teorema/DOI/ID o cambia entre vista de Constelación por Dominios y Flujo Cronológico por Olas (Waves 1→4)." data-en="Filter by mathematical domain, search by theorem/DOI/ID, or toggle between Domain Constellation and Chronological Wave Flow (Waves 1→4)."></p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="obs-btn active" id="m1-layout-const" data-es="✦ Constelación" data-en="✦ Constellation">✦ Constelación</button>
+            <button class="obs-btn" id="m1-layout-wave" data-es="→ Flujo Waves 1–4" data-en="→ Waves 1–4 Flow">→ Flujo Waves 1–4</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.65rem;">
+          <input id="m1-search" class="obs-input" style="max-width:300px;" type="search" placeholder="Buscar P08, Sturmian, Wieferich, W4..." />
+          <div class="pill-row" id="m1-hub-presets" style="margin:0;"></div>
+        </div>
+
+        <div class="pill-row" id="m1-domain-pills" style="margin-bottom:0.85rem;"></div>
+
+        <div class="atlas-grid-graph">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-atlas" height="520" style="cursor:pointer;"></canvas>
+            </div>
+            <div class="legend-bar" id="m1-legend"></div>
+          </div>
+
+          <aside class="inspector-card" id="m1-inspector"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: LIVE EXACT-ARITHMETIC PLAYGROUND ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Una calculadora de bolsillo que jamás redondea a tus espaldas" data-en="A pocket observatory calculator that refuses to round behind your back">Una calculadora que jamás redondea a tus espaldas</h2>
+          <p data-es="Una calculadora normal corta los números después de 15 dígitos y sigue respondiendo con cara seria incluso cuando ya perdió toda la precisión. Esta consola ejecuta <strong>enteros gigantes exactos (<code>BigInt</code>)</strong> directamente en tu navegador: si pides los términos de Engel de Copeland–Erdős, los dígitos <code>p</code>-ádicos de un primo de Wieferich o el camino óptimo de un caballo en 7 dimensiones, cada cifra está demostrada de principio a fin." data-en="An ordinary calculator chops numbers after 15 digits and keeps printing confident answers long after precision has evaporated. This console runs <strong>exact arbitrary-precision integers (<code>BigInt</code>)</strong> right inside your browser: whether certifying Engel terms of Copeland–Erdős, extracting <code>p</code>-adic digits of a Wieferich prime, or solving a 7D knight path, every single digit is exact."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Un único banco de pruebas + puente hacia ceexp.wasm v4.3.0" data-en="⚖️ One unified workbench + ready for ceexp.wasm v4.3.0">⚖️ Banco unificado listo para ceexp.wasm v4.3.0</div>
+          <h2 data-es="Los 5 motores matemáticos en una sola consola estilo ceexp" data-en="All 5 mathematical engines inside one ceexp-style console">Los 5 motores del Observatorio en una sola consola</h2>
+          <p data-es="En lugar de abrir cinco laboratorios distintos para cruzar experimentos, aquí conviven los 5 núcleos exactos del proyecto (<code>math-engine</code> + <code>wave1..wave4-engine</code>) con salida auditable tipo CLI/JSON. La interfaz separa los contratos de entrada y salida para que el motor nativo compilado <strong><code>ceexp.wasm</code> (v4.3.0)</strong> pueda acoplarse directamente como acelerador sin cambiar la API." data-en="Instead of jumping across five separate tools to cross-check an experiment, all 5 exact observatory kernels (<code>math-engine</code> + <code>wave1..wave4-engine</code>) live side-by-side here with CLI/JSON-style auditable output. Its clean input/output boundary is engineered for a drop-in compiled <strong><code>ceexp.wasm</code> (v4.3.0)</strong> accelerator with zero API changes."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · 5 Núcleos Exactos BigInt" data-en="📐 Formal Theory · 5 Exact BigInt Kernels">📐 5 Núcleos Computacionales Exactos</div>
+          <h2 data-es="Certificación por intervalos, p-ádicos, cribas D_k/M_k, ℤ^d y elípticas" data-en="Interval certification, p-adics, D_k/M_k sieves, ℤ^d balls, and elliptic curves">Certificación, p-ádicos, cribas, ℤ<sup>d</sup> y elípticas</h2>
+          <div class="math-formula">
+            1) d(L) = d(U) ⇒ a<sub>k</sub> proved &nbsp;|&nbsp; 2) g<sub>b</sub>(p<sup>r</sup>) = d<sub>r−1</sub> p<sup>r−1</sup> &nbsp;|&nbsp; 3) D<sub>k</sub><sup>(b)</sup>, M<sub>k</sub><sup>(b)</sup>, θ*, Θ*, W<sub>k</sub><br/>
+            4) |B<sub>d</sub>(n)|, V<sub>d</sub> = 2<sup>d</sup>(3<sup>d</sup>−d)/d! &nbsp;|&nbsp; 5) EDS D<sub>n</sub>, Tunnell, CM E<sub>n</sub>(𝔽<sub>p</sub>), Sturmian N(α)
+          </div>
+          <p data-es="Cada consulta corre 100% en local, sin servidor, con aritmética exacta validada por la suite automática <code>tests/verify_labs.mjs</code>." data-en="Every query executes 100% locally in your browser with zero backend dependency, powered by the exact functions verified by <code>tests/verify_labs.mjs</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Multi-Mode Live Browser Exact-Arithmetic Workbench -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Consola Interactiva de Aritmética Exacta (5 Modos · BigInt + Contrato ceexp)" data-en="Model 2 · Live Browser Exact-Arithmetic Playground (5 Modes · BigInt + ceexp Contract)">Modelo 2 · Consola Interactiva de Aritmética Exacta (5 Modos)</h3>
+            <p data-es="Elige cualquiera de los 5 modos, dispara un preset verificado o introduce tus propios parámetros para inspeccionar resultados exactos al instante." data-en="Switch across all 5 computational modes, click any verified preset, or enter custom parameters to inspect exact certified output instantaneously."></p>
+          </div>
+          <span class="badge doi mono">Engine: JS BigInt · ceexp.wasm v4.3.0 slot</span>
+        </div>
+
+        <div class="pill-row" id="m2-mode-pills"></div>
+        <div class="pill-row" id="m2-preset-pills"></div>
+
+        <div id="m2-controls"></div>
+        <div id="m2-error"></div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div id="m2-visual"></div>
+
+        <div class="console-shell">
+          <div class="console-bar">
+            <span id="m2-console-cmd">ceexp&gt; ready</span>
+            <button class="obs-btn" id="m2-copy-btn" style="padding:0.22rem 0.6rem;font-size:0.75rem;" data-es="Copiar salida" data-en="Copy output">Copiar salida</button>
+          </div>
+          <pre class="console-pre" id="m2-console-out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: LEAN 4 KERNEL-VERIFIED THEOREM LEDGER ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un árbitro de silicio que revisa cada paso lógico hasta los cimientos" data-en="A silicon referee checking every logical step down to the bedrock">Un árbitro de silicio hasta los cimientos lógicos</h2>
+          <p data-es="Probar un teorema con programas de computador para 1 millón de casos es útil, pero nunca garantiza qué pasará en el caso 1,000,001. <strong>Lean 4</strong> es distinto: no prueba ejemplos, sino que verifica línea por línea una <em>demostración simbólica válida para infinitos números a la vez</em>. Si queda un solo hueco escondido (<code>sorry</code>), el compilador rechaza el archivo completo." data-en="Testing a theorem on a million examples is useful, yet it never guarantees what happens at example 1,000,001. <strong>Lean 4</strong> is fundamentally different: it checks a <em>symbolic proof valid for infinitely many cases at once</em> line by line. If even one tiny logical gap (<code>sorry</code>) remains, the kernel rejects the entire build."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Honestidad estricta de alcance (cero exageración)" data-en="⚖️ Strict scope honesty (zero overclaiming)">⚖️ Honestidad estricta de alcance formal</div>
+          <h2 data-es="Teorema completo vs. núcleo aritmético/algebraico (y auditoría de W3.1)" data-en="Full theorem vs. arithmetic/algebraic kernel (plus transparent W3.1 audit)">Teorema completo vs. núcleo + auditoría W3.1</h2>
+          <p data-es="No todas las entradas formales cubren la misma fracción de un manuscrito. En este registro marcamos honestamente qué teoremas están formalizados <strong>de principio a fin</strong> (p. ej. <code>W1.1–W1.3</code>, <code>W1.6–W1.8</code>, <code>W2.1–W2.3</code>, <code>W2.6–W2.12</code>, <code>W4.1–W4.3</code>, <code>W4.5</code>, <code>W4.7</code>) frente a aquellos donde Lean certifica el <strong>núcleo aritmético o algebraico decisivo</strong> (como <code>W2.4</code>, <code>W3.2</code>, <code>W3.7</code>, <code>W3.8</code>, <code>W4.4</code>, <code>W4.6</code>), y documentamos abiertamente el refinamiento de dominio rastreado en <code>W3.1</code>." data-en="Formalizations vary in how much of a manuscript they cover. This ledger explicitly distinguishes <strong>full end-to-end theorems</strong> (e.g., <code>W1.1–W1.3</code>, <code>W1.6–W1.8</code>, <code>W2.1–W2.3</code>, <code>W2.6–W2.12</code>, <code>W4.1–W4.3</code>, <code>W4.5</code>, <code>W4.7</code>) from <strong>decisive arithmetic/algebraic kernels</strong> (such as <code>W2.4</code>, <code>W3.2</code>, <code>W3.7</code>, <code>W3.8</code>, <code>W4.4</code>, <code>W4.6</code>), and transparently documents the hypothesis-domain refinement tracked in <code>W3.1</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Contrato de Auditoría · nicolian-theory-lean" data-en="📐 Audit Contract · nicolian-theory-lean">📐 Contrato de Auditoría de Axiomas</div>
+          <h2 data-es="35/35 en CI verde · Lean v4.37.1 · solo axiomas estándar" data-en="35/35 CI green · Lean v4.37.1 · standard axioms only">35/35 CI verde · solo axiomas estándar</h2>
+          <div class="math-formula">
+            Allowed axioms ⊆ { propext, Classical.choice, Quot.sound }<br/>
+            Forbidden by check_purity.py: sorry, admit, axiom, native_decide, implemented_by, unsafe
+          </div>
+          <p data-es="Separación estilo comparador: <code>Basic.lean</code> define los objetos, <code>Statements/Wave1..4.lean</code> expone cada proposición independiente y <code>AxiomAudit.lean</code> imprime <code>#print axioms</code> en CI para los 35 teoremas." data-en="Comparator-style separation: <code>Basic.lean</code> defines every object, <code>Statements/Wave1..4.lean</code> exposes standalone <code>Prop</code> targets, and <code>AxiomAudit.lean</code> runs <code>#print axioms</code> in CI across all 35 theorems."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Interactive Filterable 35-Theorem Lean 4 Ledger -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Registro Auditable de los 35 Teoremas en Lean 4 (Waves 1–4)" data-en="Model 3 · Interactive Filterable Lean 4 Kernel Ledger (Waves 1–4 · 35 Theorems)">Modelo 3 · Registro Auditable de los 35 Teoremas en Lean 4</h3>
+            <p data-es="Filtra por Ola (W1–W4), por tipo de alcance formal (Teorema Completo, Núcleo Aritmético/Algebraico, Nota de Auditoría) o busca por símbolo Lean y paper." data-en="Filter by Wave (W1–W4), formal scope classification (Full Theorem, Arithmetic/Algebraic Kernel, Audit Note), or search by Lean identifier and companion paper."></p>
+          </div>
+          <a class="obs-btn primary" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener" data-es="Ver Repositorio Lean 4 →" data-en="Inspect Lean 4 Repo →">Ver Repositorio Lean 4 →</a>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="audit-callout">
+          <h4 data-es="🔎 Nota Transparente de Auditoría sobre W3.1 (dyadic_ladder_omega3_extinction)" data-en="🔎 Transparent Audit Note on W3.1 (dyadic_ladder_omega3_extinction)">🔎 Nota Transparente de Auditoría sobre W3.1</h4>
+          <p data-es="En <code>Statements/Wave3.lean</code>, la proposición <code>DyadicLadderOmega3ExtinctionProp</code> cuantifica actualmente las leyes abstractas de parte entera y duplicación diádica (<code>L1, L2, L4</code>) sobre todo <code>Nat</code> (incluyendo <code>0</code>, donde <code>log_b 0</code> no existe), aunque la prueba <code>Wave3Core.lean</code> solo las instancia sobre factores enteros <code>≥ 2</code> (<code>p₁, p₂, r</code> y sus productos). Restringir el dominio de hipótesis a <code>a ≥ 1, b ≥ 1</code> (y conectar con <code>Real.log</code> en Mathlib) es un refinamiento explícitamente rastreado en la auditoría de Wave 5." data-en="In <code>Statements/Wave3.lean</code>, <code>DyadicLadderOmega3ExtinctionProp</code> currently quantifies the abstract floor-additivity and dyadic-doubling laws (<code>L1, L2, L4</code>) over all <code>Nat</code> (including <code>0</code>, where <code>log_b 0</code> is undefined), even though the proof in <code>Wave3Core.lean</code> only instantiates them on integer factors <code>≥ 2</code> (<code>p₁, p₂, r</code> and their products). Tightening the hypothesis domain to <code>a ≥ 1, b ≥ 1</code> (and bridging to Mathlib's <code>Real.log</code>) is explicitly tracked in the Wave 5 audit."></p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin:0.85rem 0 0.55rem;">
+          <input id="m3-search" class="obs-input" style="max-width:300px;" type="search" placeholder="Buscar W4.7, knight, Penney, P22..." />
+          <div class="pill-row" id="m3-wave-pills" style="margin:0;"></div>
+        </div>
+        <div class="pill-row" id="m3-scope-pills" style="margin-bottom:0.85rem;"></div>
+
+        <div class="ledger-wrap">
+          <table class="ledger-table" id="m3-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: RESEARCH PANORAMA & CHRONOLOGICAL ARCHITECTURE ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="De un solo dígito primo a un archipiélago de siete continentes" data-en="From one prime digit to an archipelago of seven research continents">De un solo dígito a un archipiélago de 7 dominios</h2>
+          <p data-es="Todo comenzó con una pregunta engañosamente sencilla: <em>«¿cuál es la expansión de Engel de 0.235711131719…?»</em>. Al evitar redondeos silenciosos nació <code>ceexp</code>; al estudiar qué ocurría con los restos apareció la dinámica modular <code>f_b</code> y <code>g_b</code>; al mirar divisores en ventanas finitas surgieron <code>D_k^(b)</code> y <code>M_k^(b)</code>; y al combinar todo con geometría de redes y música brotaron las olas 3 y 4." data-en="Everything began with one deceptively simple question: <em>'What is the Engel expansion of 0.235711131719…?'</em> Refusing silent floating-point rounding gave birth to <code>ceexp</code>; tracking remainders uncovered the modular dynamics <code>f_b</code> and <code>g_b</code>; slicing divisors into finite digit windows revealed <code>D_k^(b)</code> and <code>M_k^(b)</code>; and colliding those tools with lattice geometry and musical tuning produced Waves 3 and 4."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Reproducibilidad en cuatro capas verificables" data-en="⚖️ Four-layer verifiable reproducibility">⚖️ Reproducibilidad en cuatro capas</div>
+          <h2 data-es="Manuscrito DOI + Secuencia OEIS + Motor ceexp + Núcleo Lean 4" data-en="Archival Zenodo DOI + OEIS Record + ceexp Engine + Lean 4 Kernel">DOI + OEIS + ceexp + Lean 4</h2>
+          <p data-es="La arquitectura del Observatorio evita el clásico abismo entre «el PDF dice» y «el código hace»: cada línea de investigación enlaza simultáneamente artículos archivados en <strong>Zenodo</strong> (<code>25</code> DOIs en <code>P01–P25</code> + <code>Paper C</code> = <code>26</code> DOIs), la secuencia publicada <strong>OEIS A403095</strong>, el stack nativo <strong><code>ceexp v4.2.1</code></strong> (Rust + ASM + Python), <strong>35 teoremas Lean 4</strong> y <strong>33 laboratorios web</strong> interactivos." data-en="The Observatory architecture eliminates the classic gap between 'the PDF claims' and 'the code computes': every research branch simultaneously links archival <strong>Zenodo</strong> records (<code>25</code> DOIs across <code>P01–P25</code> + <code>Paper C</code> = <code>26</code> DOIs), published <strong>OEIS A403095</strong>, the native <strong><code>ceexp v4.2.1</code></strong> stack (Rust + ASM + Python), <strong>35 Lean 4 theorems</strong>, and <strong>33 interactive browser labs</strong>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Arquitectura Cronológica · Waves 0 a 4" data-en="📐 Chronological Architecture · Waves 0 to 4">📐 Arquitectura Cronológica · Waves 0–4</div>
+          <h2 data-es="Escala exacta del Observatorio por dominio y ola de desarrollo" data-en="Exact Observatory scale across domains and chronological waves">Escala exacta por dominio y ola</h2>
+          <div class="math-formula">
+            33 Observatory Labs (32 papers + ATLAS) &nbsp;·&nbsp; 126 Interactive Models &nbsp;·&nbsp; 7 Domains<br/>
+            25 Zenodo DOIs (P01–P25) + 1 (Paper C) = 26 DOIs &nbsp;·&nbsp; OEIS A403095 &nbsp;·&nbsp; 35 Lean 4 CI &nbsp;·&nbsp; ceexp v4.2.1
+          </div>
+          <p data-es="Haz clic sobre cualquier barra del gráfico o tarjeta de dominio inferior para abrir directamente los laboratorios pertenecientes a esa disciplina." data-en="Click any bar on the chart or any domain pill below to inspect its exact papers and jump straight into their live interactive laboratories."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Visual Canvas Bar Chart & Architecture Stack -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Panorama Visual del Observatorio por Dominio &amp; Ola Cronológica" data-en="Model 4 · Visual Observatory Scale Chart by Domain &amp; Chronological Wave">Modelo 4 · Panorama Visual del Observatorio</h3>
+            <p data-es="Cambia de métrica para comparar la distribución de laboratorios, modelos interactivos, DOIs publicados y teoremas Lean 4 a través de los 7 dominios y las 4 olas." data-en="Switch chart views to compare lab counts, interactive model density, published DOIs, and Lean 4 coverage across all 7 domains and 4 chronological waves."></p>
+          </div>
+          <div class="pill-row" id="m4-metric-pills" style="margin:0;"></div>
+        </div>
+
+        <div class="stack-grid" id="m4-stack-tiles"></div>
+
+        <div class="canvas-frame" style="margin-top:0.85rem;">
+          <canvas id="canvas-panorama" height="340" style="cursor:pointer;"></canvas>
+        </div>
+
+        <div class="inspector-card" id="m4-domain-detail" style="margin-top:0.9rem;"></div>
+
+        <h4 style="margin:1.25rem 0 0.35rem;" data-es="Arquitectura Cronológica de las 4 Olas (Waves 1–4 + Flagships)" data-en="Chronological 4-Wave Architecture (Waves 1–4 + Flagships)">Arquitectura Cronológica (Waves 1–4)</h4>
+        <div class="wave-grid" id="m4-wave-grid"></div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Hub del Observatorio" data-en="Observatory Hub">Hub del Observatorio</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+      <div>
+        <a href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener">ceexp v4.2.1</a> ·
+        <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4 (35/35 CI)</a> ·
+        <a href="https://oeis.org/A403095" target="_blank" rel="noopener">OEIS A403095</a> ·
+        <a href="https://pypi.org/project/ceexp/" target="_blank" rel="noopener">PyPI</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import {
+      fmtBig, knightBSize, knightVolExact, solveKnightPath,
+      engelExactRational, pierceExactRational
+    } from './core/math-engine.js';
+    import {
+      OEIS_A403095, lurothExactRational, cfExactRational, greedyExactRational,
+      buildConcatInterval, certifyIntervalExpansion, teichmullerDigits
+    } from './core/wave1-engine.js';
+    import { radicalPhiB, borweinSequenceAudit, tauRRecords } from './core/wave2-engine.js';
+    import {
+      sieveDk, sieveMk, primePurityThresholds, upperWallWk, checkReciprocalSemiprimeZero
+    } from './core/wave3-engine.js';
+    import {
+      ATLAS_EDGES, isPrimeInt, residueFb, mobiusAntiGb,
+      edsDenominators, tunnellCounts, cmKnightGraph,
+      sturmianBreakdownFromCF, cfOfNumber, penneyPrimeAnalysis, coprimeKnightsForNorm
+    } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => (currentLang === 'es' ? es : en);
+
+    /* ==================== CANONICAL DOMAIN & 32-PAPER (+ ATLAS = 33) CATALOG ==================== */
+    const DOMAINS = [
+      { id: 'expansions',    es: 'Expansiones (Engel/Pierce/CF)', en: 'Expansions (Engel/Pierce/CF)', shortEs: 'Expansiones', shortEn: 'Expansions', light: '#2563eb', dark: '#60a5fa' },
+      { id: 'modular',       es: 'Modular & ℤ[i]',                en: 'Modular & ℤ[i]',               shortEs: 'Modular & ℤ[i]', shortEn: 'Modular & ℤ[i]', light: '#059669', dark: '#34d399' },
+      { id: 'irreducibles',  es: 'Irreducibles D_k / M_k',        en: 'Irreducibles D_k / M_k',       shortEs: 'Irreducibles', shortEn: 'Irreducibles', light: '#7c3aed', dark: '#a78bfa' },
+      { id: 'geometry',      es: 'Geometría & Elípticas',         en: 'Geometry & Elliptic',          shortEs: 'Geometría', shortEn: 'Geometry', light: '#dc2626', dark: '#f87171' },
+      { id: 'combinatorics', es: 'Combinatoria ℤ^d',              en: 'Lattice Combinatorics',        shortEs: 'Combinatoria', shortEn: 'Combinatorics', light: '#ea580c', dark: '#fb923c' },
+      { id: 'music',         es: 'Música & Sturmian',             en: 'Music & Sturmian',             shortEs: 'Música', shortEn: 'Music', light: '#d97706', dark: '#fbbf24' },
+      { id: 'software',      es: 'Software & WASM',               en: 'Software & WASM',              shortEs: 'Software', shortEn: 'Software', light: '#0891b2', dark: '#22d3ee' }
+    ];
+    const DOMAIN_MAP = Object.fromEntries(DOMAINS.map(d => [d.id, d]));
+
+    const NODES = [
+      // Wave 1 (P01-P08)
+      { id: 'P01', wave: 1, domain: 'expansions', url: 'p01.html', models: 5, doi: '10.5281/zenodo.25462796', oeis: 'A403095', cx: 0.20, cy: 0.18,
+        title: 'Engel and Pierce expansions of concatenation-normal constants',
+        es: 'Constante de Copeland–Erdős, expansiones de Engel y Pierce, teoremas de estabilidad/salto y secuencia publicada OEIS A403095.',
+        en: 'Copeland–Erdős constant, Engel & Pierce expansions, stability-and-jump perturbation laws, and published OEIS A403095.' },
+      { id: 'P02', wave: 1, domain: 'expansions', url: 'p02.html', models: 4, doi: '10.5281/zenodo.25462803', cx: 0.09, cy: 0.30,
+        title: 'Formal Laurent dichotomies, Lüroth perturbations, and m-bonacci remainder chains',
+        es: 'Series formales de Laurent Q((t)), colapso de Lüroth en CE_b y cadenas de restos m-bonacci.',
+        en: 'Formal Laurent series Q((t)), Lüroth collapse on CE_b, and m-bonacci remainder chains.' },
+      { id: 'P03', wave: 1, domain: 'expansions', url: 'p03.html', models: 4, doi: '10.5281/zenodo.25462808', cx: 0.21, cy: 0.34,
+        title: 'Doubly-exponential Lüroth traps, Pierce reflection, formal Laurent duality, and divisor-spectrum menu densities',
+        es: 'Variedad invariante de Lüroth doblemente exponencial, obstrucción 2-ádica, reflexión de Pierce y menús divisorios.',
+        en: 'Doubly-exponential Lüroth invariant manifold, 2-adic obstruction, Pierce reflection, and divisor-spectrum menus.' },
+      { id: 'P04', wave: 1, domain: 'modular', url: 'p04.html', models: 4, doi: '10.5281/zenodo.25462816', lean: 'W2.5–W2.8', cx: 0.79, cy: 0.55,
+        title: 'Residues, Resonances, and P_b-adic Extinction: Arithmetic Dynamics of the Concatenation-Residue Operator',
+        es: 'Dinámica aritmética de f_b(n) = b^n mod n, descenso estricto, expulsión de primos en S_b(n) y extinción P_b-ádica.',
+        en: 'Arithmetic dynamics of f_b(n) = b^n mod n, strict descent, prime expulsion in S_b(n), and P_b-adic extinction.' },
+      { id: 'P05', wave: 1, domain: 'software', url: 'p05.html', models: 4, doi: '10.5281/zenodo.24693622', oeis: 'A403095', cx: 0.48, cy: 0.14,
+        title: 'ceexp: Interval-Certified Expansions and Precision Benchmarks of Concatenation-Normal Constants',
+        es: 'Motor abierto ceexp v4.2.1 (Rust + ASM + Python) para certificación por intervalos sin redondeos silenciosos y certificados SHA-256.',
+        en: 'Open-source ceexp v4.2.1 (Rust + ASM + Python) engine for outward-rounded interval certification and SHA-256 certificates.' },
+      { id: 'P06', wave: 1, domain: 'expansions', url: 'p06.html', models: 4, doi: '10.5281/zenodo.25389849', cx: 0.32, cy: 0.43,
+        title: 'Prime-Square-Root Rationalizations, Richaud–Degert Collapse Laws, and Multi-Sequence Remainder Chains',
+        es: 'Unidades hiperbólicas, leyes de colapso Richaud–Degert en fracciones continuas cuadráticas y cadenas de restos.',
+        en: 'Hyperbolic units, Richaud–Degert quadratic CF collapse laws, and coupled root remainder chains.' },
+      { id: 'P07', wave: 1, domain: 'modular', url: 'p07.html', models: 4, doi: '10.5281/zenodo.25388300', lean: 'W2.5', cx: 0.91, cy: 0.62,
+        title: 'Inverse, Higher-Order, Fractional, and Vectorial Modular Residue Operators',
+        es: 'Varianza inversa exacta sobre primos, subespacios vectoriales de Legendre y retratos de fase CRT.',
+        en: 'Exact prime inverse variance, vectorial Legendre F_2-subspaces, and 2D CRT lattice phase portraits.' },
+      { id: 'P08', wave: 1, domain: 'modular', url: 'p08.html', models: 4, doi: '10.5281/zenodo.25462824', oeis: 'Cf. A015910', cx: 0.64, cy: 0.58,
+        title: 'Möbius–Teichmüller Anti-Sequences of Modular Residue Operators: Exact p-adic Digit Extraction & Wieferich Criteria',
+        es: 'Extracción exacta de dígitos p-ádicos de Teichmüller g_b(p^r) = d_{r-1} p^{r-1} y criterios de Wieferich (1093, 3511).',
+        en: 'Exact p-adic Teichmüller digit extraction g_b(p^r) = d_{r-1} p^{r-1} and Wieferich criteria (1093, 3511).' },
+
+      // Wave 2 (P09-P16)
+      { id: 'P09', wave: 2, domain: 'geometry', url: 'p09.html', models: 4, doi: '10.5281/zenodo.25399915', cx: 0.36, cy: 0.69,
+        title: 'Retrospective Sigma–Delta Duality, Class-I Hyperuniformity of Root Carry Chains, and Polygonal Stars',
+        es: 'Dualidad Sigma–Delta retrospectiva, hiperuniformidad espectral Clase-I y estrellas poligonales bloqueadas por zeta.',
+        en: 'Retrospective Sigma–Delta duality, Class-I spectral hyperuniformity, and zeta-locked d-th root polygonal stars.' },
+      { id: 'P10', wave: 2, domain: 'expansions', url: 'p10.html', models: 3, doi: '10.5281/zenodo.25389802', cx: 0.08, cy: 0.47,
+        title: 'Universal Modulo-2^k Expansions of k-Almost Prime Concatenation Constants and Non-Monotonic LCM Extinction',
+        es: 'Concatenaciones de k-casi-primos, leyes universales mod 2^k y extinción no monótona del mcm.',
+        en: 'k-almost prime concatenation constants, universal modulo-2^k laws, and non-monotonic LCM extinction.' },
+      { id: 'P11', wave: 2, domain: 'expansions', url: 'p11.html', models: 3, doi: '10.5281/zenodo.25399919', cx: 0.19, cy: 0.50,
+        title: 'Transcendence, Irrationality Measures, and Giant Partial Quotients of Multiplicative Fibonacci Concatenations',
+        es: 'Concatenaciones multiplicativas de Fibonacci, regímenes de Roth/Ridout y cocientes parciales gigantes.',
+        en: 'Multiplicative Fibonacci concatenations, Roth/Ridout transcendence regimes, and giant CF partial quotients.' },
+      { id: 'P12', wave: 2, domain: 'modular', url: 'p12.html', models: 3, doi: '10.5281/zenodo.25462827', cx: 0.90, cy: 0.82,
+        title: 'Prime-Power Residue Invariance, Vandermonde Conservation Laws, and One-Dimensional Matrix Fermat Quotients',
+        es: 'Invariancia en potencias primas, leyes de conservación de Vandermonde y cocientes de Fermat–Lucas matriciales.',
+        en: 'Prime-power residue invariance, Vandermonde conservation laws, and rank-1 matrix Fermat–Lucas quotients.' },
+      { id: 'P13', wave: 2, domain: 'geometry', url: 'p13.html', models: 3, doi: '10.5281/zenodo.25389880', cx: 0.24, cy: 0.67,
+        title: 'Carry Phase-Locking in Consecutive Prime-Product Root Chains and Square-Freezing Dichotomies',
+        es: 'Bloqueo de fase en acarreos de productos de primos consecutivos y dicotomías en números poderosos y de Aquiles.',
+        en: 'Carry phase-locking in consecutive prime-product root chains and square-freezing dichotomies on powerful/Achilles numbers.' },
+      { id: 'P14', wave: 2, domain: 'geometry', url: 'p14.html', models: 3, doi: '10.5281/zenodo.25462832', cx: 0.26, cy: 0.82,
+        title: 'Polytope Volumes of F_2-Subspace Corner Laws, Exact Arithmetic Borwein Integrals, and Eternal Polygons',
+        es: 'Integrales aritméticas exactas de Borwein, volúmenes de politopos F_2 y polígonos eternos de deslizamiento finito.',
+        en: 'Exact arithmetic Borwein integrals, F_2-subspace cut polytope volumes, and eternal finite-slip polygons.' },
+      { id: 'P15', wave: 2, domain: 'expansions', url: 'p15.html', models: 4, doi: '10.5281/zenodo.25389818', cx: 0.33, cy: 0.28,
+        title: 'Carry-Free Radical Embeddings into the Copeland–Erdős Scale: Arithmetic Cantor Sets & Spectral Hyperuniformity',
+        es: 'Mapa radical sin acarreos Φ_b(n), conjuntos de Cantor aritméticos de dimensión Hausdorff cero y espectro DFT exacto.',
+        en: 'Carry-free radical map Φ_b(n), zero-Hausdorff-dimension arithmetic Cantor sets, and exact Ramanujan DFT spectrum.' },
+      { id: 'P16', wave: 2, domain: 'irreducibles', url: 'p16.html', models: 3, doi: '10.5281/zenodo.25399920', lean: 'W1.4–W1.5', cx: 0.66, cy: 0.41,
+        title: 'Highly r-Almost-Prime-Divisible Numbers (tau_r-Records) and Decimal-Ring Arithmetic in Z[1/b]',
+        es: 'Teorema del Doble Primorial para récords τ_2 y aritmética del círculo unitario en Z[1/b].',
+        en: 'Double-Primorial Theorem for τ_2-records and localized unit-circle arithmetic in Z[1/b].' },
+
+      // Wave 3 (P17-P25)
+      { id: 'P17', wave: 3, domain: 'expansions', url: 'p17.html', models: 3, doi: '10.5281/zenodo.25402140', cx: 0.08, cy: 0.14,
+        title: 'Positional Zero-Padding Operators, Exact Multiplicative Engel Cascades, and Liouville Transitions',
+        es: 'Relleno posicional de ceros, cascadas multiplicativas exactas de Engel, transiciones de Liouville y termometría modular.',
+        en: 'Positional zero-padding operators, exact multiplicative Engel cascades, Liouville transitions, and modular thermometry.' },
+      { id: 'P18', wave: 3, domain: 'irreducibles', url: 'p18.html', models: 3, doi: '10.5281/zenodo.25402144', lean: 'W1.1, W1.3, W1.7', cx: 0.91, cy: 0.32,
+        title: 'Bounded-Precision Decimal Irreducibles D_k^(b), Semiprime Survival Dichotomies, and Algebraic Coalescence',
+        es: 'Nacimiento de irreducibles de precisión acotada D_k^(b), criterio de intervalo de divisores y coalescencia algebraica.',
+        en: 'Bounded-precision irreducibles D_k^(b), exact divisor-interval criterion, semiprime survival, and coalescence.' },
+      { id: 'P19', wave: 3, domain: 'modular', url: 'p19.html', models: 3, doi: '10.5281/zenodo.25512591', cx: 0.80, cy: 0.72,
+        title: 'Reciprocal Semiprime Zeros of the Möbius–Teichmüller Anti-Sequence g_b(pq) = 0',
+        es: 'Criterio de congruencia recíproca ord_p(2) | (q−2) ∧ ord_q(2) | (p−2), 8 ceros base-2 y obstrucción triple.',
+        en: 'Reciprocal congruence criterion ord_p(2) | (q−2) ∧ ord_q(2) | (p−2), 8 base-2 zeros, and triple modular obstruction.' },
+      { id: 'P20', wave: 3, domain: 'geometry', url: 'p20.html', models: 3, doi: '10.5281/zenodo.25512595', lean: 'W1.6', cx: 0.56, cy: 0.87,
+        title: 'Arithmetic Dynamics of Integral Sphere Packings, Eisenstein Collapse, and R^{2,1} Euler Bricks',
+        es: 'Empaquetamientos apolonianos integrales, filtro mod 24, colapso de Soddy–Eisenstein y ladrillos de Euler ℝ^{2,1}.',
+        en: 'Integral Apollonian sphere packings, mod-24 filters, Soddy–Eisenstein collapse, and R^{2,1} Euler bricks.' },
+      { id: 'P21', wave: 3, domain: 'expansions', url: 'p21.html', models: 3, doi: '10.5281/zenodo.25512596', cx: 0.31, cy: 0.56,
+        title: 'Diophantine Rigidity of Super-Exponential Power-Tower Sums and Determinant-b Möbius Scaling',
+        es: 'Torres de potencias super-exponenciales, escalado de Möbius de determinante b y amplificación metálica.',
+        en: 'Super-exponential power-tower sums, determinant-b Möbius scaling in padded CFs, and metallic zero-run amplification.' },
+      { id: 'P22', wave: 3, domain: 'irreducibles', url: 'p22.html', models: 4, doi: '10.5281/zenodo.25512599', lean: 'W1.1, W1.3, W1.7, W2.1–W2.2', cx: 0.91, cy: 0.17,
+        title: 'Prime-Purity Windows in Bounded-Precision Base-b Irreducibles: Fermat-Prime Frontiers & Prime-Base Collapse',
+        es: 'Ventanas de pureza prima θ*(b), colapso en base prima, familia barrera p^p ∈ D_{p+1}^(p) y aniquilación de potencias.',
+        en: 'Prime-purity windows θ*(b), prime-base collapse, p^p barrier family, and perfect-power annihilation.' },
+      { id: 'P23', wave: 3, domain: 'irreducibles', url: 'p23.html', models: 4, doi: '10.5281/zenodo.25512605', lean: 'W1.2, W1.8, W3.5', cx: 0.79, cy: 0.15,
+        title: 'Graded Base-b Irreducibles Across the Unit Mirror: Mersenne-Prime Frontiers & Sharp Upper Walls',
+        es: 'Espejo super-unitario M_k^(b), preservación universal de primos, muro superior exacto W_k(b) y fronteras de Mersenne.',
+        en: 'Super-unit mirror M_k^(b), universal prime preservation, sharp upper wall W_k(b), and Mersenne frontiers.' },
+      { id: 'P24', wave: 3, domain: 'irreducibles', url: 'p24.html', models: 4, doi: '10.5281/zenodo.25512608', lean: 'W2.3–W2.4', cx: 0.79, cy: 0.33,
+        title: 'Bilateral Near-Unit Barriers, Hereditary Truncatable Trees, and Bounded-Factorization Antiprimes',
+        es: 'Árboles truncables hereditarios T_k^(b), supervivencia b^j − 1 ∈ D_j^(b) y separación prima/coprima en b = 273.',
+        en: 'Hereditary truncatable trees T_k^(b), near-unit survival b^j − 1 ∈ D_j^(b), and prime/coprime separation at b = 273.' },
+      { id: 'P25', wave: 3, domain: 'modular', url: 'p25.html', models: 3, doi: '10.5281/zenodo.25512613', oeis: 'Cf. A002182, A002322', cx: 0.64, cy: 0.72,
+        title: 'Universal Liouville Transcendence of Semi-Antiprime Power-Tower Sums & Carmichael Laws on HCN',
+        es: 'Números altamente compuestos (A002182), ley inversa de Carmichael λ(n)|n, trampa diagonal de Fermat y picos de Mersenne.',
+        en: 'Highly composite numbers (A002182), Carmichael inverse law λ(n)|n, Fermat diagonal trap, and Mersenne peaks.' },
+
+      // Wave 4 (Flagships & Extensions)
+      { id: 'Paper A', wave: 4, domain: 'irreducibles', url: 'paper-a.html', models: 6, lean: 'W3.1, W3.5', oeis: 'Cf. A355514, A355515', cx: 0.66, cy: 0.22,
+        title: 'Carry Sieves, No-Carry Polytopes, and Bounded-Precision Irreducibles (Consolidated Flagship)',
+        es: 'Cribas de acarreos en bases reales, politopo sin acarreo Vol(P_k) = 2^{-(k-1)}, escalera diádica alternante y gigante CF a_9.',
+        en: 'Real-base carry sieves, no-carry polytope Vol(P_k) = 2^{-(k-1)}, alternating dyadic ladder, and giant CF a_9.' },
+      { id: 'Paper B', wave: 4, domain: 'modular', url: 'paper-b.html', models: 6, lean: 'W2.9, W3.2, W3.6–W3.7', oeis: 'Cf. A019434, A182300', cx: 0.70, cy: 0.86,
+        title: 'Möbius–Teichmüller Zeros, Z[√2] Knights, and Penney-Base Gaussian Norms (Consolidated Flagship)',
+        es: 'Imposibilidad de ceros gemelos regulares, caballos coprimos en Z[√2] (ley 2^{ω−1}) y plano complejo de Penney (−1+i).',
+        en: 'Impossibility of regular twin-prime zeros, Z[√2] coprime knights (2^{ω−1} law), and Penney complex plane (−1+i).' },
+      { id: 'Paper C', wave: 4, domain: 'combinatorics', url: 'paper-c.html', models: 6, doi: '10.5281/zenodo.25802375', lean: 'W4.1–W4.7 (7/7)', oeis: 'Cf. A018836, A018842', cx: 0.12, cy: 0.84,
+        title: 'Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d',
+        es: 'Bolas exactas, distancia cerrada, periodo 1 en Benson desde n₀(d) = d, factor (1+x) y pico único de volumen V₆ = 964/15.',
+        en: 'Exact word-metric balls, closed distance formula, period-1 Benson onset n₀(d) = d, (1+x) factor, and unique volume peak V₆ = 964/15.' },
+      { id: 'P30', wave: 4, domain: 'geometry', url: 'p30.html', models: 4, lean: 'W2.10–W2.12', cx: 0.48, cy: 0.73,
+        title: 'Elliptic Divisibility Cascades, Gaussian Roth Threshold, CM Frobenius Traces & Tunnell L-Values',
+        es: 'Secuencias de divisibilidad elíptica (EDS), cascada gaussiana en el umbral de Roth μ = 2, Mordell Period-6 y Tunnell.',
+        en: 'Elliptic divisibility sequences (EDS), Gaussian cascade at Roth threshold μ = 2, Mordell Period-6, and Tunnell L-values.' },
+      { id: 'P31-CM', wave: 4, domain: 'geometry', url: 'p31-cm.html', models: 3, cx: 0.44, cy: 0.87,
+        title: 'Complex-Multiplication Knights [±2 ± i]P on Congruent-Number Curves E_n(F_p)',
+        es: 'Grafos de Cayley de los 8 saltos CM de norma 5 en E_n(F_p): escalado 2D ordinario O(√N_p) vs. colapso 1D supersingular.',
+        en: '8-step norm-5 CM knight Cayley graphs on E_n(F_p): 2D ordinary scaling O(√N_p) vs. 1D supersingular collapse.' },
+      { id: 'P32', wave: 4, domain: 'expansions', url: 'p32.html', models: 3, cx: 0.32, cy: 0.14,
+        title: 'Carry-Free Power Concatenations of Primes, Positional Euler Phases & Champernowne Power Giants',
+        es: 'Concatenaciones de potencias sin acarreo C_b^(m), fases posicionales de Euler y gigantes CF 170m − 4m².',
+        en: 'Carry-free prime power concatenations C_b^(m), positional Euler phases, and 170m − 4m² Champernowne CF giants.' },
+      { id: 'P33', wave: 4, domain: 'music', url: 'p33.html', models: 5, lean: 'W3.3–W3.4, W3.8', cx: 0.48, cy: 0.40,
+        title: 'Musical Sturmian Constants, Universal Sturm–Pierce Locking, and Bilateral p-Limit Windows',
+        es: 'Afinaciones EDO y p-limit en WebAudio, palabras sturmianas, ruptura Sturm–Pierce N(α), sincronización afín y repunits.',
+        en: 'WebAudio EDO & p-limit acoustics, Sturmian standard words, Sturm–Pierce breakdown N(α), affine sync, and repunits.' }
+    ];
+
+    const ATLAS_CAPSTONE_META = {
+      id: 'ATLAS', wave: 4, domain: 'software', url: 'atlas.html', models: 4,
+      title: 'ATLAS: 33-Node Cross-Paper Discovery Graph, Lean 4 Verification Map & Live Exact Arithmetic Playground'
+    };
+
+    const NODE_MAP = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+    // Compute exact graph degrees & wave-layout coordinates
+    const OUT_EDGES = {};
+    const IN_EDGES = {};
+    NODES.forEach(n => { OUT_EDGES[n.id] = []; IN_EDGES[n.id] = []; });
+    ATLAS_EDGES.forEach(([src, dst, label], idx) => {
+      if (OUT_EDGES[src] && IN_EDGES[dst]) {
+        OUT_EDGES[src].push({ idx, src, dst, label });
+        IN_EDGES[dst].push({ idx, src, dst, label });
+      }
+    });
+    NODES.forEach(n => {
+      n.degOut = OUT_EDGES[n.id].length;
+      n.degIn = IN_EDGES[n.id].length;
+      n.deg = n.degOut + n.degIn;
+    });
+
+    // Assign deterministic wave-flow coordinates (4 crisp columns)
+    [1, 2, 3, 4].forEach((wNum, colIdx) => {
+      const group = NODES.filter(n => n.wave === wNum);
+      const wx = 0.12 + colIdx * 0.253;
+      group.forEach((n, i) => {
+        n.wx = wx;
+        n.wy = 0.11 + ((i + 0.5) / group.length) * 0.78;
+      });
+    });
+
+    function domainColor(domainId, dark) {
+      const d = DOMAIN_MAP[domainId];
+      return d ? (dark ? d.dark : d.light) : (dark ? '#94a3b8' : '#475569');
+    }
+
+    /* ==================== MODEL 1: INTERACTIVE 32-NODE / 38-EDGE DISCOVERY GRAPH ==================== */
+    let m1Selected = 'P33';
+    let m1Hovered = null;
+    let m1DomainFilter = 'all';
+    let m1Search = '';
+    let m1Layout = 'constellation'; // 'constellation' | 'wave'
+    let m1ScreenPos = new Map();
+
+    function getNodeMatches(n) {
+      const q = m1Search.trim().toLowerCase();
+      const domainOk = (m1DomainFilter === 'all' || n.domain === m1DomainFilter);
+      if (!domainOk) return false;
+      if (!q) return true;
+      const edgeText = [...OUT_EDGES[n.id], ...IN_EDGES[n.id]].map(e => e.label).join(' ');
+      return `${n.id} ${n.title} ${n.es} ${n.en} ${n.doi || ''} ${n.lean || ''} ${n.oeis || ''} ${edgeText}`.toLowerCase().includes(q);
+    }
+
+    function renderM1KPIs() {
+      const sel = NODE_MAP[m1Selected];
+      const matched = NODES.filter(getNodeMatches).length;
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Nodos en el grafo', 'Nodes in graph')}</div><div class="kpi-value mono">32 ${t('papers', 'papers')} (+ ATLAS = 33)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Puentes verificados', 'Verified bridges')}</div><div class="kpi-value mono">${ATLAS_EDGES.length} ATLAS_EDGES</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Visibles por filtro', 'Matching filter')}</div><div class="kpi-value mono">${matched} / ${NODES.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Nodo seleccionado', 'Selected node')}</div><div class="kpi-value mono">${sel.id} (${t('grado', 'deg')} ${sel.deg}: ${sel.degIn}← · ${sel.degOut}→)</div></div>
+      `;
+    }
+
+    function renderM1Controls() {
+      const hubs = [
+        { id: 'P33', label: 'P33 ★ (6)' },
+        { id: 'P08', label: 'P08 (5)' },
+        { id: 'Paper B', label: 'Paper B (5)' },
+        { id: 'Paper A', label: 'Paper A (4)' },
+        { id: 'P05', label: 'P05 ceexp (4)' },
+        { id: 'P30', label: 'P30 (4)' },
+        { id: 'Paper C', label: 'Paper C (2)' }
+      ];
+      const hubBox = document.getElementById('m1-hub-presets');
+      hubBox.innerHTML = '';
+      hubs.forEach(h => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn mono' + (m1Selected === h.id ? ' active' : '');
+        b.textContent = h.label;
+        b.addEventListener('click', () => {
+          m1Selected = h.id;
+          m1DomainFilter = 'all';
+          renderM1All();
+        });
+        hubBox.appendChild(b);
+      });
+
+      const pal = getCanvasPalette();
+      const pillBox = document.getElementById('m1-domain-pills');
+      pillBox.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.className = 'obs-btn' + (m1DomainFilter === 'all' ? ' active' : '');
+      allBtn.textContent = t(`Todos los dominios (32)`, `All domains (32)`);
+      allBtn.addEventListener('click', () => { m1DomainFilter = 'all'; renderM1All(); });
+      pillBox.appendChild(allBtn);
+
+      DOMAINS.forEach(dom => {
+        const cnt = NODES.filter(n => n.domain === dom.id).length;
+        const b = document.createElement('button');
+        b.className = 'obs-btn' + (m1DomainFilter === dom.id ? ' active' : '');
+        const col = pal.dark ? dom.dark : dom.light;
+        b.innerHTML = `<span class="domain-dot" style="background:${col}"></span>${t(dom.shortEs, dom.shortEn)} (${cnt})`;
+        b.addEventListener('click', () => {
+          m1DomainFilter = dom.id;
+          const first = NODES.find(n => n.domain === dom.id);
+          if (first && NODE_MAP[m1Selected].domain !== dom.id) m1Selected = first.id;
+          renderM1All();
+        });
+        pillBox.appendChild(b);
+      });
+
+      // Legend bar
+      const leg = document.getElementById('m1-legend');
+      leg.innerHTML = `
+        <span><i class="domain-dot" style="background:${pal.green};margin-right:4px;"></i>${t('Arista saliente (este paper impulsa →)', 'Outgoing edge (this paper feeds →)')}</span>
+        <span><i class="domain-dot" style="background:${pal.amber};margin-right:4px;"></i>${t('Arista entrante (alimenta a este paper ←)', 'Incoming edge (feeds this paper ←)')}</span>
+        <span><i class="domain-dot" style="background:${pal.purple};margin-right:4px;"></i>${t('Halo violeta = teoremas en Lean 4', 'Violet ring = Lean 4 verified')}</span>
+      `;
+    }
+
+    function renderM1Inspector() {
+      const n = NODE_MAP[m1Selected];
+      const dom = DOMAIN_MAP[n.domain];
+      const pal = getCanvasPalette();
+      const col = pal.dark ? dom.dark : dom.light;
+      const outList = OUT_EDGES[n.id];
+      const inList = IN_EDGES[n.id];
+
+      const badges = [
+        `<span class="badge mono" style="border-color:${col};color:${col};"><span class="domain-dot" style="background:${col}"></span>${t(dom.shortEs, dom.shortEn)}</span>`,
+        `<span class="badge mono">Wave ${n.wave}</span>`,
+        `<span class="badge mono">${n.models} ${t('modelos', 'models')}</span>`
+      ];
+      if (n.lean) badges.push(`<span class="badge lean">Lean 4: ${n.lean}</span>`);
+      if (n.oeis) badges.push(`<span class="badge oeis">${n.oeis}</span>`);
+
+      const extLinks = [];
+      extLinks.push(`<a class="obs-btn primary" href="${n.url}">${t('Abrir Laboratorio →', 'Open Lab →')}</a>`);
+      if (n.doi) extLinks.push(`<a class="obs-btn" href="https://doi.org/${n.doi}" target="_blank" rel="noopener">Zenodo DOI</a>`);
+      if (n.oeis === 'A403095') extLinks.push(`<a class="obs-btn" href="https://oeis.org/A403095" target="_blank" rel="noopener">OEIS A403095</a>`);
+
+      const renderEdgeButtons = (arr, dir) => {
+        if (!arr.length) {
+          return `<div style="font-size:0.81rem;color:var(--muted);padding:0.35rem 0;">${t('Sin aristas en esta dirección (nodo terminal/raíz).', 'No edges in this direction (root/sink node).')}</div>`;
+        }
+        return arr.map(e => {
+          const other = dir === 'out' ? e.dst : e.src;
+          const otherNode = NODE_MAP[other];
+          const oCol = domainColor(otherNode.domain, pal.dark);
+          const arrow = dir === 'out' ? `${n.id} → ${other}` : `${other} → ${n.id}`;
+          return `
+            <button class="edge-btn" data-jump="${other}">
+              <div class="edge-head">
+                <span class="mono" style="color:${oCol};">${arrow}</span>
+                <span style="font-size:0.72rem;color:var(--muted);">${t('Ir al nodo ↗', 'Jump to node ↗')}</span>
+              </div>
+              <div>${e.label}</div>
+            </button>
+          `;
+        }).join('');
+      };
+
+      const box = document.getElementById('m1-inspector');
+      box.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">
+          <span class="badge doi mono" style="font-size:0.86rem;">${n.id}</span>
+          ${badges.join('')}
+        </div>
+        <h4>${n.title}</h4>
+        <p>${t(n.es, n.en)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.85rem;">
+          ${extLinks.join('')}
+        </div>
+        <div style="font-size:0.77rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--diff-text);">
+          ${t(`Puentes salientes (${outList.length}) →`, `Outgoing bridges (${outList.length}) →`)}
+        </div>
+        <div class="edge-list">${renderEdgeButtons(outList, 'out')}</div>
+        <div style="font-size:0.77rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--creative-text);">
+          ${t(`← Puentes entrantes (${inList.length})`, `← Incoming bridges (${inList.length})`)}
+        </div>
+        <div class="edge-list" style="margin-bottom:0;">${renderEdgeButtons(inList, 'in')}</div>
+      `;
+
+      box.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          m1Selected = btn.getAttribute('data-jump');
+          if (m1DomainFilter !== 'all' && NODE_MAP[m1Selected].domain !== m1DomainFilter) {
+            m1DomainFilter = 'all';
+          }
+          renderM1All();
+        });
+      });
+    }
+
+    function drawAtlasGraph() {
+      const canvas = document.getElementById('canvas-atlas');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 520);
+      const pal = getCanvasPalette();
+
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle background grid
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < w; gx += 48) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 40; gy < h; gy += 48) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      const padX = 28, padY = 34;
+      const posOf = (n) => {
+        const nx = m1Layout === 'constellation' ? n.cx : n.wx;
+        const ny = m1Layout === 'constellation' ? n.cy : n.wy;
+        return [padX + nx * (w - 2 * padX), padY + ny * (h - 2 * padY)];
+      };
+
+      m1ScreenPos = new Map();
+      NODES.forEach(n => {
+        const [x, y] = posOf(n);
+        const r = Math.min(20, 12.5 + n.deg * 1.15);
+        m1ScreenPos.set(n.id, { x, y, r });
+      });
+
+      // Background region labels / column headers
+      if (m1Layout === 'constellation') {
+        const clusters = [
+          { dom: 'expansions',    x: 0.19, y: 0.055, label: t('EXPANSIONES', 'EXPANSIONS') },
+          { dom: 'software',      x: 0.48, y: 0.055, label: 'SOFTWARE' },
+          { dom: 'irreducibles',  x: 0.80, y: 0.055, label: 'IRREDUCIBLES D_k / M_k' },
+          { dom: 'music',         x: 0.48, y: 0.305, label: t('MUSICA / STURMIAN', 'MUSIC / STURMIAN') },
+          { dom: 'modular',       x: 0.80, y: 0.485, label: 'MODULAR & Z[i]' },
+          { dom: 'geometry',      x: 0.40, y: 0.965, label: t('GEOMETRIA & ELIPTICAS', 'GEOMETRY & ELLIPTIC') },
+          { dom: 'combinatorics', x: 0.13, y: 0.965, label: t('COMBINATORIA Z^d', 'LATTICE Z^d') }
+        ];
+        ctx.font = '700 10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        clusters.forEach(c => {
+          ctx.fillStyle = domainColor(c.dom, pal.dark);
+          ctx.globalAlpha = 0.72;
+          ctx.fillText(c.label, padX + c.x * (w - 2 * padX), c.y * h);
+        });
+        ctx.globalAlpha = 1;
+      } else {
+        const waveHeaders = [
+          { col: 0, label: 'WAVE 1 (P01-P08)' },
+          { col: 1, label: 'WAVE 2 (P09-P16)' },
+          { col: 2, label: 'WAVE 3 (P17-P25)' },
+          { col: 3, label: 'WAVE 4 (FLAGSHIPS)' }
+        ];
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        waveHeaders.forEach(wh => {
+          const x = padX + (0.12 + wh.col * 0.253) * (w - 2 * padX);
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(wh.label, x, 20);
+        });
+      }
+
+      // Compute active neighborhood of selected node
+      const activeSet = new Set([m1Selected]);
+      OUT_EDGES[m1Selected].forEach(e => activeSet.add(e.dst));
+      IN_EDGES[m1Selected].forEach(e => activeSet.add(e.src));
+
+      const matchedSet = new Set(NODES.filter(getNodeMatches).map(n => n.id));
+      const hasFilter = (m1DomainFilter !== 'all' || m1Search.trim().length > 0);
+
+      // Helper: draw curved edge with arrowhead
+      function drawEdge(srcId, dstId, highlightKind) {
+        const p1 = m1ScreenPos.get(srcId);
+        const p2 = m1ScreenPos.get(dstId);
+        if (!p1 || !p2) return;
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        // Slight deterministic curve perpendicular to chord
+        const curve = Math.min(34, dist * 0.14);
+        const mx = (p1.x + p2.x) / 2 - (dy / dist) * curve;
+        const my = (p1.y + p2.y) / 2 + (dx / dist) * curve;
+
+        // Shorten end by target node radius + 3
+        const tx = p2.x - mx, ty = p2.y - my;
+        const tLen = Math.hypot(tx, ty) || 1;
+        const ex = p2.x - (tx / tLen) * (p2.r + 4);
+        const ey = p2.y - (ty / tLen) * (p2.r + 4);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.quadraticCurveTo(mx, my, ex, ey);
+        if (highlightKind === 'out') {
+          ctx.strokeStyle = pal.green;
+          ctx.lineWidth = 2.5;
+          ctx.globalAlpha = 0.95;
+        } else if (highlightKind === 'in') {
+          ctx.strokeStyle = pal.amber;
+          ctx.lineWidth = 2.5;
+          ctx.globalAlpha = 0.95;
+        } else {
+          ctx.strokeStyle = pal.dark ? 'rgba(148,163,184,0.22)' : 'rgba(15,23,42,0.14)';
+          ctx.lineWidth = 1.1;
+          ctx.globalAlpha = hasFilter ? 0.35 : 0.9;
+        }
+        ctx.stroke();
+
+        // Arrowhead on highlighted edges
+        if (highlightKind) {
+          const ang = Math.atan2(ey - my, ex - mx);
+          const al = 8;
+          ctx.fillStyle = highlightKind === 'out' ? pal.green : pal.amber;
+          ctx.beginPath();
+          ctx.moveTo(ex, ey);
+          ctx.lineTo(ex - al * Math.cos(ang - 0.38), ey - al * Math.sin(ang - 0.38));
+          ctx.lineTo(ex - al * Math.cos(ang + 0.38), ey - al * Math.sin(ang + 0.38));
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Pass 1: dim background edges
+      ATLAS_EDGES.forEach(([src, dst]) => {
+        if (src !== m1Selected && dst !== m1Selected) drawEdge(src, dst, null);
+      });
+      // Pass 2: highlighted incident edges
+      ATLAS_EDGES.forEach(([src, dst]) => {
+        if (src === m1Selected) drawEdge(src, dst, 'out');
+        else if (dst === m1Selected) drawEdge(src, dst, 'in');
+      });
+
+      // Draw all 32 paper nodes
+      NODES.forEach(n => {
+        const pos = m1ScreenPos.get(n.id);
+        const col = domainColor(n.domain, pal.dark);
+        const isSel = (n.id === m1Selected);
+        const isHov = (n.id === m1Hovered);
+        const isNeighbor = activeSet.has(n.id);
+        const isMatch = matchedSet.has(n.id);
+
+        let alpha = 1;
+        if (hasFilter && !isMatch && !isSel) alpha = 0.22;
+        else if (!isNeighbor && !isHov) alpha = 0.45;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Outer Lean 4 ring if formalized
+        if (n.lean) {
+          ctx.strokeStyle = pal.purple;
+          ctx.lineWidth = isSel ? 2.4 : 1.5;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, pos.r + 3.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Selected glow halo
+        if (isSel || isHov) {
+          ctx.fillStyle = col;
+          ctx.globalAlpha = isSel ? 0.24 : 0.16;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, pos.r + 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = alpha;
+        }
+
+        // Node body
+        ctx.fillStyle = isSel ? col : pal.bg;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = isSel ? 3 : 2;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, pos.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Crisp label inside node (short label if long)
+        const shortLabel = n.id === 'Paper A' ? 'PA' : n.id === 'Paper B' ? 'PB' : n.id === 'Paper C' ? 'PC' : n.id === 'P31-CM' ? '31CM' : n.id;
+        ctx.fillStyle = isSel ? (pal.dark ? '#0b1120' : '#ffffff') : pal.text;
+        ctx.font = (isSel ? '700 ' : '600 ') + (shortLabel.length >= 4 ? '9.5px' : '10.5px') + ' ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(shortLabel, pos.x, pos.y + 0.5);
+
+        // Full tag below Paper A/B/C and P31-CM when active
+        if ((isSel || isHov || n.id.startsWith('Paper') || n.id === 'P31-CM') && alpha > 0.35) {
+          ctx.fillStyle = isSel ? col : pal.muted;
+          ctx.font = '600 9.5px ui-monospace, monospace';
+          ctx.textBaseline = 'top';
+          ctx.fillText(n.id, pos.x, pos.y + pos.r + 5);
+        }
+        ctx.restore();
+      });
+
+      // Top-left status watermark (no HTML entities!)
+      ctx.fillStyle = pal.muted;
+      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      const titleTxt = m1Layout === 'constellation'
+        ? t('ATLAS: 32 Nodos · 38 Puentes Verificados', 'ATLAS: 32 Nodes · 38 Verified Bridges')
+        : t('ATLAS: Flujo Cronologico Waves 1 -> 4', 'ATLAS: Chronological Flow Waves 1 -> 4');
+      ctx.fillText(titleTxt, 12, 18);
+    }
+
+    function hitTestAtlas(ev) {
+      const canvas = document.getElementById('canvas-atlas');
+      const rect = canvas.getBoundingClientRect();
+      const mx = ev.clientX - rect.left;
+      const my = ev.clientY - rect.top;
+      let best = null, bestD = Infinity;
+      for (const [id, pos] of m1ScreenPos.entries()) {
+        const d = Math.hypot(mx - pos.x, my - pos.y);
+        if (d <= pos.r + 7 && d < bestD) { best = id; bestD = d; }
+      }
+      return best;
+    }
+
+    const atlasCanvas = document.getElementById('canvas-atlas');
+    atlasCanvas.addEventListener('mousemove', ev => {
+      const hit = hitTestAtlas(ev);
+      if (hit !== m1Hovered) {
+        m1Hovered = hit;
+        atlasCanvas.style.cursor = hit ? 'pointer' : 'default';
+        drawAtlasGraph();
+      }
+    });
+    atlasCanvas.addEventListener('mouseleave', () => {
+      if (m1Hovered) { m1Hovered = null; drawAtlasGraph(); }
+    });
+    atlasCanvas.addEventListener('click', ev => {
+      const hit = hitTestAtlas(ev);
+      if (hit) {
+        m1Selected = hit;
+        renderM1All();
+      }
+    });
+
+    document.getElementById('m1-search').addEventListener('input', e => {
+      m1Search = e.target.value;
+      const first = NODES.find(getNodeMatches);
+      if (first && !getNodeMatches(NODE_MAP[m1Selected])) m1Selected = first.id;
+      renderM1All();
+    });
+    document.getElementById('m1-layout-const').addEventListener('click', () => {
+      m1Layout = 'constellation';
+      document.getElementById('m1-layout-const').classList.add('active');
+      document.getElementById('m1-layout-wave').classList.remove('active');
+      drawAtlasGraph();
+    });
+    document.getElementById('m1-layout-wave').addEventListener('click', () => {
+      m1Layout = 'wave';
+      document.getElementById('m1-layout-wave').classList.add('active');
+      document.getElementById('m1-layout-const').classList.remove('active');
+      drawAtlasGraph();
+    });
+
+    function renderM1All() {
+      renderM1KPIs();
+      renderM1Controls();
+      renderM1Inspector();
+      drawAtlasGraph();
+    }
+
+    /* ==================== MODEL 2: LIVE EXACT-ARITHMETIC PLAYGROUND (ceexp-STYLE CONSOLE) ==================== */
+    const PG_MODES = [
+      { id: 'exp', es: '1. Expansiones Certificadas', en: '1. Certified Expansions' },
+      { id: 'mod', es: '2. Modular & Teichmüller', en: '2. Modular & Teichmüller' },
+      { id: 'irr', es: '3. Irreducibles D_k / M_k', en: '3. Irreducibles D_k / M_k' },
+      { id: 'kni', es: '4. Caballo d-D & Bolas', en: '4. d-D Knight Balls & Path' },
+      { id: 'ell', es: '5. Elípticas, CM & Sturmian', en: '5. Elliptic, CM & Sturmian' }
+    ];
+
+    let pgMode = 'exp';
+    const pgState = {
+      exp: { src: 'interval', kind: 'ce', base: 10, digits: 100, p: '3', q: '7', scheme: 'engel', maxTerms: 20 },
+      mod: { b: 2, n: 20737, p: 1093, R: 5, semiP: 89, semiQ: 233 },
+      irr: { b: 10, k: 2 },
+      kni: { d: 6, n: 6, vec: '1, 1, 1, 1, 1, 1' },
+      ell: { edsA: -36, edsX: -3, edsY: 9, edsN: 6, tunN: 34, cmN: 5, cmP: 1009, alphaPreset: 'fifth', cfStr: '0, 1, 1, 1, 2, 3, 8, 1, 16', w2N: 6, w2Borwein: 'primes' }
+    };
+
+    const PG_PRESETS = {
+      exp: [
+        { es: 'Copeland–Erdős C₁₀ (OEIS A403095)', en: 'Copeland–Erdős C₁₀ (OEIS A403095)', set: { src: 'interval', kind: 'ce', base: 10, digits: 120, scheme: 'engel', maxTerms: 20 } },
+        { es: 'Copeland–Erdős Pierce C₁₀', en: 'Copeland–Erdős Pierce C₁₀', set: { src: 'interval', kind: 'ce', base: 10, digits: 100, scheme: 'pierce', maxTerms: 15 } },
+        { es: 'Champernowne C₁₀ (CF)', en: 'Champernowne C₁₀ (CF)', set: { src: 'interval', kind: 'champ', base: 10, digits: 80, scheme: 'cf', maxTerms: 24 } },
+        { es: 'Racional 3/7 (Todos los 5 mapas)', en: 'Rational 3/7 (All 5 maps)', set: { src: 'rational', p: '3', q: '7', scheme: 'all', maxTerms: 20 } },
+        { es: 'Audio 147/160 (44.1→48 kHz)', en: 'Audio 147/160 (44.1→48 kHz)', set: { src: 'rational', p: '147', q: '160', scheme: 'all', maxTerms: 20 } }
+      ],
+      mod: [
+        { es: 'Wieferich clásico: b=2, p=1093', en: 'Classic Wieferich: b=2, p=1093', set: { b: 2, n: 1093, p: 1093, R: 4, semiP: 89, semiQ: 233 } },
+        { es: 'Wieferich #2: b=2, p=3511', en: 'Wieferich #2: b=2, p=3511', set: { b: 2, n: 3511, p: 3511, R: 4, semiP: 127, semiQ: 1801 } },
+        { es: 'Wieferich base-10: b=10, p=487', en: 'Base-10 Wieferich: b=10, p=487', set: { b: 10, n: 487, p: 487, R: 4, semiP: 31, semiQ: 457 } },
+        { es: 'Cero semiprimo base-2: 89×233', en: 'Base-2 semiprime zero: 89×233', set: { b: 2, n: 20737, p: 89, R: 5, semiP: 89, semiQ: 233 } },
+        { es: 'Cero semiprimo base-10: 31×457', en: 'Base-10 semiprime zero: 31×457', set: { b: 10, n: 14167, p: 31, R: 5, semiP: 31, semiQ: 457 } }
+      ],
+      irr: [
+        { es: 'Decimal D₂^(10) (36 elems)', en: 'Decimal D₂^(10) (36 elems)', set: { b: 10, k: 2 } },
+        { es: 'Colapso binario D₆^(2) (25 elems)', en: 'Binary collapse D₆^(2) (25 elems)', set: { b: 2, k: 6 } },
+        { es: 'Barrera p^p: b=3, k=4 (27 ∈ D₄^(3))', en: 'p^p barrier: b=3, k=4 (27 ∈ D₄^(3))', set: { b: 3, k: 4 } },
+        { es: 'Muro no alcanzado: b=70, k=1', en: 'Unattained wall: b=70, k=1', set: { b: 70, k: 1 } },
+        { es: 'Muro alcanzado: b=102, k=1', en: 'Attained wall: b=102, k=1', set: { b: 102, k: 1 } }
+      ],
+      kni: [
+        { es: 'Pico único 6D: d=6, n=6, (1⁶)', en: 'Unique 6D peak: d=6, n=6, (1⁶)', set: { d: 6, n: 6, vec: '1, 1, 1, 1, 1, 1' } },
+        { es: 'Carril 3D: d=3, n=4, (0,2,2)', en: '3D ghost lane: d=3, n=4, (0,2,2)', set: { d: 3, n: 4, vec: '0, 2, 2' } },
+        { es: 'Caso B₂ en 4D: (1,1,1,1)', en: '4D Case B₂: (1,1,1,1)', set: { d: 4, n: 4, vec: '1, 1, 1, 1' } },
+        { es: 'Excepción ±e₂: (0,1,0)', en: 'Exception ±e₂: (0,1,0)', set: { d: 3, n: 3, vec: '0, 1, 0' } },
+        { es: '5D mixto: (−3,5,2,−4,1)', en: '5D mixed: (−3,5,2,−4,1)', set: { d: 5, n: 5, vec: '-3, 5, 2, -4, 1' } }
+      ],
+      ell: [
+        { es: 'E₆ EDS + Tunnell(34) + CM(5,1009) + Quinta', en: 'E₆ EDS + Tunnell(34) + CM(5,1009) + Fifth', set: { edsA: -36, edsX: -3, edsY: 9, edsN: 6, tunN: 34, cmN: 5, cmP: 1009, alphaPreset: 'fifth', cfStr: '0, 1, 1, 1, 2, 3, 8, 1, 16', w2N: 6, w2Borwein: 'primes' } },
+        { es: 'Supersingular CM(5,1019) + Tunnell(41)', en: 'Supersingular CM(5,1019) + Tunnell(41)', set: { edsA: -36, edsX: -3, edsY: 9, edsN: 5, tunN: 41, cmN: 5, cmP: 1019, alphaPreset: 'm3', cfStr: '0, 3, 9, 2, 2, 4, 6, 2', w2N: 30, w2Borwein: 'achilles' } },
+        { es: 'Tunnell(5) + CM(6,601) + Golden 1/φ', en: 'Tunnell(5) + CM(6,601) + Golden 1/φ', set: { edsA: -25, edsX: -4, edsY: 6, edsN: 5, tunN: 5, cmN: 6, cmP: 601, alphaPreset: 'golden', cfStr: '0, 1, 1, 1, 1, 1, 1, 1, 1', w2N: 210, w2Borwein: 'semiprimes' } }
+      ]
+    };
+
+    function renderPlaygroundModePills() {
+      const mBox = document.getElementById('m2-mode-pills');
+      mBox.innerHTML = '';
+      PG_MODES.forEach(m => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn' + (pgMode === m.id ? ' active' : '');
+        b.textContent = t(m.es, m.en);
+        b.addEventListener('click', () => { pgMode = m.id; renderPlayground(); });
+        mBox.appendChild(b);
+      });
+
+      const pBox = document.getElementById('m2-preset-pills');
+      pBox.innerHTML = '';
+      PG_PRESETS[pgMode].forEach(pr => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn';
+        b.style.fontSize = '0.78rem';
+        b.textContent = '★ ' + t(pr.es, pr.en);
+        b.addEventListener('click', () => {
+          Object.assign(pgState[pgMode], pr.set);
+          renderPlayground();
+        });
+        pBox.appendChild(b);
+      });
+    }
+
+    function renderPlaygroundControls() {
+      const cBox = document.getElementById('m2-controls');
+      const s = pgState[pgMode];
+      if (pgMode === 'exp') {
+        cBox.innerHTML = `
+          <div class="pg-form-grid">
+            <div class="pg-field">
+              <label>${t('Tipo de entrada', 'Input source')}</label>
+              <select class="pg-select" id="pg-exp-src">
+                <option value="interval" ${s.src === 'interval' ? 'selected' : ''}>${t('Intervalo de concatenación [L, U]', 'Concatenation interval [L, U]')}</option>
+                <option value="rational" ${s.src === 'rational' ? 'selected' : ''}>${t('Racional exacto p / q', 'Exact rational p / q')}</option>
+              </select>
+            </div>
+            ${s.src === 'interval' ? `
+              <div class="pg-field">
+                <label>${t('Constante', 'Constant')}</label>
+                <select class="pg-select" id="pg-exp-kind">
+                  <option value="ce" ${s.kind === 'ce' ? 'selected' : ''}>Copeland–Erdős</option>
+                  <option value="champ" ${s.kind === 'champ' ? 'selected' : ''}>Champernowne</option>
+                  <option value="fib" ${s.kind === 'fib' ? 'selected' : ''}>Fibonacci concat</option>
+                </select>
+              </div>
+              <div class="pg-field">
+                <label>${t('Base b (2–16)', 'Base b (2–16)')}</label>
+                <input class="obs-input mono" id="pg-exp-base" type="number" min="2" max="16" value="${s.base}" />
+              </div>
+              <div class="pg-field">
+                <label>${t('Dígitos (16–140)', 'Digits (16–140)')}</label>
+                <input class="obs-input mono" id="pg-exp-digits" type="number" min="16" max="140" value="${s.digits}" />
+              </div>
+            ` : `
+              <div class="pg-field">
+                <label>${t('Numerador p (BigInt)', 'Numerator p (BigInt)')}</label>
+                <input class="obs-input mono" id="pg-exp-p" value="${s.p}" />
+              </div>
+              <div class="pg-field">
+                <label>${t('Denominador q (BigInt)', 'Denominator q (BigInt)')}</label>
+                <input class="obs-input mono" id="pg-exp-q" value="${s.q}" />
+              </div>
+            `}
+            <div class="pg-field">
+              <label>${t('Mapa de expansión', 'Expansion map')}</label>
+              <select class="pg-select" id="pg-exp-scheme">
+                <option value="engel" ${s.scheme === 'engel' ? 'selected' : ''}>Engel</option>
+                <option value="pierce" ${s.scheme === 'pierce' ? 'selected' : ''}>Pierce</option>
+                <option value="luroth" ${s.scheme === 'luroth' ? 'selected' : ''}>Lüroth</option>
+                <option value="cf" ${s.scheme === 'cf' ? 'selected' : ''}>Continued Fraction (CF)</option>
+                <option value="greedy" ${s.scheme === 'greedy' ? 'selected' : ''}>Greedy Egyptian</option>
+                <option value="all" ${s.scheme === 'all' ? 'selected' : ''}>${t('Todos los 5 mapas', 'All 5 maps')}</option>
+              </select>
+            </div>
+            <div class="pg-field">
+              <label>${t('Máx. términos (5–40)', 'Max terms (5–40)')}</label>
+              <input class="obs-input mono" id="pg-exp-max" type="number" min="5" max="40" value="${s.maxTerms}" />
+            </div>
+            <div class="pg-field">
+              <button class="obs-btn primary" id="pg-run">${t('▶ Certificar', '▶ Certify')}</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('pg-exp-src').addEventListener('change', e => {
+          s.src = e.target.value;
+          renderPlayground();
+        });
+        document.getElementById('pg-run').addEventListener('click', () => {
+          if (s.src === 'interval') {
+            s.kind = document.getElementById('pg-exp-kind').value;
+            s.base = Math.max(2, Math.min(16, parseInt(document.getElementById('pg-exp-base').value, 10) || 10));
+            s.digits = Math.max(16, Math.min(140, parseInt(document.getElementById('pg-exp-digits').value, 10) || 80));
+          } else {
+            s.p = document.getElementById('pg-exp-p').value.trim();
+            s.q = document.getElementById('pg-exp-q').value.trim();
+          }
+          s.scheme = document.getElementById('pg-exp-scheme').value;
+          s.maxTerms = Math.max(5, Math.min(40, parseInt(document.getElementById('pg-exp-max').value, 10) || 20));
+          runPlayground();
+        });
+      } else if (pgMode === 'mod') {
+        cBox.innerHTML = `
+          <div class="pg-form-grid">
+            <div class="pg-field"><label>${t('Base b (2–500)', 'Base b (2–500)')}</label><input class="obs-input mono" id="pg-mod-b" type="number" min="2" max="500" value="${s.b}" /></div>
+            <div class="pg-field"><label>${t('Módulo n para f_b, g_b', 'Modulus n for f_b, g_b')}</label><input class="obs-input mono" id="pg-mod-n" type="number" min="2" max="200000" value="${s.n}" /></div>
+            <div class="pg-field"><label>${t('Primo p (Teichmüller)', 'Prime p (Teichmüller)')}</label><input class="obs-input mono" id="pg-mod-p" type="number" min="2" max="50000" value="${s.p}" /></div>
+            <div class="pg-field"><label>${t('Dígitos p-ádicos R (2–7)', 'p-adic digits R (2–7)')}</label><input class="obs-input mono" id="pg-mod-R" type="number" min="2" max="7" value="${s.R}" /></div>
+            <div class="pg-field"><label>${t('Semiprimo p₁ (test g_b=0)', 'Semiprime p₁ (g_b=0 test)')}</label><input class="obs-input mono" id="pg-mod-sp" type="number" min="3" max="1000000" value="${s.semiP}" /></div>
+            <div class="pg-field"><label>${t('Semiprimo q₁', 'Semiprime q₁')}</label><input class="obs-input mono" id="pg-mod-sq" type="number" min="3" max="50000000" value="${s.semiQ}" /></div>
+            <div class="pg-field"><button class="obs-btn primary" id="pg-run">${t('▶ Calcular exacto', '▶ Compute exact')}</button></div>
+          </div>
+        `;
+        document.getElementById('pg-run').addEventListener('click', () => {
+          s.b = Math.max(2, Math.min(500, parseInt(document.getElementById('pg-mod-b').value, 10) || 2));
+          s.n = Math.max(2, Math.min(200000, parseInt(document.getElementById('pg-mod-n').value, 10) || 100));
+          s.p = Math.max(2, Math.min(50000, parseInt(document.getElementById('pg-mod-p').value, 10) || 1093));
+          s.R = Math.max(2, Math.min(7, parseInt(document.getElementById('pg-mod-R').value, 10) || 4));
+          s.semiP = Math.max(3, parseInt(document.getElementById('pg-mod-sp').value, 10) || 89);
+          s.semiQ = Math.max(3, parseInt(document.getElementById('pg-mod-sq').value, 10) || 233);
+          runPlayground();
+        });
+      } else if (pgMode === 'irr') {
+        cBox.innerHTML = `
+          <div class="pg-form-grid">
+            <div class="pg-field"><label>${t('Base b (2–150)', 'Base b (2–150)')}</label><input class="obs-input mono" id="pg-irr-b" type="number" min="2" max="150" value="${s.b}" /></div>
+            <div class="pg-field"><label>${t('Profundidad k (1–8)', 'Precision depth k (1–8)')}</label><input class="obs-input mono" id="pg-irr-k" type="number" min="1" max="8" value="${s.k}" /></div>
+            <div class="pg-field"><button class="obs-btn primary" id="pg-run">${t('▶ Cribar D_k & M_k', '▶ Sieve D_k & M_k')}</button></div>
+          </div>
+        `;
+        document.getElementById('pg-run').addEventListener('click', () => {
+          s.b = Math.max(2, Math.min(150, parseInt(document.getElementById('pg-irr-b').value, 10) || 10));
+          s.k = Math.max(1, Math.min(8, parseInt(document.getElementById('pg-irr-k').value, 10) || 2));
+          runPlayground();
+        });
+      } else if (pgMode === 'kni') {
+        cBox.innerHTML = `
+          <div class="pg-form-grid">
+            <div class="pg-field"><label>${t('Dimensión d (3–15)', 'Dimension d (3–15)')}</label><input class="obs-input mono" id="pg-kni-d" type="number" min="3" max="15" value="${s.d}" /></div>
+            <div class="pg-field"><label>${t('Radio de saltos n (0–25)', 'Jump radius n (0–25)')}</label><input class="obs-input mono" id="pg-kni-n" type="number" min="0" max="25" value="${s.n}" /></div>
+            <div class="pg-field" style="grid-column:span 2;"><label>${t('Vector destino x ∈ ℤ^d (3 a 8 coords)', 'Target vector x ∈ ℤ^d (3–8 coords)')}</label><input class="obs-input mono" id="pg-kni-vec" value="${s.vec}" /></div>
+            <div class="pg-field"><button class="obs-btn primary" id="pg-run">${t('▶ Resolver ℤ^d', '▶ Solve ℤ^d')}</button></div>
+          </div>
+        `;
+        document.getElementById('pg-run').addEventListener('click', () => {
+          s.d = Math.max(3, Math.min(15, parseInt(document.getElementById('pg-kni-d').value, 10) || 6));
+          s.n = Math.max(0, Math.min(25, parseInt(document.getElementById('pg-kni-n').value, 10) || 6));
+          s.vec = document.getElementById('pg-kni-vec').value.trim();
+          runPlayground();
+        });
+      } else if (pgMode === 'ell') {
+        cBox.innerHTML = `
+          <div class="pg-form-grid">
+            <div class="pg-field"><label>EDS a (y²=x³+ax)</label><input class="obs-input mono" id="pg-ell-a" type="number" value="${s.edsA}" /></div>
+            <div class="pg-field"><label>EDS x₀</label><input class="obs-input mono" id="pg-ell-x" type="number" value="${s.edsX}" /></div>
+            <div class="pg-field"><label>EDS y₀</label><input class="obs-input mono" id="pg-ell-y" type="number" value="${s.edsY}" /></div>
+            <div class="pg-field"><label>EDS N (3–8)</label><input class="obs-input mono" id="pg-ell-N" type="number" min="3" max="8" value="${s.edsN}" /></div>
+            <div class="pg-field"><label>Tunnell n (1–200)</label><input class="obs-input mono" id="pg-ell-tun" type="number" min="1" max="200" value="${s.tunN}" /></div>
+            <div class="pg-field"><label>CM E_n(𝔽_p): n</label><input class="obs-input mono" id="pg-ell-cmn" type="number" min="1" max="40" value="${s.cmN}" /></div>
+            <div class="pg-field"><label>CM primo p (5–1500)</label><input class="obs-input mono" id="pg-ell-cmp" type="number" min="5" max="1500" value="${s.cmP}" /></div>
+            <div class="pg-field"><label>${t('CF Sturmian [0, d₁, …]', 'Sturmian CF [0, d₁, …]')}</label><input class="obs-input mono" id="pg-ell-cf" value="${s.cfStr}" /></div>
+            <div class="pg-field"><button class="obs-btn primary" id="pg-run">${t('▶ Evaluar suite', '▶ Run suite')}</button></div>
+          </div>
+        `;
+        document.getElementById('pg-run').addEventListener('click', () => {
+          s.edsA = parseInt(document.getElementById('pg-ell-a').value, 10) || -36;
+          s.edsX = parseInt(document.getElementById('pg-ell-x').value, 10) || -3;
+          s.edsY = parseInt(document.getElementById('pg-ell-y').value, 10) || 9;
+          s.edsN = Math.max(3, Math.min(8, parseInt(document.getElementById('pg-ell-N').value, 10) || 6));
+          s.tunN = Math.max(1, Math.min(200, parseInt(document.getElementById('pg-ell-tun').value, 10) || 34));
+          s.cmN = Math.max(1, Math.min(40, parseInt(document.getElementById('pg-ell-cmn').value, 10) || 5));
+          s.cmP = Math.max(5, Math.min(1500, parseInt(document.getElementById('pg-ell-cmp').value, 10) || 1009));
+          s.cfStr = document.getElementById('pg-ell-cf').value.trim();
+          runPlayground();
+        });
+      }
+    }
+
+    function runPlayground() {
+      const errBox = document.getElementById('m2-error');
+      const kpiBox = document.getElementById('m2-kpis');
+      const visBox = document.getElementById('m2-visual');
+      const cmdBox = document.getElementById('m2-console-cmd');
+      const outBox = document.getElementById('m2-console-out');
+      errBox.innerHTML = '';
+
+      const s = pgState[pgMode];
+      const schemesList = ['engel', 'pierce', 'luroth', 'cf', 'greedy'];
+      const schemeLabel = { engel: 'Engel', pierce: 'Pierce', luroth: 'Lüroth', cf: 'CF', greedy: 'Greedy' };
+
+      if (pgMode === 'exp') {
+        if (s.src === 'interval') {
+          const iv = buildConcatInterval(s.kind, s.base, s.digits);
+          const toRun = s.scheme === 'all' ? schemesList : [s.scheme];
+          const results = toRun.map(sc => ({ sc, ...certifyIntervalExpansion(sc, iv.loNum, iv.hiNum, iv.den, s.maxTerms) }));
+          const primary = results[0];
+          let a403095Match = null;
+          if (s.kind === 'ce' && s.base === 10 && toRun.includes('engel')) {
+            const engRes = results.find(r => r.sc === 'engel');
+            const kChk = Math.min(engRes.terms.length, OEIS_A403095.length);
+            a403095Match = kChk > 0 && engRes.terms.slice(0, kChk).every((v, i) => Number(v) === OEIS_A403095[i]) ? kChk : 0;
+          }
+
+          kpiBox.innerHTML = `
+            <div class="kpi"><div class="kpi-label">${t('Constante & base', 'Constant & base')}</div><div class="kpi-value mono">${s.kind.toUpperCase()} · b = ${s.base}</div></div>
+            <div class="kpi"><div class="kpi-label">${t('Ancho del intervalo', 'Interval width')}</div><div class="kpi-value mono">${s.base}<sup>−${iv.digits.length}</sup></div></div>
+            <div class="kpi"><div class="kpi-label">${t('Términos certificados', 'Certified terms')}</div><div class="kpi-value mono">${primary.terms.length} (${primary.haltedReason})</div></div>
+            <div class="kpi"><div class="kpi-label">OEIS A403095</div><div class="kpi-value mono" style="color:${a403095Match ? 'var(--diff-text)' : 'var(--muted)'}">${a403095Match ? `✓ ${a403095Match}/${a403095Match} exact` : '—'}</div></div>
+          `;
+
+          visBox.innerHTML = results.map(r => `
+            <div class="pg-subcard" style="margin-bottom:0.65rem;">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.35rem;">
+                <strong>${schemeLabel[r.sc]}</strong>
+                <span class="badge live mono">${r.terms.length} ${t('términos probados', 'proved terms')} · ${r.haltedReason}</span>
+              </div>
+              <div class="term-chips">${r.terms.map((v, i) => `<span class="term-chip ok">a<sub>${i + 1}</sub>=${v.toString().length > 14 ? v.toString().slice(0, 12) + '…' : v.toString()}</span>`).join('')}</div>
+            </div>
+          `).join('');
+
+          cmdBox.textContent = `ceexp certify --const ${s.kind} --base ${s.base} --digits ${s.digits} --map ${s.scheme} --terms ${s.maxTerms}`;
+          const lines = [
+            `# Outward-rounded exact rational enclosure [m / b^D, (m + 1) / b^D]`,
+            `prefix = 0.${iv.digits.slice(0, 44)}${iv.digits.length > 44 ? '…' : ''} (${iv.digits.length} base-${s.base} digits)`,
+            ...results.map(r => `${r.sc.padEnd(7)} [${String(r.terms.length).padStart(2)} certified | halt=${r.haltedReason}]: [${r.terms.map(x => x.toString()).join(', ')}]`)
+          ];
+          if (a403095Match) lines.push(`CHECK   OEIS A403095 prefix match: ${a403095Match}/${a403095Match} terms BIT-IDENTICAL`);
+          outBox.textContent = lines.join('\n');
+        } else {
+          let pB, qB;
+          try { pB = BigInt(s.p); qB = BigInt(s.q); } catch {
+            errBox.innerHTML = `<div class="err-msg">${t('Introduce enteros válidos para p y q.', 'Please enter valid integers for p and q.')}</div>`;
+            return;
+          }
+          if (pB <= 0n || qB <= 0n) {
+            errBox.innerHTML = `<div class="err-msg">${t('Se requieren enteros positivos p > 0 y q > 0.', 'Positive integers p > 0 and q > 0 are required.')}</div>`;
+            return;
+          }
+          const toRun = s.scheme === 'all' ? schemesList : [s.scheme];
+          if (pB >= qB && toRun.some(sc => sc !== 'cf')) {
+            errBox.innerHTML = `<div class="err-msg">${t('Para Engel/Pierce/Lüroth/Greedy usa un racional en (0, 1) con 0 < p < q (o elige solo CF).', 'For Engel/Pierce/Lüroth/Greedy enter a rational in (0, 1) with 0 < p < q (or choose CF only).')}</div>`;
+            return;
+          }
+          const evalMap = (sc) => {
+            if (sc === 'engel') return engelExactRational(pB, qB, s.maxTerms);
+            if (sc === 'pierce') return pierceExactRational(pB, qB, s.maxTerms);
+            if (sc === 'luroth') return lurothExactRational(pB, qB, s.maxTerms);
+            if (sc === 'cf') return cfExactRational(pB, qB, s.maxTerms);
+            return greedyExactRational(pB, qB, Math.min(s.maxTerms, 10));
+          };
+          const results = toRun.map(sc => ({ sc, terms: evalMap(sc) }));
+          kpiBox.innerHTML = `
+            <div class="kpi"><div class="kpi-label">${t('Racional exacto', 'Exact rational')}</div><div class="kpi-value mono">${pB} / ${qB}</div></div>
+            <div class="kpi"><div class="kpi-label">${t('Aprox. decimal', 'Decimal approx.')}</div><div class="kpi-value mono">${(Number(pB) / Number(qB)).toFixed(10)}</div></div>
+            <div class="kpi"><div class="kpi-label">${t('Mapas evaluados', 'Evaluated maps')}</div><div class="kpi-value mono">${results.length}</div></div>
+            <div class="kpi"><div class="kpi-label">${t('Aritmética', 'Arithmetic')}</div><div class="kpi-value mono" style="color:var(--diff-text)">Exact BigInt</div></div>
+          `;
+          visBox.innerHTML = results.map(r => `
+            <div class="pg-subcard" style="margin-bottom:0.65rem;">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.35rem;">
+                <strong>${schemeLabel[r.sc]}</strong>
+                <span class="badge mono">${r.terms.length} ${t('términos exactos', 'exact terms')}</span>
+              </div>
+              <div class="term-chips">${r.terms.map((v, i) => `<span class="term-chip ok">${r.sc === 'cf' ? `a<sub>${i}</sub>` : `a<sub>${i + 1}</sub>`}=${v.toString().length > 16 ? v.toString().slice(0, 14) + '…' : v.toString()}</span>`).join('')}</div>
+            </div>
+          `).join('');
+          cmdBox.textContent = `ceexp rational --num ${pB} --den ${qB} --map ${s.scheme}`;
+          outBox.textContent = results.map(r => `${r.sc.padEnd(7)} (${r.terms.length} terms): [${r.terms.map(x => x.toString()).join(', ')}]`).join('\n');
+        }
+      } else if (pgMode === 'mod') {
+        if (!isPrimeInt(s.p)) {
+          errBox.innerHTML = `<div class="err-msg">${t(`p = ${s.p} no es primo; introduce un primo para la extracción p-ádica de Teichmüller.`, `p = ${s.p} is not prime; enter a prime for p-adic Teichmüller extraction.`)}</div>`;
+          return;
+        }
+        const fb = residueFb(s.b, s.n);
+        const gb = mobiusAntiGb(s.b, s.n);
+        const teich = teichmullerDigits(s.b, s.p, s.R);
+        const semiOk = isPrimeInt(s.semiP) && isPrimeInt(s.semiQ) && s.semiP !== s.semiQ;
+        const semi = semiOk ? checkReciprocalSemiprimeZero(s.b, s.semiP, s.semiQ) : null;
+        const penney = (s.p % 4 === 1) ? penneyPrimeAnalysis(s.p) : null;
+        const knights = (s.n <= 200000) ? coprimeKnightsForNorm(s.n) : null;
+
+        kpiBox.innerHTML = `
+          <div class="kpi"><div class="kpi-label">f<sub>${s.b}</sub>(${s.n}) = b<sup>n</sup> mod n</div><div class="kpi-value mono">${fmtBig(fb)}</div></div>
+          <div class="kpi"><div class="kpi-label">g<sub>${s.b}</sub>(${s.n}) (Möbius)</div><div class="kpi-value mono" style="color:${gb === 0n ? 'var(--diff-text)' : 'var(--accent)'}">${fmtBig(gb)}${gb === 0n ? ' (ZERO ★)' : ''}</div></div>
+          <div class="kpi"><div class="kpi-label">${t(`Test Wieferich (${s.b}, ${s.p})`, `Wieferich check (${s.b}, ${s.p})`)}</div><div class="kpi-value mono" style="color:${teich.isWieferich ? 'var(--diff-text)' : 'var(--muted)'}">${teich.isWieferich ? '★ WIEFERICH (d₁ = 0)' : `d₁ = ${teich.digits[1]}`}</div></div>
+          <div class="kpi"><div class="kpi-label">Θ<sub>${s.b},${s.p}</sub></div><div class="kpi-value mono">${teich.theta.toFixed(9)}</div></div>
+        `;
+
+        visBox.innerHTML = `
+          <div class="lab-grid-2">
+            <div class="pg-subcard">
+              <h4>${t(`Dígitos p-ádicos de Teichmüller ω_${s.p}(${s.b}) (P08)`, `p-adic Teichmüller Digits ω_${s.p}(${s.b}) (P08)`)}</h4>
+              <div class="term-chips">${teich.digits.map((d, j) => `<span class="term-chip ${j === 1 && d === 0 ? 'ok' : (j === 1 ? 'hi' : '')}">d<sub>${j}</sub>=${d}</span>`).join('')}</div>
+              ${penney ? `<div style="margin-top:0.55rem;font-size:0.83rem;"><strong>Penney Z[i] (p ≡ 1 mod 4):</strong> π = ${penney.a} + ${penney.b}i, N(π−1) = ${penney.NpE1} (${penney.kind})</div>` : ''}
+            </div>
+            <div class="pg-subcard">
+              <h4>${t(`Criterio Recíproco Semiprimo g_${s.b}(p₁q₁) = 0 (P19 & Paper B)`, `Reciprocal Semiprime Zero Criterion g_${s.b}(p₁q₁) = 0 (P19 & Paper B)`)}</h4>
+              ${semi ? `
+                <div style="font-size:0.84rem;">
+                  <div class="mono">p₁ = ${semi.p}, q₁ = ${semi.q}, b = ${semi.b}</div>
+                  <div class="mono">${semi.b}^(q₁−1) mod p₁ = <strong>${semi.bPowQ1ModP}</strong> &nbsp;|&nbsp; ${semi.b}^(p₁−1) mod q₁ = <strong>${semi.bPowP1ModQ}</strong></div>
+                  <div style="margin-top:0.35rem;"><span class="badge ${semi.isZero ? 'live' : ''}">${semi.isZero ? t('✓ CERO SEMIPRIMO VERIFICADO (g_b(p₁q₁) = 0)', '✓ VERIFIED SEMIPRIME ZERO (g_b(p₁q₁) = 0)') : t('No es cero recíproco', 'Not a reciprocal zero')}</span></div>
+                  ${knights && knights.knights.length ? `<div class="mono" style="margin-top:0.45rem;font-size:0.79rem;">ℤ[√2] knights for n=${s.n}: ${knights.knights.map(([a, b]) => `(${a},${b})`).join(', ')} (2^(ω−1)=${knights.predicted})</div>` : ''}
+                </div>
+              ` : `<div style="font-size:0.83rem;color:var(--muted);">${t('Introduce dos primos distintos p₁, q₁.', 'Enter two distinct primes p₁, q₁.')}</div>`}
+            </div>
+          </div>
+        `;
+
+        cmdBox.textContent = `ceexp modular --base ${s.b} --n ${s.n} --teichmuller-p ${s.p} --digits ${s.R}`;
+        const lines = [
+          `f_${s.b}(${s.n}) = ${fb}`,
+          `g_${s.b}(${s.n}) = ${gb}`,
+          `Teichmuller lift omega_${s.p}(${s.b}) mod ${s.p}^${s.R}:`,
+          ...teich.rows.map(r => `  r=${r.r}: d_${r.r - 1} = ${r.d}  (g_${s.b}(${s.p}^${r.r}) = ${r.gr})`),
+          `Wieferich(${s.b}, ${s.p}) = ${teich.isWieferich}`
+        ];
+        if (semi) lines.push(`SemiprimeZero(${semi.b}, ${semi.p}*${semi.q}) = ${semi.isZero} [c1=${semi.bPowQ1ModP}, c2=${semi.bPowP1ModQ}]`);
+        outBox.textContent = lines.join('\n');
+      } else if (pgMode === 'irr') {
+        const B = s.b ** s.k;
+        const pur = primePurityThresholds(s.b);
+        const wall = upperWallWk(s.b, s.k);
+        const canEnum = B <= 12000;
+        const dk = canEnum ? sieveDk(s.b, s.k) : null;
+        const mk = canEnum ? sieveMk(s.b, s.k) : null;
+
+        kpiBox.innerHTML = `
+          <div class="kpi"><div class="kpi-label">θ*(${s.b}) · ${t('Ventana D_k', 'D_k window')}</div><div class="kpi-value mono">${pur.theta.num}/${pur.theta.den} (${pur.theta.val.toFixed(4)})</div></div>
+          <div class="kpi"><div class="kpi-label">Θ*(${s.b}) · ${t('Espejo M_k', 'M_k mirror')}</div><div class="kpi-value mono">${pur.Theta.num}/${pur.Theta.den} (${pur.Theta.val.toFixed(4)})</div></div>
+          <div class="kpi"><div class="kpi-label">W<sub>${s.k}</sub>(${s.b}) · ${t('Muro superior', 'Upper wall')}</div><div class="kpi-value mono">${wall.num}/${wall.den} (${wall.attained ? t('alcanzado', 'attained') : t('no alcanzado', 'unattained')})</div></div>
+          <div class="kpi"><div class="kpi-label">|D<sub>${s.k}</sub><sup>(${s.b})</sup>| · ${t('Pureza prima', 'Prime purity')}</div><div class="kpi-value mono">${dk ? `${dk.elems.length} (${((100 * dk.primes.length) / Math.max(1, dk.elems.length)).toFixed(1)}%)` : t('b^k > 12,000', 'b^k > 12,000')}</div></div>
+        `;
+
+        if (!canEnum) {
+          visBox.innerHTML = `<div class="audit-callout"><h4>${t('Parámetros asintóticos exactos calculados', 'Exact asymptotic invariants computed')}</h4><p>${t(`Como b^k = ${B.toLocaleString('en-US')} supera el límite interactivo de enumeración en navegador (12,000), se muestran los invariantes exactos θ*(b), Θ*(b) y W_k(b). Reduce b o k para listar todos los elementos de D_k^(b) y M_k^(b).`, `Since b^k = ${B.toLocaleString('en-US')} exceeds the interactive browser enumeration cap (12,000), exact invariants θ*(b), Θ*(b), and W_k(b) are shown. Lower b or k to enumerate every element of D_k^(b) and M_k^(b).`)}</p></div>`;
+        } else {
+          visBox.innerHTML = `
+            <div class="lab-grid-2">
+              <div class="pg-subcard">
+                <h4>D<sub>${s.k}</sub><sup>(${s.b})</sup> (${dk.elems.length} ${t('elementos', 'elements')}: ${dk.primes.length} ${t('primos', 'primes')}, ${dk.comps.length} ${t('compuestos', 'composites')})</h4>
+                <div class="term-chips">${dk.elems.slice(0, 48).map(m => `<span class="term-chip ${isPrimeInt(m) ? 'ok' : (dk.coprimeComps.includes(m) ? 'hi' : '')}">${m}</span>`).join('')}${dk.elems.length > 48 ? `<span class="term-chip">+${dk.elems.length - 48}…</span>` : ''}</div>
+              </div>
+              <div class="pg-subcard">
+                <h4>M<sub>${s.k}</sub><sup>(${s.b})</sup> ≤ ${mk.cap} (${mk.elems.length} ${t('elementos', 'elements')}: ${mk.primes.length} ${t('primos', 'primes')}, ${mk.comps.length} ${t('compuestos', 'composites')})</h4>
+                <div class="term-chips">${mk.elems.slice(0, 48).map(m => `<span class="term-chip ${isPrimeInt(m) ? 'ok' : (mk.coprimeComps.includes(m) ? 'hi' : '')}">${m}</span>`).join('')}${mk.elems.length > 48 ? `<span class="term-chip">+${mk.elems.length - 48}…</span>` : ''}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        cmdBox.textContent = `ceexp irreducibles --base ${s.b} --k ${s.k}`;
+        const lines = [
+          `Base b = ${s.b}, depth k = ${s.k}, b^k = ${B}`,
+          `theta*(${s.b}) = ${pur.theta.num}/${pur.theta.den} ≈ ${pur.theta.val.toFixed(6)}${pur.pStar ? ` (witness prime p* = ${pur.pStar})` : ' (prime-power base collapse)'}`,
+          `Theta*(${s.b}) = ${pur.Theta.num}/${pur.Theta.den} ≈ ${pur.Theta.val.toFixed(6)}${pur.rStar ? ` (witness prime r* = ${pur.rStar})` : ''}`,
+          `Upper Wall W_${s.k}(${s.b}) = ${wall.num}/${wall.den} ≈ ${wall.val.toFixed(6)} | attained = ${wall.attained}`
+        ];
+        if (dk) {
+          lines.push(`|D_${s.k}^(${s.b})| = ${dk.elems.length} (primes=${dk.primes.length}, composites=${dk.comps.length}, first coprime composite=${dk.mImp})`);
+          lines.push(`D_${s.k}^(${s.b}) sample: [${dk.elems.slice(0, 24).join(', ')}${dk.elems.length > 24 ? ', ...' : ''}]`);
+        }
+        outBox.textContent = lines.join('\n');
+      } else if (pgMode === 'kni') {
+        const parsed = s.vec.split(/[,\s]+/).filter(Boolean).map(v => Number(v));
+        if (parsed.length < 3 || parsed.length > 8 || parsed.some(v => !Number.isInteger(v) || Math.abs(v) > 200)) {
+          errBox.innerHTML = `<div class="err-msg">${t('Introduce entre 3 y 8 coordenadas enteras con |xᵢ| ≤ 200.', 'Enter between 3 and 8 integer coordinates with |xᵢ| ≤ 200.')}</div>`;
+          return;
+        }
+        const bSize = knightBSize(s.d, s.n);
+        const vol = knightVolExact(s.d);
+        const path = solveKnightPath(parsed);
+
+        kpiBox.innerHTML = `
+          <div class="kpi"><div class="kpi-label">|B<sub>${s.d}</sub>(${s.n})| (BigInt)</div><div class="kpi-value mono">${fmtBig(bSize)}</div></div>
+          <div class="kpi"><div class="kpi-label">V<sub>${s.d}</sub> = Vol(P<sub>${s.d}</sub>)</div><div class="kpi-value mono" style="color:${s.d === 6 ? 'var(--diff-text)' : 'var(--accent)'}">${fmtBig(vol.rn)} / ${fmtBig(vol.rd)} (${vol.val.toFixed(4)})</div></div>
+          <div class="kpi"><div class="kpi-label">dist<sub>${parsed.length}</sub>(0, x)</div><div class="kpi-value mono">${path.dist}${path.exc ? ' (±eᵢ ★)' : ''}</div></div>
+          <div class="kpi"><div class="kpi-label">${t('Verificación suma = x', 'Sum = x check')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${path.verified ? '✓ VERIFIED' : '✗'}</div></div>
+        `;
+
+        visBox.innerHTML = `
+          <div class="lab-grid-2">
+            <div class="pg-subcard">
+              <h4>${t(`Descenso inductivo (${path.steps.length} pasos → Base-13)`, `Inductive descent (${path.steps.length} steps → Base-13)`)}</h4>
+              <ul class="step-list">
+                ${path.steps.map(st => `<li class="step-item mono">n=${st.n} [Caso ${st.kind}]: (${st.cur.join(',')}) − (${st.v.join(',')}) → (${st.next.join(',')})</li>`).join('')}
+                ${path.base ? `<li class="step-item mono" style="border-color:var(--diff-border);background:var(--diff-bg);">Base-13 #${path.base.row.id}: (${path.base.v1.join(',')}) + (${path.base.v2.join(',')})</li>` : ''}
+              </ul>
+            </div>
+            <div class="pg-subcard">
+              <h4>${t(`Camino óptimo verificado (${path.moves.length} saltos)`, `Verified optimal path (${path.moves.length} moves)`)}</h4>
+              <ul class="step-list">
+                ${path.moves.map((mv, i) => `<li class="step-item mono">#${i + 1}: +(${mv.join(', ')})</li>`).join('') || `<li class="step-item mono">0 (origin)</li>`}
+              </ul>
+            </div>
+          </div>
+        `;
+
+        cmdBox.textContent = `ceexp knight --dim ${s.d} --radius ${s.n} --target "[${parsed.join(',')}]"`;
+        outBox.textContent = [
+          `|B_${s.d}(${s.n})| = ${bSize.toString()}`,
+          `Vol(P_${s.d}) = ${vol.rn}/${vol.rd} ≈ ${vol.val.toFixed(8)}${s.d === 6 ? '  [UNIQUE GLOBAL MAX — Lean 4 W4.7]' : ''}`,
+          `Target x = (${parsed.join(', ')}) in Z^${parsed.length}`,
+          `Exact distance = ${path.dist} (verified=${path.verified})`,
+          `Moves: ${path.moves.map(mv => `(${mv.join(',')})`).join(' + ')}`
+        ].join('\n');
+      } else if (pgMode === 'ell') {
+        // Validate curve point for EDS
+        const aBig = BigInt(s.edsA), x0B = BigInt(s.edsX), y0B = BigInt(s.edsY);
+        const onCurve = (y0B * y0B === x0B * x0B * x0B + aBig * x0B);
+        if (!onCurve) {
+          errBox.innerHTML = `<div class="err-msg">${t(`El punto (${s.edsX}, ${s.edsY}) no pertenece a y² = x³ + (${s.edsA})x.`, `Point (${s.edsX}, ${s.edsY}) does not lie on y² = x³ + (${s.edsA})x.`)}</div>`;
+          return;
+        }
+        if (!isPrimeInt(s.cmP) || s.cmP < 5 || (2 * s.cmN) % s.cmP === 0) {
+          errBox.innerHTML = `<div class="err-msg">${t(`Para CM en E_${s.cmN}(𝔽_p) elige un primo p ≥ 5 que no divida a 2n.`, `For CM on E_${s.cmN}(𝔽_p) choose a prime p ≥ 5 not dividing 2n.`)}</div>`;
+          return;
+        }
+        const cfNums = s.cfStr.split(/[,\s]+/).filter(Boolean).map(v => parseInt(v, 10));
+        if (cfNums.length < 4 || cfNums.some(v => !Number.isInteger(v) || v < 0)) {
+          errBox.innerHTML = `<div class="err-msg">${t('Introduce una fracción continua válida con al menos 4 enteros no negativos (ej. 0, 1, 1, 1, 2, 3, 8).', 'Enter a valid CF with at least 4 non-negative integers (e.g. 0, 1, 1, 1, 2, 3, 8).')}</div>`;
+          return;
+        }
+
+        const eds = edsDenominators(aBig, s.edsX, s.edsY, s.edsN).slice(1);
+        const tun = tunnellCounts(s.tunN);
+        const cm = cmKnightGraph(s.cmN, s.cmP);
+        const sturm = sturmianBreakdownFromCF(cfNums);
+        const fifthCF = cfOfNumber(Math.log2(1.5), 10);
+        // Wave 2 cross-check
+        const rad = radicalPhiB(s.w2N, 10);
+        const borw = borweinSequenceAudit(s.w2Borwein);
+        const tauRec = tauRRecords(2, 180).map(r => r.n);
+
+        kpiBox.innerHTML = `
+          <div class="kpi"><div class="kpi-label">EDS D<sub>${s.edsN}</sub> (P30)</div><div class="kpi-value mono">${eds[eds.length - 1].toString().length > 14 ? eds[eds.length - 1].toString().slice(0, 12) + '…' : fmtBig(eds[eds.length - 1])}</div></div>
+          <div class="kpi"><div class="kpi-label">Tunnell n = ${tun.n}</div><div class="kpi-value mono" style="color:${tun.predictsCongruent ? 'var(--diff-text)' : 'var(--muted)'}">${tun.predictsCongruent ? t('★ Congruente (diff=0)', '★ Congruent (diff=0)') : `diff = ${tun.diff}`}</div></div>
+          <div class="kpi"><div class="kpi-label">CM E<sub>${cm.n}</sub>(𝔽<sub>${cm.p}</sub>)</div><div class="kpi-value mono">diam=${cm.diam} (${cm.ordinary ? '2D Ord' : '1D SS'})</div></div>
+          <div class="kpi"><div class="kpi-label">Sturmian N(α) (P33)</div><div class="kpi-value mono">${Number.isFinite(sturm.N) ? `N = ${sturm.N}` : '∞ (prefix)'}</div></div>
+        `;
+
+        visBox.innerHTML = `
+          <div class="lab-grid-2">
+            <div class="pg-subcard">
+              <h4>EDS D<sub>1..${s.edsN}</sub> &amp; Tunnell (P30)</h4>
+              <div class="term-chips">${eds.map((d, i) => `<span class="term-chip ok">D<sub>${i + 1}</sub>=${d.toString().length > 14 ? d.toString().slice(0, 12) + '…' : d.toString()}</span>`).join('')}</div>
+              <div class="mono" style="font-size:0.8rem;margin-top:0.45rem;">
+                Tunnell(${tun.n}): ${tun.odd ? `A=${tun.A}, B=${tun.B}, A−2B=${tun.diff}` : `C=${tun.C}, D=${tun.D}, C−2D=${tun.diff}`} · L-proxy=${tun.lNorm.toFixed(4)}
+              </div>
+            </div>
+            <div class="pg-subcard">
+              <h4>CM Knights (P31-CM) &amp; Sturmian N(α) (P33)</h4>
+              <div class="mono" style="font-size:0.81rem;margin-bottom:0.4rem;">
+                E_${cm.n}(F_${cm.p}): N_p = ${cm.Np}, a_p = ${cm.ap}, reached = ${cm.reached}, diam = ${cm.diam}, diam/√reached = ${cm.ratio.toFixed(3)}
+              </div>
+              <div class="mono" style="font-size:0.81rem;margin-bottom:0.4rem;">
+                CF = [${sturm.dSeq.join(', ')}] → q = [${sturm.q.join(', ')}] → <strong>N(α) = ${Number.isFinite(sturm.N) ? sturm.N : '∞'}</strong>
+              </div>
+              <div class="mono" style="font-size:0.76rem;color:var(--muted);">
+                Wave-2 cross-check: Φ₁₀(${rad.n})=${rad.digitStr} · Borwein(${borw.kind}) ${borw.eternal ? 'eternal π/2' : `breaks at ${borw.breakVal}`} · τ₂-records=[${tauRec.join(',')}] · Fifth CF=[${fifthCF.slice(0, 8).join(',')}]
+              </div>
+            </div>
+          </div>
+        `;
+
+        cmdBox.textContent = `ceexp elliptic-sturmian --eds "${s.edsA},${s.edsX},${s.edsY}" --tunnell ${s.tunN} --cm "${s.cmN},${s.cmP}"`;
+        outBox.textContent = [
+          `EDS(a=${s.edsA}, P=(${s.edsX},${s.edsY})): D = [${eds.map(x => x.toString()).join(', ')}]`,
+          `Tunnell(n=${tun.n}): ${tun.odd ? `A=${tun.A}, B=${tun.B}` : `C=${tun.C}, D=${tun.D}`}, predictsCongruent=${tun.predictsCongruent}`,
+          `CM-Knight(E_${cm.n}(F_${cm.p})): regime=${cm.ordinary ? 'ordinary (p≡1 mod 4)' : 'supersingular (p≡3 mod 4)'}, N_p=${cm.Np}, a_p=${cm.ap}, diam=${cm.diam}, ratio=${cm.ratio.toFixed(4)}`,
+          `Sturmian CF=[${sturm.dSeq.join(',')}]: q=[${sturm.q.join(',')}], breakdown N=${Number.isFinite(sturm.N) ? sturm.N : 'inf'}`,
+          `Wave-2 audit: Phi_10(${rad.n})=${rad.digitStr} | Borwein(${borw.kind})=${borw.eternal ? 'eternal' : 'break@' + borw.breakVal} | tau2=[${tauRec.join(',')}]`
+        ].join('\n');
+      }
+    }
+
+    document.getElementById('m2-copy-btn').addEventListener('click', () => {
+      const txt = document.getElementById('m2-console-out').textContent;
+      if (navigator.clipboard && txt) {
+        navigator.clipboard.writeText(txt).then(() => {
+          const btn = document.getElementById('m2-copy-btn');
+          btn.textContent = t('✓ Copiado', '✓ Copied');
+          setTimeout(() => { btn.textContent = t('Copiar salida', 'Copy output'); }, 1400);
+        }).catch(() => {});
+      }
+    });
+
+    function renderPlayground() {
+      renderPlaygroundModePills();
+      renderPlaygroundControls();
+      runPlayground();
+    }
+
+    /* ==================== MODEL 3: LEAN 4 KERNEL-VERIFIED THEOREM LEDGER (35/35) ==================== */
+    const LEAN_LEDGER = [
+      // Wave 1 (8/8)
+      { id: 'W1.1', wave: 1, scope: 'full', sym: 'subUnit_divisor_interval_iff', prop: 'SubUnitDivisorIntervalProp', papers: ['P18', 'P22', 'P23'],
+        es: 'Teorema completo (Teorema 1.1 sub-unitario): reducibilidad en D_k^(b) ⇔ ∃ a | m·b^k con m < a < b^k.',
+        en: 'Full theorem (Theorem 1.1 sub-unit): reducibility in D_k^(b) ⇔ ∃ a | m·b^k with m < a < b^k.' },
+      { id: 'W1.2', wave: 1, scope: 'full', sym: 'superUnit_divisor_interval_iff', prop: 'SuperUnitDivisorIntervalProp', papers: ['P23'],
+        es: 'Teorema completo (Teorema 1.1 espejo super-unitario): reducibilidad en M_k^(b) ⇔ ∃ a | m·b^k con b^k < a < m.',
+        en: 'Full theorem (Theorem 1.1 super-unit mirror): reducibility in M_k^(b) ⇔ ∃ a | m·b^k with b^k < a < m.' },
+      { id: 'W1.3', wave: 1, scope: 'full', sym: 'subUnit_lower_bound', prop: 'SubUnitLowerBoundProp', papers: ['P18', 'P22'],
+        es: 'Teorema completo: cota inferior universal b^(k−1) ≤ m para todo m ∈ D_k^(b) (b ≥ 2, k ≥ 1).',
+        en: 'Full theorem: universal lower cutoff b^(k−1) ≤ m for every m ∈ D_k^(b) (b ≥ 2, k ≥ 1).' },
+      { id: 'W1.4', wave: 1, scope: 'full', sym: 'gauss_rotation_preserves_norm', prop: 'GaussRotationPreservesNormProp', papers: ['P16'],
+        es: 'Teorema completo (identidad algebraica): multiplicatividad de norma gaussiana que cierra S¹(ℤ[1/b]).',
+        en: 'Full theorem (algebraic identity): Brahmagupta–Fibonacci Gaussian norm multiplicativity closing S¹(ℤ[1/b]).' },
+      { id: 'W1.5', wave: 1, scope: 'kernel', sym: 'base10_circle_orbit_infinite', prop: 'Base10CircleOrbitProp', papers: ['P16'],
+        es: 'Núcleo aritmético: prueba que ((3+4i)/5)^k satisface x_k² + y_k² = (5^k)² para todo k ∈ ℕ (la no-periodicidad angular es clásica/externa).',
+        en: 'Arithmetic kernel: proves ((3+4i)/5)^k satisfies x_k² + y_k² = (5^k)² for all k ∈ ℕ (angular non-periodicity is classical/separate).' },
+      { id: 'W1.6', wave: 1, scope: 'full', sym: 'pythagorean_lorentz_brick', prop: 'PythagoreanLorentzBrickProp', papers: ['P20'],
+        es: 'Teorema completo (Teorema 5.1): toda terna pitagórica (x,y,z) genera un ladrillo ℝ^{2,1} (xz,yz,xy) con diagonales de cara exactas (x²,y²,z²).',
+        en: 'Full theorem (Theorem 5.1): every Pythagorean triple (x,y,z) yields an ℝ^{2,1} brick (xz,yz,xy) with exact integer face diagonals (x²,y²,z²).' },
+      { id: 'W1.7', wave: 1, scope: 'full', sym: 'primeBase_prime_preservation', prop: 'PrimeBasePrimePreservationProp', papers: ['P18', 'P22'],
+        es: 'Teorema completo: en base prima b, un primo p pertenece a D_k^(b) si y solo si b^(k−1) ≤ p < b^k.',
+        en: 'Full theorem: in any prime base b, a prime p belongs to D_k^(b) iff b^(k−1) ≤ p < b^k.' },
+      { id: 'W1.8', wave: 1, scope: 'full', sym: 'superUnit_prime_universal', prop: 'SuperUnitPrimeUniversalProp', papers: ['P23'],
+        es: 'Teorema completo: todo primo p > b^k pertenece a M_k^(b) en TODA base b ≥ 2 y nivel k ≥ 1.',
+        en: 'Full theorem: every prime p > b^k belongs to M_k^(b) in EVERY base b ≥ 2 and depth k ≥ 1.' },
+
+      // Wave 2 (12/12)
+      { id: 'W2.1', wave: 2, scope: 'full', sym: 'perfectPower_annihilation', prop: 'PerfectPowerAnnihilationProp', papers: ['P22'],
+        es: 'Teorema completo: si e | k (e ≥ 2), ninguna potencia exacta a^e < b^k sobrevive en D_k^(b).',
+        en: 'Full theorem: whenever e | k (e ≥ 2), no exact e-th power a^e < b^k survives in D_k^(b).' },
+      { id: 'W2.2', wave: 2, scope: 'full', sym: 'primePower_barrier_irreducible', prop: 'PrimePowerBarrierIrreducibleProp', papers: ['P22'],
+        es: 'Teorema completo: familia infinita barrera p^p ∈ D_{p+1}^(p) para todo primo p.',
+        en: 'Full theorem: infinite arithmetic-derivative barrier family p^p ∈ D_{p+1}^(p) for every prime p.' },
+      { id: 'W2.3', wave: 2, scope: 'full', sym: 'subUnit_near_unit_top_irreducible', prop: 'SubUnitNearUnitTopProp', papers: ['P24'],
+        es: 'Teorema completo: supervivencia universal b^j − 1 ∈ D_j^(b) para todo b ≥ 2, j ≥ 1.',
+        en: 'Full theorem: universal near-unit top survival b^j − 1 ∈ D_j^(b) for all b ≥ 2, j ≥ 1.' },
+      { id: 'W2.4', wave: 2, scope: 'kernel', sym: 'nearUnit_killed_prefix_divisibility', prop: 'NearUnitKilledPrefixDivisibilityProp', papers: ['P24'],
+        es: 'Núcleo aritmético: motor de divisibilidad b^j | uv (1 ≤ u,v < r) detrás del teorema de exponente 1 del árbol T_k^(b) (el conteo asintótico está en P24).',
+        en: 'Arithmetic kernel: divisibility engine b^j | uv (1 ≤ u,v < r) driving the T_k^(b) exponent-1 theorem (asymptotic counting is in P24).' },
+      { id: 'W2.5', wave: 2, scope: 'kernel', sym: 'universal_ribbon_mod_congruence', prop: 'UniversalRibbonCongruenceProp', papers: ['P04', 'P07'],
+        es: 'Núcleo aritmético: ley modular b^(2c) ≡ 1 (mod m) ⇒ b^(c(2t+1)) ≡ b^c (mod m) que sustenta las cintas hiperbólicas 3D.',
+        en: 'Arithmetic kernel: modular law b^(2c) ≡ 1 (mod m) ⇒ b^(c(2t+1)) ≡ b^c (mod m) underlying 3D hyperbolic ribbons.' },
+      { id: 'W2.6', wave: 2, scope: 'full', sym: 'modResidue_strict_descent', prop: 'ModResidueStrictDescentProp', papers: ['P04'],
+        es: 'Teorema completo: descenso estricto f_b(n) = b^n mod n < n para todo n ≥ 1 (cero puntos fijos positivos).',
+        en: 'Full theorem: strict descent f_b(n) = b^n mod n < n for all n ≥ 1 (zero positive fixed points).' },
+      { id: 'W2.7', wave: 2, scope: 'full', sym: 'shiftSum_expels_coprime_prime', prop: 'ShiftSumExpelsCoprimePrimeProp', papers: ['P04'],
+        es: 'Teorema completo: expulsión en 1 paso en S_b(n) = n + f_b(n) para todo primo q | n coprimo con b.',
+        en: 'Full theorem: 1-step prime expulsion in S_b(n) = n + f_b(n) for every prime q | n coprime to b.' },
+      { id: 'W2.8', wave: 2, scope: 'full', sym: 'shiftSum_preserves_base_valuation', prop: 'ShiftSumPreservesBaseValProp', papers: ['P04'],
+        es: 'Teorema completo: preservación monótona de la valuación p-ádica en S_b(n) para todo p | b.',
+        en: 'Full theorem: monotonic p-adic valuation preservation in S_b(n) for every prime p | b.' },
+      { id: 'W2.9', wave: 2, scope: 'full', sym: 'gaussian_dark_disk', prop: 'GaussianDarkDiskProp', papers: ['Paper B'],
+        es: 'Teorema completo: Disco Oscuro de Penney en ℤ[i] — todo z ≠ 0 con N(z) < 2^(k−1) es reducible en base −1 + i.',
+        en: 'Full theorem: Penney-Gaussian Dark Disk in ℤ[i] — every nonzero z with N(z) < 2^(k−1) is reducible in base −1 + i.' },
+      { id: 'W2.10', wave: 2, scope: 'full', sym: 'mordell_neg_sign_bijection', prop: 'MordellNegSignBijectionProp', papers: ['P30'],
+        es: 'Teorema completo (equivalencia algebraica): biyección exacta (x,y) ↦ (−x, −iy) entre E_d(ℤ[i]) y E_{−d}(ℤ[i]).',
+        en: 'Full theorem (algebraic equivalence): exact bijection (x,y) ↦ (−x, −iy) between E_d(ℤ[i]) and E_{−d}(ℤ[i]).' },
+      { id: 'W2.11', wave: 2, scope: 'full', sym: 'mordell_penney_period6', prop: 'MordellPenneyPeriod6Prop', papers: ['P30'],
+        es: 'Teorema completo (equivalencia algebraica): isomorfismo Periodo-6 E_z(ℤ[i]) ↔ E_{8iz}(ℤ[i]) vía (−1+i)⁶ = 8i.',
+        en: 'Full theorem (algebraic equivalence): Penney Period-6 equivalence E_z(ℤ[i]) ↔ E_{8iz}(ℤ[i]) via (−1+i)⁶ = 8i.' },
+      { id: 'W2.12', wave: 2, scope: 'full', sym: 'mordell_imaginary_to_real_collapse', prop: 'MordellImaginaryToRealCollapseProp', papers: ['P30'],
+        es: 'Teorema completo (equivalencia algebraica): colapso exacto de y² = x³ + ci al modelo real Y² = X³ + 8c sobre ℤ[i].',
+        en: 'Full theorem (algebraic equivalence): exact collapse of y² = x³ + ci onto real Mordell curve Y² = X³ + 8c over ℤ[i].' },
+
+      // Wave 3 (8/8)
+      { id: 'W3.1', wave: 3, scope: 'audit', sym: 'dyadic_ladder_omega3_extinction', prop: 'DyadicLadderOmega3ExtinctionProp', papers: ['Paper A'],
+        es: 'Núcleo algebraico · Refinamiento de dominio rastreado: prueba extinción de Ω(n) ≥ 3 en L_b^(3) desde axiomas de parte entera/duplicación; la Prop cuantifica sobre todo Nat (incl. 0), aunque la prueba solo usa factores ≥ 2 — ajuste a a,b ≥ 1 + Real.log rastreado.',
+        en: 'Algebraic kernel · Domain refinement tracked: proves Ω(n) ≥ 3 extinction in L_b^(3) from abstract floor/doubling laws; Prop currently quantifies over all Nat (incl. 0) though proof only uses factors ≥ 2 — tightening to a,b ≥ 1 + Real.log is tracked.' },
+      { id: 'W3.2', wave: 3, scope: 'kernel', sym: 'no_regular_twin_prime_zeros', prop: 'NoRegularTwinPrimeZerosProp', papers: ['Paper B'],
+        es: 'Núcleo aritmético: imposibilidad de p | (b²−2) ∧ (p+2) | (2b²−1) para 2 ≤ b < p (la reducción desde g_b(p(p+2)) = 0 está en Paper B).',
+        en: 'Arithmetic kernel: proves p | (b²−2) ∧ (p+2) | (2b²−1) is impossible for 2 ≤ b < p (congruence reduction from g_b(p(p+2)) = 0 is in Paper B).' },
+      { id: 'W3.3', wave: 3, scope: 'full', sym: 'affine_pierce_synchronization', prop: 'AffinePierceSyncProp', papers: ['P33'],
+        es: 'Teorema completo (paso de resto racional): equivalencia exacta de sincronización afín de Pierce (mq)%p = m(q%p) ⇔ A = ma ⇔ (ma+1)(q%p) < q.',
+        en: 'Full theorem (rational remainder step): exact iff equivalence for affine Pierce synchronization (mq)%p = m(q%p) ⇔ A = ma ⇔ (ma+1)(q%p) < q.' },
+      { id: 'W3.4', wave: 3, scope: 'full', sym: 'repunit_dichotomy_and_euler', prop: 'RepunitDichotomyEulerProp', papers: ['P33'],
+        es: 'Teorema completo (núcleo modular): dicotomía b^R ≡ 1 vs b (mod R) y congruencia de Euler–Jacobi b^((R−1)/2) ≡ 1 (mod R) en repunits.',
+        en: 'Full theorem (modular core): repunit dichotomy b^R ≡ 1 vs b (mod R) and Euler–Jacobi congruence b^((R−1)/2) ≡ 1 (mod R).' },
+      { id: 'W3.5', wave: 3, scope: 'full', sym: 'superUnit_power_annihilation', prop: 'SuperUnitPowerAnnihilationProp', papers: ['Paper A', 'P23'],
+        es: 'Teorema completo: aniquilación bilateral de potencias en M_k^(b) cuando b^k = S^r (r ≥ 2, a > S).',
+        en: 'Full theorem: super-unit bilateral power annihilation in M_k^(b) whenever b^k = S^r (r ≥ 2, a > S).' },
+      { id: 'W3.6', wave: 3, scope: 'full', sym: 'penney_fourth_power_reduction', prop: 'PenneyFourthPowerProp', papers: ['Paper B'],
+        es: 'Teorema completo: reducción racional de potencias cuartas de Penney (−1 + i)^(4k) = (−4)^k en ℤ[i] para todo k ∈ ℕ.',
+        en: 'Full theorem: exact Penney fourth-power rational reduction (−1 + i)^(4k) = (−4)^k in ℤ[i] for all k ∈ ℕ.' },
+      { id: 'W3.7', wave: 3, scope: 'kernel', sym: 'penney_nilpotent_norm_classification', prop: 'PenneyNilpotentNormProp', papers: ['Paper B'],
+        es: 'Núcleo algebraico: clasifica exactamente N(1 + u(1+i)^k) en normas de Fermat, cuadrados compuestos o Gauss–Mersenne (caracterización prima en Paper B).',
+        en: 'Algebraic kernel: classifies exact norms N(1 + u(1+i)^k) into Fermat, composite square, or Gaussian–Mersenne families (prime link in Paper B).' },
+      { id: 'W3.8', wave: 3, scope: 'kernel', sym: 'sturmian_determinant_step', prop: 'SturmianDeterminantStepProp', papers: ['P33'],
+        es: 'Núcleo algebraico: prueba el paso exacto de cambio de signo del determinante de Adams–Davison Δ_{n+1} = −Δ_n bajo la recursión estándar.',
+        en: 'Algebraic kernel: proves the exact Adams–Davison determinant sign-flip step Δ_{n+1} = −Δ_n from the standard-word concatenation recursion.' },
+
+      // Wave 4 (7/7)
+      { id: 'W4.1', wave: 4, scope: 'full', sym: 'knight_move_invariants', prop: 'KnightMoveInvariantsProp', papers: ['Paper C'],
+        es: 'Teorema completo: todo salto válido v ∈ M_d cumple ‖v‖_∞ = 2, ‖v‖_1 = 3 y o(v) = 1 en cualquier dimensión d.',
+        en: 'Full theorem: every valid knight move v ∈ M_d satisfies ‖v‖_∞ = 2, ‖v‖_1 = 3, and o(v) = 1 in every dimension d.' },
+      { id: 'W4.2', wave: 4, scope: 'full', sym: 'knight_base_n2_universal', prop: 'KnightBaseN2UniversalProp', papers: ['Paper C'],
+        es: 'Teorema completo: los 13 representantes canónicos de F₂^(d) se descomponen explícitamente como v₁ + v₂ con v₁, v₂ ∈ M_d.',
+        en: 'Full theorem: all 13 canonical orbit representatives of F₂^(d) explicitly decompose as v₁ + v₂ with v₁, v₂ ∈ M_d.' },
+      { id: 'W4.3', wave: 4, scope: 'full', sym: 'knight_inductive_reduction_all_dims', prop: 'KnightInductiveReductionProp', papers: ['Paper C'],
+        es: 'Teorema completo (inducción central): para TODO d ≥ 3, n ≥ 3 y todo x canónico ordenado en F_n^(d), ∃ v ∈ M_d con x − v ∈ F_{n−1}^(d).',
+        en: 'Full theorem (core induction): for ALL d ≥ 3, n ≥ 3 and every canonical sorted x ∈ F_n^(d), ∃ v ∈ M_d with x − v ∈ F_{n−1}^(d).' },
+      { id: 'W4.4', wave: 4, scope: 'kernel', sym: 'knight_saturation_and_sharpness_all_dims', prop: 'KnightSaturationAndSharpnessProp', papers: ['Paper C'],
+        es: 'Núcleo aritmético: prueba saturación o ≤ n para n ≥ d−1 y testigo de optimalidad (1,…,1) ∈ E_{d−2}^(d) \\ F_{d−2}^(d) (dando n₀(d) = d).',
+        en: 'Arithmetic kernel: proves odd-count saturation o ≤ n for n ≥ d−1 plus sharpness witness (1,…,1) ∈ E_{d−2}^(d) \\ F_{d−2}^(d) giving n₀(d) = d.' },
+      { id: 'W4.5', wave: 4, scope: 'full', sym: 'knight_tips_pairwise_disjoint_and_defect_no_tips', prop: 'KnightTipsDisjointProp', papers: ['Paper C'],
+        es: 'Teorema completo (lemas geométricos): disjunción por pares de las 2d puntas y ausencia de puntos del defecto impar en cualquier punta.',
+        en: 'Full theorem (geometric lemmas): pairwise disjointness of the 2d tips and zero-tip lemma for odd-defect points.' },
+      { id: 'W4.6', wave: 4, scope: 'kernel', sym: 'knight_3d_exact_polynomial', prop: 'Knight3DExactPolynomialProp', papers: ['Paper C'],
+        es: 'Núcleo algebraico: identidad polinomial exacta E₃(n) + E₃(n−1) = 32n³ − 18n² + 30n − 5 (la derivación binomial de E₃ está en el Teorema 1.3).',
+        en: 'Algebraic kernel: exact polynomial identity E₃(n) + E₃(n−1) = 32n³ − 18n² + 30n − 5 (binomial derivation of E₃ is in Paper C Theorem 1.3).' },
+      { id: 'W4.7', wave: 4, scope: 'full', sym: 'knight_volume_unique_max_d6', prop: 'KnightVolumeUniqueMaxD6Prop', papers: ['Paper C'],
+        es: 'Teorema completo: prueba exacta en aritmética entera que V_d = 2^d(3^d − d)/d! < V₆ = 964/15 para TODO d ≥ 1, d ≠ 6.',
+        en: 'Full theorem: exact cross-multiplied proof that V_d = 2^d(3^d − d)/d! < V₆ = 964/15 for ALL d ≥ 1, d ≠ 6.' }
+    ];
+
+    let m3Wave = 'all';
+    let m3Scope = 'all';
+    let m3Search = '';
+
+    function renderModel3() {
+      const fullCnt = LEAN_LEDGER.filter(x => x.scope === 'full').length;
+      const kernCnt = LEAN_LEDGER.filter(x => x.scope === 'kernel').length;
+      const auditCnt = LEAN_LEDGER.filter(x => x.scope === 'audit').length;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Estado CI Lean 4', 'Lean 4 CI Status')}</div><div class="kpi-value mono" style="color:var(--diff-text)">35 / 35 ✓ (0 sorry)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Teoremas completos', 'Full theorems')}</div><div class="kpi-value mono">${fullCnt}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Núcleos aritm./alg.', 'Arith./Alg. kernels')}</div><div class="kpi-value mono">${kernCnt} (+${auditCnt} audit)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Axiomas permitidos', 'Allowed axioms')}</div><div class="kpi-value mono" style="font-size:0.84rem;">propext · choice · Quot</div></div>
+      `;
+
+      const wBox = document.getElementById('m3-wave-pills');
+      wBox.innerHTML = '';
+      [
+        { id: 'all', es: 'Todas (35)', en: 'All Waves (35)' },
+        { id: 1, es: 'Wave 1 (W1.1–W1.8 · 8)', en: 'Wave 1 (W1.1–W1.8 · 8)' },
+        { id: 2, es: 'Wave 2 (W2.1–W2.12 · 12)', en: 'Wave 2 (W2.1–W2.12 · 12)' },
+        { id: 3, es: 'Wave 3 (W3.1–W3.8 · 8)', en: 'Wave 3 (W3.1–W3.8 · 8)' },
+        { id: 4, es: 'Wave 4 (W4.1–W4.7 · 7)', en: 'Wave 4 (W4.1–W4.7 · 7)' }
+      ].forEach(w => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn' + (m3Wave === w.id ? ' active' : '');
+        b.textContent = t(w.es, w.en);
+        b.addEventListener('click', () => { m3Wave = w.id; renderModel3(); });
+        wBox.appendChild(b);
+      });
+
+      const sBox = document.getElementById('m3-scope-pills');
+      sBox.innerHTML = '';
+      [
+        { id: 'all', es: 'Todos los alcances', en: 'All Scopes' },
+        { id: 'full', es: `✓ Teorema Completo (${fullCnt})`, en: `✓ Full Theorem (${fullCnt})` },
+        { id: 'kernel', es: `◆ Núcleo Aritmético/Algebraico (${kernCnt})`, en: `◆ Arithmetic/Algebraic Kernel (${kernCnt})` },
+        { id: 'audit', es: `🔎 Nota de Auditoría W3.1 (${auditCnt})`, en: `🔎 W3.1 Audit Note (${auditCnt})` }
+      ].forEach(sc => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn' + (m3Scope === sc.id ? ' active' : '');
+        b.textContent = t(sc.es, sc.en);
+        b.addEventListener('click', () => { m3Scope = sc.id; renderModel3(); });
+        sBox.appendChild(b);
+      });
+
+      const q = m3Search.trim().toLowerCase();
+      const rows = LEAN_LEDGER.filter(r => {
+        if (m3Wave !== 'all' && r.wave !== m3Wave) return false;
+        if (m3Scope !== 'all' && r.scope !== m3Scope) return false;
+        if (!q) return true;
+        return `${r.id} ${r.sym} ${r.prop} ${r.papers.join(' ')} ${r.es} ${r.en}`.toLowerCase().includes(q);
+      });
+
+      const scopeBadge = (sc) => {
+        if (sc === 'full') return `<span class="scope-pill scope-full">✓ ${t('Teorema Completo', 'Full Theorem')}</span>`;
+        if (sc === 'kernel') return `<span class="scope-pill scope-kernel">◆ ${t('Núcleo Formal', 'Formal Kernel')}</span>`;
+        return `<span class="scope-pill scope-audit">🔎 ${t('Núcleo + Auditoría', 'Kernel + Audit')}</span>`;
+      };
+
+      const tbl = document.getElementById('m3-table');
+      tbl.innerHTML = `
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>${t('Teorema Lean 4 (Proofs)', 'Lean 4 Theorem (Proofs)')}</th>
+            <th>${t('Alcance Honesto', 'Honest Scope')}</th>
+            <th>${t('Descripción & Notas de Auditoría', 'Statement & Audit Scope Notes')}</th>
+            <th>${t('Laboratorios', 'Companion Labs')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td class="mono"><strong>${r.id}</strong><div style="font-size:0.72rem;color:var(--muted);">Wave ${r.wave}</div></td>
+              <td class="mono code-sm"><strong>${r.sym}</strong><div style="color:var(--muted);">${r.prop}</div></td>
+              <td>${scopeBadge(r.scope)}</td>
+              <td>${t(r.es, r.en)}</td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+                  ${r.papers.map(pid => {
+                    const nd = NODE_MAP[pid];
+                    return nd ? `<a class="obs-btn mono" style="padding:0.2rem 0.5rem;font-size:0.75rem;" href="${nd.url}">${pid} →</a>` : `<span class="badge mono">${pid}</span>`;
+                  }).join('')}
+                </div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    document.getElementById('m3-search').addEventListener('input', e => {
+      m3Search = e.target.value;
+      renderModel3();
+    });
+
+    /* ==================== MODEL 4: RESEARCH PANORAMA & CHRONOLOGICAL ARCHITECTURE ==================== */
+    let m4Metric = 'models'; // 'models' | 'provenance' | 'waves'
+    let m4SelectedDomain = 'expansions';
+    let m4BarHitboxes = [];
+
+    function getDomainStats() {
+      return DOMAINS.map(dom => {
+        const papers = NODES.filter(n => n.domain === dom.id);
+        const isSoft = (dom.id === 'software');
+        const labCount = papers.length + (isSoft ? 1 : 0);
+        const modelCount = papers.reduce((s, p) => s + p.models, 0) + (isSoft ? ATLAS_CAPSTONE_META.models : 0);
+        const doiCount = papers.filter(p => p.doi).length;
+        // Count unique Lean theorems touching this domain
+        const leanIds = new Set();
+        LEAN_LEDGER.forEach(lt => {
+          if (lt.papers.some(pid => NODE_MAP[pid] && NODE_MAP[pid].domain === dom.id)) leanIds.add(lt.id);
+        });
+        return { dom, papers, labCount, modelCount, doiCount, leanCount: leanIds.size };
+      });
+    }
+
+    function getWaveStats() {
+      return [
+        { wave: 1, labelEs: 'Wave 1 (P01–P08)', labelEn: 'Wave 1 (P01–P08)', papers: NODES.filter(n => n.wave === 1), lean: 8,
+          es: 'Expansiones de Engel/Pierce/Lüroth, constante de Copeland–Erdős (OEIS A403095), motor ceexp v4.2.1 y dinámica modular f_b / g_b (Teichmüller & Wieferich).',
+          en: 'Engel/Pierce/Lüroth expansions, Copeland–Erdős constant (OEIS A403095), ceexp v4.2.1 engine, and modular f_b / g_b dynamics (Teichmüller & Wieferich).' },
+        { wave: 2, labelEs: 'Wave 2 (P09–P16)', labelEn: 'Wave 2 (P09–P16)', papers: NODES.filter(n => n.wave === 2), lean: 12,
+          es: 'Hiperuniformidad espectral Clase-I, cadenas de acarreos de raíces, integrales exactas de Borwein, mapa radical Φ_b(n) y Teorema del Doble Primorial.',
+          en: 'Class-I spectral hyperuniformity, root carry chains, exact arithmetic Borwein integrals, carry-free radical map Φ_b(n), and Double-Primorial Theorem.' },
+        { wave: 3, labelEs: 'Wave 3 (P17–P25)', labelEn: 'Wave 3 (P17–P25)', papers: NODES.filter(n => n.wave === 3), lean: 8,
+          es: 'Irreducibles acotados D_k^(b) y espejo M_k^(b), ventanas θ*/Θ*, muros W_k(b), árboles hereditarios T_k^(b), empaquetamientos apolonianos y ley de Carmichael en HCN.',
+          en: 'Bounded-precision irreducibles D_k^(b) and mirror M_k^(b), θ*/Θ* purity windows, upper walls W_k(b), hereditary trees T_k^(b), Apollonian packings, and HCN Carmichael laws.' },
+        { wave: 4, labelEs: 'Wave 4 (Flagships + ATLAS)', labelEn: 'Wave 4 (Flagships + ATLAS)', papers: NODES.filter(n => n.wave === 4), lean: 7, includeAtlas: true,
+          es: 'Flagships consolidados (Paper A, Paper B, Paper C con V₆ = 964/15), cascadas elípticas EDS/Tunnell (P30), caballos CM (P31-CM), potencias sin acarreo (P32), música sturmiana (P33) y ATLAS.',
+          en: 'Consolidated flagships (Paper A, Paper B, Paper C with V₆ = 964/15), elliptic EDS/Tunnell cascades (P30), CM knights (P31-CM), power concatenations (P32), Sturmian acoustics (P33), and ATLAS.' }
+      ];
+    }
+
+    function renderModel4() {
+      const stats = getDomainStats();
+      const totalLabs = stats.reduce((s, d) => s + d.labCount, 0);
+      const totalModels = stats.reduce((s, d) => s + d.modelCount, 0);
+      const totalDois = NODES.filter(n => n.doi).length;
+      const p01to25Dois = NODES.filter(n => n.id.startsWith('P') && !n.id.startsWith('Paper') && n.doi).length;
+
+      document.getElementById('m4-stack-tiles').innerHTML = `
+        <div class="stack-tile"><div class="k">${t('Laboratorios', 'Observatory Labs')}</div><div class="v mono">${totalLabs}</div><div class="d">${t('32 artículos + portal ATLAS', '32 papers + ATLAS portal')}</div></div>
+        <div class="stack-tile"><div class="k">${t('Modelos Interactivos', 'Interactive Models')}</div><div class="v mono">${totalModels}</div><div class="d">${t('Aritmética exacta BigInt / Canvas / Audio', 'Exact BigInt / Canvas / WebAudio')}</div></div>
+        <div class="stack-tile"><div class="k">Zenodo DOIs</div><div class="v mono">${p01to25Dois} + 1 = ${totalDois}</div><div class="d">${t('25 en P01–P25 + Paper C (25802375)', '25 across P01–P25 + Paper C (25802375)')}</div></div>
+        <div class="stack-tile"><div class="k">OEIS</div><div class="v mono" style="color:var(--creative-text)">A403095</div><div class="d">${t('Expansión de Engel de Copeland–Erdős', 'Copeland–Erdős Engel expansion')}</div></div>
+        <div class="stack-tile"><div class="k">Lean 4 CI</div><div class="v mono" style="color:var(--theory-text)">35 / 35</div><div class="d">${t('v4.37.1 · 0 sorry · axiomas estándar', 'v4.37.1 · 0 sorry · standard axioms')}</div></div>
+        <div class="stack-tile"><div class="k">ceexp Stack</div><div class="v mono" style="color:var(--accent)">v4.2.1</div><div class="d">${t('PyPI · Rust + ASM + Python · WASM v4.3.0', 'PyPI · Rust + ASM + Python · WASM v4.3.0')}</div></div>
+      `;
+
+      const pillBox = document.getElementById('m4-metric-pills');
+      pillBox.innerHTML = '';
+      [
+        { id: 'models', es: 'Papers & Modelos (7 Dominios)', en: 'Papers & Models (7 Domains)' },
+        { id: 'provenance', es: 'DOIs Zenodo & Lean 4 (7 Dominios)', en: 'Zenodo DOIs & Lean 4 (7 Domains)' },
+        { id: 'waves', es: 'Escala por Olas (Waves 1–4)', en: 'Chronological Waves (Waves 1–4)' }
+      ].forEach(m => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn' + (m4Metric === m.id ? ' active' : '');
+        b.textContent = t(m.es, m.en);
+        b.addEventListener('click', () => { m4Metric = m.id; renderModel4(); });
+        pillBox.appendChild(b);
+      });
+
+      drawPanoramaChart(stats);
+      renderM4DomainDetail(stats);
+      renderM4WaveCards();
+    }
+
+    function drawPanoramaChart(stats) {
+      const canvas = document.getElementById('canvas-panorama');
+      if (!canvas || activeTab !== 't4') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 340);
+      const pal = getCanvasPalette();
+
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 20, padT = 46, padB = 56;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      m4BarHitboxes = [];
+
+      if (m4Metric === 'models' || m4Metric === 'provenance') {
+        const maxVal = m4Metric === 'models'
+          ? Math.max(...stats.map(s => s.modelCount)) + 4
+          : Math.max(...stats.map(s => Math.max(s.doiCount, s.leanCount))) + 3;
+
+        // Horizontal grid lines
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'right';
+        for (let g = 0; g <= 4; g++) {
+          const val = Math.round((maxVal * g) / 4);
+          const y = padT + plotH - (g / 4) * plotH;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillText(String(val), padL - 8, y + 3);
+        }
+
+        const step = plotW / stats.length;
+        const barW = Math.min(28, Math.max(10, step * 0.28));
+
+        stats.forEach((st, idx) => {
+          const cx = padL + idx * step + step / 2;
+          const col = pal.dark ? st.dom.dark : st.dom.light;
+          const isSel = (st.dom.id === m4SelectedDomain);
+
+          if (isSel) {
+            ctx.fillStyle = pal.blueFill;
+            ctx.fillRect(padL + idx * step + 4, padT, step - 8, plotH);
+          }
+
+          const v1 = m4Metric === 'models' ? st.labCount : st.doiCount;
+          const v2 = m4Metric === 'models' ? st.modelCount : st.leanCount;
+          const h1 = (v1 / maxVal) * plotH;
+          const h2 = (v2 / maxVal) * plotH;
+
+          // Bar 1
+          ctx.fillStyle = col;
+          ctx.fillRect(cx - barW - 2, padT + plotH - h1, barW, h1);
+          // Bar 2
+          ctx.fillStyle = m4Metric === 'models' ? pal.amber : pal.purple;
+          ctx.fillRect(cx + 2, padT + plotH - h2, barW, h2);
+
+          // Value labels above bars
+          ctx.textAlign = 'center';
+          ctx.font = '700 10.5px ui-monospace, monospace';
+          ctx.fillStyle = col;
+          ctx.fillText(String(v1), cx - barW / 2 - 2, padT + plotH - h1 - 5);
+          ctx.fillStyle = m4Metric === 'models' ? pal.amber : pal.purple;
+          ctx.fillText(String(v2), cx + barW / 2 + 2, padT + plotH - h2 - 5);
+
+          // X-axis domain label
+          ctx.fillStyle = isSel ? pal.text : pal.muted;
+          ctx.font = (isSel ? '700 ' : '600 ') + '10.5px ui-monospace, monospace';
+          const lbl = t(st.dom.shortEs, st.dom.shortEn);
+          ctx.fillText(lbl, cx, h - 26);
+
+          m4BarHitboxes.push({ domId: st.dom.id, x0: padL + idx * step, x1: padL + (idx + 1) * step });
+        });
+
+        // Header & legend (plain Unicode only, zero HTML entities)
+        ctx.textAlign = 'left';
+        ctx.fillStyle = pal.text;
+        ctx.font = '700 12px ui-monospace, monospace';
+        const heading = m4Metric === 'models'
+          ? t('Escala del Observatorio por Dominio: Labs (color) vs. Modelos Interactivos (ambar)', 'Observatory Scale by Domain: Labs (domain color) vs. Interactive Models (amber)')
+          : t('Verificacion por Dominio: DOIs Zenodo (color) vs. Teoremas Lean 4 (violeta)', 'Verification by Domain: Zenodo DOIs (domain color) vs. Lean 4 Theorems (violet)');
+        ctx.fillText(heading, padL, 22);
+      } else {
+        const waves = getWaveStats();
+        const maxVal = Math.max(...waves.map(wv => wv.papers.reduce((s, p) => s + p.models, 0) + (wv.includeAtlas ? 4 : 0))) + 4;
+
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'right';
+        for (let g = 0; g <= 4; g++) {
+          const val = Math.round((maxVal * g) / 4);
+          const y = padT + plotH - (g / 4) * plotH;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillText(String(val), padL - 8, y + 3);
+        }
+
+        const step = plotW / waves.length;
+        const barW = Math.min(34, Math.max(14, step * 0.2));
+
+        waves.forEach((wv, idx) => {
+          const cx = padL + idx * step + step / 2;
+          const labs = wv.papers.length + (wv.includeAtlas ? 1 : 0);
+          const mods = wv.papers.reduce((s, p) => s + p.models, 0) + (wv.includeAtlas ? 4 : 0);
+          const leans = wv.lean;
+          const vals = [
+            { v: labs, col: pal.blue },
+            { v: mods, col: pal.amber },
+            { v: leans, col: pal.purple }
+          ];
+          vals.forEach((it, bi) => {
+            const x = cx + (bi - 1.5) * (barW + 4);
+            const bh = (it.v / maxVal) * plotH;
+            ctx.fillStyle = it.col;
+            ctx.fillRect(x, padT + plotH - bh, barW, bh);
+            ctx.fillStyle = it.col;
+            ctx.textAlign = 'center';
+            ctx.font = '700 10.5px ui-monospace, monospace';
+            ctx.fillText(String(it.v), x + barW / 2, padT + plotH - bh - 5);
+          });
+          ctx.fillStyle = pal.text;
+          ctx.textAlign = 'center';
+          ctx.font = '600 11px ui-monospace, monospace';
+          ctx.fillText(t(wv.labelEs, wv.labelEn), cx, h - 24);
+        });
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = pal.text;
+        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t('Olas Cronologicas: Azul = Labs · Ambar = Modelos · Violeta = Lean 4 (8+12+8+7 = 35)', 'Chronological Waves: Blue = Labs · Amber = Models · Violet = Lean 4 (8+12+8+7 = 35)'), padL, 22);
+      }
+    }
+
+    function renderM4DomainDetail(stats) {
+      const st = stats.find(s => s.dom.id === m4SelectedDomain) || stats[0];
+      const pal = getCanvasPalette();
+      const col = pal.dark ? st.dom.dark : st.dom.light;
+      const box = document.getElementById('m4-domain-detail');
+      const labLinks = st.papers.map(p => `<a class="obs-btn mono" href="${p.url}">${p.id} (${p.models}) →</a>`);
+      if (st.dom.id === 'software') {
+        labLinks.push(`<span class="badge live mono">ATLAS (4) · ${t('Página actual', 'Current page')}</span>`);
+      }
+      box.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <h4 style="margin:0;display:flex;align-items:center;gap:0.45rem;">
+            <span class="domain-dot" style="background:${col};width:11px;height:11px;"></span>
+            ${t(st.dom.es, st.dom.en)}
+          </h4>
+          <span class="badge mono">${st.labCount} ${t('labs', 'labs')} · ${st.modelCount} ${t('modelos', 'models')} · ${st.doiCount} DOIs · ${st.leanCount} Lean 4</span>
+        </div>
+        <div class="domain-paper-pills">${labLinks.join('')}</div>
+      `;
+    }
+
+    function renderM4WaveCards() {
+      const grid = document.getElementById('m4-wave-grid');
+      grid.innerHTML = getWaveStats().map(wv => {
+        const mods = wv.papers.reduce((s, p) => s + p.models, 0) + (wv.includeAtlas ? 4 : 0);
+        const labs = wv.papers.length + (wv.includeAtlas ? 1 : 0);
+        return `
+          <article class="wave-card">
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">
+              <span class="badge doi mono">${t(wv.labelEs, wv.labelEn)}</span>
+              <span class="badge lean mono">Lean 4: ${wv.lean}</span>
+            </div>
+            <h4>${labs} ${t('laboratorios', 'labs')} · ${mods} ${t('modelos exactos', 'exact models')}</h4>
+            <p>${t(wv.es, wv.en)}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('canvas-panorama').addEventListener('click', ev => {
+      if (m4Metric === 'waves') return;
+      const rect = ev.currentTarget.getBoundingClientRect();
+      const mx = ev.clientX - rect.left;
+      const hit = m4BarHitboxes.find(b => mx >= b.x0 && mx <= b.x1);
+      if (hit) {
+        m4SelectedDomain = hit.domId;
+        renderModel4();
+      }
+    });
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderM1All();
+      else if (activeTab === 't2') renderPlayground();
+      else if (activeTab === 't3') renderModel3();
+      else if (activeTab === 't4') renderModel4();
+    }
+
+    document.querySelectorAll('#atlas-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#atlas-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        document.getElementById('m1-search').placeholder = t('Buscar P08, Sturmian, Wieferich, W4...', 'Search P08, Sturmian, Wieferich, W4...');
+        document.getElementById('m3-search').placeholder = t('Buscar W4.7, knight, Penney, P22...', 'Search W4.7, knight, Penney, P22...');
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderM1All();
+    renderPlayground();
+    renderModel3();
+    renderModel4();
+  </script>
+</body>
+</html>

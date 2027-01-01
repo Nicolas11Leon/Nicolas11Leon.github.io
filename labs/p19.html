@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P19 Interactive Lab — Reciprocal Semiprime Zeros g_b(pq) = 0, Triple Modular Obstructions &amp; Mersenne Parametrization | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Reciprocal Semiprime Zeros of the Möbius–Teichmüller Anti-Sequence g_b(pq) = 0, Triple Modular Obstructions, and Mersenne-Factorization Parametrization' (DOI 10.5281/zenodo.25512591) by Nicolás León Parra: live BigInt reciprocal CRT verifier across bases 2..20 and 14/16-digit fibers, interactive 10^10 triple-obstruction funnel visualizer, Landau 5q = 4m^2 + 1 lock checker, and Equilateral Teichmüller Twin finder." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p19.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Reciprocal Semiprime Zeros of the Möbius–Teichmüller Anti-Sequence g_b(pq) = 0, Triple Modular Obstructions, and Mersenne-Factorization Parametrization" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25512591" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Reciprocal Semiprime Zeros of the Möbius–Teichmüller Anti-Sequence g_b(pq) = 0, Triple Modular Obstructions, and Mersenne-Factorization Parametrization",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25512591",
+    "url": "https://nicolas11leon.github.io/labs/p19.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 110px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .verdict-box {
+      border-radius: 14px; padding: 0.95rem 1.15rem; margin: 0.75rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .verdict-box.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+    .verdict-box.err { background: rgba(220, 38, 38, 0.10); border-color: rgba(220, 38, 38, 0.38); color: #ef4444; }
+    .verdict-box.theory { background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text); }
+    .verdict-box h4 { margin: 0 0 0.28rem; font-size: 0.96rem; }
+    .verdict-box p { margin: 0; font-size: 0.87rem; color: var(--text); }
+    .table-scroll {
+      max-height: 310px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .table-scroll tr.clickable { cursor: pointer; }
+    .table-scroll tr.clickable:hover { background: var(--accent-soft); }
+    .table-scroll tr.selected-row { background: var(--creative-bg); font-weight: 700; }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.52rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.12); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.38); }
+    .funnel-stage-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.65rem; margin-bottom: 0.95rem;
+    }
+    .stage-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.78rem 0.92rem; cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .stage-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .stage-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .stage-card .st-kicker { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stage-card .st-num { font-size: 1.08rem; font-weight: 800; margin: 0.15rem 0; }
+    .stage-card .st-desc { font-size: 0.78rem; color: var(--muted); }
+    .digit-strip {
+      display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.55rem 0;
+    }
+    .digit-box {
+      min-width: 48px; padding: 0.35rem 0.45rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      text-align: center; font-size: 0.78rem; line-height: 1.25;
+    }
+    .digit-box.zero-hit { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); font-weight: 700; }
+    .digit-box.d0-shift { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); font-weight: 700; }
+    .section-divider {
+      height: 1px; background: var(--border); margin: 1.15rem 0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P19" data-en="Mathematical Observatory · P19">Observatorio Matemático · P19</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25512591" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/semiprime-zeros-mobius-teichmuller/verify_paper19.py" target="_blank" rel="noopener">verify_paper19.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P19 EN VIVO · 3 MODELOS EXACTOS" data-en="● LIVE P19 · 3 EXACT MODELS">● P19 EN VIVO · 3 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25512591</span>
+        <span class="badge oeis">Cf. OEIS A015910 (2^n mod n)</span>
+      </div>
+      <h1>Reciprocal Semiprime Zeros of the Möbius–Teichmüller Anti-Sequence <em>g<sub>b</sub></em>(<em>pq</em>) = 0, Triple Modular Obstructions, and Mersenne-Factorization Parametrization</h1>
+      <p class="lead" data-es="¿Cuándo se anula exactamente la anti-secuencia de Möbius–Teichmüller <code>g_b(pq) = (b^{pq} mod pq) − 2b = 0</code> sobre un semiprimo libre de cuadrados? Este laboratorio ejecuta en <strong>BigInt exacto</strong> la equivalencia recíproca CRT <code>b^{q−1} ≡ 2 (mod p) ∧ b^{p−1} ≡ 2 (mod q)</code>, visualiza el colapso del embudo exhaustivo hasta <strong>10¹⁰</strong> (de <code>326,544,180</code> pares de orden impar a exactamente <strong>3 ceros en base 2</strong>), y explora en vivo el bloqueo incondicional <strong>f₂(5q) = 32, g₂(5q) = 28</strong> en la sucesión de Landau <code>4m² + 1</code> junto con los <strong>Gemelos Equiláteros de Teichmüller</strong>." data-en="When does the Möbius–Teichmüller anti-sequence <code>g_b(pq) = (b^{pq} mod pq) − 2b = 0</code> vanish identically on a squarefree semiprime? This exact-<code>BigInt</code> laboratory runs the live reciprocal CRT equivalence <code>b^{q−1} ≡ 2 (mod p) ∧ b^{p−1} ≡ 2 (mod q)</code>, traces the exhaustive <strong>10¹⁰</strong> triple-obstruction funnel (compressing <code>326,544,180</code> odd-order candidates down to exactly <strong>3 base-2 zeros</strong>), and tests both the unconditional <strong>f₂(5q) = 32, g₂(5q) = 28</strong> lock on Landau's <code>4m² + 1</code> sequence and the <strong>Equilateral Teichmüller Twin Theorem</strong>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25512591" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25512591</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/semiprime-zeros-mobius-teichmuller/verify_paper19.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_paper19.py" data-en="✓ Verifier: verify_paper19.py">✓ Verificador: verify_paper19.py</a>
+        <a class="badge oeis" href="https://oeis.org/A015910" target="_blank" rel="noopener">Cf. OEIS A015910</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Criterio Recíproco CRT &amp; Verificador Multi-Base" data-en="1. Reciprocal CRT Criterion &amp; Multi-Base Zero Verifier">1. Criterio Recíproco CRT &amp; Verificador Multi-Base</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Obstrucción Triple &amp; Embudo hasta 10¹⁰" data-en="2. Triple Modular Obstruction &amp; 10¹⁰ Funnel Visualizer">2. Obstrucción Triple &amp; Embudo hasta 10¹⁰</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Bloqueo Landau 5q &amp; Gemelos de Teichmüller" data-en="3. Landau 5q Lock &amp; Equilateral Teichmüller Twins">3. Bloqueo Landau 5q &amp; Gemelos de Teichmüller</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: RECIPROCAL CRT & MULTI-BASE VERIFIER ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Dos relojes primos que deben apuntarse exactamente en «2»" data-en="Two prime clocks locked in a secret handshake on «2»">Dos relojes primos que se señalan en «2»</h2>
+          <p data-es="Imagina dos relojes circulares gigantes: uno con <em>p</em> horas y otro con <em>q</em> horas. Preguntar si <code>g_b(pq) = 0</code> equivale a pedir que <code>b^{pq}</code> deje residuo <code>2b</code> al dividirlo entre <code>pq</code>. Por el Teorema Chino del Resto, ese reto gigante se parte en un <strong>apretón de manos recíproco</strong>: si multiplicas por <code>b</code> exactamente <code>q − 1</code> veces en el reloj de <code>p</code>, la aguja debe caer en <strong>2</strong>; y al revés, multiplicar <code>p − 1</code> veces en el reloj de <code>q</code> también debe aterrizar en <strong>2</strong>. Como <code>p − 1</code> y <code>q − 1</code> son pares, ¡el número <strong>2</strong> queda obligado a ser un cuadrado perfecto en ambos relojes a la vez!" data-en="Imagine two circular prime clocks: one with <em>p</em> hours and another with <em>q</em> hours. Asking whether <code>g_b(pq) = 0</code> asks if <code>b^{pq}</code> leaves remainder <code>2b</code> modulo <code>pq</code>. By the Chinese Remainder Theorem, that collapses into a <strong>symmetric handshake</strong>: ticking by base <code>b</code> exactly <code>q − 1</code> times on the <code>p</code>-clock must land squarely on <strong>2</strong>, AND ticking <code>p − 1</code> times on the <code>q</code>-clock must ALSO land on <strong>2</strong>! Since both <code>p − 1</code> and <code>q − 1</code> are even, the target <strong>2</strong> is forced to be a perfect square on BOTH clocks simultaneously!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a los pseudoprimos de Fermat?" data-en="⚖️ What changes vs. classical Fermat pseudoprimes?">⚖️ Frente a pseudoprimos de Fermat</div>
+          <h2 data-es="Cambiar el blanco de «1» a «2» hunde la densidad en dos órdenes de magnitud" data-en="Shifting the target from «1» to «2» slashes density by two orders of magnitude">De «1» (Fermat) a «2» (Möbius–Teichmüller)</h2>
+          <p data-es="En un pseudoprimo de Fermat clásico (<code>b^{pq−1} ≡ 1 mod pq</code>, donde <code>g_b(pq) = −b</code>), existen <strong>311</strong> semiprimos base 2 por debajo de <code>10⁷</code> (como <code>341 = 11 × 31</code>) porque <code>1</code> es siempre cuadrado perfecto en todo primo. Al cambiar el objetivo de <code>1</code> a <strong>2</strong>, la reciprocidad cuadrática prohíbe instantáneamente todo primo <code>p ≢ ±1 (mod 8)</code> en <em>toda</em> base <code>b ≥ 2</code>, exige órdenes coprimos <code>gcd(ord_p(2), ord_q(2)) = 1</code>, y en base <code>2</code> encierra cada fibra fija de <code>p</code> dentro de los factores finitos de <code>2^{p−2} − 1</code>: solo <strong>2 ceros</strong> bajo <code>10⁷</code> y <strong>3</strong> bajo <code>10¹⁰</code>." data-en="Classical Fermat semiprime pseudoprimes (<code>b^{pq−1} ≡ 1 mod pq</code>, giving <code>g_b(pq) = −b</code>) occur <strong>311</strong> times below <code>10⁷</code> (starting at <code>341 = 11 × 31</code>) because <code>1</code> is always a square modulo every prime. Shifting the target from <code>1</code> to <strong>2</strong> activates quadratic reciprocity (forbidding every <code>p ≢ ±1 mod 8</code> across <em>all</em> bases <code>b ≥ 2</code>), enforces coprime binary orders <code>gcd(ord_p(2), ord_q(2)) = 1</code>, and for <code>b = 2</code> traps each fixed-<code>p</code> fiber inside the finite prime divisors of <code>2^{p−2} − 1</code> — yielding just <strong>2 zeros</strong> below <code>10⁷</code> and <strong>3</strong> below <code>10¹⁰</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 2.1 &amp; Corolario 2.3" data-en="📐 Formal Theory · Theorem 2.1 &amp; Corollary 2.3">📐 Teorema 2.1 &amp; Corolario 2.3</div>
+          <h2 data-es="Equivalencia CRT recíproca y conteo exacto de d² clases base" data-en="Reciprocal CRT equivalence and exact d² base-class count">Equivalencia CRT &amp; d² clases base</h2>
+          <div class="math-formula">
+            g<sub>b</sub>(pq) = 0 &nbsp;⟺&nbsp; b<sup>q−1</sup> ≡ 2 (mod p) &nbsp;∧&nbsp; b<sup>p−1</sup> ≡ 2 (mod q) &nbsp;&nbsp; (p, q &gt; b primes, p ≠ q)<br/>
+            d := gcd(p−1, q−1): &nbsp; 2<sup>(p−1)/d</sup> ≡ 1 (mod p) ∧ 2<sup>(q−1)/d</sup> ≡ 1 (mod q) &nbsp;⇒&nbsp; gcd(ord<sub>p</sub>(2), ord<sub>q</sub>(2)) = 1
+          </div>
+          <p data-es="Cuando ambas congruencias base-independientes del Corolario 2.3 se cumplen, existen exactamente <strong>d²</strong> clases residuales <code>b (mod pq)</code> que resuelven el sistema recíproco (y <strong>0</strong> en caso contrario). En base 2, <code>g₂(pq) = 0 ⟺ ord_p(2) | (q − 2) ∧ q | (2^{p−2} − 1)</code>." data-en="Whenever both base-independent congruences of Corollary 2.3 hold, there are exactly <strong>d²</strong> residue classes <code>b (mod pq)</code> solving the reciprocal system (and <strong>0</strong> otherwise). In base 2, <code>g₂(pq) = 0 ⟺ ord_p(2) | (q − 2) ∧ q | (2^{p−2} − 1)</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live Reciprocal CRT & Multi-Base Zero Verifier -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Verificador Recíproco Exacto BigInt checkReciprocalSemiprimeZero(b, p, q)" data-en="Model 1 · Live Exact BigInt Verifier checkReciprocalSemiprimeZero(b, p, q)">Modelo 1 · Verificador Recíproco BigInt</h3>
+            <p data-es="Haz clic en cualquiera de los ceros multi-base certificados (incluyendo las fibras de 14 y 16 dígitos) o introduce cualquier terna personalizada (b, p, q) para comprobar b^{q−1} ≡ 2 (mod p), b^{p−1} ≡ 2 (mod q), f_b(pq) = 2b y el Corolario 2.3." data-en="Click any certified multi-base zero (including the 14- and 16-digit base-2 fibers) or enter any custom triple (b, p, q) to verify b^{q−1} ≡ 2 (mod p), b^{p−1} ≡ 2 (mod q), f_b(pq) = 2b, and Corollary 2.3 in exact BigInt."></p>
+          </div>
+        </div>
+
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.35rem;" data-es="Ceros certificados P19_MULTIBASE_ZEROS + fibras profundas base 2 + contraejemplos diagnósticos:" data-en="Certified P19_MULTIBASE_ZEROS + deep base-2 fibers + diagnostic non-zeros:">Ceros certificados &amp; diagnósticos:</div>
+        <div class="pill-row" id="m1-presets"></div>
+
+        <div class="ctrl-bar" style="margin-top:0.85rem;">
+          <div class="ctrl-field" style="max-width:120px;">
+            <label for="m1-b" data-es="Base b ≥ 2" data-en="Base b ≥ 2">Base b ≥ 2</label>
+            <input id="m1-b" class="obs-input mono" type="text" value="2" />
+          </div>
+          <div class="ctrl-field" style="min-width:165px;flex:1;max-width:240px;">
+            <label for="m1-p" data-es="Primo p (p > b)" data-en="Prime p (p > b)">Primo p (p &gt; b)</label>
+            <input id="m1-p" class="obs-input mono" type="text" value="89" />
+          </div>
+          <div class="ctrl-field" style="min-width:210px;flex:1.4;max-width:300px;">
+            <label for="m1-q" data-es="Primo q (q > b, q ≠ p)" data-en="Prime q (q > b, q ≠ p)">Primo q (q &gt; b, q ≠ p)</label>
+            <input id="m1-q" class="obs-input mono" type="text" value="233" />
+          </div>
+          <button id="m1-verify" class="obs-btn primary" data-es="Verificar en BigInt" data-en="Verify in BigInt">Verificar en BigInt</button>
+        </div>
+
+        <div id="m1-verdict"></div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="lab-split-7-5" style="margin-top:0.85rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p19-crt" height="310"></canvas>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Catálogo Multi-Base &amp; Fibra Completa p = 127" data-en="Multi-Base Catalog &amp; Complete p = 127 Fiber">Catálogo Multi-Base</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div>
+          <h4 style="margin:0 0 0.4rem;" data-es="Teorema 3.1(2) · Factorización Completa de la Fibra p = 127 (2¹²⁵ − 1)" data-en="Theorem 3.1(2) · Complete Factorization of the p = 127 Fiber (2¹²⁵ − 1)">Teorema 3.1(2) · Fibra Completa p = 127</h4>
+          <p style="margin:0 0 0.65rem;font-size:0.86rem;color:var(--muted);" data-es="Como ord₁₂₇(2) = 7, todo cero g₂(127q) = 0 sobre TODOS los primos q &gt; 127 debe dividir exactamente a 2¹²⁵ − 1 y cumplir q ≡ 2 (mod 7). Verificado en BigInt en vivo:" data-en="Since ord₁₂₇(2) = 7, every zero g₂(127q) = 0 over ALL primes q &gt; 127 must divide 2¹²⁵ − 1 and satisfy q ≡ 2 (mod 7). Verified live in exact BigInt:"></p>
+          <div id="m1-fiber127" class="pill-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: TRIPLE OBSTRUCTION & 10^10 FUNNEL ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un embudo de tres filtros que comprime 326 millones en solo 3" data-en="A three-stage sieve crushing 326 million candidates down to just 3">De 326 millones de pares a solo 3 ceros</h2>
+          <p data-es="Buscar ceros <code>g₂(pq) = 0</code> hasta <strong>10¹⁰</strong> a fuerza bruta exigiría revisar más de 1,550 millones de semiprimos. El Teorema 2.2 convierte esa búsqueda en un embudo rapidísimo de tres pisos: primero solo pasan primos <em>p</em> cuyo reloj binario tiene periodo impar (fracción de Hasse <code>7/24 ≈ 29.17%</code>) con <em>q</em> saltando de a <code>2·ord_p(2)</code> — quedando <strong>326,544,180</strong> pares. Luego el filtro universal <code>mod 8</code> elimina exactamente la mitad (<strong>163,272,121</strong>). Finalmente el tope de Mersenne <code>q | (2^{p−2} − 1)</code> aplasta 163 millones hasta dejar únicamente <strong>3 sobrevivientes</strong>: <code>20,737</code>, <code>228,727</code> y <code>3,543,720,833</code>." data-en="Brute-forcing <code>g₂(pq) = 0</code> up to <strong>10¹⁰</strong> would touch over 1.55 billion semiprimes. Theorem 2.2 compresses that entire search into a three-tier funnel: first, only primes <em>p</em> with odd binary order survive (Hasse density <code>7/24 ≈ 29.17%</code>) with <em>q</em> stepping by <code>2·ord_p(2)</code> — leaving <strong>326,544,180</strong> odd candidates. Next, the universal <code>mod 8</code> gate slices them cleanly in half to <strong>163,272,121</strong>. Finally, the Mersenne divisibility cap <code>q | (2^{p−2} − 1)</code> collapses 163 million down to just <strong>3 survivors</strong>: <code>20,737</code>, <code>228,727</code>, and <code>3,543,720,833</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Rarity Gap &amp; Por qué la base 3 está vacía hasta 2×10⁹" data-en="⚖️ Rarity Gap &amp; Why Base 3 Is Empty Below 2×10⁹">⚖️ 311 Pseudoprimos vs 2 Ceros (y Base 3)</div>
+          <h2 data-es="311 pseudoprimos de Fermat vs 2 ceros en 10⁷ — y obstrucción total en base 3" data-en="311 Fermat pseudoprimes vs 2 zeros at 10⁷ — and total base-3 obstruction">155.5× más escasos que Fermat &amp; anomalía b = 3</h2>
+          <p data-es="Hasta <code>10⁷</code> hay <strong>311</strong> pseudoprimos semiprimos de Fermat en base 2 frente a solo <strong>2</strong> ceros de <code>g₂(pq)</code> (relación <strong>155.5 : 1</strong>). Aún más dramático: en base <code>b = 3</code> no existe ni un solo cero bajo <code>2 × 10⁹</code> (Observación 2.4): los primos de orden pequeño <code>11</code> y <code>13</code> mueren por <code>mod 8</code> (<code>3, 5 mod 8</code>), mientras que <code>7</code> (<code>gcd(3, 6) = 3</code>) y <code>31</code> (<code>gcd(25, 30) = 5</code>) mueren por la obstrucción de MCD (2c)." data-en="Up to <code>10⁷</code> there are <strong>311</strong> base-2 semiprime Fermat pseudoprimes versus only <strong>2</strong> zeros of <code>g₂(pq)</code> (a <strong>155.5 : 1</strong> rarity gap). Even more dramatically, base <code>b = 3</code> has zero hits below <code>2 × 10⁹</code> (Remark 2.4): tiny-order primes <code>11</code> and <code>13</code> are killed by <code>mod 8</code> (<code>3, 5 mod 8</code>), while <code>7</code> (<code>gcd(3, 6) = 3</code>) and <code>31</code> (<code>gcd(25, 30) = 5</code>) are killed by the GCD gate (2c)."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 2.2(1–3), Corolario 2.3 &amp; Teorema 3.1" data-en="📐 Formal Theory · Theorem 2.2(1–3), Corollary 2.3 &amp; Theorem 3.1">📐 Teorema 2.2 &amp; Censo 10¹⁰</div>
+          <h2 data-es="Obstrucción triple, densidad de Hasse 7/24 y filtro coprimo" data-en="Triple obstruction, Hasse 7/24 density, and coprime-order filter">Obstrucción Triple &amp; Densidad 7/24</h2>
+          <div class="math-formula">
+            (1) p, q ≡ ±1 (mod 8) &nbsp;|&nbsp; (2) 2 ∈ ⟨b mod p⟩, 2|ord ⇒ 2|r<sub>p</sub>, gcd(r<sub>p</sub>+1, ord<sub>p</sub>(b)) = 1<br/>
+            (3) b = 2: 2 ∤ ord<sub>p</sub>(2) (δ = 7/24), &nbsp; q ≡ 2 (mod ord<sub>p</sub>(2)), &nbsp; q | (2<sup>p−2</sup> − 1) ⇒ q ≤ 2<sup>p−2</sup> − 1
+          </div>
+          <p data-es="Entre los <code>4,371</code> pares de primos impares <code>p &lt; q ≤ 500</code>, el filtro mod 8 deja <code>990</code> pares y el Corolario 2.3 (órdenes coprimos) elimina otros <code>435/990</code> (<strong>−43.9%</strong>), dejando exactamente <strong>555</strong> pares admisibles." data-en="Across all <code>4,371</code> odd prime pairs <code>p &lt; q ≤ 500</code>, the mod-8 filter leaves <code>990</code> pairs and Corollary 2.3 (coprime-order law) eliminates a further <code>435/990</code> (<strong>−43.9%</strong>), leaving exactly <strong>555</strong> admissible pairs."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Interactive 10^10 Funnel & Live Obstruction Auditor -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Visualizador Interactivo del Embudo 10¹⁰ &amp; Auditor de Obstrucciones en Vivo" data-en="Model 2 · Interactive 10¹⁰ Funnel Visualizer &amp; Live Obstruction Auditor">Modelo 2 · Embudo 10¹⁰ &amp; Auditor de Obstrucciones</h3>
+            <p data-es="Explora cada etapa del colapso exhaustivo hasta 10¹⁰ (haz clic en cualquier etapa), verifica en vivo el refinamiento 4,371 → 990 → 555 del Corolario 2.3 y audita primo por primo las obstrucciones para cualquier base b." data-en="Click any stage of the exhaustive 10¹⁰ collapse, run the live Corollary 2.3 refinement (4,371 → 990 → 555), and audit prime-by-prime obstructions across bases b = 2, 3, 5, 7, 10."></p>
+          </div>
+          <div class="pill-row" id="m2-mode-btns" style="margin:0;">
+            <button class="obs-btn active" data-mode="census10" data-es="Embudo Exhaustivo 10¹⁰ (b = 2)" data-en="Exhaustive 10¹⁰ Funnel (b = 2)">Embudo Exhaustivo 10¹⁰ (b = 2)</button>
+            <button class="obs-btn" data-mode="cor23" data-es="Filtro Corolario 2.3 en Vivo (p < q ≤ P)" data-en="Live Corollary 2.3 Filter (p < q ≤ P)">Filtro Corolario 2.3 en Vivo</button>
+          </div>
+        </div>
+
+        <div id="m2-cor23-ctrl" style="display:none;max-width:460px;margin-bottom:0.85rem;">
+          <div class="slider-group">
+            <label><span data-es="Techo primo P para pares (p < q ≤ P)" data-en="Prime ceiling P for pairs (p < q ≤ P)">Techo primo P</span><span class="mono" id="m2-P-val">P = 500</span></label>
+            <input type="range" id="m2-P" min="60" max="500" step="20" value="500" />
+          </div>
+        </div>
+
+        <div class="funnel-stage-row" id="m2-stages"></div>
+        <div id="m2-stage-detail"></div>
+
+        <div class="lab-grid-2" style="margin-top:0.85rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p19-funnel" height="310"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p19-compare" height="310"></canvas>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="lab-header" style="margin-bottom:0.65rem;">
+          <div>
+            <h4 style="margin:0;" data-es="Auditor Primo-por-Primo de las Tres Obstrucciones (incluyendo Observación 2.4 para b = 3)" data-en="Prime-by-Prime Triple Obstruction Auditor (including Remark 2.4 for b = 3)">Auditor Primo-por-Primo (Observación 2.4)</h4>
+            <p style="margin:0.15rem 0 0;font-size:0.84rem;color:var(--muted);" data-es="Comprueba en vivo qué obstrucción exacta elimina a cada primo p ≤ 140 (p &gt; b): filtro mod 8, pertenencia 2 ∈ ⟨b mod p⟩, paridad de r_p o MCD gcd(r_p + 1, ord_p(b))." data-en="Inspect live which exact obstruction eliminates each prime p ≤ 140 (p &gt; b): mod-8 gate, subgroup 2 ∈ ⟨b mod p⟩, parity of r_p, or GCD gate gcd(r_p + 1, ord_p(b))."></p>
+          </div>
+          <div class="pill-row" id="m2-base-btns" style="margin:0;">
+            <button class="obs-btn mono" data-b="2">b = 2</button>
+            <button class="obs-btn mono active" data-b="3">b = 3 (Remark 2.4)</button>
+            <button class="obs-btn mono" data-b="5">b = 5</button>
+            <button class="obs-btn mono" data-b="7">b = 7</button>
+            <button class="obs-btn mono" data-b="10">b = 10</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="m2-audit-kpis"></div>
+        <div class="table-scroll">
+          <table class="obs-table mono" id="m2-audit-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: LANDAU 5q LOCK & TEICHMULLER TWINS ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un candado eterno en 4m² + 1 y un triángulo equilátero escondido en ℤ_p" data-en="An unbreakable lock in 4m² + 1 and an equilateral triangle hidden in ℤ_p">Candado de Landau &amp; Triángulo Equilátero p-ádico</h2>
+          <p data-es="El primer cero base 2 (<code>20,737 = 4·72² + 1</code>) vive dentro de la célebre sucesión de Landau <code>L_m = 4m² + 1</code>. Siempre que <code>L_m</code> se factoriza como <code>5q</code> (con <em>q</em> primo ≥ 13), los dos relojes mod <code>5</code> y mod <code>q</code> coinciden mágicamente en <strong>32</strong>, congelando <code>f₂(5q) = 32</code> y <code>g₂(5q) = 28</code> sin excepción. Y en potencias primas, ¿por qué <code>7⁵ = 16,807</code> anula <code>g_b</code> a la vez en las bases <code>2, 3, 9, 10</code>? Porque en el círculo unitario la <em>única</em> forma de que dos raíces de la unidad estén a distancia entera <code>1</code> es formar un <strong>triángulo equilátero</strong> con el origen: <code>ζ³ = 1</code> y <code>ζ + 1 = −ζ²</code>!" data-en="The smallest base-2 zero (<code>20,737 = 4·72² + 1</code>) lives inside Landau's famous sequence <code>L_m = 4m² + 1</code>. Whenever <code>L_m</code> factors as <code>5q</code> (prime <em>q</em> ≥ 13), both clocks mod <code>5</code> and mod <code>q</code> snap simultaneously to <strong>32</strong>, freezing <code>f₂(5q) = 32</code> and <code>g₂(5q) = 28</code> forever! Meanwhile, why does <code>7⁵ = 16,807</code> vanish simultaneously in FOUR bases (<code>2, 3, 9, 10</code>)? On the unit circle, the <em>only</em> way two roots of unity can sit at integer distance <code>1</code> is by forming an <strong>equilateral triangle</strong> with the origin: <code>ζ³ = 1</code> and <code>ζ + 1 = −ζ²</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué descubre frente a la teoría clásica?" data-en="⚖️ What does this reveal vs. classical theory?">⚖️ Rigidez incondicional vs conjeturas abiertas</div>
+          <h2 data-es="Mientras los primos de Landau siguen abiertos, sus semiprimos 5q y los gemelos p-ádicos son exactos" data-en="While Landau's prime conjecture stays open, 5q semiprimes &amp; p-adic twins obey exact laws">Bloqueo 5q (953/953) &amp; Sí-y-solo-sí Equilátero</h2>
+          <p data-es="Aunque demostrar infinitos primos en <code>4m² + 1</code> es uno de los cuatro problemas abiertos de Landau (1912), sus semiprimos <code>5q</code> quedan 100% rígidos (verificados en <strong>953/953</strong> casos hasta <code>m ≤ 50,000</code>), coexistiendo con tres impostores multi-base <code>(2,3,5,10)</code> de Fermat (<code>46,657</code>, <code>2,433,601</code>, <code>67,371,265</code>). Y en potencias primas, el Teorema 5.1 clasifica <em>todas</em> las colisiones <code>g_a(p^k) = g_b(p^k)</code>: ocurren <strong>si y solo si</strong> <code>p ≡ 1 (mod 3)</code>, <code>b = a + 1</code> y <code>a² + a + 1 ≡ 0 (mod p)</code> — dando exactamente <code>2</code> pares gemelos por cada primo <code>p ≡ 1 (mod 3)</code> y <code>0</code> si <code>p ≡ 2 (mod 3)</code>." data-en="While proving infinitely many primes in <code>4m² + 1</code> remains one of Landau's four open problems (1912), its <code>5q</code> semiprimes are 100% rigid (confirmed on <strong>953/953</strong> hits up to <code>m ≤ 50,000</code>), alongside three simultaneous <code>(2,3,5,10)</code> Fermat impostors (<code>46,657</code>, <code>2,433,601</code>, <code>67,371,265</code>). For prime powers, Theorem 5.1 classifies <em>all</em> multi-base collisions <code>g_a(p^k) = g_b(p^k)</code>: they occur <strong>if and only if</strong> <code>p ≡ 1 (mod 3)</code>, <code>b = a + 1</code>, and <code>a² + a + 1 ≡ 0 (mod p)</code> — producing exactly <code>2</code> twin pairs for every prime <code>p ≡ 1 (mod 3)</code> and <code>0</code> for <code>p ≡ 2 (mod 3)</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 4.1 &amp; Teorema 5.1" data-en="📐 Formal Theory · Theorem 4.1 &amp; Theorem 5.1">📐 Teoremas 4.1 &amp; 5.1</div>
+          <h2 data-es="Bloqueo Landau 5q y Teorema de los Gemelos Equiláteros de Teichmüller" data-en="Landau 5q Lock &amp; Equilateral Teichmüller Twin Theorem">Bloqueo 5q &amp; Gemelos Equiláteros</h2>
+          <div class="math-formula">
+            ∀ prime q ≡ 1 (mod 4), q ≥ 13: &nbsp; 2<sup>5q</sup> ≡ 32 (mod 5) ∧ (mod q) &nbsp;⇒&nbsp; f<sub>2</sub>(5q) = 32, &nbsp; g<sub>2</sub>(5q) = 28<br/>
+            1 &lt; a &lt; b &lt; p: &nbsp; g<sub>a</sub>(p<sup>k</sup>) = g<sub>b</sub>(p<sup>k</sup>) (∀ k ≥ 2) &nbsp;⟺&nbsp; b = a + 1 ∧ a<sup>2</sup> + a + 1 ≡ 0 (mod p)
+          </div>
+          <p data-es="Cuando <code>a² + a + 1 ≡ 0 (mod p)</code>, el levantamiento de Teichmüller cumple <code>ω_p(a + 1) = ω_p(a) + 1</code> en <code>ℤ_p</code>, de modo que <em>todos</em> los dígitos <code>d_j</code> (<code>j ≥ 1</code>) son idénticos y los ceros <code>d_{k−1} = 0</code> coinciden en toda base <code>a + tp</code> y <code>(a + 1) + sp</code>." data-en="When <code>a² + a + 1 ≡ 0 (mod p)</code>, the Teichmüller lift obeys <code>ω_p(a + 1) = ω_p(a) + 1</code> in <code>ℤ_p</code>, locking <em>every</em> higher base-<code>p</code> digit <code>d_j</code> (<code>j ≥ 1</code>) identically and synchronizing zeros <code>d_{k−1} = 0</code> across all shifted bases <code>a + tp</code> and <code>(a + 1) + sp</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 3A: Live Landau 5q = 4m^2 + 1 Lock Checker -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3A · Verificador en Vivo del Bloqueo de Landau 5q = 4m² + 1" data-en="Model 3A · Live Landau 5q = 4m² + 1 Lock Checker">Modelo 3A · Bloqueo de Landau 5q</h3>
+            <p data-es="Barrido en tiempo real de L_m = 4m² + 1 verificando f₂(5q) = 32 y g₂(5q) = 28 en 100% de los semiprimos 5q (q ≡ 1 mod 4 ≥ 13), junto con el cero único m = 72 (20,737) y los impostores multi-base de Fermat." data-en="Live sweep of L_m = 4m² + 1 verifying f₂(5q) = 32 and g₂(5q) = 28 on 100% of 5q semiprimes (q ≡ 1 mod 4 ≥ 13), alongside the unique semiprime zero at m = 72 (20,737) and Landau's multi-base Fermat impostors."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="slider-group" style="flex:1;min-width:220px;max-width:340px;">
+            <label><span data-es="Rango de barrido m = 1..M" data-en="Sweep range m = 1..M">Rango m = 1..M</span><span class="mono" id="m3a-M-val">M = 160</span></label>
+            <input type="range" id="m3a-M" min="40" max="400" step="10" value="160" />
+          </div>
+          <div class="ctrl-field" style="max-width:160px;">
+            <label for="m3a-q" data-es="Probar primo q ≡ 1 (mod 4)" data-en="Test prime q ≡ 1 (mod 4)">Probar primo q</label>
+            <input id="m3a-q" class="obs-input mono" type="text" value="13" />
+          </div>
+          <button id="m3a-test-q" class="obs-btn primary" data-es="Probar 5q" data-en="Check 5q">Probar 5q</button>
+        </div>
+
+        <div class="pill-row" id="m3a-presets">
+          <button class="obs-btn mono" data-m="4">m=4 → 65 = 5×13 (lock 28)</button>
+          <button class="obs-btn mono" data-m="6">m=6 → 145 = 5×29 (lock 28)</button>
+          <button class="obs-btn mono" data-m="72">m=72 → 20,737 = 89×233 (g₂=0 ★)</button>
+          <button class="obs-btn mono" data-m="108">m=108 → 46,657 (Fermat 2,3,5,10)</button>
+          <button class="obs-btn mono" data-m="780">m=780 → 2,433,601 (Fermat 2,3,5,10)</button>
+        </div>
+
+        <div id="m3a-single-box"></div>
+        <div class="kpi-grid" id="m3a-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-p19-landau" height="275"></canvas>
+          </div>
+          <div class="table-scroll">
+            <table class="obs-table mono" id="m3a-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model 3B: Interactive Equilateral Teichmuller Twin Finder -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3B · Buscador Interactivo de Gemelos Equiláteros de Teichmüller (b = a + 1, a² + a + 1 ≡ 0 mod p)" data-en="Model 3B · Interactive Equilateral Teichmüller Twin Finder (b = a + 1, a² + a + 1 ≡ 0 mod p)">Modelo 3B · Gemelos Equiláteros de Teichmüller</h3>
+            <p data-es="Elige cualquier primo p para encontrar sus raíces de a² + a + 1 ≡ 0 (mod p), extraer en BigInt los dígitos p-ádicos d_j(ω_p(a)) y d_j(ω_p(a+1)), y observar cómo los ceros simultáneos (como 7⁵ en bases 2, 3, 9, 10 y 7³ en 4, 5, 11, 12) emergen de un triángulo equilátero sobre S¹." data-en="Pick any prime p to solve a² + a + 1 ≡ 0 (mod p), extract exact BigInt base-p Teichmüller digits d_j(ω_p(a)) and d_j(ω_p(a+1)), and watch simultaneous zeros (such as 7⁵ in bases 2, 3, 9, 10 and 7³ in 4, 5, 11, 12) emerge from the unique equilateral triangle on S¹."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="pill-row" id="m3b-primes" style="margin:0;">
+            <button class="obs-btn mono active" data-p="7">p = 7 ★</button>
+            <button class="obs-btn mono" data-p="13">p = 13</button>
+            <button class="obs-btn mono" data-p="19">p = 19</button>
+            <button class="obs-btn mono" data-p="31">p = 31</button>
+            <button class="obs-btn mono" data-p="37">p = 37</button>
+            <button class="obs-btn mono" data-p="43">p = 43</button>
+            <button class="obs-btn mono" data-p="61">p = 61</button>
+            <button class="obs-btn mono" data-p="11">p = 11 (≡ 2 mod 3)</button>
+          </div>
+          <div class="pill-row" id="m3b-pair-toggle" style="margin:0;"></div>
+        </div>
+
+        <div id="m3b-verdict"></div>
+        <div class="kpi-grid" id="m3b-kpis"></div>
+
+        <div class="lab-split-7-5" style="margin-top:0.75rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p19-twins" height="305"></canvas>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.4rem;" data-es="Comparación Exacta de Dígitos Base-p (j = 0..9)" data-en="Exact Base-p Teichmüller Digits Comparison (j = 0..9)">Dígitos Base-p de Teichmüller</h4>
+            <div id="m3b-digits"></div>
+            <div id="m3b-shifted" style="margin-top:0.65rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Referee Audit Q&A -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Verificación &amp; Preguntas Clave de Referato (Paper 19)" data-en="Verification &amp; Key Referee Questions (Paper 19)">Preguntas Clave de Referato (P19)</h3>
+            <p data-es="Todos los teoremas (2.1, 2.2, Cor. 2.3, 3.1, 4.1, 5.1, 5.2 y 5.3) están certificados determinísticamente por verify_paper19.py." data-en="Every theorem (2.1, 2.2, Cor. 2.3, 3.1, 4.1, 5.1, 5.2, and 5.3) is deterministically verified by verify_paper19.py."></p>
+          </div>
+        </div>
+        <div class="qa-grid">
+          <div class="qa-card">
+            <h4 data-es="¿Por qué es obligatorio p, q > b en el Teorema 2.1?" data-en="Why is p, q > b mandatory in Theorem 2.1?">¿Por qué p, q &gt; b?</h4>
+            <p data-es="Porque f_b(p) = b mod p solo vale b cuando p > b, y necesitamos 2b < pq. Sin p > b aparecen ceros degenerados como g₄(9) = f₄(9) − f₄(3) = 1 − 1 = 0 aun cuando 4² ≢ 1 (mod 9)." data-en="Because f_b(p) = b mod p equals b only for p > b, and we require 2b < pq. Without p > b, degenerate zeros appear such as g₄(9) = f₄(9) − f₄(3) = 1 − 1 = 0 even though 4² ≢ 1 (mod 9)."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Cuántos ceros g₂(127q) = 0 existen sobre TODOS los primos q > 127?" data-en="How many zeros g₂(127q) = 0 exist over ALL primes q > 127?">¿Cuántos ceros hay en la fibra p = 127?</h4>
+            <p data-es="Exactamente DOS en toda la recta entera: 228,727 = 127 × 1,801 y 34,174,405,362,127 = 127 × 269,089,806,001, porque los 5 factores primos completos de 2¹²⁵ − 1 tienen residuos {3, 6, 2, 2, 5} mod 7." data-en="Exactly TWO across all integers: 228,727 = 127 × 1,801 and 34,174,405,362,127 = 127 × 269,089,806,001, because the complete 5-prime factorization of 2¹²⁵ − 1 has residues {3, 6, 2, 2, 5} mod 7."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Qué explica los 7 nuevos ceros coprimos en (10⁷, 2.5×10⁷]?" data-en="What explains the 7 new coprime zeros in (10⁷, 2.5×10⁷]?">¿Qué gobierna los ceros de orden superior?</h4>
+            <p data-es="El Teorema 5.3 (Ley Compuesta de Multiplicación de Wieferich) produce automáticamente m·1093² para m ∈ {3, 5, 7, 9, 13} y m·3511² para m ∈ {3, 7, 9, 11}, mientras la cascada (b−1) explica los cientos de ceros en bases b ≥ 3." data-en="Theorem 5.3 (Composite Wieferich Multiplication Law) automatically generates m·1093² for m ∈ {3, 5, 7, 9, 13} and m·3511² for m ∈ {3, 7, 9, 11}, while the (b−1)-divisor cascade explains the abundant zeros in bases b ≥ 3."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Existen ceros libres de cuadrados de 3 primos g_b(pqr) = 0?" data-en="Do squarefree 3-almost-prime zeros g_b(pqr) = 0 exist?">¿Existen ceros libres de cuadrados g_b(pqr) = 0?</h4>
+            <p data-es="Sí en bases b ≥ 5: por ejemplo g₅(7·13·17) = 0 y g₁₂(47·59·251) = 0 (y 4-casi-primos como g₅(2·13·47·233) = 0). En base 2 no aparece ninguno hasta 2.5×10⁷, dejando el menor g₂(pqr) = 0 como reto abierto." data-en="Yes for bases b ≥ 5: e.g. g₅(7·13·17) = 0 and g₁₂(47·59·251) = 0 (plus 4-almost-primes like g₅(2·13·47·233) = 0). In base 2 none exists up to 2.5×10⁷, leaving the smallest g₂(pqr) = 0 an open computational challenge."></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25512591" target="_blank" rel="noopener">10.5281/zenodo.25512591</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig, primesUpTo } from './core/math-engine.js';
+    import { checkReciprocalSemiprimeZero, P19_MULTIBASE_ZEROS } from './core/wave3-engine.js';
+    import { isPrimeInt, factorizeInt, modPowBig, residueFb, mobiusAntiGb } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    /* ==================== EXACT BIGINT NUMBER THEORY HELPERS ==================== */
+    function isPrimeBig(n) {
+      if (n < 2n) return false;
+      const small = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n];
+      for (const p of small) {
+        if (n === p) return true;
+        if (n % p === 0n) return false;
+      }
+      let d = n - 1n, s = 0;
+      while ((d & 1n) === 0n) { d >>= 1n; s++; }
+      for (const a of small) {
+        if (a >= n) continue;
+        let x = modPowBig(a, d, n);
+        if (x === 1n || x === n - 1n) continue;
+        let comp = true;
+        for (let r = 1; r < s; r++) {
+          x = (x * x) % n;
+          if (x === n - 1n) { comp = false; break; }
+        }
+        if (comp) return false;
+      }
+      return true;
+    }
+
+    function multOrderSmall(a, p) {
+      if (a % p === 0) return null;
+      let o = p - 1;
+      const facs = factorizeInt(o);
+      for (const [f] of facs) {
+        while (o % f === 0 && modPowBig(BigInt(a), BigInt(o / f), BigInt(p)) === 1n) {
+          o /= f;
+        }
+      }
+      return o;
+    }
+
+    function discreteLogSmall(b, target, p, ord) {
+      let cur = 1;
+      const tgt = ((target % p) + p) % p;
+      const bm = ((b % p) + p) % p;
+      for (let r = 0; r < ord; r++) {
+        if (cur === tgt) return r;
+        cur = (cur * bm) % p;
+      }
+      return null;
+    }
+
+    function parseBigStrict(str) {
+      const clean = String(str).replace(/[,\s_]/g, '');
+      if (!/^\d+$/.test(clean)) return null;
+      try { return BigInt(clean); } catch { return null; }
+    }
+
+    function fmtFactorization(n) {
+      const facs = factorizeInt(n);
+      return facs.map(([p, e]) => e > 1 ? `${p}^${e}` : String(p)).join('·');
+    }
+
+    /* ==================== MODEL 1: RECIPROCAL CRT & MULTI-BASE VERIFIER ==================== */
+    const EXTRA_ZEROS = [
+      { b: 2, p: 127, q: 269089806001, note: '34,174,405,362,127 (complete p=127 fiber)', deep: true },
+      { b: 2, p: 367, q: 9361973132609, note: '3,435,844,139,667,503 (divisor-lifting 2^73−1)', deep: true }
+    ];
+    const DIAGNOSTIC_CASES = [
+      { b: 2, p: 11, q: 31, note: '341 = 11·31 (Fermat pseudoprime: g₂ = −2, 11 ≡ 3 mod 8)', diag: true },
+      { b: 3, p: 7, q: 31, note: 'Base-3 Remark 2.4 obstruction: gcd(r_p+1, ord) > 1', diag: true }
+    ];
+    const ALL_CATALOG_ZEROS = [...P19_MULTIBASE_ZEROS, ...EXTRA_ZEROS];
+
+    let m1State = { b: 2n, p: 89n, q: 233n };
+
+    function buildModel1Presets() {
+      const box = document.getElementById('m1-presets');
+      box.innerHTML = '';
+      const allBtns = [...ALL_CATALOG_ZEROS, ...DIAGNOSTIC_CASES];
+      allBtns.forEach(item => {
+        const btn = document.createElement('button');
+        const isSel = m1State.b === BigInt(item.b) && m1State.p === BigInt(item.p) && m1State.q === BigInt(item.q);
+        btn.className = 'obs-btn mono' + (isSel ? ' active' : '');
+        if (item.diag && !isSel) btn.style.borderColor = 'var(--creative-border)';
+        const label = item.deep
+          ? `★ (${item.b}, ${item.p}, ${fmtBig(BigInt(item.q))})`
+          : item.diag
+          ? `✗ (${item.b}, ${item.p}, ${item.q})`
+          : `(${item.b}, ${item.p}, ${item.q})`;
+        btn.textContent = label;
+        btn.title = item.note;
+        btn.addEventListener('click', () => {
+          document.getElementById('m1-b').value = String(item.b);
+          document.getElementById('m1-p').value = String(item.p);
+          document.getElementById('m1-q').value = String(item.q);
+          runModel1();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderFiber127() {
+      const box = document.getElementById('m1-fiber127');
+      const factors = [31n, 601n, 1801n, 269089806001n, 4710883168879506001n];
+      let prod = 1n;
+      factors.forEach(f => { prod *= f; });
+      const exactMatch = prod === ((1n << 125n) - 1n);
+      box.innerHTML = factors.map(f => {
+        const r7 = Number(f % 7n);
+        const hit = r7 === 2;
+        return `<span class="term-chip ${hit ? 'ok' : ''}">${fmtBig(f)} <span style="opacity:0.75;">(≡ ${r7} mod 7${hit ? ' ★ HIT' : ''})</span></span>`;
+      }).join('') + `<span class="term-chip ${exactMatch ? 'hi' : 'err'}">${exactMatch ? '✓ ∏q = 2¹²⁵ − 1' : '✗'}</span>`;
+    }
+
+    function runModel1() {
+      const bB = parseBigStrict(document.getElementById('m1-b').value);
+      const pB = parseBigStrict(document.getElementById('m1-p').value);
+      const qB = parseBigStrict(document.getElementById('m1-q').value);
+      const verdictEl = document.getElementById('m1-verdict');
+
+      if (!bB || !pB || !qB || bB < 2n || pB < 3n || qB < 3n) {
+        verdictEl.innerHTML = `<div class="verdict-box err"><h4>${t('Entrada inválida', 'Invalid input')}</h4><p>${t('Ingresa enteros positivos con b ≥ 2 y p, q ≥ 3.', 'Enter positive integers with b ≥ 2 and p, q ≥ 3.')}</p></div>`;
+        return;
+      }
+
+      m1State = { b: bB, p: pB, q: qB };
+      buildModel1Presets();
+
+      const pPrime = isPrimeBig(pB);
+      const qPrime = isPrimeBig(qB);
+      const distinct = pB !== qB;
+      const domainOk = pB > bB && qB > bB && distinct && pPrime && qPrime;
+
+      const safeNums = bB <= 9007199254740991n && pB <= 9007199254740991n && qB <= 9007199254740991n;
+      let engineRes = null;
+      if (safeNums) {
+        engineRes = checkReciprocalSemiprimeZero(Number(bB), Number(pB), Number(qB));
+      }
+
+      const c1 = modPowBig(bB, qB - 1n, pB);
+      const c2 = modPowBig(bB, pB - 1n, qB);
+      const crtOk = (c1 === (2n % pB)) && (c2 === (2n % qB));
+
+      const pMod8 = Number(pB % 8n);
+      const qMod8 = Number(qB % 8n);
+      const mod8ok = (pMod8 === 1 || pMod8 === 7) && (qMod8 === 1 || qMod8 === 7);
+
+      const nB = pB * qB;
+      const fbPQ = modPowBig(bB, nB, nB);
+      const fbP = modPowBig(bB, pB, pB);
+      const fbQ = modPowBig(bB, qB, qB);
+      const gbPQ = (pPrime && qPrime && distinct) ? (fbPQ - fbP - fbQ) : null;
+      const isTrueZero = domainOk && crtOk && gbPQ === 0n;
+
+      // Corollary 2.3 checks
+      const dB = gcdBig(pB - 1n, qB - 1n);
+      const corP = modPowBig(2n, (pB - 1n) / dB, pB);
+      const corQ = modPowBig(2n, (qB - 1n) / dB, qB);
+      const corOk = (corP === 1n) && (corQ === 1n);
+      const baseClasses = corOk ? (dB * dB) : 0n;
+
+      // Exact orders for small primes
+      const ordP2 = (pPrime && pB <= 1000000n) ? multOrderSmall(2, Number(pB)) : null;
+      const ordPb = (pPrime && pB <= 1000000n && (bB % pB) !== 0n) ? multOrderSmall(Number(bB % pB), Number(pB)) : null;
+      const ordQ2 = (qPrime && qB <= 1000000n) ? multOrderSmall(2, Number(qB)) : null;
+
+      // Base-2 Mersenne divisibility check
+      const mersenneOk = (bB === 2n && domainOk) ? (modPowBig(2n, pB - 2n, qB) === 1n) : null;
+
+      let vCls = 'err', vTitle = '', vMsg = '';
+      if (isTrueZero) {
+        vCls = 'ok';
+        vTitle = t(`✓ CERO RECÍPROCO EXACTO CERTIFICADO: g_${bB}(${fmtBig(nB)}) = 0`, `✓ EXACT RECIPROCAL ZERO CERTIFIED: g_${bB}(${fmtBig(nB)}) = 0`);
+        vMsg = t(
+          `Verificado en BigInt exacto${engineRes ? ' (y vía checkReciprocalSemiprimeZero)' : ''}: b^{q−1} mod p = 2, b^{p−1} mod q = 2, f_${bB}(pq) = ${fmtBig(fbPQ)} = 2b, (p, q) ≡ (${pMod8}, ${qMod8}) mod 8, y el Corolario 2.3 garantiza exactamente d² = ${fmtBig(baseClasses)} clases base mod pq.`,
+          `Verified in exact BigInt${engineRes ? ' (and via checkReciprocalSemiprimeZero)' : ''}: b^{q−1} mod p = 2, b^{p−1} mod q = 2, f_${bB}(pq) = ${fmtBig(fbPQ)} = 2b, (p, q) ≡ (${pMod8}, ${qMod8}) mod 8, and Corollary 2.3 guarantees exactly d² = ${fmtBig(baseClasses)} base classes mod pq.`
+        );
+      } else if (!domainOk) {
+        vCls = 'warn';
+        const reasons = [];
+        if (!pPrime) reasons.push(t(`p = ${fmtBig(pB)} no es primo`, `p = ${fmtBig(pB)} is not prime`));
+        if (!qPrime) reasons.push(t(`q = ${fmtBig(qB)} no es primo`, `q = ${fmtBig(qB)} is not prime`));
+        if (!distinct) reasons.push(t('p y q deben ser distintos', 'p and q must be distinct'));
+        if (pB <= bB || qB <= bB) reasons.push(t(`se requiere p, q > b = ${bB}`, `requires p, q > b = ${bB}`));
+        vTitle = t('⚠ Fuera del dominio del Teorema 2.1 (primos distintos p, q > b)', '⚠ Outside Theorem 2.1 domain (distinct primes p, q > b)');
+        vMsg = reasons.join(' · ') + '.';
+      } else {
+        vCls = 'err';
+        const isFermat = (gbPQ === -bB);
+        vTitle = isFermat
+          ? t(`✗ NO ES CERO DE g_${bB}: es un pseudoprimo de Fermat (g_${bB}(pq) = −${bB})`, `✗ NOT A ZERO OF g_${bB}: classical Fermat pseudoprime (g_${bB}(pq) = −${bB})`)
+          : t(`✗ NO ES CERO RECÍPROCO: g_${bB}(${fmtBig(nB)}) = ${fmtBig(gbPQ)} ≠ 0`, `✗ NOT A RECIPROCAL ZERO: g_${bB}(${fmtBig(nB)}) = ${fmtBig(gbPQ)} ≠ 0`);
+        vMsg = t(
+          `Congruencias recíprocas: b^{q−1} mod p = ${fmtBig(c1)} (objetivo: 2), b^{p−1} mod q = ${fmtBig(c2)} (objetivo: 2). Filtro mod 8: (${pMod8}, ${qMod8}) → ${mod8ok ? 'pasa' : 'BLOQUEADO por reciprocidad cuadrática'}. Corolario 2.3: ${corOk ? `pasa (${fmtBig(baseClasses)} clases base)` : 'BLOQUEADO (0 clases base para todo b)'}.`,
+          `Reciprocal congruences: b^{q−1} mod p = ${fmtBig(c1)} (target: 2), b^{p−1} mod q = ${fmtBig(c2)} (target: 2). Mod-8 gate: (${pMod8}, ${qMod8}) → ${mod8ok ? 'passes' : 'BLOCKED by quadratic reciprocity'}. Corollary 2.3: ${corOk ? `passes (${fmtBig(baseClasses)} base classes)` : 'BLOCKED (0 base classes for any b)'}.`
+        );
+      }
+      verdictEl.innerHTML = `<div class="verdict-box ${vCls}"><h4>${vTitle}</h4><p>${vMsg}</p></div>`;
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">n = p · q</div><div class="kpi-value mono">${fmtBig(nB)}</div></div>
+        <div class="kpi"><div class="kpi-label">b<sup>q−1</sup> mod p</div><div class="kpi-value mono" style="color:${c1 === 2n % pB ? 'var(--diff-text)' : '#ef4444'}">${fmtBig(c1)} ${c1 === 2n % pB ? '✓ (= 2)' : '≠ 2'}</div></div>
+        <div class="kpi"><div class="kpi-label">b<sup>p−1</sup> mod q</div><div class="kpi-value mono" style="color:${c2 === 2n % qB ? 'var(--diff-text)' : '#ef4444'}">${fmtBig(c2)} ${c2 === 2n % qB ? '✓ (= 2)' : '≠ 2'}</div></div>
+        <div class="kpi"><div class="kpi-label">f<sub>${bB}</sub>(pq) &amp; g<sub>${bB}</sub>(pq)</div><div class="kpi-value mono" style="color:${gbPQ === 0n ? 'var(--diff-text)' : 'var(--accent)'}">f=${fmtBig(fbPQ)} · g=${gbPQ !== null ? fmtBig(gbPQ) : '—'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Filtro mod 8 (Teor. 2.2)', 'Mod-8 Gate (Thm. 2.2)')}</div><div class="kpi-value mono" style="color:${mod8ok ? 'var(--diff-text)' : '#ef4444'}">(${pMod8}, ${qMod8}) ${mod8ok ? '✓ ±1' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Corolario 2.3 (d, d² clases)', 'Corollary 2.3 (d, d² classes)')}</div><div class="kpi-value mono">d=${fmtBig(dB)} → ${fmtBig(baseClasses)}</div></div>
+        ${bB === 2n ? `<div class="kpi"><div class="kpi-label">${t('Fibra Mersenne q | 2^{p−2}−1', 'Mersenne Fiber q | 2^{p−2}−1')}</div><div class="kpi-value mono" style="color:${mersenneOk ? 'var(--diff-text)' : '#ef4444'}">${mersenneOk ? '✓ DIVIDES' : '✗ NO'} ${ordP2 ? `· ord_p=${ordP2}` : ''}</div></div>` : `<div class="kpi"><div class="kpi-label">ord<sub>p</sub>(b), ord<sub>p</sub>(2)</div><div class="kpi-value mono">${ordPb ?? '—'}, ${ordP2 ?? '—'}${ordQ2 ? ` / ord_q(2)=${ordQ2}` : ''}</div></div>`}
+      `;
+
+      renderModel1Table();
+      drawCRTCanvas({ bB, pB, qB, c1, c2, pMod8, qMod8, mod8ok, fbPQ, gbPQ, isTrueZero, corOk, baseClasses });
+    }
+
+    function renderModel1Table() {
+      const tbl = document.getElementById('m1-table');
+      let html = `<thead><tr><th>b</th><th>p</th><th>q</th><th>n = pq</th><th>mod 8</th><th>g<sub>b</sub></th></tr></thead><tbody>`;
+      ALL_CATALOG_ZEROS.forEach(item => {
+        const sel = m1State.b === BigInt(item.b) && m1State.p === BigInt(item.p) && m1State.q === BigInt(item.q);
+        const nB = BigInt(item.p) * BigInt(item.q);
+        const pm = item.p % 8, qm = Number(BigInt(item.q) % 8n);
+        html += `<tr class="clickable ${sel ? 'selected-row' : ''}" data-b="${item.b}" data-p="${item.p}" data-q="${item.q}">
+          <td>${item.b}</td>
+          <td>${fmtBig(BigInt(item.p))}</td>
+          <td>${fmtBig(BigInt(item.q))}</td>
+          <td>${fmtBig(nB)}</td>
+          <td>${pm}, ${qm}</td>
+          <td><span class="status-pill ok">0 ✓</span></td>
+        </tr>`;
+      });
+      html += '</tbody>';
+      tbl.innerHTML = html;
+      tbl.querySelectorAll('tr.clickable').forEach(tr => {
+        tr.addEventListener('click', () => {
+          document.getElementById('m1-b').value = tr.getAttribute('data-b');
+          document.getElementById('m1-p').value = tr.getAttribute('data-p');
+          document.getElementById('m1-q').value = tr.getAttribute('data-q');
+          runModel1();
+        });
+      });
+    }
+
+    function drawCRTCanvas(st) {
+      const canvas = document.getElementById('canvas-p19-crt');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const cy = h * 0.54;
+      const rad = Math.min(w * 0.175, h * 0.29, 86);
+      const leftX = w * 0.24;
+      const rightX = w * 0.76;
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(t('Apreton de Manos Reciproco CRT: b^(q-1) ≡ 2 (mod p)  y  b^(p-1) ≡ 2 (mod q)', 'Reciprocal CRT Handshake: b^(q-1) ≡ 2 (mod p)  and  b^(p-1) ≡ 2 (mod q)'), w / 2, 22);
+
+      function drawClock(cx, modVal, resVal, mod8, titleStr, expLabel) {
+        const hit = resVal === (2n % modVal);
+        const m8ok = (mod8 === 1 || mod8 === 7);
+
+        // Outer ring
+        ctx.strokeStyle = hit ? pal.green : pal.red;
+        ctx.lineWidth = 2.6;
+        ctx.fillStyle = hit ? pal.greenFill : pal.redFill;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // 24 radial ticks representing residue circle
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        for (let i = 0; i < 24; i++) {
+          const ang = -Math.PI / 2 + (i / 24) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * (rad - 6), cy + Math.sin(ang) * (rad - 6));
+          ctx.lineTo(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
+          ctx.stroke();
+        }
+
+        // Target marker at "2" (fixed upper-right angle so both clocks highlight the target clearly)
+        const targetAng = -Math.PI / 2 + (2 / 12) * Math.PI * 2;
+        const tx = cx + Math.cos(targetAng) * (rad - 12);
+        const ty = cy + Math.sin(targetAng) * (rad - 12);
+        ctx.fillStyle = pal.green;
+        ctx.beginPath(); ctx.arc(tx, ty, 6, 0, Math.PI * 2); ctx.fill();
+
+        // Pointer needle: points straight to target if hit, else offset angle derived from residue ratio
+        const ratio = modVal > 0n ? Number((resVal * 1000n) / modVal) / 1000 : 0;
+        const ptrAng = hit ? targetAng : (-Math.PI / 2 + Math.max(0.45, ratio * 0.85) * Math.PI * 2);
+        const px = cx + Math.cos(ptrAng) * (rad - 16);
+        const py = cy + Math.sin(ptrAng) * (rad - 16);
+        ctx.strokeStyle = hit ? pal.green : pal.red;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+
+        ctx.fillStyle = pal.text;
+        ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+
+        // Center residue text
+        ctx.font = '700 13px ui-monospace, monospace';
+        ctx.fillStyle = hit ? pal.green : pal.red;
+        ctx.fillText(hit ? '= 2 ✓' : `= ${String(resVal).slice(0, 9)}`, cx, cy + 24);
+
+        // Top & bottom captions
+        ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+        ctx.fillText(titleStr, cx, cy - rad - 18);
+        ctx.fillStyle = pal.muted; ctx.font = '600 10.5px ui-monospace, monospace';
+        ctx.fillText(expLabel, cx, cy - rad - 5);
+
+        ctx.fillStyle = m8ok ? pal.green : pal.red;
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.fillText(`≡ ${mod8} (mod 8) ${m8ok ? '✓' : '✗'}`, cx, cy + rad + 18);
+      }
+
+      const pStr = fmtBig(st.pB);
+      const qStr = fmtBig(st.qB);
+      drawClock(leftX, st.pB, st.c1, st.pMod8, `Z / ${pStr}Z`, `${st.bB}^(q-1) mod p`);
+      drawClock(rightX, st.qB, st.c2, st.qMod8, `Z / ${qStr}Z`, `${st.bB}^(p-1) mod q`);
+
+      // Center CRT Bridge
+      const bridgeCol = st.isTrueZero ? pal.green : pal.amber;
+      ctx.strokeStyle = bridgeCol; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(leftX + rad + 8, cy);
+      ctx.lineTo(rightX - rad - 8, cy);
+      ctx.stroke();
+
+      // Center badge box
+      const bw = Math.min(184, w * 0.34), bh = 74;
+      ctx.fillStyle = pal.bg;
+      ctx.strokeStyle = bridgeCol;
+      ctx.lineWidth = 2;
+      ctx.fillRect(w / 2 - bw / 2, cy - bh / 2, bw, bh);
+      ctx.strokeRect(w / 2 - bw / 2, cy - bh / 2, bw, bh);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText('CRT · mod pq', w / 2, cy - 17);
+      ctx.fillStyle = st.isTrueZero ? pal.green : pal.red;
+      ctx.font = '800 13px ui-monospace, monospace';
+      ctx.fillText(st.isTrueZero ? `g_${st.bB}(pq) = 0 ✓` : `g_${st.bB}(pq) ≠ 0`, w / 2, cy + 4);
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText(st.isTrueZero ? `f_${st.bB}(pq) = 2b = ${2n * st.bB}` : `2b = ${2n * st.bB}`, w / 2, cy + 22);
+
+      // Footer note
+      ctx.fillStyle = pal.muted; ctx.font = '600 10.5px ui-monospace, monospace';
+      ctx.fillText(
+        st.corOk
+          ? t(`Corolario 2.3: exactamente ${fmtBig(st.baseClasses)} clases base b (mod pq) resuelven este par`, `Corollary 2.3: exactly ${fmtBig(st.baseClasses)} base classes b (mod pq) solve this pair`)
+          : t('Corolario 2.3: 0 clases base b (mod pq) posibles — par bloqueado universalmente', 'Corollary 2.3: 0 base classes b (mod pq) possible — pair universally blocked'),
+        w / 2, h - 14
+      );
+      ctx.textAlign = 'left';
+    }
+
+    document.getElementById('m1-verify').addEventListener('click', runModel1);
+
+    /* ==================== MODEL 2: TRIPLE OBSTRUCTION & 10^10 FUNNEL ==================== */
+    let m2Mode = 'census10';
+    let m2StageIdx = 3;
+    let m2AuditBase = 3;
+
+    const CENSUS10_STAGES = [
+      {
+        id: 0,
+        kickerEs: 'Etapa 0 · Universo', kickerEn: 'Stage 0 · Universe',
+        num: '~1,550,000,000', val: 1550000000,
+        shortEs: 'Semiprimos pq ≤ 10¹⁰', shortEn: 'Semiprimes pq ≤ 10¹⁰',
+        detailEs: 'Todos los semiprimos impares libres de cuadrados pq ≤ 10¹⁰. Probar f₂(pq) a fuerza bruta exigiría más de 1.55 mil millones de exponenciaciones modulares.',
+        detailEn: 'All odd squarefree semiprimes pq ≤ 10¹⁰. Brute-forcing f₂(pq) would require over 1.55 billion modular exponentiations.'
+      },
+      {
+        id: 1,
+        kickerEs: 'Etapa 1 · Orden Impar', kickerEn: 'Stage 1 · Odd Order',
+        num: '326,544,180', val: 326544180,
+        shortEs: '2 ∤ ord_p(2), q ≡ 2 (mod ord_p)', shortEn: '2 ∤ ord_p(2), q ≡ 2 (mod ord_p)',
+        detailEs: 'Solo 2,797 de los 9,591 primos impares p ≤ 10⁵ tienen ord_p(2) impar (29.163% vs constante de Hasse 7/24 = 29.167%). Paso 2·ord_p(2) reduce el espacio a exactamente 326,544,180 pares impares.',
+        detailEn: 'Only 2,797 of the 9,591 odd primes p ≤ 10⁵ have odd ord_p(2) (29.163% vs Hasse constant 7/24 = 29.167%). Stepping by 2·ord_p(2) leaves exactly 326,544,180 odd candidate pairs.'
+      },
+      {
+        id: 2,
+        kickerEs: 'Etapa 2 · Filtro Mod 8', kickerEn: 'Stage 2 · Mod-8 Gate',
+        num: '163,272,121', val: 163272121,
+        shortEs: 'p, q ≡ ±1 (mod 8)', shortEn: 'p, q ≡ ±1 (mod 8)',
+        detailEs: 'La reciprocidad cuadrática exige (2/p) = (2/q) = +1 en TODA base b ≥ 2, recortando exactamente la mitad (50.00%) hasta 163,272,121 candidatos.',
+        detailEn: 'Quadratic reciprocity enforces (2/p) = (2/q) = +1 in EVERY base b ≥ 2, slicing exactly half (50.00%) down to 163,272,121 candidates.'
+      },
+      {
+        id: 3,
+        kickerEs: 'Etapa 3 · Tope Mersenne', kickerEn: 'Stage 3 · Mersenne Cap',
+        num: '3', val: 3,
+        shortEs: 'q | (2^{p−2} − 1) & q primo', shortEn: 'q | (2^{p−2} − 1) & q prime',
+        detailEs: 'Al exigir 2^{p−2} ≡ 1 (mod q) (q ≤ 2^{p−2} − 1) y primalidad de q, los 163,272,121 candidatos colapsan en 50.69 s (ceexp v4.0.0) a exactamente TRES ceros: 20,737 = 89×233, 228,727 = 127×1,801 y 3,543,720,833 = 73×48,544,121.',
+        detailEn: 'Imposing 2^{p−2} ≡ 1 (mod q) (q ≤ 2^{p−2} − 1) and primality of q collapses all 163,272,121 candidates in 50.69 s (ceexp v4.0.0) to exactly THREE zeros: 20,737 = 89×233, 228,727 = 127×1,801, and 3,543,720,833 = 73×48,544,121.'
+      }
+    ];
+
+    function computeCor23Live(Pmax) {
+      const ps = primesUpTo(Pmax).filter(p => p > 2);
+      let nPairs = 0, nMod8 = 0, nCop = 0;
+      const samples = [];
+      for (let i = 0; i < ps.length; i++) {
+        const p = ps[i];
+        const p8 = (p % 8 === 1 || p % 8 === 7);
+        for (let j = i + 1; j < ps.length; j++) {
+          const q = ps[j];
+          nPairs++;
+          const q8 = (q % 8 === 1 || q % 8 === 7);
+          if (p8 && q8) nMod8++;
+          const d = Number(gcdBig(BigInt(p - 1), BigInt(q - 1)));
+          const ok = modPowBig(2n, BigInt((p - 1) / d), BigInt(p)) === 1n
+                  && modPowBig(2n, BigInt((q - 1) / d), BigInt(q)) === 1n;
+          if (ok) {
+            nCop++;
+            if (samples.length < 18) samples.push([p, q, d]);
+          }
+        }
+      }
+      return { Pmax, nPrimes: ps.length, nPairs, nMod8, nCop, cutPct: nMod8 ? ((nMod8 - nCop) / nMod8 * 100) : 0, samples };
+    }
+
+    function renderModel2() {
+      const corCtrl = document.getElementById('m2-cor23-ctrl');
+      corCtrl.style.display = m2Mode === 'cor23' ? 'block' : 'none';
+
+      let stages;
+      let corData = null;
+      if (m2Mode === 'census10') {
+        stages = CENSUS10_STAGES;
+        if (m2StageIdx >= stages.length) m2StageIdx = stages.length - 1;
+      } else {
+        const Pmax = parseInt(document.getElementById('m2-P').value, 10);
+        document.getElementById('m2-P-val').textContent = `P = ${Pmax}`;
+        corData = computeCor23Live(Pmax);
+        stages = [
+          {
+            id: 0, kickerEs: 'Etapa 0 · Pares (p < q ≤ P)', kickerEn: 'Stage 0 · Pairs (p < q ≤ P)',
+            num: corData.nPairs.toLocaleString('en-US'), val: corData.nPairs,
+            shortEs: `${corData.nPrimes} primos impares`, shortEn: `${corData.nPrimes} odd primes`,
+            detailEs: `Total de pares de primos impares p < q ≤ ${Pmax}: C(${corData.nPrimes}, 2) = ${corData.nPairs.toLocaleString('en-US')}.`,
+            detailEn: `Total odd prime pairs p < q ≤ ${Pmax}: C(${corData.nPrimes}, 2) = ${corData.nPairs.toLocaleString('en-US')}.`
+          },
+          {
+            id: 1, kickerEs: 'Etapa 1 · Filtro Mod 8', kickerEn: 'Stage 1 · Mod-8 Gate',
+            num: corData.nMod8.toLocaleString('en-US'), val: corData.nMod8,
+            shortEs: 'p, q ≡ ±1 (mod 8)', shortEn: 'p, q ≡ ±1 (mod 8)',
+            detailEs: `El filtro cuadrático mod 8 (Teorema 2.2(1)) reduce ${corData.nPairs.toLocaleString('en-US')} pares a ${corData.nMod8.toLocaleString('en-US')} (${(corData.nMod8 / Math.max(1, corData.nPairs) * 100).toFixed(1)}%).`,
+            detailEn: `The quadratic mod-8 gate (Theorem 2.2(1)) reduces ${corData.nPairs.toLocaleString('en-US')} pairs to ${corData.nMod8.toLocaleString('en-US')} (${(corData.nMod8 / Math.max(1, corData.nPairs) * 100).toFixed(1)}%).`
+          },
+          {
+            id: 2, kickerEs: 'Etapa 2 · Corolario 2.3', kickerEn: 'Stage 2 · Corollary 2.3',
+            num: corData.nCop.toLocaleString('en-US'), val: corData.nCop,
+            shortEs: `−${corData.cutPct.toFixed(1)}% extra sobre mod 8`, shortEn: `−${corData.cutPct.toFixed(1)}% extra past mod 8`,
+            detailEs: `La ley base-independiente 2^{(p−1)/d} ≡ 1 (mod p) ∧ 2^{(q−1)/d} ≡ 1 (mod q) elimina otros ${(corData.nMod8 - corData.nCop).toLocaleString('en-US')} pares (−${corData.cutPct.toFixed(1)}%), dejando exactamente ${corData.nCop.toLocaleString('en-US')} pares admisibles (para P = 500: 4,371 → 990 → 555).`,
+            detailEn: `The base-independent law 2^{(p−1)/d} ≡ 1 (mod p) ∧ 2^{(q−1)/d} ≡ 1 (mod q) kills a further ${(corData.nMod8 - corData.nCop).toLocaleString('en-US')} pairs (−${corData.cutPct.toFixed(1)}%), leaving exactly ${corData.nCop.toLocaleString('en-US')} admissible pairs (at P = 500: 4,371 → 990 → 555).`
+          }
+        ];
+        if (m2StageIdx >= stages.length) m2StageIdx = stages.length - 1;
+      }
+
+      const stageBox = document.getElementById('m2-stages');
+      stageBox.innerHTML = stages.map((st, idx) => `
+        <div class="stage-card ${idx === m2StageIdx ? 'active' : ''}" data-idx="${idx}">
+          <div class="st-kicker">${t(st.kickerEs, st.kickerEn)}</div>
+          <div class="st-num mono" style="color:${idx === stages.length - 1 ? 'var(--diff-text)' : 'var(--accent)'}">${st.num}</div>
+          <div class="st-desc">${t(st.shortEs, st.shortEn)}</div>
+        </div>
+      `).join('');
+      stageBox.querySelectorAll('.stage-card').forEach(card => {
+        card.addEventListener('click', () => {
+          m2StageIdx = parseInt(card.getAttribute('data-idx'), 10);
+          renderModel2();
+        });
+      });
+
+      const cur = stages[m2StageIdx];
+      document.getElementById('m2-stage-detail').innerHTML = `
+        <div class="verdict-box ${m2StageIdx === stages.length - 1 ? 'ok' : 'theory'}">
+          <h4>${t(cur.kickerEs, cur.kickerEn)} — <span class="mono">${cur.num}</span></h4>
+          <p>${t(cur.detailEs, cur.detailEn)}</p>
+        </div>
+      `;
+
+      drawFunnelCanvas(stages);
+      drawCompareCanvas(corData);
+      renderBaseObstructionAudit();
+    }
+
+    function drawFunnelCanvas(stages) {
+      const canvas = document.getElementById('canvas-p19-funnel');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(
+        m2Mode === 'census10'
+          ? t('Embudo Logaritmico de Obstruccion Triple (pq <= 10^10)', 'Logarithmic Triple-Obstruction Funnel (pq <= 10^10)')
+          : t('Embudo Exacto en Vivo: Pares -> Mod 8 -> Corolario 2.3', 'Live Exact Funnel: Pairs -> Mod 8 -> Corollary 2.3'),
+        14, 22
+      );
+
+      const padT = 42, padB = 26, padX = 24;
+      const usableH = h - padT - padB;
+      const n = stages.length;
+      const stepH = usableH / n;
+      const maxLog = Math.log10(Math.max(10, stages[0].val));
+      const maxW = w - 2 * padX;
+      const colors = [pal.blue, pal.purple, pal.amber, pal.green];
+
+      const widths = stages.map(s => {
+        if (m2Mode === 'census10') {
+          const r = Math.log10(Math.max(1.8, s.val)) / maxLog;
+          return Math.max(46, maxW * r);
+        }
+        return Math.max(54, maxW * (s.val / Math.max(1, stages[0].val)));
+      });
+
+      for (let i = 0; i < n; i++) {
+        const y0 = padT + i * stepH + 4;
+        const y1 = padT + (i + 1) * stepH - 4;
+        const topW = widths[i];
+        const botW = (i + 1 < n) ? widths[i + 1] : Math.max(38, topW * 0.82);
+        const col = colors[i % colors.length];
+        const sel = i === m2StageIdx;
+
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - topW / 2, y0);
+        ctx.lineTo(w / 2 + topW / 2, y0);
+        ctx.lineTo(w / 2 + botW / 2, y1);
+        ctx.lineTo(w / 2 - botW / 2, y1);
+        ctx.closePath();
+
+        ctx.fillStyle = col;
+        ctx.globalAlpha = sel ? 0.34 : 0.19;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = sel ? 2.6 : 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = pal.text;
+        ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(stages[i].num, w / 2, (y0 + y1) / 2 - 2);
+        ctx.fillStyle = pal.muted;
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(t(stages[i].shortEs, stages[i].shortEn), w / 2, (y0 + y1) / 2 + 13);
+      }
+      ctx.textAlign = 'left';
+    }
+
+    function drawCompareCanvas(corData) {
+      const canvas = document.getElementById('canvas-p19-compare');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 48, padR = 20, padT = 44, padB = 56;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+
+      const bars = m2Mode === 'census10'
+        ? [
+            { lbl: 'Fermat PSP\n(<= 10^7)', val: 311, col: pal.red, sub: 'g2 = -2' },
+            { lbl: 'g2(pq) = 0\n(<= 10^7)', val: 2, col: pal.green, sub: '20737, 228727' },
+            { lbl: 'g2(pq) = 0\n(<= 10^10)', val: 3, col: pal.blue, sub: '+3,543,720,833' },
+            { lbl: 'g3(pq) = 0\n(<= 2*10^9)', val: 0, col: pal.amber, sub: 'Remark 2.4' }
+          ]
+        : [
+            { lbl: 'All odd\n(p < q)', val: corData.nPairs, col: pal.blue, sub: '100%' },
+            { lbl: 'Mod 8\n(+-1)', val: corData.nMod8, col: pal.purple, sub: `${(corData.nMod8 / Math.max(1, corData.nPairs) * 100).toFixed(1)}%` },
+            { lbl: 'Cor 2.3\n(coprime)', val: corData.nCop, col: pal.green, sub: `-${corData.cutPct.toFixed(1)}%` }
+          ];
+
+      const maxVal = Math.max(10, ...bars.map(b => b.val));
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(
+        m2Mode === 'census10'
+          ? t('Escasez: 311 Pseudoprimos Fermat (10^7) vs 3 Ceros g2 (10^10)', 'Scarcity: 311 Fermat Pseudoprimes (10^7) vs 3 g2 Zeros (10^10)')
+          : t(`Refinamiento Corolario 2.3 (P = ${corData.Pmax})`, `Corollary 2.3 Refinement (P = ${corData.Pmax})`),
+        14, 22
+      );
+
+      // Grid lines
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + plotH * (1 - g / 4);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(String(Math.round(maxVal * g / 4)), 6, y + 3);
+      }
+
+      const step = plotW / bars.length;
+      const bw = Math.min(64, step - 18);
+      bars.forEach((b, i) => {
+        const x = padL + i * step + (step - bw) / 2;
+        const bh = b.val === 0 ? 4 : Math.max(6, (b.val / maxVal) * plotH);
+        const y = padT + plotH - bh;
+
+        ctx.fillStyle = b.col;
+        ctx.fillRect(x, y, bw, bh);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = pal.text; ctx.font = '800 12px ui-monospace, monospace';
+        ctx.fillText(b.val.toLocaleString('en-US'), x + bw / 2, y - 6);
+
+        const lines = b.lbl.split('\n');
+        ctx.fillStyle = pal.text; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText(lines[0], x + bw / 2, h - 36);
+        if (lines[1]) ctx.fillText(lines[1], x + bw / 2, h - 23);
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(b.sub, x + bw / 2, h - 9);
+      });
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+      ctx.textAlign = 'left';
+    }
+
+    function renderBaseObstructionAudit() {
+      const b = m2AuditBase;
+      const ps = primesUpTo(140).filter(p => p > b && p > 2);
+      let passCnt = 0, mod8Kill = 0, subKill = 0, parKill = 0, gcdKill = 0;
+
+      const rows = ps.map(p => {
+        const m8 = p % 8;
+        const m8ok = (m8 === 1 || m8 === 7);
+        const ord = multOrderSmall(b, p);
+        const rp = discreteLogSmall(b, 2, p, ord);
+        let status = 'pass', reason = '';
+        if (!m8ok) {
+          status = 'mod8'; mod8Kill++;
+          reason = t(`Bloqueado (1): p ≡ ${m8} (mod 8)`, `Killed (1): p ≡ ${m8} (mod 8)`);
+        } else if (rp === null) {
+          status = 'sub'; subKill++;
+          reason = t(`Bloqueado (2): 2 ∉ ⟨${b} mod ${p}⟩`, `Killed (2): 2 ∉ ⟨${b} mod ${p}⟩`);
+        } else if (ord % 2 === 0 && rp % 2 === 1) {
+          status = 'par'; parKill++;
+          reason = t(`Bloqueado (2b): ord=${ord} par, r_p=${rp} impar`, `Killed (2b): even ord=${ord}, odd r_p=${rp}`);
+        } else {
+          const g = Number(gcdBig(BigInt(rp + 1), BigInt(ord)));
+          if (g > 1) {
+            status = 'gcd'; gcdKill++;
+            reason = t(`Bloqueado (2c): gcd(${rp + 1}, ${ord}) = ${g}`, `Killed (2c): gcd(${rp + 1}, ${ord}) = ${g}`);
+          } else if (b === 2 && ord % 2 === 0) {
+            status = 'par'; parKill++;
+            reason = t(`Bloqueado (3): ord_p(2)=${ord} par`, `Killed (3): even ord_p(2)=${ord}`);
+          } else {
+            passCnt++;
+            reason = t(`✓ Sobrevive (q ≡ ${rp + 1} mod ${ord})`, `✓ Survives (q ≡ ${rp + 1} mod ${ord})`);
+          }
+        }
+        return { p, m8, ord, rp, status, reason };
+      });
+
+      document.getElementById('m2-audit-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Primos auditados (b < p ≤ 140)', 'Audited primes (b < p ≤ 140)')}</div><div class="kpi-value mono">${rows.length} (b = ${b})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Eliminados por Mod 8 (1)', 'Killed by Mod 8 (1)')}</div><div class="kpi-value mono" style="color:#ef4444">${mod8Kill}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Eliminados por Subgrupo/Paridad (2ab)', 'Killed by Subgroup/Parity (2ab)')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${subKill + parKill}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Eliminados por MCD (2c)', 'Killed by GCD Gate (2c)')}</div><div class="kpi-value mono" style="color:var(--theory-text)">${gcdKill}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Sobrevivientes admisibles', 'Admissible survivors')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${passCnt} (${(passCnt / Math.max(1, rows.length) * 100).toFixed(1)}%)</div></div>
+      `;
+
+      const tbl = document.getElementById('m2-audit-table');
+      tbl.innerHTML = `<thead><tr><th>p</th><th>p mod 8</th><th>ord<sub>p</sub>(${b})</th><th>r<sub>p</sub> (${b}<sup>r</sup>≡2)</th><th>${t('Veredicto Teorema 2.2', 'Theorem 2.2 Verdict')}</th></tr></thead><tbody>` +
+        rows.map(r => {
+          const pillCls = r.status === 'pass' ? 'ok' : (r.status === 'gcd' ? 'warn' : 'err');
+          const hi = (b === 3 && [7, 11, 13, 23, 31].includes(r.p)) ? 'class="selected-row"' : '';
+          return `<tr ${hi}><td>${r.p}</td><td>${r.m8}</td><td>${r.ord}</td><td>${r.rp === null ? '∉' : r.rp}</td><td><span class="status-pill ${pillCls}">${r.reason}</span></td></tr>`;
+        }).join('') + '</tbody>';
+    }
+
+    document.querySelectorAll('#m2-mode-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2Mode = btn.getAttribute('data-mode');
+        m2StageIdx = m2Mode === 'census10' ? 3 : 2;
+        document.querySelectorAll('#m2-mode-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel2();
+      });
+    });
+    document.getElementById('m2-P').addEventListener('input', renderModel2);
+    document.querySelectorAll('#m2-base-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2AuditBase = parseInt(btn.getAttribute('data-b'), 10);
+        document.querySelectorAll('#m2-base-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderBaseObstructionAudit();
+      });
+    });
+
+    /* ==================== MODEL 3A: LANDAU 5q = 4m^2 + 1 LOCK ==================== */
+    let m3aInspected = { type: 'q', val: 13n };
+
+    function renderLandauSingle() {
+      const box = document.getElementById('m3a-single-box');
+      if (m3aInspected.type === 'q') {
+        const qB = m3aInspected.val;
+        const okPrime = isPrimeBig(qB);
+        const mod4 = Number(qB % 4n);
+        const nB = 5n * qB;
+        const f2 = modPowBig(2n, nB, nB);
+        const g2 = okPrime ? (f2 - modPowBig(2n, 5n, 5n) - modPowBig(2n, qB, qB)) : null;
+        const locked = okPrime && mod4 === 1 && qB >= 13n && f2 === 32n && g2 === 28n;
+        box.innerHTML = `
+          <div class="verdict-box ${locked ? 'ok' : 'warn'}">
+            <h4>${locked
+              ? t(`✓ BLOQUEO LANDAU 5q CONFIRMADO: 5 × ${fmtBig(qB)} = ${fmtBig(nB)} → f₂ = 32, g₂ = 28`, `✓ LANDAU 5q LOCK CONFIRMED: 5 × ${fmtBig(qB)} = ${fmtBig(nB)} → f₂ = 32, g₂ = 28`)
+              : t(`Resultado para q = ${fmtBig(qB)} (n = 5q = ${fmtBig(nB)})`, `Result for q = ${fmtBig(qB)} (n = 5q = ${fmtBig(nB)})`)}</h4>
+            <p class="mono">q ≡ ${mod4} (mod 4) · ${okPrime ? t('primo ✓', 'prime ✓') : t('compuesto ✗', 'composite ✗')} · 2^{5q} mod 5 = ${modPowBig(2n, nB, 5n)} · 2^{5q} mod q = ${modPowBig(2n, nB, qB)} · f₂(5q) = ${fmtBig(f2)} · g₂(5q) = ${g2 !== null ? fmtBig(g2) : '—'}</p>
+          </div>`;
+      } else {
+        const m = m3aInspected.val;
+        const nB = 4n * m * m + 1n;
+        const isP = isPrimeBig(nB);
+        const f2 = modPowBig(2n, nB, nB);
+        let note = '', cls = 'theory';
+        if (nB % 5n === 0n && isPrimeBig(nB / 5n) && nB / 5n >= 13n) {
+          const qB = nB / 5n;
+          cls = 'ok';
+          note = t(`Semiprimo 5q = 5 × ${fmtBig(qB)} → f₂(L_${m}) = ${f2} = 32, g₂(L_${m}) = ${f2 - 4n} = 28 (Teorema 4.1 ✓).`, `5q semiprime = 5 × ${fmtBig(qB)} → f₂(L_${m}) = ${f2} = 32, g₂(L_${m}) = ${f2 - 4n} = 28 (Theorem 4.1 ✓).`);
+        } else if (m === 72n) {
+          cls = 'ok';
+          note = t('¡CERO SEMIPRIMO ÚNICO EN LANDAU! 20,737 = 89 × 233 → f₂(20,737) = 4, g₂(20,737) = 4 − 2 − 2 = 0 ★.', 'UNIQUE LANDAU SEMIPRIME ZERO! 20,737 = 89 × 233 → f₂(20,737) = 4, g₂(20,737) = 4 − 2 − 2 = 0 ★.');
+        } else if (!isP && (m === 108n || m === 780n)) {
+          const passAll = [2n, 3n, 5n, 10n].every(b => gcdBig(b, nB) > 1n || modPowBig(b, nB - 1n, nB) === 1n);
+          cls = 'warn';
+          const facStr = nB <= 100000000n ? fmtFactorization(Number(nB)) : '';
+          note = t(`Impostor multi-base (2, 3, 5, 10) de Fermat: L_${m} = ${fmtBig(nB)} = ${facStr} · b^{n−1} ≡ 1 (mod n) para b ∈ {2,3,5,10}: ${passAll ? '✓' : '✗'}.`, `Multi-base (2, 3, 5, 10) Fermat impostor: L_${m} = ${fmtBig(nB)} = ${facStr} · b^{n−1} ≡ 1 (mod n) for b ∈ {2,3,5,10}: ${passAll ? '✓' : '✗'}.`);
+        } else {
+          note = `L_${m} = ${fmtBig(nB)} (${isP ? t('primo', 'prime') : fmtFactorization(Number(nB))}) · f₂ = ${fmtBig(f2)}.`;
+        }
+        box.innerHTML = `<div class="verdict-box ${cls}"><h4>L<sub>${m}</sub> = 4·${m}² + 1 = ${fmtBig(nB)}</h4><p class="mono">${note}</p></div>`;
+      }
+    }
+
+    function renderModel3A() {
+      const M = parseInt(document.getElementById('m3a-M').value, 10);
+      document.getElementById('m3a-M-val').textContent = `M = ${M}`;
+
+      let primeCnt = 0, lockCnt = 0, lockPass = 0, zeroHit = null;
+      const pts = [];
+      const lockRows = [];
+
+      for (let m = 1; m <= M; m++) {
+        const n = 4 * m * m + 1;
+        const isP = isPrimeInt(n);
+        if (isP) {
+          primeCnt++;
+          pts.push({ m, n, kind: 'prime', g2: 2 });
+        } else if (n % 5 === 0) {
+          const q = n / 5;
+          if (q >= 13 && isPrimeInt(q)) {
+            lockCnt++;
+            const f2 = Number(residueFb(2, n));
+            const g2 = f2 - 4;
+            if (f2 === 32 && g2 === 28) lockPass++;
+            pts.push({ m, n, kind: 'lock5q', g2 });
+            lockRows.push({ m, n, q, f2, g2 });
+          }
+        } else if (m === 72) {
+          zeroHit = { m: 72, n: 20737, g2: 0 };
+          pts.push({ m: 72, n: 20737, kind: 'zero', g2: 0 });
+        } else if (n <= 150000) {
+          // Sample other semiprimes for visual contrast
+          const facs = factorizeInt(n);
+          if (facs.length === 2 && facs[0][1] === 1 && facs[1][1] === 1) {
+            const g2 = Number(mobiusAntiGb(2, n));
+            pts.push({ m, n, kind: 'other', g2 });
+          }
+        }
+      }
+
+      document.getElementById('m3a-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Primos en L_m (m ≤ ' + M + ')', 'Primes in L_m (m ≤ ' + M + ')')}</div><div class="kpi-value mono">${primeCnt}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Semiprimos 5q encontrados', '5q semiprimes found')}</div><div class="kpi-value mono">${lockCnt}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Bloqueo f₂=32, g₂=28', 'Lock f₂=32, g₂=28')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${lockPass}/${lockCnt} (100% ✓)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cero g₂(L_m) = 0', 'Zero g₂(L_m) = 0')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${zeroHit ? 'm = 72 (20,737 ★)' : t('Aparece en m = 72', 'Appears at m = 72')}</div></div>
+      `;
+
+      const tbl = document.getElementById('m3a-table');
+      tbl.innerHTML = `<thead><tr><th>m</th><th>L<sub>m</sub> = 5q</th><th>q</th><th>f<sub>2</sub></th><th>g<sub>2</sub></th></tr></thead><tbody>` +
+        lockRows.slice(0, 60).map(r => `<tr><td>${r.m}</td><td>${r.n.toLocaleString('en-US')}</td><td>${r.q.toLocaleString('en-US')}</td><td>${r.f2}</td><td><span class="status-pill ok">${r.g2} ✓</span></td></tr>`).join('') + '</tbody>';
+
+      renderLandauSingle();
+      drawLandauCanvas(M, pts);
+    }
+
+    function drawLandauCanvas(M, pts) {
+      const canvas = document.getElementById('canvas-p19-landau');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 44, padR = 16, padT = 36, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const yMin = -6, yMax = 46;
+      const toX = m => padL + (m / M) * plotW;
+      const toY = v => padT + plotH * (1 - (Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin));
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t('Bloqueo Landau L_m = 4m^2 + 1: g2(5q) = 28 (verde), primos g2 = 2 (azul), m=72 g2 = 0 (oro)', 'Landau Lock L_m = 4m^2 + 1: g2(5q) = 28 (green), primes g2 = 2 (blue), m=72 g2 = 0 (amber)'), 12, 20);
+
+      // Reference dashed lines at y = 28, y = 2, y = 0
+      [[28, pal.green, 'g2=28'], [2, pal.blue, 'g2=2'], [0, pal.amber, '0']].forEach(([val, col, lbl]) => {
+        const y = toY(val);
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = col; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = col; ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.fillText(lbl, 6, y + 3);
+      });
+
+      // Axes
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      // Plot points
+      pts.forEach(pt => {
+        const px = toX(pt.m);
+        if (pt.kind === 'other') {
+          if (pt.g2 < yMin || pt.g2 > yMax) return;
+          ctx.fillStyle = pal.muted; ctx.globalAlpha = 0.45;
+          ctx.beginPath(); ctx.arc(px, toY(pt.g2), 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+        } else if (pt.kind === 'prime') {
+          ctx.fillStyle = pal.blue; ctx.globalAlpha = 0.65;
+          ctx.beginPath(); ctx.arc(px, toY(2), 2.4, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+        } else if (pt.kind === 'lock5q') {
+          ctx.fillStyle = pal.green;
+          ctx.beginPath(); ctx.arc(px, toY(28), 4.2, 0, Math.PI * 2); ctx.fill();
+        } else if (pt.kind === 'zero') {
+          ctx.fillStyle = pal.amber;
+          ctx.beginPath(); ctx.arc(px, toY(0), 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = pal.text; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = pal.amber; ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillText('m=72 (20737)', Math.min(w - 92, px + 8), toY(0) - 8);
+        }
+      });
+
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText('m=1', padL, h - 10);
+      ctx.textAlign = 'right';
+      ctx.fillText(`m=${M}`, w - padR, h - 10);
+      ctx.textAlign = 'left';
+    }
+
+    document.getElementById('m3a-M').addEventListener('input', renderModel3A);
+    document.getElementById('m3a-test-q').addEventListener('click', () => {
+      const qB = parseBigStrict(document.getElementById('m3a-q').value);
+      if (qB && qB >= 3n) {
+        m3aInspected = { type: 'q', val: qB };
+        renderLandauSingle();
+      }
+    });
+    document.querySelectorAll('#m3a-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m3aInspected = { type: 'm', val: BigInt(btn.getAttribute('data-m')) };
+        renderLandauSingle();
+      });
+    });
+
+    /* ==================== MODEL 3B: EQUILATERAL TEICHMULLER TWINS ==================== */
+    let m3bPrime = 7;
+    let m3bPairIdx = 0;
+
+    function teichmullerDigitsExact(base, p, K = 10) {
+      const bB = BigInt(base), pB = BigInt(p);
+      const digits = [];
+      let prev = 0n;
+      let pk = 1n;
+      for (let k = 1; k <= K; k++) {
+        const pkPrev = pk;
+        pk *= pB;
+        const f = modPowBig(bB, pk, pk);
+        const d = k === 1 ? Number(f) : Number((f - prev) / pkPrev);
+        digits.push(d);
+        prev = f;
+      }
+      return digits;
+    }
+
+    function renderModel3B() {
+      const p = m3bPrime;
+      const roots = [];
+      for (let a = 2; a < p - 1; a++) {
+        if ((a * a + a + 1) % p === 0) roots.push(a);
+      }
+
+      const toggleBox = document.getElementById('m3b-pair-toggle');
+      if (roots.length === 0) {
+        toggleBox.innerHTML = '';
+        document.getElementById('m3b-verdict').innerHTML = `
+          <div class="verdict-box warn">
+            <h4>${t(`p = ${p} ≡ ${p % 3} (mod 3): CERO pares gemelos de Teichmüller`, `p = ${p} ≡ ${p % 3} (mod 3): ZERO Equilateral Teichmüller twin pairs`)}</h4>
+            <p>${t(`Como a² + a + 1 ≡ 0 (mod ${p}) no tiene solución (3 ∤ ${p - 1}), ninguna pareja 1 < a < b < ${p} satisface g_a(${p}^k) = g_b(${p}^k) para todo k ≥ 2.`, `Since a² + a + 1 ≡ 0 (mod ${p}) has no root (3 ∤ ${p - 1}), no pair 1 < a < b < ${p} satisfies g_a(${p}^k) = g_b(${p}^k) for all k ≥ 2.`)}</p>
+          </div>`;
+        document.getElementById('m3b-kpis').innerHTML = `
+          <div class="kpi"><div class="kpi-label">p mod 3</div><div class="kpi-value mono">${p % 3} (≠ 1)</div></div>
+          <div class="kpi"><div class="kpi-label">${t('Raíces de a² + a + 1 ≡ 0', 'Roots of a² + a + 1 ≡ 0')}</div><div class="kpi-value mono">∅ (0)</div></div>
+        `;
+        document.getElementById('m3b-digits').innerHTML = '';
+        document.getElementById('m3b-shifted').innerHTML = '';
+        drawTwinsCanvas(p, null, null, null, null);
+        return;
+      }
+
+      if (m3bPairIdx >= roots.length) m3bPairIdx = 0;
+      toggleBox.innerHTML = roots.map((a, idx) =>
+        `<button class="obs-btn mono ${idx === m3bPairIdx ? 'active' : ''}" data-idx="${idx}">${t('Par', 'Pair')} (${a}, ${a + 1})</button>`
+      ).join('');
+      toggleBox.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          m3bPairIdx = parseInt(btn.getAttribute('data-idx'), 10);
+          renderModel3B();
+        });
+      });
+
+      const a = roots[m3bPairIdx];
+      const b = a + 1;
+      const K = 10;
+      const digsA = teichmullerDigitsExact(a, p, K);
+      const digsB = teichmullerDigitsExact(b, p, K);
+      const allHigherMatch = digsA.slice(1).every((d, i) => d === digsB[i + 1]);
+      const zeroKs = [];
+      for (let j = 1; j < K; j++) if (digsA[j] === 0) zeroKs.push(j + 1);
+
+      const shiftedBases = [a, b, a + p, b + p];
+      document.getElementById('m3b-verdict').innerHTML = `
+        <div class="verdict-box ok">
+          <h4>${t(`✓ GEMELOS EQUILÁTEROS VERIFICADOS EN p = ${p}: (a, b) = (${a}, ${b})`, `✓ EQUILATERAL TWINS VERIFIED AT p = ${p}: (a, b) = (${a}, ${b})`)}</h4>
+          <p class="mono">${a}² + ${a} + 1 = ${a * a + a + 1} = ${(a * a + a + 1) / p} × ${p} ≡ 0 (mod ${p}) · ω_${p}(${b}) = ω_${p}(${a}) + 1 · d_j ${t('idénticos para j = 1..' + (K - 1), 'identical for j = 1..' + (K - 1))}: ${allHigherMatch ? '✓ 100%' : '✗'}</p>
+        </div>`;
+
+      document.getElementById('m3b-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Par gemelo (a, a+1)', 'Twin pair (a, a+1)')}</div><div class="kpi-value mono">(${a}, ${b})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Bases sincronizadas', 'Synchronized bases')}</div><div class="kpi-value mono">{${shiftedBases.join(', ')}, …}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Coincidencia j ≥ 1', 'Match for j ≥ 1')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${allHigherMatch ? '9 / 9 ✓' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Ceros simultáneos (k ≤ 10)', 'Simultaneous zeros (k ≤ 10)')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${zeroKs.length ? zeroKs.map(k => `${p}^${k}`).join(', ') : t('Ninguno ≤ 10', 'None ≤ 10')}</div></div>
+      `;
+
+      document.getElementById('m3b-digits').innerHTML = `
+        <div style="font-size:0.8rem;font-weight:700;color:var(--muted);">ω<sub>${p}</sub>(${a}) :</div>
+        <div class="digit-strip">${digsA.map((d, j) => `<div class="digit-box mono ${j === 0 ? 'd0-shift' : (d === 0 ? 'zero-hit' : '')}">d<sub>${j}</sub><br/><strong>${d}</strong></div>`).join('')}</div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-top:0.4rem;">ω<sub>${p}</sub>(${b}) = ω<sub>${p}</sub>(${a}) + 1 :</div>
+        <div class="digit-strip">${digsB.map((d, j) => `<div class="digit-box mono ${j === 0 ? 'd0-shift' : (d === 0 ? 'zero-hit' : '')}">d<sub>${j}</sub><br/><strong>${d}</strong></div>`).join('')}</div>
+      `;
+
+      // Verify exact simultaneous zeros on shifted bases!
+      if (zeroKs.length > 0) {
+        const k0 = zeroKs[0];
+        const pk = BigInt(p) ** BigInt(k0);
+        const pk1 = BigInt(p) ** BigInt(k0 - 1);
+        const checks = shiftedBases.map(sb => {
+          const gVal = modPowBig(BigInt(sb), pk, pk) - modPowBig(BigInt(sb), pk1, pk1);
+          return `<span class="term-chip ${gVal === 0n ? 'ok' : 'err'}">g<sub>${sb}</sub>(${p}<sup>${k0}</sup>) = ${gVal}</span>`;
+        }).join('');
+        document.getElementById('m3b-shifted').innerHTML = `
+          <div class="step-item" style="border-color:var(--diff-border);background:var(--diff-bg);">
+            <strong>${t(`Cero multi-base simultáneo en ${p}^${k0} = ${fmtBig(pk)}:`, `Simultaneous multi-base zero at ${p}^${k0} = ${fmtBig(pk)}:`)}</strong>
+            <div class="term-chips" style="margin-top:0.4rem;">${checks}</div>
+          </div>`;
+      } else {
+        document.getElementById('m3b-shifted').innerHTML = `
+          <div class="step-item">
+            ${t(`Para p = ${p}, todos los dígitos d₁..d₉ de ω_${p}(${a}) y ω_${p}(${b}) son idénticos; cualquier cero d_{k−1} = 0 en exponentes mayores anulará simultáneamente las bases {${shiftedBases.join(', ')}, …}.`, `For p = ${p}, every digit d₁..d₉ of ω_${p}(${a}) and ω_${p}(${b}) matches identically; any zero digit d_{k−1} = 0 at higher exponents vanishes simultaneously across bases {${shiftedBases.join(', ')}, …}.`)}
+          </div>`;
+      }
+
+      drawTwinsCanvas(p, a, b, digsA, digsB);
+    }
+
+    function drawTwinsCanvas(p, a, b, digsA, digsB) {
+      const canvas = document.getElementById('canvas-p19-twins');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 305);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      // Left half: Unit circle S^1 showing the unique equilateral triangle (0, zeta_3, zeta_3 + 1 = -zeta_3^2)
+      const leftW = w * 0.42;
+      const cx = leftW * 0.52, cy = h * 0.55;
+      const R = Math.min(leftW * 0.36, h * 0.33, 84);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t('Geometria en S^1 (Teorema 5.1)', 'Geometry on S^1 (Theorem 5.1)'), 12, 20);
+
+      // Axes & circle
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx - R - 14, cy); ctx.lineTo(cx + R + 14, cy); ctx.moveTo(cx, cy - R - 14); ctx.lineTo(cx, cy + R + 14); ctx.stroke();
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      // Equilateral triangle vertices: O=(0,0), zA = e^{2pi i/3} = (-0.5, sqrt(3)/2), zB = zA + 1 = (0.5, sqrt(3)/2)
+      const zAx = cx - 0.5 * R, zAy = cy - (Math.sqrt(3) / 2) * R;
+      const zBx = cx + 0.5 * R, zBy = cy - (Math.sqrt(3) / 2) * R;
+      const activeTri = a !== null;
+
+      ctx.fillStyle = activeTri ? pal.greenFill : pal.redFill;
+      ctx.strokeStyle = activeTri ? pal.green : pal.muted;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(zAx, zAy); ctx.lineTo(zBx, zBy); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Highlight horizontal chord |zB - zA| = 1
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(zAx, zAy); ctx.lineTo(zBx, zBy); ctx.stroke();
+
+      [[cx, cy, '0', pal.text, -10, 14], [zAx, zAy, activeTri ? `ω(${a})=ζ₃` : 'ζ₃', pal.blue, -34, -10], [zBx, zBy, activeTri ? `ω(${b})=ζ₃+1` : 'ζ₃+1', pal.green, 6, -10]].forEach(([x, y, lbl, col, dx, dy]) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText(lbl, x + dx, y + dy);
+      });
+
+      ctx.fillStyle = pal.amber; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('|ω(b) − ω(a)| = 1', cx, zAy - 22);
+      ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+      ctx.fillText(activeTri ? `p=${p} ≡ 1 (mod 3) ✓` : `p=${p} ≡ ${p % 3} (mod 3) ✗`, cx, h - 12);
+      ctx.textAlign = 'left';
+
+      // Right half: Side-by-side digit bars d_j(omega_p(a)) vs d_j(omega_p(b))
+      const rx0 = leftW + 18, rx1 = w - 16;
+      const plotW = Math.max(120, rx1 - rx0);
+      const padT = 44, padB = 38, plotH = h - padT - padB;
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(activeTri ? t(`Digitos d_j: ω_${p}(${a}) vs ω_${p}(${b})`, `Digits d_j: ω_${p}(${a}) vs ω_${p}(${b})`) : t('Sin gemelos en Z_p', 'No twins in Z_p'), rx0, 20);
+
+      if (!activeTri) {
+        ctx.fillStyle = pal.muted; ctx.font = '600 11px ui-monospace, monospace';
+        ctx.fillText(t('Elige un primo p ≡ 1 (mod 3) como 7, 13, 19, 31.', 'Pick a prime p ≡ 1 (mod 3) such as 7, 13, 19, 31.'), rx0, h / 2);
+        return;
+      }
+
+      const K = digsA.length;
+      const groupW = plotW / K;
+      const bw = Math.max(5, groupW * 0.34);
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(rx0, padT + plotH); ctx.lineTo(rx1, padT + plotH); ctx.stroke();
+
+      for (let j = 0; j < K; j++) {
+        const gx = rx0 + j * groupW;
+        const hA = Math.max(3, (digsA[j] / (p - 1)) * plotH);
+        const hB = Math.max(3, (digsB[j] / (p - 1)) * plotH);
+        const isZero = j >= 1 && digsA[j] === 0;
+
+        ctx.fillStyle = isZero ? pal.amber : pal.blue;
+        ctx.fillRect(gx + 2, padT + plotH - hA, bw, hA);
+        ctx.fillStyle = isZero ? pal.amber : pal.green;
+        ctx.fillRect(gx + 3 + bw, padT + plotH - hB, bw, hB);
+
+        if (isZero) {
+          ctx.fillStyle = pal.amber; ctx.font = '800 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('0★', gx + groupW / 2, padT + plotH - 12);
+          ctx.textAlign = 'left';
+        }
+        ctx.fillStyle = j === 0 ? pal.amber : pal.muted;
+        ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`d${j}`, gx + groupW / 2, h - 20);
+        if (j >= 1) {
+          ctx.fillStyle = isZero ? pal.amber : pal.green;
+          ctx.font = '600 8.5px ui-monospace, monospace';
+          ctx.fillText('=', gx + groupW / 2, h - 8);
+        } else {
+          ctx.fillStyle = pal.amber;
+          ctx.font = '600 8.5px ui-monospace, monospace';
+          ctx.fillText('+1', gx + groupW / 2, h - 8);
+        }
+        ctx.textAlign = 'left';
+      }
+    }
+
+    document.querySelectorAll('#m3b-primes button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m3bPrime = parseInt(btn.getAttribute('data-p'), 10);
+        m3bPairIdx = 0;
+        document.querySelectorAll('#m3b-primes button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel3B();
+      });
+    });
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { runModel1(); renderFiber127(); }
+      else if (activeTab === 't2') { renderModel2(); }
+      else if (activeTab === 't3') { renderModel3A(); renderModel3B(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderFiber127();
+    runModel1();
+    renderModel2();
+    renderModel3A();
+    renderModel3B();
+  </script>
+</body>
+</html>

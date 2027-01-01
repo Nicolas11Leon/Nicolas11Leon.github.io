@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P32 Interactive Lab — Carry-Free Power Concatenations of Primes, Euler Phases &amp; Champernowne Giants | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for P32 by Nicolás León Parra: carry-free power concatenations C_b^(m), positional Euler phase circle identity, exact even-base Engel/Pierce head laws (76/76 verified), mod-10 Fermat rigidity for 4|m, and Champernowne power giant partial quotients (170m - 4m^2 digits) vs prime Khinchin statistics." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p32.html" />
+  <meta name="citation_title" content="Carry-Free Power Concatenations of the Primes: Positional Euler Phases, Head Laws in Even Bases, and the Giant Partial Quotients of Champernowne Powers" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/29" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Carry-Free Power Concatenations of the Primes: Positional Euler Phases, Head Laws in Even Bases, and the Giant Partial Quotients of Champernowne Powers",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-29",
+    "url": "https://nicolas11leon.github.io/labs/p32.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P32" data-en="Mathematical Observatory · P32">Observatorio Matemático · P32</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="atlas.html">Atlas 33×33</a>
+        <a class="obs-btn" href="p33.html" data-es="Siguiente: P33 (Música) →" data-en="Next: P33 (Music) →">Siguiente: P33 →</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● PAPER P32 · 3 MODELOS EXACTOS" data-en="● PAPER P32 · 3 EXACT MODELS">● PAPER P32 · 3 MODELOS EXACTOS</span>
+        <span class="badge doi" data-es="Concatenaciones sin Acarreo &amp; Fases de Euler" data-en="Carry-Free Concatenations &amp; Euler Phases">Concatenaciones C<sub>b</sub><sup>(m)</sup></span>
+        <span class="badge oeis" data-es="Gigantes 170m − 4m² vs. Primos Khinchin" data-en="170m − 4m² Giants vs. Prime Khinchin">170m − 4m² Gigantes</span>
+      </div>
+      <h1>Carry-Free Power Concatenations of the Primes: Positional Euler Phases, Head Laws in Even Bases, and the Giant Partial Quotients of Champernowne Powers</h1>
+      <p class="lead" data-es="Si elevas cada término de una constante concatenada (como Copeland–Erdős o Champernowne) a la potencia <code>m</code> y le reservas un casillero de ancho exacto <code>m · d_b(s_n)</code> dígitos, ¡los acarreos jamás se desbordan! Esa suma sin acarreo <code>C_b^(m)</code> obedece una identidad exacta de fase compleja de Euler, leyes de cabeza cerradas en toda base par (<code>76/76</code> aciertos en el segundo término de Engel), y revela un contraste dramático: los poderes de Champernowne producen <strong>cocientes parciales gigantes de <code>170m − 4m²</code> dígitos</strong>, mientras los primos no producen ninguno." data-en="Raise every positional block of a concatenated constant (Copeland–Erdős or Champernowne) to the <code>m</code>-th power inside a dedicated slot of width <code>m · d_b(s_n)</code> digits, and carries never spill over! The resulting carry-free constant <code>C_b^(m)</code> satisfies an exact complex Euler-phase identity, closed-form head laws in every even base (<code>76/76</code> exact 2nd Engel hits), and exposes a dramatic dichotomy: Champernowne powers spawn <strong>giant continued-fraction partial quotients of <code>170m − 4m²</code> digits</strong>, whereas prime powers produce zero giants!"></p>
+
+      <div class="provenance-bar">
+        <span class="badge" data-es="Preprint de Investigación · Serie P26–P33" data-en="Research Preprint · Series P26–P33">Preprint P32</span>
+        <a class="badge" href="p01.html" data-es="Conecta con P01 (A403095)" data-en="Connects to P01 (A403095)">Conecta con P01</a>
+        <a class="badge" href="p15.html" data-es="Conecta con P15 (Escala CE)" data-en="Connects to P15 (CE Scale)">Conecta con P15</a>
+        <a class="badge" href="p17.html" data-es="Conecta con P17 (Zero-Padding)" data-en="Connects to P17 (Zero-Padding)">Conecta con P17</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Casilleros sin Acarreo &amp; Fases de Euler" data-en="1. Carry-Free Slots &amp; Euler Phases">1. Casilleros &amp; Fases de Euler</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Leyes de Cabeza en Base Par &amp; Mod 10" data-en="2. Even-Base Head Laws &amp; Mod 10">2. Cabezas Par &amp; Mod 10</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Gigantes Champernowne (170m−4m²) vs. Primos" data-en="3. Champernowne Giants (170m−4m²) vs. Primes">3. Gigantes 170m − 4m²</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: CARRY-FREE SLOTS & EULER PHASES ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Cajas de ancho m·d donde las potencias nunca chocan" data-en="Width m·d boxes where powers never collide">Cajas blindadas sin acarreos</h2>
+          <p data-es="Cuando pegas los primos <code>0.2 3 5 7 11 13…</code>, cada primo <code>p_n</code> vive en su propio bloque de <code>d</code> dígitos. Si ahora quieres elevar cada bloque a la potencia <code>m</code> sin que el vecino le derrame un acarreo encima, basta ampliar cada caja a <code>m · d</code> dígitos rellenos con ceros a la izquierda: como <code>s_n &lt; b^d</code>, siempre <code>s_n^m &lt; b^{md}</code>. ¡Cada potencia queda encapsulada en su compartimento hermético!" data-en="When you concatenate primes <code>0.2 3 5 7 11 13…</code>, each prime <code>p_n</code> lives in a block of <code>d</code> digits. To raise every block to the <code>m</code>-th power without any carry spilling into its left neighbor, widen each compartment to <code>m · d</code> zero-padded digits: since <code>s_n &lt; b^d</code>, automatically <code>s_n^m &lt; b^{md}</code>. Every power stays sealed inside its own leak-proof slot!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ La Identidad de Fase de Euler Posicional" data-en="⚖️ Positional Euler Phase Identity">⚖️ Fases de Euler Posicionales</div>
+          <h2 data-es="Un puente analítico que empaqueta TODOS los m en una sola suma" data-en="One analytic bridge bundling ALL powers m at once">Todos los m en una serie de Euler</h2>
+          <p data-es="Si llamas <code>x_n = s_n b^{−D(n)}</code> al término posicional de la constante original, entonces <code>∏ e^{iπ x_n} = e^{iπ C_b^{(1)}}</code> gira exactamente al ángulo <code>π C_b^{(1)}</code> en el círculo unitario — mientras la suma aditiva de fases <code>∑ (e^{iπ x_n} − 1)</code> genera <strong>toda la familia <code>C_b^{(m)}</code> simultáneamente</strong> como los coeficientes de Taylor de la exponencial compleja!" data-en="Writing <code>x_n = s_n b^{−D(n)}</code> for the <code>n</code>-th positional block, the product <code>∏ e^{iπ x_n} = e^{iπ C_b^{(1)}}</code> rotates cleanly to angle <code>π C_b^{(1)}</code> on the unit circle — while the additive phase sum <code>∑ (e^{iπ x_n} − 1)</code> bundles the <strong>entire power family <code>C_b^{(m)}</code> simultaneously</strong> as complex exponential Taylor moments!"></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Definición Exacta &amp; Identidad (P32 §1)" data-en="📐 Exact Definition &amp; Identity (P32 §1)">📐 Fórmulas P32 §1</div>
+          <h2 data-es="Constantes C_b^(m) y serie generadora de fases" data-en="Constants C_b^(m) &amp; phase generating identity">C<sub>b</sub><sup>(m)</sup> &amp; Euler</h2>
+          <div class="math-formula">
+            C<sub>b</sub><sup>(m)</sup> := ∑<sub>n≥1</sub> s<sub>n</sub><sup>m</sup> b<sup>−m D(n)</sup>, &nbsp; D(n) = ∑<sub>j=1..n</sub> d<sub>b</sub>(s<sub>j</sub>)<br/>
+            ∏<sub>n≥1</sub> e<sup>iπ x<sub>n</sub></sup> = e<sup>iπ C<sub>b</sub><sup>(1)</sup></sup>, &nbsp; ∑<sub>n≥1</sub> (e<sup>iπ x<sub>n</sub></sup> − 1) = ∑<sub>m≥1</sub> ((iπ)<sup>m</sup> / m!) C<sub>b</sub><sup>(m)</sup>
+          </div>
+          <p data-es="La condición sin acarreo <code>s_n^m ≤ (b^{d_n} − 1)^m &lt; b^{m d_n}</code> garantiza unicidad absoluta de la expansión en base <code>b</code> para todo <code>m ≥ 1</code>." data-en="The carry-free inequality <code>s_n^m ≤ (b^{d_n} − 1)^m &lt; b^{m d_n}</code> guarantees absolute uniqueness of the base-<code>b</code> digit expansion for every <code>m ≥ 1</code>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Constructor de Casilleros sin Acarreo &amp; Círculo de Fases de Euler" data-en="Model 1 · Carry-Free Power Slot Builder &amp; Euler Phase Circle">Modelo 1 · Casilleros &amp; Fases de Euler</h3>
+            <p data-es="Alterna entre Primos (Copeland–Erdős) y Enteros (Champernowne), elige la base b y la potencia m para inspeccionar cada bloque exacto y su fase en el círculo unitario." data-en="Switch between Primes (Copeland–Erdős) and Integers (Champernowne), pick base b and power m to inspect every exact carry-free slot and its complex Euler phase."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m1-seq">
+          <button class="obs-btn active" data-seq="primes" data-es="Primos (Copeland–Erdős: 2, 3, 5, 7, 11…)" data-en="Primes (Copeland–Erdős: 2, 3, 5, 7, 11…)">Primos (CE)</button>
+          <button class="obs-btn" data-seq="ints" data-es="Enteros (Champernowne: 1, 2, 3, 4, 5…)" data-en="Integers (Champernowne: 1, 2, 3, 4, 5…)">Enteros (Champ)</button>
+        </div>
+        <div class="lab-grid-2" style="margin:0.7rem 0;">
+          <div class="slider-group">
+            <label><span data-es="Base b" data-en="Base b">Base b</span><span id="m1-b-lbl" class="mono">10</span></label>
+            <input id="m1-b" type="range" min="4" max="16" step="2" value="10" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Potencia m" data-en="Power m">Potencia m</span><span id="m1-m-lbl" class="mono">2</span></label>
+            <input id="m1-m" type="range" min="1" max="5" step="1" value="2" />
+          </div>
+        </div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div class="step-item mono" id="m1-concat" style="word-break:break-all;margin-bottom:0.9rem;"></div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="m1-canvas" height="300"></canvas>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="obs-table mono" id="m1-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: EVEN-BASE HEAD LAWS & MOD 10 ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="El primo 2 manda en toda base par: ¡un reloj exacto de (b/2)^m!" data-en="Prime 2 rules every even base: an exact (b/2)^m clockwork!">El reinado del primo 2</h2>
+          <p data-es="Como toda concatenación prima comienza por el primer primo <code>p_1 = 2</code>, en cualquier base par <code>b ≥ 6</code> la constante vale aproximadamente <code>2^m / b^m = 1 / (b/2)^m</code> más un poquito del segundo primo <code>3</code>. Eso encierra a los primeros términos de Engel, Pierce y fracción continua en fórmulas de bolsillo exactas: <code>e_1 = (b/2)^m</code> y <code>a_1 = (b/2)^m − 1</code>!" data-en="Because every prime concatenation opens with the first prime <code>p_1 = 2</code>, in any even base <code>b ≥ 6</code> the constant sits just above <code>2^m / b^m = 1 / (b/2)^m</code> plus a tiny nudge from <code>p_2 = 3</code>. That pins the leading Engel, Pierce, and continued-fraction terms to pocket-sized exact formulas: <code>e_1 = (b/2)^m</code> and <code>a_1 = (b/2)^m − 1</code>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Segundo Orden &amp; Rigidez Mod 10" data-en="⚖️ Second Order &amp; Mod-10 Rigidity">⚖️ 76/76 &amp; Mod 10</div>
+          <h2 data-es="76/76 exactos en e_2 y todos los primos > 5 terminan en dígito 1" data-en="76/76 exact on e_2 &amp; every prime > 5 ends in digit 1">76/76 en e<sub>2</sub> &amp; dígito final 1</h2>
+          <p data-es="El segundo término de Engel <code>e_2 = ⌈(2b/3)^m − (10/9)^m⌉</code> acierta <strong>76 de 76</strong> pares <code>(b, m)</code> probados sin un solo fallo, mientras el segundo de Pierce <code>⌊(b/2)^m / (1 − (3/4)^m)⌋</code> acierta <code>63/76</code> exactamente (y falla solo por <code>−1</code> en los otros <code>13</code>). Además, por el Pequeño Teorema de Fermat módulo <code>10</code>, cuando <code>4 | m</code>, ¡<strong>todo primo p &gt; 5</strong> cumple <code>p^m ≡ 1 (mod 10)</code>, llenando la constante decimal de bloques terminados en <code>1</code>!" data-en="The second Engel term <code>e_2 = ⌈(2b/3)^m − (10/9)^m⌉</code> nails <strong>76 out of 76</strong> tested <code>(b, m)</code> pairs without a single miss, while the second Pierce formula <code>⌊(b/2)^m / (1 − (3/4)^m)⌋</code> hits <code>63/76</code> exactly (off by <code>−1</code> in the remaining <code>13</code>). Moreover, by Euler–Fermat mod <code>10</code>, whenever <code>4 | m</code>, <strong>every prime p &gt; 5</strong> satisfies <code>p^m ≡ 1 (mod 10)</code>, peppering the decimal constant with blocks ending in <code>1</code>!"></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas de Cabeza &amp; Fermat (P32 §2–§3)" data-en="📐 Head Laws &amp; Fermat Theorems (P32 §2–§3)">📐 Leyes Exactas P32</div>
+          <h2 data-es="Cabezas Engel/Pierce/CF y congruencia terminal" data-en="Engel/Pierce/CF heads &amp; terminal digit law">Cabezas exactas</h2>
+          <div class="math-formula">
+            Even b ≥ 6: &nbsp; e<sub>1</sub> = (b/2)<sup>m</sup>, &nbsp; a<sub>1</sub> = (b/2)<sup>m</sup> − 1<br/>
+            e<sub>2</sub> = ⌈(2b/3)<sup>m</sup> − (10/9)<sup>m</sup>⌉ (76/76) &nbsp; | &nbsp; 4 | m, p &gt; 5 ⇒ p<sup>m</sup> ≡ 1 (mod 10)
+          </div>
+          <p data-es="La fracción <code>10/9</code> aparece de forma natural por la corrección del tercer primo <code>p_3 = 5</code> frente a <code>p_2 = 3</code>." data-en="The term <code>(10/9)^m</code> emerges naturally from the residual correction of the third prime <code>p_3 = 5</code> relative to <code>p_2 = 3</code>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Calculadora Exacta de Leyes de Cabeza en Base Par &amp; Test Mod 10" data-en="Model 2 · Exact Even-Base Head-Law Calculator &amp; Mod-10 Fermat Rigidity Test">Modelo 2 · Leyes de Cabeza &amp; Rigidez Mod 10</h3>
+            <p data-es="Mueve la base par b y la potencia m para obtener los términos exactos BigInt e_1, a_1, e_2, p_2 y ver el colapso del último dígito decimal de los primos p > 5 cuando m es múltiplo de 4." data-en="Adjust even base b and power m to compute exact BigInt e_1, a_1, e_2, p_2 and watch the final decimal digit of every prime p > 5 collapse to 1 whenever 4 | m."></p>
+          </div>
+        </div>
+        <div class="lab-grid-2" style="margin:0.7rem 0;">
+          <div class="slider-group">
+            <label><span data-es="Base par b ≥ 6" data-en="Even base b ≥ 6">Base par b</span><span id="m2-b-lbl" class="mono">10</span></label>
+            <input id="m2-b" type="range" min="6" max="24" step="2" value="10" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Exponente m" data-en="Exponent m">Exponente m</span><span id="m2-m-lbl" class="mono">4</span></label>
+            <input id="m2-m" type="range" min="1" max="8" step="1" value="4" />
+          </div>
+        </div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div class="step-item" id="m2-mod10"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: CHAMPERNOWNE GIANTS VS PRIMES ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Los terremotos de 1,300 dígitos en Champernowne vs. la calma absoluta de los primos" data-en="1,300-digit earthquakes in Champernowne vs. total calm in the primes">Terremotos de 1,300 dígitos vs. calma prima</h2>
+          <p data-es="La constante de Champernowne <code>0.123456789101112…</code> es famosa desde Kurt Mahler porque su fracción continua tiene «terremotos» gigantescos (el 18.º cociente parcial tiene <strong>166 dígitos</strong>!). Cuando elevas cada bloque a la potencia <code>m</code>, esos terremotos crecen siguiendo una parábola asombrosamente nítida: <strong><code>170m − 4m²</code> dígitos</strong> (llegando a <strong>1,300 dígitos</strong> en <code>m = 10</code>!). En cambio, los primos son tan irregulares que rompen toda resonancia racional: ¡sus potencias <code>C_{10}^{(m)}</code> tienen media de Khinchin normal <code>~2.7</code> y <strong>cero gigantes</strong>!" data-en="Champernowne's constant <code>0.123456789101112…</code> is famous for having colossal continued-fraction earthquakes (its 18th partial quotient has <strong>166 digits</strong>!). Raise each block to power <code>m</code>, and those giants swell along a razor-sharp parabola: <strong><code>170m − 4m²</code> digits</strong> (reaching <strong>1,300 digits</strong> at <code>m = 10</code>!). Primes, by contrast, are too irregular to sustain rational resonance: their powers <code>C_{10}^{(m)}</code> sit calmly at Khinchin's mean <code>~2.7</code> with <strong>zero giants</strong>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Por Qué Nacen los Gigantes en Champernowne" data-en="⚖️ Why Giants Appear in Champernowne">⚖️ Origen de 170m − 4m²</div>
+          <h2 data-es="Progresiones aritméticas n^m son funciones racionales exactas en x = 10^{−md}" data-en="Polynomial blocks n^m are exact rational functions of x = 10^{−md}">Racionalidad por bloques</h2>
+          <p data-es="Dentro de cada década <code>10^{d−1} ≤ n &lt; 10^d</code>, la suma <code>∑ n^m x^n</code> es una <strong>función racional exacta</strong> cuyo denominador es <code>(1 − x)^{m+1}</code>. Por eso la constante de Champernowne de potencia <code>m</code> se pega durante cientos de dígitos a una fracción racional de denominador diminuto, disparando un cociente parcial descomunal en la transición entre décadas. Los primos carecen de función generadora racional, ¡y esa brecha espectral separa a ambos mundos!" data-en="Inside each decade <code>10^{d−1} ≤ n &lt; 10^d</code>, the sum <code>∑ n^m x^n</code> is an <strong>exact rational function</strong> with denominator <code>(1 − x)^{m+1}</code>. Thus the power-<code>m</code> Champernowne constant clings for hundreds of digits to a tiny-denominator rational, triggering a colossal partial quotient at each decade boundary. Primes have no rational generating function, opening a stark spectral chasm between the two families!"></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Ley Cuadrática Certificada (P32 §4)" data-en="📐 Certified Quadratic Law (P32 §4)">📐 Ley 170m − 4m²</div>
+          <h2 data-es="Error ≤ 2 dígitos en todo m = 1..10" data-en="Error ≤ 2 digits across all m = 1..10">Exactitud certificada</h2>
+          <div class="math-formula">
+            digits(a<sub>giant</sub>(Champ<sub>10</sub><sup>(m)</sup>)) ≈ 170m − 4m<sup>2</sup> &nbsp; (m = 1..10: 166 → 1300 digits)<br/>
+            Prime C<sub>10</sub><sup>(m)</sup>: &nbsp; K(C<sub>10</sub><sup>(m)</sup>) ≈ 2.68545 (Khinchin), &nbsp; 0 giants
+          </div>
+          <p data-es="En <code>m = 1, 2, 3, 4, 6, 7, 10</code> el conteo real de dígitos coincide <strong>al dígito exacto</strong> con <code>170m − 4m²</code>." data-en="At <code>m = 1, 2, 3, 4, 6, 7, 10</code> the exact certified digit count matches <code>170m − 4m²</code> <strong>to the exact digit</strong>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Ley Cuadrática de Gigantes de Champernowne (170m − 4m²) vs. Calma Prima" data-en="Model 3 · Quadratic Law of Champernowne Power Giants (170m − 4m²) vs. Prime Calm">Modelo 3 · Gigantes 170m − 4m² vs. Primos</h3>
+            <p data-es="Haz clic en cualquier exponente m = 1..10 para inspeccionar el índice del gigante, su conteo certificado de dígitos, el residuo frente a 170m − 4m² y la comparación con C_10^(m) prima." data-en="Click any exponent m = 1..10 to inspect the giant's CF index, certified digit count, residual against 170m − 4m², and contrast with prime C_10^(m)."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m3-m-pills"></div>
+        <div class="kpi-grid" id="m3-kpis"></div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="m3-canvas" height="310"></canvas>
+          </div>
+          <div style="overflow-x:auto;max-height:312px;overflow-y:auto;">
+            <table class="obs-table mono" id="m3-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div><strong>Nicolás León Parra</strong> · <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a></div>
+      <div><a href="index.html" data-es="Volver al Hub del Observatorio (33 Papers)" data-en="Back to Observatory Hub (33 Papers)">Volver al Hub (33 Papers)</a> · <a href="atlas.html">Atlas 33×33</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, setupHiDPICanvas, getCanvasPalette } from './core/lab-shell.js';
+    import { powerConcatHead, buildPowerSlots, CHAMPERNOWNE_POWER_GIANTS, isPrimeInt, modPowBig } from './core/wave4-engine.js';
+
+    const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
+    const INTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+    const state = {
+      lang: 'es',
+      m1: { seq: 'primes', b: 10, m: 2 },
+      m2: { b: 10, m: 4 },
+      m3Idx: 9 // m=10
+    };
+    const t = (es, en) => (state.lang === 'es' ? es : en);
+
+    /* -------- MODEL 1: Carry-Free Slots & Euler Phase Circle -------- */
+    function renderM1() {
+      const { seq, b, m } = state.m1;
+      const arr = seq === 'primes' ? PRIMES : INTS;
+      const res = buildPowerSlots(arr, b, m, 8);
+      const allCarryFree = res.slots.every(s => s.carryFree);
+      const concatStr = '0.' + res.slots.map(s => `[${s.padded}]`).join(' ') + '…';
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Aproximación C_b^(m)', 'Approx C_b^(m)')}</div><div class="kpi-value mono">${res.approxSum.toFixed(8)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Integridad sin acarreo', 'Carry-free integrity')}</div><div class="kpi-value mono" style="color:var(--diff-text);">${allCarryFree ? '8 / 8 ✓' : 'ERR'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Fase producto π·C_b^(1)', 'Product phase π·C_b^(1)')}</div><div class="kpi-value mono">${res.prodAngle.toFixed(5)} rad</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Suma ∑(e^{iπx_n}−1)', 'Sum ∑(e^{iπx_n}−1)')}</div><div class="kpi-value mono">${res.sumRe.toFixed(4)} + ${res.sumIm.toFixed(4)}i</div></div>
+      `;
+      document.getElementById('m1-concat').textContent = `C_${b}^(${m}) = ${concatStr}  (base ${b})`;
+
+      let rows = `<thead><tr><th>n</th><th>s<sub>n</sub></th><th>d<sub>b</sub></th><th>${t('Ancho md', 'Width md')}</th><th>s<sub>n</sub><sup>m</sup> (base ${b})</th></tr></thead><tbody>`;
+      for (const sl of res.slots) {
+        rows += `<tr><td>${sl.n}</td><td>${sl.s}</td><td>${sl.dig}</td><td>${sl.width}</td><td>${sl.padded}</td></tr>`;
+      }
+      rows += '</tbody>';
+      document.getElementById('m1-table').innerHTML = rows;
+
+      // Draw Euler Phase Circle
+      const canvas = document.getElementById('m1-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 300);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.48, cy = h * 0.54, R = Math.min(w * 0.34, h * 0.36);
+
+      // Axes
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx - R - 26, cy); ctx.lineTo(cx + R + 26, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy - R - 22); ctx.lineTo(cx, cy + R + 22); ctx.stroke();
+
+      // Unit circle
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      // Cumulative rotation arc from 0 to prodAngle
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, -res.prodAngle, true); ctx.stroke();
+
+      // Individual cumulative phase ticks
+      let accAngle = 0;
+      let D = 0;
+      for (let i = 0; i < 6; i++) {
+        const s = arr[i];
+        D += s.toString(b).length;
+        accAngle += Math.PI * s * Math.pow(b, -D);
+        const px = cx + R * Math.cos(accAngle), py = cy - R * Math.sin(accAngle);
+        ctx.fillStyle = i === 0 ? pal.amber : pal.green;
+        ctx.beginPath(); ctx.arc(px, py, i === 0 ? 5 : 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Final vector e^{i*pi*C_b^(1)}
+      const fx = cx + R * Math.cos(res.prodAngle), fy = cy - R * Math.sin(res.prodAngle);
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(fx, fy); ctx.stroke();
+      ctx.fillStyle = pal.blue;
+      ctx.beginPath(); ctx.arc(fx, fy, 5.5, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(t(`Círculo unitario: ∏ e^{iπ x_n} = e^{iπ C_${b}^(1)} (ángulo = ${(res.prodAngle * 180 / Math.PI).toFixed(2)}°)`, `Unit circle: ∏ e^{iπ x_n} = e^{iπ C_${b}^(1)} (angle = ${(res.prodAngle * 180 / Math.PI).toFixed(2)} deg)`), 14, 20);
+      ctx.fillStyle = pal.muted; ctx.font = '11px ui-monospace, monospace';
+      ctx.fillText('+1', cx + R + 6, cy + 4);
+      ctx.fillText('+i', cx + 6, cy - R - 6);
+    }
+
+    /* -------- MODEL 2: Even-Base Head Laws & Mod 10 -------- */
+    function renderM2() {
+      const { b, m } = state.m2;
+      const head = powerConcatHead(b, m);
+      const pierce2 = Math.floor(Math.pow(b / 2, m) / (1 - Math.pow(0.75, m)));
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Cabeza Engel e_1 = (b/2)^m', 'Engel head e_1 = (b/2)^m')}</div><div class="kpi-value mono">${head.e1.toString()}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cabeza Pierce/CF a_1 = e_1 − 1', 'Pierce/CF head a_1 = e_1 − 1')}</div><div class="kpi-value mono">${head.a1.toString()}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('2.º Engel e_2 (76/76 exacto)', '2nd Engel e_2 (76/76 exact)')}</div><div class="kpi-value mono">${head.e2Pred.toLocaleString()}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('2.º Pierce p_2 (63/76 exacto)', '2nd Pierce p_2 (63/76 exact)')}</div><div class="kpi-value mono">${pierce2.toLocaleString()}</div></div>
+      `;
+
+      // Mod-10 last digit distribution for primes 7 <= p <= 97
+      const primesGt5 = [];
+      for (let p = 7; p <= 97; p += 2) if (isPrimeInt(p)) primesGt5.push(p);
+      const chips = primesGt5.map(p => {
+        const d = Number(modPowBig(BigInt(p), BigInt(m), 10n));
+        const cls = d === 1 ? 'ok' : '';
+        return `<span class="term-chip ${cls}">${p}^${m}≡${d}</span>`;
+      }).join('');
+      const locked = m % 4 === 0;
+      document.getElementById('m2-mod10').innerHTML = `
+        <div style="margin-bottom:0.45rem;"><strong>${t(`Rigidez decimal módulo 10 para m = ${m}:`, `Decimal mod-10 rigidity for m = ${m}:`)}</strong>
+        ${locked
+          ? t('<span style="color:var(--diff-text);font-weight:700;">4 | m → ¡BLOQUEO TOTAL! Todo primo p &gt; 5 termina exactamente en dígito 1 (22/22).</span>',
+              '<span style="color:var(--diff-text);font-weight:700;">4 | m → TOTAL LOCK! Every prime p &gt; 5 ends in digit 1 identically (22/22).</span>')
+          : t(`m mod 4 = ${m % 4} ≠ 0 → los últimos dígitos oscilan entre {1, 3, 7, 9} o {1, 9}. Prueba m = 4 u 8.`,
+              `m mod 4 = ${m % 4} ≠ 0 → final digits vary across {1, 3, 7, 9} or {1, 9}. Try m = 4 or 8.`)}
+        </div>
+        <div class="term-chips">${chips}</div>
+      `;
+    }
+
+    /* -------- MODEL 3: Champernowne Giants 170m - 4m^2 vs Primes -------- */
+    function renderM3() {
+      const sel = CHAMPERNOWNE_POWER_GIANTS[state.m3Idx];
+      const err = sel.digits - sel.formula;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Potencia seleccionada m', 'Selected power m')}</div><div class="kpi-value mono">m = ${sel.m}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Dígitos del gigante (certificado)', 'Giant digits (certified)')}</div><div class="kpi-value mono" style="color:var(--accent);">${sel.digits} ${t('dígitos', 'digits')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Fórmula 170m − 4m² (residuo)', 'Formula 170m − 4m² (residual)')}</div><div class="kpi-value mono">${sel.formula} (${err >= 0 ? '+' : ''}${err})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Índice CF del gigante vs. Primos', 'Giant CF index vs. Primes')}</div><div class="kpi-value mono">k = ${sel.index} · Primes: 0 giants</div></div>
+      `;
+
+      let rows = `<thead><tr><th>m</th><th>${t('Índice k', 'Index k')}</th><th>${t('Dígitos', 'Digits')}</th><th>170m−4m²</th><th>Δ</th></tr></thead><tbody>`;
+      for (const g of CHAMPERNOWNE_POWER_GIANTS) {
+        const d = g.digits - g.formula;
+        const hi = g.m === sel.m ? ' style="font-weight:700;color:var(--accent);"' : '';
+        rows += `<tr${hi}><td>${g.m}</td><td>${g.index}</td><td>${g.digits}</td><td>${g.formula}</td><td>${d >= 0 ? '+' : ''}${d}</td></tr>`;
+      }
+      rows += '</tbody>';
+      document.getElementById('m3-table').innerHTML = rows;
+
+      const canvas = document.getElementById('m3-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 54, r: 24, t: 32, b: 38 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const yMax = 1420;
+      const toX = m => pad.l + ((m - 1) / 9) * pw;
+      const toY = v => pad.t + ph - (v / yMax) * ph;
+
+      // Grid
+      ctx.strokeStyle = pal.grid;
+      for (const yv of [0, 350, 700, 1050, 1400]) {
+        const y = toY(yv);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace'; ctx.textAlign = 'right';
+        ctx.fillText(String(yv), pad.l - 6, y + 4);
+      }
+
+      // Prime baseline (~1-2 digits, Khinchin 2.685)
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(toX(1), toY(12)); ctx.lineTo(toX(10), toY(12)); ctx.stroke();
+      ctx.fillStyle = pal.green; ctx.font = '700 10.5px ui-monospace, monospace'; ctx.textAlign = 'right';
+      ctx.fillText(t('Primos C_10^(m): ~2.7 Khinchin (0 gigantes)', 'Primes C_10^(m): ~2.7 Khinchin (0 giants)'), w - pad.r - 4, toY(12) - 8);
+
+      // Smooth parabola 170m - 4m^2
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const mf = 1 + (9 * i) / 60;
+        const yv = 170 * mf - 4 * mf * mf;
+        const px = toX(mf), py = toY(yv);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Exact points
+      for (const g of CHAMPERNOWNE_POWER_GIANTS) {
+        const px = toX(g.m), py = toY(g.digits);
+        const isSel = g.m === sel.m;
+        ctx.fillStyle = isSel ? pal.red : pal.blue;
+        ctx.beginPath(); ctx.arc(px, py, isSel ? 6.5 : 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`m=${g.m}`, px, h - 14);
+      }
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(t('Dígitos del cociente gigante: Champernowne (170m − 4m²) vs. Primos (calma)', 'Giant partial-quotient digits: Champernowne (170m − 4m²) vs. Primes (calm)'), pad.l, 18);
+    }
+
+    // Build m=1..10 pills
+    const pillBox = document.getElementById('m3-m-pills');
+    CHAMPERNOWNE_POWER_GIANTS.forEach((g, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'obs-btn mono' + (idx === state.m3Idx ? ' active' : '');
+      btn.textContent = `m=${g.m} (${g.digits}d)`;
+      btn.addEventListener('click', () => {
+        pillBox.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m3Idx = idx;
+        renderM3();
+      });
+      pillBox.appendChild(btn);
+    });
+
+    function renderAll() {
+      renderM1();
+      renderM2();
+      renderM3();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        requestAnimationFrame(renderAll);
+      });
+    });
+
+    document.querySelectorAll('#m1-seq button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m1-seq button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m1.seq = btn.dataset.seq;
+        renderM1();
+      });
+    });
+    document.getElementById('m1-b').addEventListener('input', e => {
+      state.m1.b = Number(e.target.value);
+      document.getElementById('m1-b-lbl').textContent = String(state.m1.b);
+      renderM1();
+    });
+    document.getElementById('m1-m').addEventListener('input', e => {
+      state.m1.m = Number(e.target.value);
+      document.getElementById('m1-m-lbl').textContent = String(state.m1.m);
+      renderM1();
+    });
+    document.getElementById('m2-b').addEventListener('input', e => {
+      state.m2.b = Number(e.target.value);
+      document.getElementById('m2-b-lbl').textContent = String(state.m2.b);
+      renderM2();
+    });
+    document.getElementById('m2-m').addEventListener('input', e => {
+      state.m2.m = Number(e.target.value);
+      document.getElementById('m2-m-lbl').textContent = String(state.m2.m);
+      renderM2();
+    });
+
+    window.addEventListener('resize', () => requestAnimationFrame(renderAll));
+
+    const shell = initShell({
+      onLangChange: lang => { state.lang = lang; renderAll(); },
+      onThemeChange: () => renderAll()
+    });
+    state.lang = shell.getLang();
+    renderAll();
+  </script>
+</body>
+</html>

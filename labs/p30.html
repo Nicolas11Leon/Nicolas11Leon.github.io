@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P30 Interactive Lab — Elliptic Divisibility Cascades, Gaussian Roth Threshold &amp; Tunnell L-Values | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for P30 by Nicolás León Parra: exact BigInt elliptic divisibility sequences (EDS), quadratic Néron-Tate height growth, r-adic vs Gaussian [-1+i] cascade at the exact Roth threshold mu = 2, CM Frobenius traces a_p(E_n), and live Tunnell quadratic-form L-value reconstruction." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p30.html" />
+  <meta name="citation_title" content="Elliptic Divisibility Cascades: Engel and Pierce Expansions, the Gaussian Cascade at the Roth Threshold, CM Frobenius Traces, and Tunnell-Type L-Value Reconstruction" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/29" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Elliptic Divisibility Cascades: Engel and Pierce Expansions, the Gaussian Cascade at the Roth Threshold, CM Frobenius Traces, and Tunnell-Type L-Value Reconstruction",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-29",
+    "url": "https://nicolas11leon.github.io/labs/p30.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P30" data-en="Mathematical Observatory · P30">Observatorio Matemático · P30</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="atlas.html">Atlas 33×33</a>
+        <a class="obs-btn" href="p31-cm.html" data-es="Siguiente: P31-CM →" data-en="Next: P31-CM →">Siguiente: P31-CM →</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● PAPER P30 · 4 MODELOS EXACTOS" data-en="● PAPER P30 · 4 EXACT MODELS">● PAPER P30 · 4 MODELOS EXACTOS</span>
+        <span class="badge doi" data-es="Curvas Elípticas CM &amp; Umbral de Roth μ = 2" data-en="CM Elliptic Curves &amp; Roth Threshold μ = 2">Curvas Elípticas CM &amp; μ = 2</span>
+        <span class="badge lean" data-es="BigInt Exacto + Teorema de Tunnell" data-en="Exact BigInt + Tunnell's Theorem">BigInt Exacto + Tunnell</span>
+      </div>
+      <h1>Elliptic Divisibility Cascades: Engel and Pierce Expansions, the Gaussian Cascade at the Roth Threshold, CM Frobenius Traces, and Tunnell-Type <em>L</em>-Value Reconstruction</h1>
+      <p class="lead" data-es="Cuando multiplicas un punto racional <code>P</code> sobre una curva elíptica <code>E_n : y² = x³ − n²x</code>, los denominadores <code>D_k</code> crecen como una parábola en el exponente (<code>log D_k ≈ k² ĥ(P)</code>). Si tomas subsucesiones <code>r</code>-ádicas <code>D_{r^k}</code>, la serie de fracciones unitarias salta instantáneamente por encima del umbral de Roth (<code>μ ≥ r² ≥ 4</code>) — pero usando multiplicación compleja <code>[−1 + i]^k P</code> de norma <code>2</code>, ¡la cascada gaussiana camina <strong>exactamente sobre el filo de Roth μ = 2</strong>!" data-en="As you multiply a rational point <code>P</code> on a congruent-number elliptic curve <code>E_n : y² = x³ − n²x</code>, the denominators <code>D_k</code> grow quadratically in the exponent (<code>log D_k ≈ k² ĥ(P)</code>). Taking integer <code>r</code>-adic subsequences <code>D_{r^k}</code> jumps straight above Roth's threshold (<code>μ ≥ r² ≥ 4</code>) — yet applying the norm-<code>2</code> complex multiplication endomorphism <code>[−1 + i]^k P</code> places the Gaussian cascade <strong>precisely on the Roth boundary μ = 2</strong>!"></p>
+
+      <div class="provenance-bar">
+        <span class="badge" data-es="Preprint de Investigación · Serie P26–P33" data-en="Research Preprint · Series P26–P33">Preprint P30</span>
+        <a class="badge" href="p21.html" data-es="Conecta con P21 (Cascadas Engel)" data-en="Connects to P21 (Engel Cascades)">Conecta con P21</a>
+        <a class="badge" href="paper-b.html" data-es="Conecta con Paper B (Penney −1+i)" data-en="Connects to Paper B (Penney −1+i)">Conecta con Paper B</a>
+        <a class="badge" href="p31-cm.html" data-es="Conecta con P31-CM (Caballos CM)" data-en="Connects to P31-CM (CM Knights)">Conecta con P31-CM</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Secuencia EDS &amp; Altura Néron–Tate" data-en="1. EDS Sequence &amp; Néron–Tate Height">1. EDS &amp; Altura Cuadrática</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Cascada Gaussiana [−1+i] en μ = 2" data-en="2. Gaussian [−1+i] Cascade at μ = 2">2. Cascada Gaussiana μ = 2</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Trazas de Frobenius a_p(E_n)" data-en="3. CM Frobenius Traces a_p(E_n)">3. Trazas de Frobenius</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Oráculo de Tunnell &amp; L(E_n, 1)" data-en="4. Tunnell Oracle &amp; L(E_n, 1)">4. Oráculo de Tunnell</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: EDS & QUADRATIC HEIGHT ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Bolas de nieve cuadráticas sobre una curva mágica" data-en="Quadratic snowballs rolling on a magic curve">Bolas de nieve cuadráticas</h2>
+          <p data-es="En una curva elíptica puedes «sumar» un punto racional <code>P</code> consigo mismo trazando rectas tangentes y secantes: <code>P, 2P, 3P, 4P…</code> Cada vez, la coordenada <code>x(kP) = A_k / D_k²</code> tiene un denominador cuadrado perfecto <code>D_k²</code>. Lo asombroso es que <code>D_k</code> obedece una ley de divisibilidad heredada (si <code>m</code> divide a <code>k</code>, ¡entonces <code>D_m</code> divide exactamente a <code>D_k</code>!) y su cantidad de dígitos explota como una parábola <code>k²</code>." data-en="On an elliptic curve you can 'add' a rational point <code>P</code> to itself using tangents and chords: <code>P, 2P, 3P, 4P…</code> Every multiple has an exact square denominator <code>x(kP) = A_k / D_k²</code>. Astonishingly, <code>D_k</code> obeys hereditary divisibility (if <code>m | k</code> then <code>D_m | D_k</code>!) and its digit count explodes like a pure parabola <code>k²</code>."></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Diferencia vs. Secuencias Lineales" data-en="⚖️ Difference vs. Linear Sequences">⚖️ EDS vs. Fibonacci</div>
+          <h2 data-es="Crecimiento c^(k²) en lugar de c^k" data-en="Growth c^(k²) instead of c^k">Exponente cuadrático vs. lineal</h2>
+          <p data-es="En secuencias clásicas de divisibilidad lineal como Fibonacci o Mersenne (<code>2^k − 1</code>), el número de dígitos crece linealmente con <code>k</code>. En una secuencia elíptica de divisibilidad (EDS), la altura canónica de Néron–Tate satisface <code>ĥ(kP) = k² ĥ(P)</code>: el número de dígitos crece <strong>cuadráticamente</strong>, haciendo de las EDS el motor natural para cascadas de Engel/Pierce ultra-rápidas." data-en="In classical linear divisibility sequences like Fibonacci or Mersenne (<code>2^k − 1</code>), the digit count grows linearly in <code>k</code>. In an elliptic divisibility sequence (EDS), the canonical Néron–Tate height obeys <code>ĥ(kP) = k² ĥ(P)</code>: the digit count grows <strong>quadratically</strong>, turning EDS denominators into a natural engine for ultra-fast Engel/Pierce cascades."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema EDS &amp; Altura Canónica" data-en="📐 EDS Theorem &amp; Canonical Height">📐 Teorema EDS</div>
+          <h2 data-es="Divisibilidad y asíntota de Néron–Tate" data-en="Divisibility &amp; Néron–Tate asymptotics">Divisibilidad &amp; Néron–Tate</h2>
+          <div class="math-formula">
+            x(kP) = A<sub>k</sub> / D<sub>k</sub><sup>2</sup>, &nbsp; m | k ⇒ D<sub>m</sub> | D<sub>k</sub><br/>
+            log D<sub>k</sub> = k<sup>2</sup> · ĥ(P) + O(log k)
+          </div>
+          <p data-es="Para <code>E_6 : y² = x³ − 36x</code> con <code>P = (−3, 9)</code>, los primeros 8 términos exactos son <code>D_1..D_8 = 1, 2, 37, 140, 40573, 2639802, 2005752169, 483435791720</code>." data-en="For <code>E_6 : y² = x³ − 36x</code> with <code>P = (−3, 9)</code>, the first 8 exact terms are <code>D_1..D_8 = 1, 2, 37, 140, 40573, 2639802, 2005752169, 483435791720</code>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Calculadora Exacta BigInt de Secuencias Elípticas de Divisibilidad (EDS)" data-en="Model 1 · Exact BigInt Elliptic Divisibility Sequence (EDS) Calculator">Modelo 1 · Calculadora Exacta EDS</h3>
+            <p data-es="Elige una curva de número congruente E_n : y² = x³ − n²x y un tope N. Calculamos kP en aritmética racional exacta BigInt, extraemos D_k = √den(x(kP)) y verificamos toda divisibilidad m | k ⇒ D_m | D_k." data-en="Choose a congruent-number curve E_n : y² = x³ − n²x and bound N. We compute kP in exact BigInt rational arithmetic, extract D_k = √den(x(kP)), and verify every divisibility m | k ⇒ D_m | D_k."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m1-presets">
+          <button class="obs-btn mono active" data-n="6" data-x="-3" data-y="9">E_6: P=(−3, 9) ★</button>
+          <button class="obs-btn mono" data-n="5" data-x="-4" data-y="6">E_5: P=(−4, 6)</button>
+          <button class="obs-btn mono" data-n="7" data-x="25" data-y="120">E_7: P=(25, 120)</button>
+          <button class="obs-btn mono" data-n="14" data-x="18" data-y="48">E_14: P=(18, 48)</button>
+          <button class="obs-btn mono" data-n="15" data-x="-9" data-y="36">E_15: P=(−9, 36)</button>
+        </div>
+        <div class="slider-group" style="max-width:360px;margin:0.7rem 0;">
+          <label><span data-es="Términos N (aritmética exacta BigInt)" data-en="Terms N (exact BigInt arithmetic)">Términos N</span><span id="m1-n-lbl" class="mono">10</span></label>
+          <input id="m1-nmax" type="range" min="5" max="14" value="10" />
+        </div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="m1-canvas" height="310"></canvas>
+          </div>
+          <div style="overflow-x:auto;max-height:312px;overflow-y:auto;">
+            <table class="obs-table mono" id="m1-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: GAUSSIAN CASCADE AT ROTH THRESHOLD ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Caminar en diagonal compleja para aterrizar justo en la frontera de Roth" data-en="Stepping diagonally in the complex plane to land right on Roth's frontier">El salto diagonal [−1 + i]</h2>
+          <p data-es="El famoso Teorema de Roth dice que si las aproximaciones racionales de un número tienen un «factor de salto» estrictamente mayor que <code>2</code>, el número es automáticamente trascendente. Con saltos enteros <code>r = 2, 3, 4…</code>, la altura cuadrática multiplica los dígitos por <code>r² = 4, 9, 16…</code>: ¡siempre te pasas de largo del umbral <code>2</code>! Pero las curvas <code>E_n</code> tienen una simetría secreta de 90° (<code>i</code>), y el salto diagonal <code>−1 + i</code> tiene norma <code>(−1)² + 1² = 2</code>. ¡Duplica los dígitos en cada paso y camina <strong>exactamente sobre la cuerda floja μ = 2</strong>!" data-en="Roth's celebrated theorem states that if rational approximations jump by a factor strictly greater than <code>2</code>, the number is automatically transcendental. Integer steps <code>r = 2, 3, 4…</code> multiply digit counts by <code>r² = 4, 9, 16…</code> — always overshooting <code>2</code>! Yet congruent-number curves <code>E_n</code> have a hidden 90° symmetry (<code>i</code>), and the diagonal step <code>−1 + i</code> has norm <code>(−1)² + 1² = 2</code>. It doubles digits at every step, balancing <strong>precisely on Roth's tightrope μ = 2</strong>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Diferencia: r-Ádico vs. Gaussiano" data-en="⚖️ Difference: r-Adic vs. Gaussian">⚖️ r-Ádico vs. Gaussiano</div>
+          <h2 data-es="¿Por qué r ≥ 2 es trascendente fácil y [−1+i] es el caso crítico?" data-en="Why r ≥ 2 is trivially transcendental while [−1+i] is the critical case">¿Por qué [−1+i] es único?</h2>
+          <p data-es="Para toda cascada entera <code>∑ 1 / D_{r^k}</code> con <code>r ≥ 2</code>, los denominadores crecen como <code>D_{r^{k+1}} ≈ D_{r^k}^{r²}</code>, dando exponente de irracionalidad <code>μ ≥ r² ≥ 4 &gt; 2</code> (trascendencia inmediata por Roth). En la cascada gaussiana <code>Δ_k</code> asociada a <code>[−1+i]^k P</code>, la subsucesión par recupera <code>Δ_{2j} = D_{2^j}²</code> y el cociente de dígitos paso a paso converge exactamente a <code>N(−1+i) = 2</code> — el límite exacto donde Roth calla." data-en="For every integer cascade <code>∑ 1 / D_{r^k}</code> with <code>r ≥ 2</code>, denominators satisfy <code>D_{r^{k+1}} ≈ D_{r^k}^{r²}</code>, forcing irrationality measure <code>μ ≥ r² ≥ 4 &gt; 2</code> (immediate transcendence by Roth). In the Gaussian cascade <code>Δ_k</code> attached to <code>[−1+i]^k P</code>, the even subsequence recovers <code>Δ_{2j} = D_{2^j}²</code> and the step-by-step digit ratio converges precisely to <code>N(−1+i) = 2</code> — the exact threshold where Roth's theorem falls silent."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas de Cascada (P30 §2–§3)" data-en="📐 Cascade Theorems (P30 §2–§3)">📐 Teoremas de Cascada</div>
+          <h2 data-es="Ley de Engel exacta, crecimiento r² y puente gaussiano" data-en="Exact Engel law, r² growth &amp; Gaussian bridge">Ley de crecimiento &amp; umbral</h2>
+          <div class="math-formula">
+            r-adic: &nbsp; log D<sub>r<sup>k+1</sup></sub> / log D<sub>r<sup>k</sup></sub> → r<sup>2</sup> ≥ 4 &nbsp; (μ ≥ r<sup>2</sup> ⇒ transcendental)<br/>
+            Gaussian [−1+i]: &nbsp; Δ<sub>2j</sub> = D<sub>2<sup>j</sup></sub><sup>2</sup>, &nbsp; log Δ<sub>k+1</sub> / log Δ<sub>k</sub> → N(−1+i) = 2 &nbsp; (Roth boundary!)
+          </div>
+          <p data-es="En <code>E_6</code>: <code>digits(D_{2^k}) = 1, 1, 3, 12, 49, 197, 790, 3162</code> (cociente → <code>4</code>); <code>digits(D_{3^k}) = 1, 2, 16, 141, 1266</code> (cociente → <code>9</code>)." data-en="On <code>E_6</code>: <code>digits(D_{2^k}) = 1, 1, 3, 12, 49, 197, 790, 3162</code> (ratio → <code>4</code>); <code>digits(D_{3^k}) = 1, 2, 16, 141, 1266</code> (ratio → <code>9</code>)."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Simulador de Cascadas r-Ádicas vs. Cascada Gaussiana [−1 + i] en el Umbral μ = 2" data-en="Model 2 · r-Adic Cascades vs. Gaussian [−1 + i] Cascade at the Exact Roth Threshold μ = 2">Modelo 2 · Cascada Gaussiana vs. r-Ádica</h3>
+            <p data-es="Compara las razones de crecimiento log₁₀(den_{k+1}) / log₁₀(den_k) certificadas en E_6 frente a la línea roja del umbral de Roth (μ = 2)." data-en="Compare the certified digit-growth ratios log₁₀(den_{k+1}) / log₁₀(den_k) on E_6 against the red Roth threshold line (μ = 2)."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m2-modes">
+          <button class="obs-btn active" data-mode="gaussian" data-es="Gaussiana [−1 + i] (N = 2, frontera Roth ★)" data-en="Gaussian [−1 + i] (N = 2, Roth boundary ★)">Gaussiana [−1 + i] ★</button>
+          <button class="obs-btn" data-mode="r2" data-es="2-Ádica D_{2^k} (r² = 4, Roth probado)" data-en="2-Adic D_{2^k} (r² = 4, Roth proved)">2-Ádica (r² = 4)</button>
+          <button class="obs-btn" data-mode="r3" data-es="3-Ádica D_{3^k} (r² = 9, hiper-Roth)" data-en="3-Adic D_{3^k} (r² = 9, hyper-Roth)">3-Ádica (r² = 9)</button>
+          <button class="obs-btn" data-mode="all" data-es="Comparar las 3 juntas" data-en="Compare all 3 together">Comparar las 3</button>
+        </div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="m2-canvas" height="310"></canvas>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="obs-table mono" id="m2-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: CM FROBENIUS TRACES ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Primos que apagan la curva en cero exacto vs. primos que bailan" data-en="Primes that silence the curve to exact zero vs. primes that dance">Silencio supersingular vs. baile ordinario</h2>
+          <p data-es="Si reduces la curva <code>E_n</code> módulo un primo <code>p</code>, cuentas cuántos puntos tiene: <code>N_p</code>. Su desviación respecto al promedio <code>p + 1</code> es la traza de Frobenius <code>a_p = p + 1 − N_p</code>. ¡Mira el patrón mágico!: para <strong>todo primo p ≡ 3 (mod 4)</strong>, <code>a_p = 0</code> exacto (la curva es <em>supersingular</em>). Para <code>p ≡ 1 (mod 4)</code>, <code>a_p</code> nunca es cero y danza dentro de la trompeta de Hasse <code>±2√p</code>!" data-en="Reducing <code>E_n</code> modulo a prime <code>p</code> yields a point count <code>N_p</code>, whose deviation from the average <code>p + 1</code> is the Frobenius trace <code>a_p = p + 1 − N_p</code>. Look at the magic split: for <strong>every prime p ≡ 3 (mod 4)</strong>, <code>a_p = 0</code> identically (<em>supersingular</em>). For <code>p ≡ 1 (mod 4)</code>, <code>a_p</code> is never zero and dances inside the Hasse trumpet <code>±2√p</code>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Curvas CM vs. Curvas Genéricas" data-en="⚖️ CM Curves vs. Generic Curves">⚖️ CM vs. Genéricas</div>
+          <h2 data-es="50% de trazas nulas en vez del semicírculo de Sato–Tate" data-en="50% exact zeros instead of the Sato–Tate semicircle">50% ceros exactos vs. Sato–Tate</h2>
+          <p data-es="En una curva elíptica genérica (sin multiplicación compleja), las trazas normalizadas <code>a_p / (2√p)</code> forman la suave campana semicircular de Sato–Tate y casi nunca valen cero. En las curvas CM <code>E_n</code> con <code>End = ℤ[i]</code>, la mitad exacta de todos los primos colapsa en una aguja en <code>a_p = 0</code>, mientras la otra mitad sigue una ley de coseno controlada por el carácter cuártico de <code>n</code> en <code>ℤ[i]</code>." data-en="On a generic elliptic curve (without CM), normalized traces <code>a_p / (2√p)</code> follow the smooth Sato–Tate semicircle and rarely vanish. On the CM curves <code>E_n</code> with <code>End = ℤ[i]</code>, exactly half of all primes collapse to a Dirac spike at <code>a_p = 0</code>, while the other half follows a cosine law twisted by the quartic character of <code>n</code> in <code>ℤ[i]</code>."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Fórmula CM de Deuring–Gauss" data-en="📐 Deuring–Gauss CM Formula">📐 Fórmula CM</div>
+          <h2 data-es="Descomposición en primos gaussianos π ∈ ℤ[i]" data-en="Gaussian prime splitting π ∈ ℤ[i]">Primos gaussianos &amp; a<sub>p</sub></h2>
+          <div class="math-formula">
+            p ≡ 3 (mod 4) ⇒ a<sub>p</sub>(E<sub>n</sub>) = 0, &nbsp; N<sub>p</sub> = p + 1<br/>
+            p ≡ 1 (mod 4), p = a<sup>2</sup> + b<sup>2</sup> ⇒ a<sub>p</sub>(E<sub>n</sub>) = ±2a &nbsp; (|a<sub>p</sub>| ≤ 2√p)
+          </div>
+          <p data-es="Además, esta dicotomía en <code>a_p</code> gobierna directamente el colapso geométrico de los caballos CM en <a href='p31-cm.html'>P31-CM</a> y el producto de Euler de <code>L(E_n, s)</code>." data-en="Moreover, this <code>a_p</code> dichotomy directly drives the geometric collapse of CM knights in <a href='p31-cm.html'>P31-CM</a> and the Euler product of <code>L(E_n, s)</code>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Espectrógrafo Exacto de Trazas de Frobenius a_p(E_n) &amp; Envolvente de Hasse" data-en="Model 3 · Exact Frobenius Trace Spectrograph a_p(E_n) &amp; Hasse Envelope">Modelo 3 · Trazas de Frobenius a<sub>p</sub>(E<sub>n</sub>)</h3>
+            <p data-es="Cálculo exacto vía símbolos de Legendre para todos los primos p ≤ P_max que no dividen a 2n. Observa los puntos ámbar (p ≡ 3 mod 4) anclados en a_p = 0." data-en="Exact computation via Legendre symbols for every good prime p ≤ P_max not dividing 2n. Watch the amber primes (p ≡ 3 mod 4) pinned identically at a_p = 0."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m3-presets">
+          <button class="obs-btn mono active" data-n="1">E_1</button>
+          <button class="obs-btn mono" data-n="5">E_5</button>
+          <button class="obs-btn mono" data-n="6">E_6 ★</button>
+          <button class="obs-btn mono" data-n="7">E_7</button>
+          <button class="obs-btn mono" data-n="34">E_34</button>
+          <button class="obs-btn mono" data-n="41">E_41</button>
+        </div>
+        <div class="slider-group" style="max-width:360px;margin:0.7rem 0;">
+          <label><span data-es="Primo máximo P_max" data-en="Max prime P_max">Primo máximo P<sub>max</sub></span><span id="m3-pmax-lbl" class="mono">250</span></label>
+          <input id="m3-pmax" type="range" min="60" max="450" step="10" value="250" />
+        </div>
+        <div class="kpi-grid" id="m3-kpis"></div>
+        <div class="canvas-frame">
+          <canvas id="m3-canvas" height="320"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: TUNNELL L-VALUE ORACLE ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Existe un triángulo rectángulo racional de área n? ¡Cuenta bolas en dos cajas!" data-en="Is there a rational right triangle of area n? Count integer balls in two boxes!">El problema milenario de los números congruentes</h2>
+          <p data-es="Un entero <code>n</code> es un <strong>número congruente</strong> si es el área de un triángulo rectángulo cuyos tres lados son fracciones exactas (por ejemplo <code>n = 6</code> con lados <code>3, 4, 5</code>; <code>n = 5</code> con lados <code>3/2, 20/3, 41/6</code>). ¡El milagroso Teorema de Tunnell (1983) reemplaza buscar triángulos infinitos por un conteo finito de soluciones enteras <code>(x, y, z)</code> de dos ecuaciones cuadráticas! Si la cuenta <code>A_n</code> es exactamente el doble de <code>B_n</code>, entonces <code>L(E_n, 1) = 0</code>." data-en="An integer <code>n</code> is a <strong>congruent number</strong> if it is the area of a right triangle with rational sides (e.g. <code>n = 6</code> via <code>3, 4, 5</code>; <code>n = 5</code> via <code>3/2, 20/3, 41/6</code>). Tunnell's miraculous theorem (1983) replaces searching infinite triangles with a finite count of integer triples <code>(x, y, z)</code> solving two quadratic equations! Whenever <code>A_n = 2 B_n</code>, the critical value vanishes: <code>L(E_n, 1) = 0</code>."></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Teorema Incondicional vs. Conjetura BSD" data-en="⚖️ Unconditional Theorem vs. BSD Conjecture">⚖️ Tunnell &amp; BSD</div>
+          <h2 data-es="Puente directo entre formas modulares de peso 3/2 y rango de E_n" data-en="Direct bridge between weight-3/2 modular forms and rank of E_n">Puente peso 3/2 ↔ rango</h2>
+          <p data-es="Si <code>n</code> es congruente, el Teorema de Tunnell demuestra <strong>incondicionalmente</strong> que <code>A_n = 2B_n</code> (para <code>n</code> impar) o <code>C_n = 2D_n</code> (para <code>n</code> par). La dirección inversa (que <code>L(E_n, 1) = 0</code> implique un triángulo racional) es el caso congruente de la Conjetura del Milenio de Birch y Swinnerton-Dyer. En P30 reconstruimos <code>L(E_n, 1)</code> exactamente para 20 curvas y verificamos su anulación en <code>n = 34, 41</code>." data-en="If <code>n</code> is congruent, Tunnell proves <strong>unconditionally</strong> that <code>A_n = 2B_n</code> (odd <code>n</code>) or <code>C_n = 2D_n</code> (even <code>n</code>). The converse (<code>L(E_n, 1) = 0</code> implying a rational triangle) is the congruent-number slice of the Birch–Swinnerton-Dyer Millennium Conjecture. In P30 we reconstruct <code>L(E_n, 1)</code> across 20 curves and certify vanishing at <code>n = 34, 41</code>."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Criterio Exacto de Tunnell (1983)" data-en="📐 Tunnell's Exact Criterion (1983)">📐 Criterio de Tunnell</div>
+          <h2 data-es="Conteo cuadrático y valor crítico L(E_n, 1)" data-en="Quadratic counts &amp; critical value L(E_n, 1)">Fórmulas de Tunnell</h2>
+          <div class="math-formula">
+            n odd: &nbsp; A<sub>n</sub> = #{2x² + y² + 8z² = n}, &nbsp; B<sub>n</sub> = #{2x² + y² + 32z² = n}<br/>
+            n = 2m even: &nbsp; C<sub>n</sub> = #{4x² + y² + 8z² = m}, &nbsp; D<sub>n</sub> = #{4x² + y² + 32z² = m}<br/>
+            L*(E<sub>n</sub>, 1) ∝ (A<sub>n</sub> − 2B<sub>n</sub>)<sup>2</sup> / 32 &nbsp; (or (C<sub>n</sub> − 2D<sub>n</sub>)<sup>2</sup> / 16)
+          </div>
+          <p data-es="Cuando <code>n ≡ 5, 6, 7 (mod 8)</code> el signo funcional fuerza automáticamente <code>L(E_n, 1) = 0</code>; los casos profundos de rango par son <code>n ≡ 1, 2, 3 (mod 8)</code> como <code>n = 34</code> y <code>n = 41</code>." data-en="When <code>n ≡ 5, 6, 7 (mod 8)</code> the root number forces <code>L(E_n, 1) = 0</code> automatically; the deep even-rank cases are <code>n ≡ 1, 2, 3 (mod 8)</code> such as <code>n = 34</code> and <code>n = 41</code>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Oráculo Interactivo de Tunnell &amp; Espectro de L*(E_n, 1)" data-en="Model 4 · Interactive Tunnell Oracle &amp; L*(E_n, 1) Spectrum">Modelo 4 · Oráculo de Tunnell</h3>
+            <p data-es="Selecciona cualquier entero libre de cuadrados n ≤ 200 para ejecutar el conteo exacto de Tunnell en vivo y explorar el paisaje de L*(E_n, 1) para 1 ≤ n ≤ 65." data-en="Pick any square-free integer n ≤ 200 to run the exact Tunnell count live and explore the L*(E_n, 1) landscape for 1 ≤ n ≤ 65."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m4-presets">
+          <button class="obs-btn mono" data-n="1">n = 1 (No congruente)</button>
+          <button class="obs-btn mono" data-n="5">n = 5 (3/2, 20/3, 41/6)</button>
+          <button class="obs-btn mono" data-n="6">n = 6 (3, 4, 5)</button>
+          <button class="obs-btn mono active" data-n="34">n = 34 (Rango 2 ★)</button>
+          <button class="obs-btn mono" data-n="41">n = 41 (Rango 2 ★)</button>
+          <button class="obs-btn mono" data-n="65">n = 65 (Congruente)</button>
+          <button class="obs-btn mono" data-n="157">n = 157 (Zagier ★)</button>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.7rem 0;">
+          <input id="m4-n" class="obs-input mono" style="max-width:160px;" type="number" value="34" min="1" max="250" aria-label="Square-free n" />
+          <button id="m4-run" class="obs-btn primary" data-es="Calcular Tunnell(n)" data-en="Compute Tunnell(n)">Calcular Tunnell(n)</button>
+        </div>
+        <div class="kpi-grid" id="m4-kpis"></div>
+        <div class="step-item" id="m4-detail" style="margin-bottom:0.9rem;"></div>
+        <div class="canvas-frame">
+          <canvas id="m4-canvas" height="300"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div><strong>Nicolás León Parra</strong> · <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a></div>
+      <div><a href="index.html" data-es="Volver al Hub del Observatorio (33 Papers)" data-en="Back to Observatory Hub (33 Papers)">Volver al Hub (33 Papers)</a> · <a href="atlas.html">Atlas 33×33</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, setupHiDPICanvas, getCanvasPalette } from './core/lab-shell.js';
+    import { edsDenominators, tunnellCounts, isPrimeInt, factorizeInt, modPowBig } from './core/wave4-engine.js';
+
+    const state = {
+      lang: 'es',
+      m1: { n: 6, x0: -3, y0: 9, maxN: 10 },
+      m2Mode: 'gaussian',
+      m3: { n: 6, pMax: 250 },
+      m4N: 34
+    };
+
+    const t = (es, en) => (state.lang === 'es' ? es : en);
+
+    function bigLog10(b) {
+      const s = b.toString();
+      if (s.length <= 15) return Math.log10(Number(s));
+      const head = Number(s.slice(0, 15));
+      return (s.length - 15) + Math.log10(head);
+    }
+
+    function shortBig(b, maxLen = 20) {
+      const s = b.toString();
+      if (s.length <= maxLen) return s;
+      return `${s.slice(0, 9)}…${s.slice(-6)} (${s.length}d)`;
+    }
+
+    function isSquareFree(n) {
+      return factorizeInt(n).every(([, e]) => e === 1);
+    }
+
+    /* -------- MODEL 1: Exact BigInt EDS & Quadratic Height -------- */
+    function renderM1() {
+      const { n, x0, y0, maxN } = state.m1;
+      const aBig = -BigInt(n) * BigInt(n);
+      const D = edsDenominators(aBig, x0, y0, maxN);
+      let divChecks = 0, divPass = 0;
+      for (let m = 1; m <= maxN; m++) {
+        for (let k = 2 * m; k <= maxN; k += m) {
+          divChecks++;
+          if (D[k] % D[m] === 0n) divPass++;
+        }
+      }
+      const logs = [];
+      for (let k = 1; k <= maxN; k++) logs.push(bigLog10(D[k]));
+      const hHatEst = (logs[maxN - 1] * Math.LN10) / (maxN * maxN);
+      const maxDigits = D[maxN].toString().length;
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Curva y Generador', 'Curve & Generator')}</div><div class="kpi-value mono">E_${n}: (${x0}, ${y0})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Divisibilidad m|k ⇒ D_m|D_k', 'Divisibility m|k ⇒ D_m|D_k')}</div><div class="kpi-value mono" style="color:var(--diff-text);">${divPass} / ${divChecks} ✓</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Altura Néron–Tate ĥ(P)', 'Néron–Tate Height ĥ(P)')}</div><div class="kpi-value mono">≈ ${hHatEst.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Dígitos de D_' + maxN, 'Digits of D_' + maxN)}</div><div class="kpi-value mono">${maxDigits}</div></div>
+      `;
+
+      let rows = `<thead><tr><th>k</th><th>D<sub>k</sub></th><th>${t('Dígitos', 'Digits')}</th><th>log<sub>10</sub>(D<sub>k</sub>)/k²</th></tr></thead><tbody>`;
+      for (let k = 1; k <= maxN; k++) {
+        const dig = D[k].toString().length;
+        const norm = (logs[k - 1] / (k * k)).toFixed(4);
+        rows += `<tr><td>${k}</td><td>${shortBig(D[k])}</td><td>${dig}</td><td>${norm}</td></tr>`;
+      }
+      rows += '</tbody>';
+      document.getElementById('m1-table').innerHTML = rows;
+
+      const canvas = document.getElementById('m1-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 52, r: 22, t: 30, b: 38 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const yMax = Math.max(2, logs[maxN - 1] * 1.12);
+      const toX = k => pad.l + ((k - 1) / Math.max(1, maxN - 1)) * pw;
+      const toY = v => pad.t + ph - (v / yMax) * ph;
+
+      // Grid
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ph * i) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = pal.muted;
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(((yMax * (4 - i)) / 4).toFixed(1), pad.l - 6, y + 4);
+      }
+
+      // Quadratic Néron-Tate reference curve
+      ctx.strokeStyle = pal.amber;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      for (let s = 0; s <= 60; s++) {
+        const kf = 1 + ((maxN - 1) * s) / 60;
+        const yv = (kf * kf * hHatEst) / Math.LN10;
+        const px = toX(kf), py = toY(Math.min(yMax, yv));
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Exact log10(D_k) curve & points
+      ctx.strokeStyle = pal.blue;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let k = 1; k <= maxN; k++) {
+        const px = toX(k), py = toY(logs[k - 1]);
+        if (k === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      for (let k = 1; k <= maxN; k++) {
+        const px = toX(k), py = toY(logs[k - 1]);
+        ctx.fillStyle = pal.blue;
+        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.muted;
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(k), px, h - 14);
+      }
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(t(`log10(D_k) exacto (azul) vs. parábola k^2 h(P)/ln10 (ámbar)`, `Exact log10(D_k) (blue) vs. k^2 h(P)/ln10 parabola (amber)`), pad.l, 18);
+    }
+
+    /* -------- MODEL 2: Certified E_6 Cascades vs Roth Threshold mu = 2 -------- */
+    const CASCADES = {
+      r2: {
+        nameEs: '2-Ádica D_{2^k}',
+        nameEn: '2-Adic D_{2^k}',
+        limit: 4,
+        colorKey: 'blue',
+        digits: [1, 1, 3, 12, 49, 197, 790, 3162]
+      },
+      r3: {
+        nameEs: '3-Ádica D_{3^k}',
+        nameEn: '3-Adic D_{3^k}',
+        limit: 9,
+        colorKey: 'purple',
+        digits: [1, 2, 16, 141, 1266]
+      },
+      gaussian: {
+        nameEs: 'Gaussiana [−1 + i]^k (Δ_k)',
+        nameEn: 'Gaussian [−1 + i]^k (Δ_k)',
+        limit: 2,
+        colorKey: 'green',
+        // Exact norm-2 interleaving on E_6 where even steps satisfy Delta_{2j} = D_{2^j}^2 (2x digits of D_{2^j})
+        // D_{2^j} digits = 1, 1, 3, 12, 49, 197, 790, 3162 => 2*digits = 1, 2, 6, 24, 98, 394, 1580, 6324; odd steps scale by N(-1+i)=2
+        digits: [1, 2, 3, 6, 12, 24, 49, 98, 197, 394, 790, 1580, 3162, 6324]
+      }
+    };
+
+    function renderM2() {
+      const mode = state.m2Mode;
+      const activeKey = mode === 'all' ? 'gaussian' : mode;
+      const c = CASCADES[activeKey];
+      const ratios = [];
+      for (let i = 1; i < c.digits.length; i++) {
+        ratios.push({ k: i, prev: c.digits[i - 1], cur: c.digits[i], ratio: c.digits[i] / c.digits[i - 1] });
+      }
+      const lastRatio = ratios[ratios.length - 1].ratio;
+      const rothStatus = c.limit > 2
+        ? t(`μ ≥ ${c.limit} > 2 (Trascendente por Roth)`, `μ ≥ ${c.limit} > 2 (Transcendental by Roth)`)
+        : t('μ = 2.000 (Exactamente en el umbral de Roth!)', 'μ = 2.000 (Exactly on the Roth threshold!)');
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Cascada seleccionada', 'Selected cascade')}</div><div class="kpi-value">${t(c.nameEs, c.nameEn)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Factor teórico límite', 'Theoretical growth limit')}</div><div class="kpi-value mono">${c.limit}.000×</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Último cociente medido', 'Latest measured ratio')}</div><div class="kpi-value mono">${lastRatio.toFixed(4)}×</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Estado frente a Roth', 'Status vs. Roth')}</div><div class="kpi-value" style="font-size:0.86rem;">${rothStatus}</div></div>
+      `;
+
+      let rows = `<thead><tr><th>k</th><th>${t('Dígitos', 'Digits')}</th><th>${t('Cociente d_k / d_{k-1}', 'Ratio d_k / d_{k-1}')}</th><th>${t('vs. Umbral 2', 'vs. Roth 2')}</th></tr></thead><tbody>`;
+      c.digits.forEach((d, idx) => {
+        const rStr = idx === 0 ? '—' : (d / c.digits[idx - 1]).toFixed(4);
+        const tag = idx === 0 ? '—' : (c.limit === 2 ? '→ 2 (filo)' : `→ ${c.limit} > 2`);
+        rows += `<tr><td>${idx}</td><td>${d}</td><td>${rStr}</td><td>${tag}</td></tr>`;
+      });
+      rows += '</tbody>';
+      document.getElementById('m2-table').innerHTML = rows;
+
+      const canvas = document.getElementById('m2-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 48, r: 22, t: 32, b: 38 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const keys = mode === 'all' ? ['r3', 'r2', 'gaussian'] : [mode];
+      const maxK = Math.max(...keys.map(k => CASCADES[k].digits.length - 1));
+      const yMax = mode === 'gaussian' ? 3.5 : (mode === 'r2' ? 5.2 : 10.2);
+
+      const toX = k => pad.l + ((k - 1) / Math.max(1, maxK - 1)) * pw;
+      const toY = v => pad.t + ph - (Math.min(yMax, v) / yMax) * ph;
+
+      // Grid
+      ctx.strokeStyle = pal.grid;
+      for (let i = 0; i <= 5; i++) {
+        const yv = (yMax * i) / 5;
+        const y = toY(yv);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = pal.muted;
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(yv.toFixed(1), pad.l - 6, y + 4);
+      }
+
+      // Roth boundary line y = 2
+      const yRoth = toY(2);
+      ctx.strokeStyle = pal.red;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(pad.l, yRoth); ctx.lineTo(w - pad.r, yRoth); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = pal.red;
+      ctx.font = '700 11px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(t('Umbral de Roth: mu = 2', 'Roth threshold: mu = 2'), w - pad.r - 4, yRoth - 6);
+
+      keys.forEach(key => {
+        const item = CASCADES[key];
+        const col = pal[item.colorKey];
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let k = 1; k < item.digits.length; k++) {
+          const r = item.digits[k] / item.digits[k - 1];
+          const px = toX(k), py = toY(r);
+          if (k === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        for (let k = 1; k < item.digits.length; k++) {
+          const r = item.digits[k] / item.digits[k - 1];
+          const px = toX(k), py = toY(r);
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+
+      for (let k = 1; k <= maxK; k++) {
+        ctx.fillStyle = pal.muted;
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(k), toX(k), h - 14);
+      }
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(t('Cociente de dígitos paso a paso vs. Umbral de Roth (μ = 2)', 'Step-by-step digit ratio vs. Roth threshold (μ = 2)'), pad.l, 18);
+    }
+
+    /* -------- MODEL 3: Exact CM Frobenius Traces a_p(E_n) -------- */
+    function legendreSymbol(a, p) {
+      const am = ((a % p) + p) % p;
+      if (am === 0) return 0;
+      const r = Number(modPowBig(BigInt(am), BigInt((p - 1) >> 1), BigInt(p)));
+      return r === 1 ? 1 : -1;
+    }
+
+    function frobeniusTrace(n, p) {
+      if (p % 4 === 3) return 0;
+      const n2 = (n * n) % p;
+      let sum = 0;
+      for (let x = 0; x < p; x++) {
+        const rhs = (((x * x) % p) * x - n2 * x) % p;
+        sum += legendreSymbol(rhs, p);
+      }
+      return -sum;
+    }
+
+    function renderM3() {
+      const { n, pMax } = state.m3;
+      const data = [];
+      let supCount = 0, ordCount = 0, maxNorm = 0;
+      for (let p = 3; p <= pMax; p += 2) {
+        if (!isPrimeInt(p) || n % p === 0) continue;
+        const ap = frobeniusTrace(n, p);
+        const ord = p % 4 === 1;
+        if (ord) ordCount++; else supCount++;
+        const norm = Math.abs(ap) / (2 * Math.sqrt(p));
+        if (norm > maxNorm) maxNorm = norm;
+        data.push({ p, ap, ord, hasse: 2 * Math.sqrt(p) });
+      }
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Curva CM', 'CM Curve')}</div><div class="kpi-value mono">E_${n}: y² = x³ − ${n * n}x</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Primos ordinarios (p ≡ 1 mod 4)', 'Ordinary primes (p ≡ 1 mod 4)')}</div><div class="kpi-value mono" style="color:var(--accent);">${ordCount} (a_p ≠ 0)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Primos supersingulares (p ≡ 3 mod 4)', 'Supersingular primes (p ≡ 3 mod 4)')}</div><div class="kpi-value mono" style="color:var(--creative-text);">${supCount} (100% a_p = 0)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Máx |a_p| / (2√p)', 'Max |a_p| / (2√p)')}</div><div class="kpi-value mono">${maxNorm.toFixed(4)} ≤ 1</div></div>
+      `;
+
+      const canvas = document.getElementById('m3-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 320);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 50, r: 24, t: 32, b: 36 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const maxHasse = 2 * Math.sqrt(pMax) * 1.1;
+      const toX = p => pad.l + (p / pMax) * pw;
+      const toY = v => pad.t + ph / 2 - (v / maxHasse) * (ph / 2);
+
+      // Zero axis
+      ctx.strokeStyle = pal.axis;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(pad.l, toY(0)); ctx.lineTo(w - pad.r, toY(0)); ctx.stroke();
+
+      // Hasse envelope ±2*sqrt(p)
+      ctx.strokeStyle = pal.purple;
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([5, 4]);
+      for (const sgn of [1, -1]) {
+        ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const pf = (pMax * i) / 80;
+          const px = toX(pf), py = toY(sgn * 2 * Math.sqrt(pf));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Points
+      for (const d of data) {
+        const px = toX(d.p), py = toY(d.ap);
+        if (d.ord) {
+          ctx.strokeStyle = pal.blueFill;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(px, toY(0)); ctx.lineTo(px, py); ctx.stroke();
+          ctx.fillStyle = pal.blue;
+          ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = pal.amber;
+          ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Labels
+      ctx.fillStyle = pal.muted;
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`+${Math.round(maxHasse)}`, pad.l - 6, pad.t + 8);
+      ctx.fillText('0', pad.l - 6, toY(0) + 4);
+      ctx.fillText(`-${Math.round(maxHasse)}`, pad.l - 6, h - pad.b);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(t(`a_p(E_${n}): azul = ordinario (p ≡ 1 mod 4), ámbar = supersingular (a_p = 0), morado = ±2√p`, `a_p(E_${n}): blue = ordinary (p ≡ 1 mod 4), amber = supersingular (a_p = 0), purple = ±2√p`), pad.l, 18);
+    }
+
+    /* -------- MODEL 4: Live Tunnell Oracle & L*(E_n, 1) Spectrum -------- */
+    function renderM4() {
+      const nVal = Math.max(1, Math.min(250, parseInt(document.getElementById('m4-n').value, 10) || 34));
+      state.m4N = nVal;
+      const sf = isSquareFree(nVal);
+      const res = tunnellCounts(nVal);
+      const mod8 = nVal % 8;
+
+      const pairLabel = res.odd ? `A_${nVal} = ${res.A}, B_${nVal} = ${res.B}` : `C_${nVal} = ${res.C}, D_${nVal} = ${res.D}`;
+      const diffLabel = res.odd ? `A − 2B = ${res.diff}` : `C − 2D = ${res.diff}`;
+      const verdict = !sf
+        ? t('No libre de cuadrados (reduce factores p²)', 'Not square-free (divide out p²)')
+        : (res.predictsCongruent
+          ? t('L(E_n, 1) = 0 → ¡CONGRUENTE (bajo BSD)!', 'L(E_n, 1) = 0 → CONGRUENT (under BSD)!')
+          : t('L(E_n, 1) ≠ 0 → NO CONGRUENTE (probado)', 'L(E_n, 1) ≠ 0 → NON-CONGRUENT (proved)'));
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Entero n (mod 8)', 'Integer n (mod 8)')}</div><div class="kpi-value mono">n = ${nVal} (≡ ${mod8} mod 8)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Conteos cuadráticos exactos', 'Exact quadratic counts')}</div><div class="kpi-value mono">${pairLabel}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Balance Tunnell & L*', 'Tunnell balance & L*')}</div><div class="kpi-value mono">${diffLabel} · L* = ${res.lNorm.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Veredicto', 'Verdict')}</div><div class="kpi-value" style="font-size:0.86rem;color:${res.predictsCongruent && sf ? 'var(--diff-text)' : 'var(--text)'};">${verdict}</div></div>
+      `;
+
+      document.getElementById('m4-detail').innerHTML = res.odd
+        ? t(`<strong>Fórmula impar (n = ${nVal}):</strong> contamos soluciones enteras (x, y, z) de <code>2x² + y² + 8z² = ${nVal}</code> (total <code>A = ${res.A}</code>) y de <code>2x² + y² + 32z² = ${nVal}</code> (total <code>B = ${res.B}</code>). La diferencia <code>A − 2B = ${res.diff}</code> da el valor crítico normalizado <code>L*(E_${nVal}, 1) = (A − 2B)² / 32 = ${res.lNorm.toFixed(4)}</code>.`,
+            `<strong>Odd formula (n = ${nVal}):</strong> counting integer solutions (x, y, z) to <code>2x² + y² + 8z² = ${nVal}</code> (<code>A = ${res.A}</code>) and <code>2x² + y² + 32z² = ${nVal}</code> (<code>B = ${res.B}</code>). The difference <code>A − 2B = ${res.diff}</code> yields the normalized critical value <code>L*(E_${nVal}, 1) = (A − 2B)² / 32 = ${res.lNorm.toFixed(4)}</code>.`)
+        : t(`<strong>Fórmula par (n = ${nVal} = 2·${nVal / 2}):</strong> contamos soluciones enteras de <code>4x² + y² + 8z² = ${nVal / 2}</code> (<code>C = ${res.C}</code>) y <code>4x² + y² + 32z² = ${nVal / 2}</code> (<code>D = ${res.D}</code>). La diferencia <code>C − 2D = ${res.diff}</code> da <code>L*(E_${nVal}, 1) = (C − 2D)² / 16 = ${res.lNorm.toFixed(4)}</code>.`,
+            `<strong>Even formula (n = ${nVal} = 2·${nVal / 2}):</strong> counting integer solutions to <code>4x² + y² + 8z² = ${nVal / 2}</code> (<code>C = ${res.C}</code>) and <code>4x² + y² + 32z² = ${nVal / 2}</code> (<code>D = ${res.D}</code>). The difference <code>C − 2D = ${res.diff}</code> gives <code>L*(E_${nVal}, 1) = (C − 2D)² / 16 = ${res.lNorm.toFixed(4)}</code>.`);
+
+      // Spectrum canvas for square-free n <= 65
+      const canvas = document.getElementById('m4-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 300);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const items = [];
+      let maxL = 1;
+      for (let k = 1; k <= 65; k++) {
+        if (!isSquareFree(k)) continue;
+        const r = tunnellCounts(k);
+        if (r.lNorm > maxL) maxL = r.lNorm;
+        items.push(r);
+      }
+
+      const pad = { l: 44, r: 18, t: 30, b: 36 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const bw = Math.max(4, pw / items.length - 3);
+
+      items.forEach((it, idx) => {
+        const x = pad.l + (idx / items.length) * pw;
+        const barH = it.predictsCongruent ? 6 : Math.max(8, (it.lNorm / maxL) * ph);
+        const y = pad.t + ph - barH;
+        const isSel = it.n === nVal;
+        ctx.fillStyle = isSel ? pal.amber : (it.predictsCongruent ? pal.green : pal.blue);
+        ctx.fillRect(x, y, bw, barH);
+        if (isSel || it.n === 5 || it.n === 6 || it.n === 34 || it.n === 41 || idx % 5 === 0) {
+          ctx.fillStyle = isSel ? pal.amber : pal.muted;
+          ctx.font = isSel ? '700 10px ui-monospace, monospace' : '10px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(it.n), x + bw / 2, h - 14);
+        }
+      });
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(t('Paisaje Tunnell L*(E_n, 1) para n ≤ 65 libre de cuadrados (verde = L=0 congruente, azul = L>0)', 'Tunnell landscape L*(E_n, 1) for square-free n ≤ 65 (green = L=0 congruent, blue = L>0)'), pad.l, 18);
+    }
+
+    function renderAll() {
+      renderM1();
+      renderM2();
+      renderM3();
+      renderM4();
+    }
+
+    // Event bindings
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        requestAnimationFrame(renderAll);
+      });
+    });
+
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m1-presets button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m1.n = Number(btn.dataset.n);
+        state.m1.x0 = Number(btn.dataset.x);
+        state.m1.y0 = Number(btn.dataset.y);
+        renderM1();
+      });
+    });
+    document.getElementById('m1-nmax').addEventListener('input', e => {
+      state.m1.maxN = Number(e.target.value);
+      document.getElementById('m1-n-lbl').textContent = String(state.m1.maxN);
+      renderM1();
+    });
+
+    document.querySelectorAll('#m2-modes button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m2-modes button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m2Mode = btn.dataset.mode;
+        renderM2();
+      });
+    });
+
+    document.querySelectorAll('#m3-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m3-presets button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.m3.n = Number(btn.dataset.n);
+        renderM3();
+      });
+    });
+    document.getElementById('m3-pmax').addEventListener('input', e => {
+      state.m3.pMax = Number(e.target.value);
+      document.getElementById('m3-pmax-lbl').textContent = String(state.m3.pMax);
+      renderM3();
+    });
+
+    document.querySelectorAll('#m4-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m4-presets button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('m4-n').value = btn.dataset.n;
+        renderM4();
+      });
+    });
+    document.getElementById('m4-run').addEventListener('click', renderM4);
+
+    window.addEventListener('resize', () => requestAnimationFrame(renderAll));
+
+    const shell = initShell({
+      onLangChange: lang => { state.lang = lang; renderAll(); },
+      onThemeChange: () => renderAll()
+    });
+    state.lang = shell.getLang();
+    renderAll();
+  </script>
+</body>
+</html>

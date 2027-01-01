@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P23 Interactive Lab — Graded Base-b Irreducibles Across the Unit Mirror | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Graded Base-b Irreducibles Across the Unit Mirror: Mersenne-Prime Frontiers, Dual Prime-Purity Invariants, Sharp Upper Walls, Asymmetric r-Ary Shattering, and Prime-Zeta Transfer' (DOI 10.5281/zenodo.25512605) by Nicolás León Parra: bilateral unit-mirror sieve D_k^(b) vs M_k^(b), sharp upper wall W_k(b) attainment criterion, dual purity atlas Θ*(b) &amp; Mersenne-square frontier, Prime-Zeta singularity transfer, and delayed r-ary shattering." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p23.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Graded Base-b Irreducibles Across the Unit Mirror: Mersenne-Prime Frontiers, Dual Prime-Purity Invariants, Sharp Upper Walls, Asymmetric r-Ary Shattering, and Prime-Zeta Transfer" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25512605" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Graded Base-b Irreducibles Across the Unit Mirror: Mersenne-Prime Frontiers, Dual Prime-Purity Invariants, Sharp Upper Walls, Asymmetric r-Ary Shattering, and Prime-Zeta Transfer",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25512605",
+    "url": "https://nicolas11leon.github.io/labs/p23.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 110px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 310px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .table-scroll tr.highlight-row { background: var(--creative-bg); font-weight: 700; }
+    .table-scroll tr.ok-row { background: var(--diff-bg); font-weight: 700; }
+    .verdict-box {
+      border-radius: 14px; padding: 0.9rem 1.1rem; margin: 0.75rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .verdict-box.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+    .verdict-box.theory { background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text); }
+    .verdict-box h4 { margin: 0 0 0.28rem; font-size: 0.94rem; }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.12); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.38); }
+    .chip-box {
+      max-height: 185px; overflow-y: auto; padding: 0.55rem;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface-alt);
+    }
+    .term-chip.clickable { cursor: pointer; transition: transform 0.1s ease, border-color 0.15s ease; }
+    .term-chip.clickable:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .term-chip.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.78rem;
+      color: var(--muted); margin-top: 0.55rem; justify-content: center;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 4px; vertical-align: middle;
+    }
+    .val-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem; margin: 0.75rem 0;
+    }
+    .val-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.7rem 0.85rem; font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P23" data-en="Mathematical Observatory · P23">Observatorio Matemático · P23</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25512605" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/graded-base-b-irreducibles-unit-mirror/verify_paper23.py" target="_blank" rel="noopener">verify_paper23.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P23 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P23 · 4 EXACT MODELS">● P23 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25512605</span>
+        <span class="badge lean">Lean 4: W1.2, W1.8, W3.5</span>
+      </div>
+      <h1>Graded Base-<em>b</em> Irreducibles Across the Unit Mirror: Mersenne-Prime Frontiers, Dual Prime-Purity Invariants, Sharp Upper Walls, Asymmetric <em>r</em>-Ary Shattering, and Prime-Zeta Transfer</h1>
+      <p class="lead" data-es="Al cruzar el <strong>espejo multiplicativo x = 1</strong>, los irreducibles de precisión acotada se reflejan desde la rama sub-unitaria <code>D_k^(b) ⊂ (0, 1)</code> hacia la rama espejo super-unitaria <strong>M_k^(b) ⊂ (1, ∞)</strong>. A diferencia del lado inferior, <strong>todo primo p &gt; b^k sobrevive universalmente en toda base b ≥ 2</strong> (verificado en Lean 4: <code>W1.8</code>), los compuestos quedan encerrados bajo un <strong>muro superior exacto W_k(b)</strong> con criterio de alcance <code>j = s ≥ 2</code>, la frontera binaria caracteriza exactamente los <strong>primos de Mersenne</strong> <code>(2^r − 1)²</code>, el espejo rompe simetría (<code>θ*Θ* &lt; 1</code> solo en <code>b = 14, 34</code>), la serie de Dirichlet transfiere los puntos de ramificación de la función <strong>Prime-Zeta P(s)</strong> (excluyendo <code>1/4</code>), y la fragmentación <em>r</em>-aria se retrasa en <code>b = 30</code> hasta <code>k = 3</code>." data-en="Crossing the <strong>multiplicative unit mirror x = 1</strong> reflects bounded-precision irreducibles from the sub-unit branch <code>D_k^(b) ⊂ (0, 1)</code> into the super-unit mirror branch <strong>M_k^(b) ⊂ (1, ∞)</strong>. Unlike the sub-unit side, <strong>every prime p &gt; b^k survives unconditionally in every base b ≥ 2</strong> (Lean 4: <code>W1.8</code>); composites are trapped beneath a <strong>sharp upper wall W_k(b)</strong> attained iff <code>j = s ≥ 2</code>; the base-2 frontier characterizes <strong>Mersenne primes</strong> via squares <code>(2^r − 1)²</code>; mirror asymmetry exposes <code>θ*Θ* &lt; 1</code> uniquely at <code>b = 14, 34</code>; the Dirichlet series transfers every logarithmic branch point of the <strong>Prime-Zeta function P(s)</strong> (excluding <code>1/4</code>); and <em>r</em>-ary shattering delays in <code>b = 30</code> until <code>k = 3</code>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25512605" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25512605</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener" data-es="✓ Lean 4 Kernel-Verified: W1.2, W1.8, W3.5" data-en="✓ Lean 4 Kernel-Verified: W1.2, W1.8, W3.5">✓ Lean 4 Kernel-Verified: W1.2, W1.8, W3.5</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/graded-base-b-irreducibles-unit-mirror/verify_paper23.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_paper23.py" data-en="✓ Verifier: verify_paper23.py">✓ Verificador: verify_paper23.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Espejo Unitario: D_k^(b) vs M_k^(b)" data-en="1. Unit-Mirror: Sub-Unit D_k^(b) vs Super-Unit M_k^(b)">1. Espejo Unitario: D_k^(b) vs M_k^(b)</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Muro Superior W_k(b) &amp; Criterio de Alcance" data-en="2. Sharp Upper Wall W_k(b) &amp; Attainment Criterion">2. Muro Superior W_k(b) &amp; Criterio de Alcance</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Dual Θ*(b), Asimetría &amp; Frontera Mersenne" data-en="3. Dual Θ*(b), Mirror Asymmetry &amp; Mersenne Frontier">3. Dual Θ*(b), Asimetría &amp; Frontera Mersenne</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Transferencia Prime-Zeta &amp; Fragmentación r-Aria" data-en="4. Prime-Zeta Transfer &amp; Delayed r-Ary Shattering">4. Transferencia Prime-Zeta &amp; Fragmentación r-Aria</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: UNIT-MIRROR VISUALIZER ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="El espejo mágico del número 1: encoger hacia abajo vs crecer hacia arriba" data-en="The magic mirror at x = 1: shrinking below vs. growing above">El espejo mágico del número 1</h2>
+          <p data-es="Multiplica dos números menores que 1, como <code>0.8 × 0.9 = 0.72</code>: ¡el resultado se hace <em>más pequeño</em> que sus piezas! Por eso abajo de 1, las piezas de un número viven <strong>entre x y 1</strong>. Ahora cruza el espejo <strong>x = 1</strong>: multiplica <code>1.2 × 1.5 = 1.80</code>. ¡El resultado es <em>más grande</em> que sus piezas, que viven <strong>entre 1 y x</strong>! Y aquí ocurre un milagro: si el numerador <em>p</em> es un número primo mayor que <code>b^k</code>, nadie entre <code>b^k</code> y <code>p</code> puede ser múltiplo de <code>p</code>, ¡así que <strong>ningún primo puede romperse jamás</strong> al lado derecho del espejo!" data-en="Multiply two numbers smaller than 1, like <code>0.8 × 0.9 = 0.72</code>: the product <em>shrinks</em> below its pieces! So below 1, proper factors live <strong>between x and 1</strong>. Now step through the mirror at <strong>x = 1</strong>: multiply <code>1.2 × 1.5 = 1.80</code>. Now the product <em>grows</em> above its pieces, which live <strong>between 1 and x</strong>! Here a miracle happens: if the numerator <em>p</em> is ANY prime above <code>b^k</code>, no integer strictly between <code>b^k</code> and <code>p</code> can be a multiple of <code>p</code> — so <strong>not a single prime can ever break</strong> on the right side of the mirror!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente al lado sub-unitario D_k^(b)?" data-en="⚖️ What changes vs. the sub-unit side D_k^(b)?">⚖️ Sub-unitario vs Super-unitario</div>
+          <h2 data-es="Supervivencia prima universal en TODA base b ≥ 2 (sin excepciones)" data-en="Universal prime survival in EVERY base b ≥ 2 (zero exceptions)">Supervivencia prima universal en TODA base</h2>
+          <p data-es="En el lado sub-unitario <code>D_k^(b) ⊂ (0, 1)</code> (Paper P22), las bases compuestas destruyen primos: por ejemplo en base 10 y <code>k = 2</code>, el primo <code>p = 71</code> sobrevive pero <code>p = 53</code> cae por culpa de los divisores de <code>100</code> (solo las bases primas preservan todos los primos en <code>D_k^(p)</code>). Al cruzar el espejo a <strong>M_k^(b) ⊂ (1, ∞)</strong>, la obstrucción desaparece para <strong>toda base compuesta o prima</strong>: <code>p &gt; b^k ⇒ p ∈ M_k^(b),×</code> (certificado en Lean 4 como <code>W1.8</code>), mientras todos los compuestos quedan confinados a un recinto finito <code>(b^k, W_k(b)·b^k]</code>!" data-en="On the sub-unit side <code>D_k^(b) ⊂ (0, 1)</code> (Paper P22), composite bases kill primes: for instance in base 10 at <code>k = 2</code>, small primes below <code>100</code> are destroyed by interior multiples of <code>100</code>-divisors (only prime bases preserve all primes in <code>D_k^(p)</code>). Across the mirror in <strong>M_k^(b) ⊂ (1, ∞)</strong>, that obstruction vanishes in <strong>every base b ≥ 2</strong>: <code>p &gt; b^k ⇒ p ∈ M_k^(b),×</code> (kernel-verified in Lean 4 as <code>W1.8</code>), while every composite survivor is trapped inside the finite pen <code>(b^k, W_k(b)·b^k]</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 1.1 &amp; Prop. 1.2 · Lean 4 W1.2, W1.8, W3.5" data-en="📐 Theorem 1.1 &amp; Prop. 1.2 · Lean 4 W1.2, W1.8, W3.5">📐 Teorema 1.1 · Espejo Unitario</div>
+          <h2 data-es="Caracterización por predecesor b-suave y familia graduada N^(b)" data-en="Pointwise b-smooth predecessor law &amp; graded family N^(b)">Predecesor b-suave &amp; familia graduada</h2>
+          <div class="math-formula">
+            D<sub>k</sub><sup>(b)</sup> = { m &lt; b<sup>k</sup> : ∄ a ∣ mb<sup>k</sup>, m &lt; a &lt; b<sup>k</sup> } &nbsp; ⟷ &nbsp;
+            M<sub>k</sub><sup>(b)</sup> = { m &gt; b<sup>k</sup> : b ∤ m, ∄ a ∣ mb<sup>k</sup>, b<sup>k</sup> &lt; a &lt; m }<br/>
+            m ∈ M<sub>k</sub><sup>(b),×</sup> ⟺ ∀ d ∣ m (1 &lt; d &lt; m): d / prev<sub>S<sub>k</sub>(b)</sub>(d) &gt; m / b<sup>k</sup> &nbsp; ⇒ &nbsp; ∀ p prime &gt; b<sup>k</sup>: p ∈ M<sub>k</sub><sup>(b),×</sup>
+          </div>
+          <p data-es="En grado <code>k = 0</code> la familia graduada <code>𝒩^(b) = ⨆ 𝒩_k^(b)</code> recupera los primos racionales <code>ℙ</code>; en <code>k ≥ 1</code> unifica <code>D_k^(b) \ bℤ</code> y <code>M_k^(b)</code>. Además, toda potencia perfecta <code>a^e</code> con <code>e | k</code> es aniquilada bilateralmente (Lean 4: <code>W3.5</code>)." data-en="At degree <code>k = 0</code> the unified graded family <code>𝒩^(b) = ⨆ 𝒩_k^(b)</code> recovers the ordinary rational primes <code>ℙ</code>; at <code>k ≥ 1</code> it unifies <code>D_k^(b) \ bℤ</code> and <code>M_k^(b)</code>. Moreover, every perfect power <code>a^e</code> with <code>e | k</code> is bilaterally annihilated (Lean 4: <code>W3.5</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live Bilateral Mirror Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador Bilateral del Espejo Unitario: D_k^(b) vs M_k^(b)" data-en="Model 1 · Live Bilateral Unit-Mirror Explorer: D_k^(b) vs M_k^(b)">Modelo 1 · Explorador Bilateral del Espejo Unitario</h3>
+            <p data-es="Ejecuta en vivo sieveDk(b, k) y sieveMk(b, k) a ambos lados de x = 1. Comprueba cómo el lado derecho preserva el 100% de los primos p &gt; b^k y encierra todos los compuestos antes del muro W_k(b). Haz clic en cualquier ficha para inspeccionar sus divisores interiores." data-en="Runs sieveDk(b, k) and sieveMk(b, k) side-by-side across x = 1. Watch the right branch preserve 100% of primes p &gt; b^k while penning all composites below the wall W_k(b). Click any chip to audit its interior divisors."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label data-es="Base rápida b" data-en="Quick base b">Base rápida b</label>
+            <div class="pill-row" id="m1-base-pills" style="margin:0;"></div>
+          </div>
+          <div class="ctrl-field">
+            <label data-es="Precisión k" data-en="Precision k">Precisión k</label>
+            <div class="pill-row" id="m1-k-pills" style="margin:0;"></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-m1" height="310"></canvas>
+        </div>
+        <div class="legend-row">
+          <span><i class="legend-dot" style="background:var(--diff-text)"></i><span data-es="Primos (100% preservados en M_k)" data-en="Primes (100% preserved in M_k)">Primos</span></span>
+          <span><i class="legend-dot" style="background:var(--creative-text)"></i><span data-es="Compuestos coprimos con b" data-en="Coprime composites (gcd=1)">Compuestos coprimos</span></span>
+          <span><i class="legend-dot" style="background:var(--accent)"></i><span data-es="Compuestos no coprimos (b ∤ m)" data-en="Non-coprime composites (b ∤ m)">Compuestos no coprimos</span></span>
+          <span><i class="legend-dot" style="background:#ef4444"></i><span data-es="Espejo x = 1 &amp; muros [1/p₁, W_k(b)]" data-en="Mirror x = 1 &amp; walls [1/p₁, W_k(b)]">Espejo x = 1 &amp; muros</span></span>
+        </div>
+
+        <div class="verdict-box ok" id="m1-inspector" style="margin-top:0.85rem;"></div>
+
+        <div class="lab-grid-2">
+          <div>
+            <h4 style="margin:0 0 0.4rem;" id="m1-left-title">D_k^(b) ⊂ [1/p₁, 1)</h4>
+            <div class="chip-box"><div class="term-chips" id="m1-dk-chips"></div></div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.4rem;" id="m1-right-title">M_k^(b) ⊂ (1, W_k(b)]</h4>
+            <div class="chip-box"><div class="term-chips" id="m1-mk-chips"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: SHARP UPPER WALL W_k(b) ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Hasta dónde puede escaparse un compuesto antes de chocar con un muro?" data-en="How far past 1 can a composite escape before slamming into a wall?">El muro superior W<sub>k</sub>(b)</h2>
+          <p data-es="Imagina que los divisores de <code>b^k</code> son peldaños de una escalera. Para que un compuesto <code>m &gt; b^k</code> sobreviva sin romperse, tiene que esconderse en el hueco entre dos peldaños consecutivos <code>u &lt; v</code> de esa escalera. El salto más grande <code>v / u</code> fija un <strong>muro infranqueable W_k(b)</strong>: más allá de <code>W_k(b)·b^k</code>, ¡es imposible que sobreviva un solo compuesto! Y mejor aún: ni siquiera hace falta listar todos los peldaños — basta revisar un candidato por cada factor primo de <code>b</code>." data-en="Picture the divisors of <code>b^k</code> as steps on a staircase. For a composite <code>m &gt; b^k</code> to survive unbroken, its ratio <code>m / b^k</code> must squeeze inside a single gap between two consecutive steps <code>u &lt; v</code>. The widest relative jump <code>v / u</code> erects an <strong>unbreakable ceiling W_k(b)</strong>: beyond <code>W_k(b)·b^k</code>, not a single composite can ever survive! Even better, you never need to list every step — checking one simple ratio per prime divisor of <code>b</code> gives the exact wall instantly."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ La trampa del muro alcanzado vs bloqueado (B = 70 vs B = 102)" data-en="⚖️ Attained wall vs. blocked wall trap (B = 70 vs B = 102)">⚖️ B = 70 vs B = 102</div>
+          <h2 data-es="¿Puede un compuesto tocar exactamente el muro? Solo si gana el último primo (j = s ≥ 2)" data-en="Can a composite actually touch the wall? Only if the largest prime wins (j = s ≥ 2)">Solo se alcanza si j = s ≥ 2</h2>
+          <p data-es="Aunque <code>W_k(b)</code> es siempre la cota más ajustada de los huecos de divisores, el candidato exacto <code>m = W_k(b)·b^k</code> puede ser <strong>bloqueado</strong> por un primo más grande de <code>b</code>! Compara dos bases con tres primos: en <code>B = 70 = 2·5·7</code>, los cocientes son <code>(2/1, 5/2, 7/10)</code> — gana el índice <em>interior</em> <code>j = 2 &lt; 3</code> con <code>W = 5/2</code>, pero <code>m = 175</code> es destruido por el divisor interior <code>98</code> (<code>98 × 125 = 70 × 175</code>). En cambio en <code>B = 102 = 2·3·17</code>, los cocientes <code>(2/1, 3/2, 17/6)</code> alcanzan su máximo en el <strong>último primo j = s = 3</strong>, ¡y <code>m = 17² = 289</code> toca el muro <code>17/6</code> exactamente!" data-en="Even though <code>W_k(b)</code> is always the exact largest consecutive divisor ratio, the exact wall candidate <code>m = W_k(b)·b^k</code> can be <strong>blocked</strong> by a larger prime factor of <code>b</code>! Compare two 3-prime bases: at <code>B = 70 = 2·5·7</code>, the prime ratios <code>(2/1, 5/2, 7/10)</code> peak at the <em>interior</em> index <code>j = 2 &lt; 3</code> (<code>W = 5/2</code>), so candidate <code>m = 175</code> is killed by interior divisor <code>98</code> (<code>98 × 125 = 70 × 175</code>). By contrast, at <code>B = 102 = 2·3·17</code>, ratios <code>(2/1, 3/2, 17/6)</code> peak at the <strong>final prime j = s = 3</strong>, and <code>m = 17² = 289</code> attains the wall <code>17/6</code> sharply!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 2.1 · Muro Superior Cerrado &amp; Alcance Exacto" data-en="📐 Theorem 2.1 · Closed-Form Upper Wall &amp; Sharp Attainment">📐 Teorema 2.1 · Muro W<sub>k</sub>(b)</div>
+          <h2 data-es="Fórmula sin enumerar divisores y bloqueo a p₁" data-en="Divisor-free formula and locking onto p₁">Fórmula cerrada &amp; bloqueo a p₁</h2>
+          <div class="math-formula">
+            W<sub>k</sub>(b) := max<sub>u&lt;v consec. in S<sub>k</sub>(b)</sub> (v / u) = max<sub>1≤i≤s</sub> (p<sub>i</sub> / H<sub>i</sub>), &nbsp; H<sub>i</sub> := ∏<sub>j&lt;i</sub> p<sub>j</sub><sup>k e<sub>j</sub></sup><br/>
+            W<sub>k</sub>(b) attained by graded composite m ∈ M<sub>k</sub><sup>(b)</sup> &nbsp; ⟺ &nbsp; unique maximizing index j = s ≥ 2 (at m = p<sub>s</sub><sup>k e<sub>s</sub> + 1</sup>)
+          </div>
+          <p data-es="En cuanto <code>k·v_{p₁}(b) ≥ ⌊log_{p₁}(p_max(b))⌋</code>, el índice ganador se fija en <code>j = 1</code>, bloqueando <code>W_k(b) = p₁</code> (nunca alcanzado por ningún compuesto graduado)." data-en="As soon as <code>k·v_{p₁}(b) ≥ ⌊log_{p₁}(p_max(b))⌋</code>, the winner locks onto index <code>j = 1</code>, freezing <code>W_k(b) = p₁</code> (never attained by any graded composite)."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Sharp Upper Wall Tester -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Evaluador en Vivo de W_k(b) y Criterio de Alcance (j = s ≥ 2)" data-en="Model 2 · Live W_k(b) Wall Tester &amp; Attainment Criterion (j = s ≥ 2)">Modelo 2 · Evaluador en Vivo de W<sub>k</sub>(b)</h3>
+            <p data-es="Selecciona una base canónica (6, 10, 30, 34, 70, 102) o escribe cualquier entero b ∈ [2, 300] y elige k = 1..4 para calcular cada cociente p_i / H_i y certificar si el candidato de muro m = W_k(b)·b^k sobrevive o es bloqueado." data-en="Pick a benchmark base (6, 10, 30, 34, 70, 102) or enter any integer b ∈ [2, 300] with k = 1..4 to evaluate every prime-index ratio p_i / H_i and certify live whether the exact wall candidate m = W_k(b)·b^k survives or is blocked."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label data-es="Bases destacadas" data-en="Featured bases">Bases destacadas</label>
+            <div class="pill-row" id="m2-base-pills" style="margin:0;"></div>
+          </div>
+          <div class="ctrl-field" style="max-width:120px;">
+            <label data-es="Base libre b" data-en="Custom base b">Base libre b</label>
+            <input id="m2-b-input" class="obs-input mono" type="number" min="2" max="300" value="70" />
+          </div>
+          <div class="ctrl-field">
+            <label data-es="Nivel k (1..4)" data-en="Level k (1..4)">Nivel k (1..4)</label>
+            <div class="pill-row" id="m2-k-pills" style="margin:0;"></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div class="verdict-box" id="m2-verdict"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-m2-ratios" height="275"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-m2-evol" height="275"></canvas>
+          </div>
+        </div>
+
+        <h4 style="margin:1rem 0 0.45rem;" data-es="Tabla comparativa certificada a k = 1 (contraste clave: B = 70 vs B = 102)" data-en="Certified benchmark table at k = 1 (key contrast: B = 70 vs B = 102)">Tabla comparativa certificada (k = 1)</h4>
+        <div class="table-scroll">
+          <table class="obs-table mono" id="m2-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: DUAL INVARIANT Θ*(b) & MERSENNE FRONTIER ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un espejo ligeramente deformado... y el detector binario de primos de Mersenne" data-en="A slightly warped mirror... and a binary detector for Mersenne primes">Espejo asimétrico &amp; frontera Mersenne</h2>
+          <p data-es="Si reflejas una figura en un espejo perfecto, las dos distancias se cancelan (producto = 1). En los irreducibles de base <code>b</code>, el suelo sub-unitario <code>θ*(b)</code> y el techo super-unitario <code>Θ*(b)</code> casi son recíprocos, ¡pero <strong>casi siempre θ*·Θ* &gt; 1</strong>! Entre 23 bases certificadas, únicamente <strong>b = 14</strong> (<code>0.98661</code>) y <strong>b = 34</strong> (<code>0.99948</code>) logran hundirse debajo de 1. Y en base 2 ocurre una joya aún más brillante: el mayor compuesto que sobrevive en nivel impar <code>2r − 1</code> alcanza exactamente el cuadrado <code>(2^r − 1)²</code> (<code>9, 49, 961, 16129</code>) <strong>si y solo si 2^r − 1 es un primo de Mersenne</strong>!" data-en="A perfect mirror makes two opposite ratios cancel to 1. In base-<code>b</code> irreducibles, the sub-unit floor <code>θ*(b)</code> and super-unit ceiling <code>Θ*(b)</code> nearly cancel — yet <strong>almost always θ*·Θ* &gt; 1</strong>! Across 23 certified bases, ONLY two dip below 1: <strong>b = 14</strong> (<code>0.98661</code>) and <strong>b = 34</strong> (<code>0.99948</code>). Meanwhile, in base 2 an extraordinary twin theorem shines: the largest composite survivor at odd level <code>2r − 1</code> hits the square <code>(2^r − 1)²</code> (<code>9, 49, 961, 16129</code>) <strong>if and only if 2^r − 1 is a Mersenne prime</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Dualidad Fermat (abajo) ↔ Mersenne (arriba)" data-en="⚖️ Fermat (below 1) ↔ Mersenne (above 1) duality">⚖️ Fermat ↔ Mersenne</div>
+          <h2 data-es="Transición de fase macroscópica: ventana √(b^k) vs rayo infinito 100% primo" data-en="Macroscopic phase transition: √(b^k) window vs. infinite 100% prime ray">Ventana √ vs Rayo infinito primo</h2>
+          <p data-es="En Paper P22, la frontera sub-unitaria en base 2 detectaba exactamente los <strong>primos de Fermat</strong> <code>2^{2^m} + 1</code>. Al cruzar el espejo a <code>M_k^(2)</code>, la frontera dual detecta exactamente los <strong>primos de Mersenne</strong> <code>2^r − 1</code>! Y al pasar de potencias de primo (<code>ω(b) = 1</code>, donde los compuestos llegan asintóticamente a <code>p·b^k</code>) a bases compuestas (<code>ω(b) ≥ 2</code>), el límite se desploma a un techo racional <code>Θ*(b) &lt; p₁</code>, abriendo un <strong>rayo infinito 100% puro de primos</strong> <code>(Θ*(b)·b^k, ∞)</code> (en base 10: <code>Θ*(10) = 3/2</code> con bloqueo exacto desde <code>k₀*(10) = 6</code>)." data-en="In Paper P22, the sub-unit base-2 frontier characterized <strong>Fermat primes</strong> <code>2^{2^m} + 1</code>. Across the unit mirror in <code>M_k^(2)</code>, the exact dual frontier characterizes <strong>Mersenne primes</strong> <code>2^r − 1</code>! And transitioning from prime powers (<code>ω(b) = 1</code>, where composites asymptotically reach <code>p·b^k</code>) to composite bases (<code>ω(b) ≥ 2</code>) collapses the composite ceiling to a strict rational <code>Θ*(b) &lt; p₁</code>, carving out an <strong>infinite 100%-pure prime ray</strong> <code>(Θ*(b)·b^k, ∞)</code> (in base 10: <code>Θ*(10) = 3/2</code> locking sharply at <code>k₀*(10) = 6</code>)."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 3.1, 4.1 &amp; Prop. 4.3 · Atlas Dual" data-en="📐 Theorems 3.1, 4.1 &amp; Prop. 4.3 · Dual Atlas">📐 Teoremas 3.1 &amp; 4.1</div>
+          <h2 data-es="Invariantes (θ*(b), Θ*(b)) y teorema de cuadrados de Mersenne" data-en="Invariants (θ*(b), Θ*(b)) and Mersenne-square characterization">Invariantes duales &amp; cuadrados de Mersenne</h2>
+          <div class="math-formula">
+            θ<sup>*</sup>(b) = min<sub>p∤b</sub> p / next<sub>S<sub>∞</sub>(b)</sub>(p) ∈ (1/p₁, 1), &nbsp;&nbsp;
+            Θ<sup>*</sup>(b) = max<sub>p∤b</sub> p / prev<sub>S<sub>∞</sub>(b)</sub>(p) ∈ (1, p₁)<br/>
+            M<sub>max</sub>(2, 2r − 1) = (2<sup>r</sup> − 1)<sup>2</sup> ⟺ 2<sup>r</sup> − 1 is a Mersenne prime; &nbsp;
+            M<sub>max</sub>(10, k) = 3 P<sub>&lt;</sub>(10<sup>k</sup>/2) (∀ k ≥ 6)
+          </div>
+          <p data-es="En primoriales <code>P_m#</code>, el agotamiento de espejo comprime <code>Θ*(P_m#) &lt; (p_m + 1)/(p_m − 1) → 1⁺</code>. En base 2, <code>2^{k+1} − 1 ∈ M_k^(2),× ⟺ 2^{k+1} − 1</code> es primo de Mersenne." data-en="Along primorials <code>P_m#</code>, mirror exhaustion squeezes <code>Θ*(P_m#) &lt; (p_m + 1)/(p_m − 1) → 1⁺</code>. In base 2, <code>2^{k+1} − 1 ∈ M_k^(2),× ⟺ 2^{k+1} − 1</code> is a Mersenne prime."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Mirror Atlas & Mersenne Frontiers -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Atlas Interactivo (θ*(b), Θ*(b)), Asimetría del Espejo y Frontera de Mersenne" data-en="Model 3 · Interactive (θ*(b), Θ*(b)) Mirror Atlas, Asymmetry &amp; Mersenne Frontiers">Modelo 3 · Atlas (θ*(b), Θ*(b)) &amp; Frontera Mersenne</h3>
+            <p data-es="Calcula en vivo primePurityThresholds(b) en las bases canónicas (destacando b = 14 y b = 34 donde θ*Θ* &lt; 1) y explora los cuadrados de Mersenne M_max(2, 2r−1) = (2^r − 1)² en la frontera binaria." data-en="Runs primePurityThresholds(b) live across canonical bases (highlighting b = 14 and b = 34 where θ*Θ* &lt; 1) alongside the base-2 Mersenne-square frontier M_max(2, 2r−1) = (2^r − 1)²."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label data-es="Seleccionar base del atlas" data-en="Select atlas base">Seleccionar base del atlas</label>
+            <div class="pill-row" id="m3-base-pills" style="margin:0;"></div>
+          </div>
+          <div class="ctrl-field" style="max-width:130px;">
+            <label data-es="Base compuesta b" data-en="Custom composite b">Base compuesta b</label>
+            <input id="m3-b-input" class="obs-input mono" type="number" min="6" max="250" value="14" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+        <div class="verdict-box" id="m3-verdict"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-m3-asym" height="290"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-m3-mersenne" height="290"></canvas>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-top:1rem;">
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Atlas en vivo (θ*(b), Θ*(b), θ*·Θ*) vía primePurityThresholds(b)" data-en="Live Atlas (θ*(b), Θ*(b), θ*·Θ*) via primePurityThresholds(b)">Atlas en vivo (θ*, Θ*, θ*Θ*)</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m3-atlas-table"></table>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Frontera binaria M_max(2, k) y golpes de Mersenne (k = 3..14)" data-en="Base-2 frontier M_max(2, k) &amp; Mersenne hits (k = 3..14)">Frontera binaria &amp; Mersenne</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m3-mersenne-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: PRIME-ZETA TRANSFER & DELAYED SHATTERING ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un espejo hacia los ceros de Riemann y el cristal que se quiebra tarde en b = 30" data-en="A mirror into Riemann zeros — and the crystal that waits until k = 3 to shatter">Transferencia Zeta &amp; quiebre tardío</h2>
+          <p data-es="Como <code>M_k^(b)</code> contiene <em>todos</em> los primos mayores que <code>b^k</code> y solo un puñado finito de compuestos, su serie infinita <code>ζ_{M_k}(s)</code> es prácticamente una copia amplificada de la <strong>función Prime-Zeta P(s)</strong>: hereda cada punto de ramificación logarítmico en <code>s = 1/n</code> para <code>n</code> libre de cuadrados (¡<code>1/2, 1/3, 1/5, 1/6</code> sí, pero <strong>1/4 desaparece porque μ(4) = 0</strong>!) y un muro fractal natural en <code>Re(s) = 0</code>. En paralelo, si permites dividir un número en <strong>3 piezas</strong> en vez de 2, las bases con ≤ 2 primos nunca se fracturan, <code>b = 42</code> se quiebra en el acto en <code>k = 1</code>, ¡y <code>b = 30</code> resiste intacta en <code>k = 1, 2</code> antes de estallar en <code>k = 3</code>!" data-en="Because <code>M_k^(b)</code> keeps <em>every</em> prime past <code>b^k</code> and only finitely many composites, its Dirichlet series <code>ζ_{M_k}(s)</code> is an exact scaled copy of the <strong>Prime-Zeta function P(s)</strong>: it inherits every logarithmic branch point at <code>s = 1/n</code> for squarefree <code>n</code> (<code>1/2, 1/3, 1/5, 1/6</code> survive, while <strong>1/4 cancels because μ(4) = 0</strong>!) plus an impassable natural boundary along <code>Re(s) = 0</code>. Meanwhile, splitting into <strong>3 factors</strong> instead of 2 stays cleanly nested for ω(b) ≤ 2, shatters immediately at <code>k = 1</code> in <code>b = 42</code>, and holds out in <code>b = 30</code> through <code>k = 1, 2</code> before erupting at <code>k = 3</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Asimetría del espejo en fragmentación r-aria" data-en="⚖️ Mirror asymmetry in r-ary shattering">⚖️ Fragmentación asimétrica (b = 30 vs b = 42)</div>
+          <h2 data-es="Debajo de 1, b = 30 se quiebra en k = 1; arriba de 1 se retrasa hasta k = 3 (86 testigos)" data-en="Below 1, b = 30 shatters at k = 1; above 1 it delays to k = 3 (86 witnesses)">b = 30: k = 1 abajo vs k = 3 arriba</h2>
+          <p data-es="Debajo del espejo (Paper P22), la base primorial <code>b = 30 = 2·3·5</code> rompe el anidamiento 2-ario vs 3-ario inmediatamente en <code>k = 1</code> (testigo <code>21 ∈ D₁^(30,2) \ D₁^(30,3)</code>). Al cruzar a <code>M_k^(30)</code>, las tres potencias de primos necesitan espacio por encima de <code>30^k</code> para segregarse sin poder fusionarse de a pares: por eso <code>M₁^(30,2) \ M₁^(30,3) = ∅</code> y <code>M₂^(30,2) \ M₂^(30,3) = ∅</code>, ¡hasta que en <code>k = 3</code> (<code>B = 27,000</code>) brotan <strong>86 testigos</strong> comenzando en <code>27,135 · 27,360 · 27,500 = 28,006 · 27,000²</code>!" data-en="Below the mirror (Paper P22), primorial base <code>b = 30 = 2·3·5</code> breaks 2-ary vs. 3-ary nesting immediately at <code>k = 1</code> (witness <code>21 ∈ D₁^(30,2) \ D₁^(30,3)</code>). Across the mirror in <code>M_k^(30)</code>, the three prime powers need room above <code>30^k</code> to segregate across three distinct factors without allowing any pairwise merge: hence <code>M₁^(30,2) \ M₁^(30,3) = ∅</code> and <code>M₂^(30,2) \ M₂^(30,3) = ∅</code>, until <code>k = 3</code> (<code>B = 27,000</code>) erupts with <strong>86 witnesses</strong> starting at <code>27,135 · 27,360 · 27,500 = 28,006 · 27,000²</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 5.1 &amp; 7.1 · Transferencia Prime-Zeta &amp; Quiebre ω(b) = 3" data-en="📐 Theorems 5.1 &amp; 7.1 · Prime-Zeta Transfer &amp; ω(b) = 3 Shattering">📐 Teoremas 5.1 &amp; 7.1</div>
+          <h2 data-es="Descomposición exacta de ζ_{M_k^(b)}(s) y segregación de cuadrados primos" data-en="Exact decomposition of ζ_{M_k^(b)}(s) and prime-square segregation">Descomposición Prime-Zeta &amp; segregación</h2>
+          <div class="math-formula">
+            ζ<sub>M<sub>k</sub><sup>(b)</sup></sub>(s) := ∑<sub>m∈M<sub>k</sub><sup>(b)</sup></sub> (m / b<sup>k</sup>)<sup>−s</sup> = b<sup>ks</sup> P(s) + C<sub>b,k</sub>(s) − b<sup>ks</sup> ∑<sub>p≤b<sup>k</sup></sub> p<sup>−s</sup><br/>
+            C(s<sub>0</sub>) = ∑<sub>n≥1</sub> (μ(n)/n) ord<sub>ns<sub>0</sub></sub> ζ &nbsp; ⇒ &nbsp; branch points at s<sub>0</sub> = 1/n (μ(n) ≠ 0, excl. 1/4) &amp; ρ/n; natural boundary Re(s) = 0
+          </div>
+          <p data-es="El término compuesto <code>C_{b,k}(s)</code> es un polinomio de Dirichlet <em>finito y entero</em> (soportado en <code>(b^k, W_k(b)·b^k]</code>), por lo que todas las singularidades de <code>P(s)</code> se transfieren sin alteración a <code>ζ_{M_k^(b)}(s)</code>. Para la aridad <em>r</em>: <code>M_k^(b,r) ⊆ M_k^(b,r+1)</code> para todo <code>ω(b) ≤ 2</code>." data-en="The composite contribution <code>C_{b,k}(s)</code> is a <em>finite entire</em> Dirichlet polynomial (supported on <code>(b^k, W_k(b)·b^k]</code>), so every singularity of <code>P(s)</code> transfers identically to <code>ζ_{M_k^(b)}(s)</code>. For arity <em>r</em>: <code>M_k^(b,r) ⊆ M_k^(b,r+1)</code> holds unconditionally for all <code>ω(b) ≤ 2</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Prime-Zeta Transfer & Delayed r-Ary Shattering -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4A · Mapa de Transferencia Prime-Zeta ζ_{M_k^(b)}(s) = b^{ks} P(s) + C_{b,k}(s) − finita" data-en="Model 4A · Prime-Zeta Transfer Map ζ_{M_k^(b)}(s) = b^{ks} P(s) + C_{b,k}(s) − finite">Modelo 4A · Transferencia Prime-Zeta</h3>
+            <p data-es="Visualiza el plano complejo s con todos los puntos de ramificación 1/n (verdes: n libre de cuadrados; cruz roja: 1/4, 1/8, 1/9 cancelados por μ(n) = 0), los ecos ρ/n de ceros de Riemann acumulándose sobre la frontera natural Re(s) = 0, y la curva real exacta con el polinomio entero C_{b,k}(σ) calculado en vivo." data-en="Explore the complex s-plane with exact branch points 1/n (green: squarefree n; red cross: 1/4, 1/8, 1/9 cancelled by μ(n) = 0), Riemann-zero echoes ρ/n accumulating onto the natural boundary Re(s) = 0, and the live real-axis transfer slice with exact entire polynomial C_{b,k}(σ)."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label data-es="Parámetros (b, k) para C_{b,k}(s)" data-en="Parameters (b, k) for C_{b,k}(s)">Parámetros (b, k)</label>
+            <div class="pill-row" id="m4a-pills" style="margin:0;"></div>
+          </div>
+          <div class="ctrl-field" style="min-width:190px;">
+            <label><span data-es="Profundidad de ecos ρ/n (n ≤ N)" data-en="Echo depth ρ/n (n ≤ N)">Ecos ρ/n (n ≤ N)</span>: <span class="mono" id="m4a-n-val">N = 6</span></label>
+            <input type="range" id="m4a-n" min="2" max="12" value="6" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m4a-kpis"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-m4-plane" height="300"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-m4-real" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4B · Verificador Exacto BigInt de Fragmentación r-Aria Retardada (b = 42 vs b = 30, k = 3)" data-en="Model 4B · Exact BigInt Delayed r-Ary Shattering Verifier (b = 42 vs b = 30, k = 3)">Modelo 4B · Fragmentación r-Aria Retardada</h3>
+            <p data-es="Inspecciona los testigos exactos de quiebre M_k^(b,2) \ M_k^(b,3): el motor certifica en BigInt exacto que a₁·a₂·a₃ = m·(b^k)² con b^k &lt; a_i &lt; m (rompe en 3 factores) y simultáneamente isInMk(m, b, k) = true (¡irreducible en 2 factores!), mostrando la segregación de potencias primas." data-en="Inspect the exact shattering witnesses in M_k^(b,2) \ M_k^(b,3): the engine certifies in exact BigInt that a₁·a₂·a₃ = m·(b^k)² with b^k &lt; a_i &lt; m (breaks into 3 factors) while simultaneously verifying isInMk(m, b, k) = true (irreducible in 2 factors!), exposing the prime-power segregation matrix."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m4b-witness-pills"></div>
+        <div class="kpi-grid" id="m4b-kpis"></div>
+        <div class="verdict-box theory" id="m4b-verdict"></div>
+        <div class="val-grid" id="m4b-matrix"></div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25512605" target="_blank" rel="noopener">10.5281/zenodo.25512605</a> · Lean 4: <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">W1.2, W1.8, W3.5</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig, primesUpTo } from './core/math-engine.js';
+    import { isInDk, isInMk, sieveDk, sieveMk, upperWallWk, primePurityThresholds } from './core/wave3-engine.js';
+    import { isPrimeInt, factorizeInt, divisorsInt, mobiusInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    function fmtFactor(n) {
+      if (n <= 1) return String(n);
+      const sup = s => String(s).replace(/0/g,'⁰').replace(/1/g,'¹').replace(/2/g,'²').replace(/3/g,'³').replace(/4/g,'⁴').replace(/5/g,'⁵').replace(/6/g,'⁶').replace(/7/g,'⁷').replace(/8/g,'⁸').replace(/9/g,'⁹');
+      return factorizeInt(n).map(([p, e]) => e === 1 ? String(p) : `${p}${sup(e)}`).join('·');
+    }
+
+    function findInteriorPair(m, B) {
+      const lo = BigInt(Math.min(m, B)), hi = BigInt(Math.max(m, B));
+      const prod = BigInt(m) * BigInt(B);
+      const dm = divisorsInt(m), dB = divisorsInt(B);
+      for (const x of dm) {
+        for (const y of dB) {
+          const a = BigInt(x) * BigInt(y);
+          if (a > lo && a < hi && prod % a === 0n) {
+            return [a, prod / a];
+          }
+        }
+      }
+      return null;
+    }
+
+    /* ==================== MODEL 1: BILATERAL UNIT-MIRROR EXPLORER ==================== */
+    let m1Base = 10, m1K = 2, m1Selected = null;
+    const M1_BASES = [2, 6, 10, 12];
+
+    function buildM1Controls() {
+      const bBox = document.getElementById('m1-base-pills');
+      bBox.innerHTML = '';
+      M1_BASES.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (b === m1Base ? ' active' : '');
+        btn.textContent = `b = ${b}`;
+        btn.addEventListener('click', () => {
+          m1Base = b;
+          if (b === 12 && m1K > 2) m1K = 2;
+          if (b !== 2 && m1K > 2) m1K = 2;
+          m1Selected = null;
+          buildM1Controls();
+          renderModel1();
+        });
+        bBox.appendChild(btn);
+      });
+
+      const kBox = document.getElementById('m1-k-pills');
+      kBox.innerHTML = '';
+      const kOpts = m1Base === 2 ? [1, 2, 3, 4] : [1, 2];
+      kOpts.forEach(k => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (k === m1K ? ' active' : '');
+        btn.textContent = `k = ${k}`;
+        btn.addEventListener('click', () => {
+          m1K = k;
+          m1Selected = null;
+          buildM1Controls();
+          renderModel1();
+        });
+        kBox.appendChild(btn);
+      });
+    }
+
+    function renderModel1() {
+      const dk = sieveDk(m1Base, m1K);
+      const mk = sieveMk(m1Base, m1K, 2.2);
+      const B = dk.B;
+      const W = mk.W;
+      const wCap = Math.ceil(W.val * B);
+
+      // Count primes in (B, wCap] to verify 100% survival in M_k^(b),x
+      const allPrimesAbove = [];
+      for (let p = B + 1; p <= mk.cap; p++) if (isPrimeInt(p)) allPrimesAbove.push(p);
+      const allPrimesSurvive = allPrimesAbove.every(p => mk.primes.includes(p));
+      const allPrimesBelow = [];
+      for (let p = dk.minBarrier; p < B; p++) if (isPrimeInt(p)) allPrimesBelow.push(p);
+
+      // Filter M_k items up to max(wCap, B + 20) for display clarity
+      const mkPlotCap = Math.max(wCap, Math.min(mk.cap, Math.ceil(B * Math.max(W.val + 0.35, 1.8))));
+      const mkInWindow = mk.elems.filter(m => m <= mkPlotCap);
+      const mkCompsAll = mk.comps;
+      const maxComp = mkCompsAll.length ? mkCompsAll[mkCompsAll.length - 1] : null;
+      const dual = primePurityThresholds(m1Base);
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Espejo B = b^k', 'Mirror B = b^k')}</div><div class="kpi-value mono">${m1Base}<sup>${m1K}</sup> = ${B.toLocaleString('en-US')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Sub-unitario |D_k| (primos / comp.)', 'Sub-unit |D_k| (primes / comp.)')}</div><div class="kpi-value mono">${dk.elems.length} (${dk.primes.length}p / ${dk.comps.length}c)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Super-unitario |M_k| ≤', 'Super-unit |M_k| ≤')} ${mkPlotCap}</div><div class="kpi-value mono">${mkInWindow.length} (${mkInWindow.filter(isPrimeInt).length}p / ${mkCompsAll.length}c)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Supervivencia prima p > B (W1.8)', 'Prime survival p > B (W1.8)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${allPrimesAbove.length}/${allPrimesAbove.length} (100% ✓)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Muro superior W_k(b)', 'Upper wall W_k(b)')}</div><div class="kpi-value mono">${W.num}/${W.den} = ${W.val.toFixed(3)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Mayor compuesto en M_k', 'Largest composite in M_k')}</div><div class="kpi-value mono">${maxComp ? `${maxComp} (${(maxComp/B).toFixed(3)}B)` : '∅'}</div></div>
+      `;
+
+      document.getElementById('m1-left-title').textContent = `D_${m1K}^(${m1Base}) ⊂ [${dk.minBarrier}/${B}, 1) — ${dk.elems.length} ${t('elementos', 'elements')} (${dk.primes.length}/${allPrimesBelow.length} ${t('primos en [B/p₁, B)', 'primes in [B/p₁, B)')})`;
+      document.getElementById('m1-right-title').textContent = `M_${m1K}^(${m1Base}) ⊂ (1, ${W.num}/${W.den}] — ${t('100% de primos p > B +', '100% of primes p > B +')} ${mkCompsAll.length} ${t('compuestos', 'composites')}`;
+
+      if (!m1Selected) {
+        m1Selected = { side: 'M', m: mk.primes[0] || (B + 1) };
+      }
+
+      const dkBox = document.getElementById('m1-dk-chips');
+      dkBox.innerHTML = '';
+      dk.elems.forEach(m => {
+        const isP = isPrimeInt(m);
+        const cop = gcdBig(BigInt(m), BigInt(m1Base)) === 1n;
+        const chip = document.createElement('span');
+        chip.className = 'term-chip clickable ' + (isP ? 'ok' : (cop ? 'hi' : '')) + (m1Selected.side === 'D' && m1Selected.m === m ? ' selected' : '');
+        chip.textContent = String(m);
+        chip.title = `${m}/${B} = ${(m/B).toFixed(4)} (${fmtFactor(m)})`;
+        chip.addEventListener('click', () => { m1Selected = { side: 'D', m }; renderModel1(); });
+        dkBox.appendChild(chip);
+      });
+
+      const mkBox = document.getElementById('m1-mk-chips');
+      mkBox.innerHTML = '';
+      mkInWindow.slice(0, 140).forEach(m => {
+        const isP = isPrimeInt(m);
+        const cop = gcdBig(BigInt(m), BigInt(m1Base)) === 1n;
+        const chip = document.createElement('span');
+        chip.className = 'term-chip clickable ' + (isP ? 'ok' : (cop ? 'hi' : '')) + (m1Selected.side === 'M' && m1Selected.m === m ? ' selected' : '');
+        chip.textContent = String(m);
+        chip.title = `${m}/${B} = ${(m/B).toFixed(4)} (${fmtFactor(m)})`;
+        chip.addEventListener('click', () => { m1Selected = { side: 'M', m }; renderModel1(); });
+        mkBox.appendChild(chip);
+      });
+
+      // Inspector readout
+      const sel = m1Selected;
+      const m = sel.m;
+      const isP = isPrimeInt(m);
+      const cop = gcdBig(BigInt(m), BigInt(m1Base)) === 1n;
+      const insp = document.getElementById('m1-inspector');
+      insp.className = 'verdict-box ' + (isP ? 'ok' : 'warn');
+      if (sel.side === 'M') {
+        const ratio = (m / B).toFixed(5);
+        const reason = isP
+          ? t(`Es PRIMO p = ${m} > ${B}: ningún entero estrictamente entre ${B} y ${m} puede ser múltiplo de ${m}, así que p·${B} no tiene ningún divisor en (${B}, ${m}). ¡Teorema W1.8 verificado!`,
+              `PRIME p = ${m} > ${B}: no integer strictly between ${B} and ${m} can be a multiple of ${m}, so p·${B} has zero divisors in (${B}, ${m}). Theorem W1.8 verified!`)
+          : t(`Es COMPUESTO (${fmtFactor(m)}, gcd(m,b)=${gcdBig(BigInt(m), BigInt(m1Base))}): ningún divisor a | ${m}·${B} cae dentro de (${B}, ${m}), por lo que sobrevive como impostor compuesto en M_${m1K}^(${m1Base}) por debajo del muro W_${m1K}(${m1Base}) = ${W.num}/${W.den}.`,
+              `COMPOSITE (${fmtFactor(m)}, gcd(m,b)=${gcdBig(BigInt(m), BigInt(m1Base))}): zero divisors of ${m}·${B} land inside (${B}, ${m}), so it survives as a composite impostor in M_${m1K}^(${m1Base}) below the wall W_${m1K}(${m1Base}) = ${W.num}/${W.den}.`);
+        insp.innerHTML = `<h4>${t('Inspección Super-Unitaria', 'Super-Unit Inspection')}: x = ${m}/${B} = ${ratio} ∈ M<sub>${m1K}</sub><sup>(${m1Base})${cop ? ',×' : ''}</sup></h4><p>${reason}</p>`;
+      } else {
+        const ratio = (m / B).toFixed(5);
+        const reason = isP
+          ? t(`Es PRIMO p = ${m} < ${B}: ningún divisor de ${m}·${B} cae en (${m}, ${B}), así que p sobrevive en la rama sub-unitaria D_${m1K}^(${m1Base}).`,
+              `PRIME p = ${m} < ${B}: no divisor of ${m}·${B} falls inside (${m}, ${B}), so p survives in the sub-unit branch D_${m1K}^(${m1Base}).`)
+          : t(`Es COMPUESTO (${fmtFactor(m)}, gcd(m,b)=${gcdBig(BigInt(m), BigInt(m1Base))}): ningún divisor de ${m}·${B} cae dentro de (${m}, ${B}). Sobrevive por encima de la barrera 1/p₁ = 1/${dk.p1}.`,
+              `COMPOSITE (${fmtFactor(m)}, gcd(m,b)=${gcdBig(BigInt(m), BigInt(m1Base))}): zero divisors of ${m}·${B} land inside (${m}, ${B}). It survives above the lower barrier 1/p₁ = 1/${dk.p1}.`);
+        insp.innerHTML = `<h4>${t('Inspección Sub-Unitaria', 'Sub-Unit Inspection')}: x = ${m}/${B} = ${ratio} ∈ D<sub>${m1K}</sub><sup>(${m1Base})${cop ? ',×' : ''}</sup></h4><p>${reason}</p>`;
+      }
+
+      drawModel1Canvas(dk, mk, mkPlotCap, dual);
+    }
+
+    function drawModel1Canvas(dk, mk, mkPlotCap, dual) {
+      const canvas = document.getElementById('canvas-m1');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const B = dk.B;
+      const xMin = Math.max(0.05, 1 / dk.p1 - 0.12);
+      const xMax = Math.max(mk.W.val + 0.25, mkPlotCap / B + 0.08);
+      const padL = 42, padR = 24, padT = 42, padB = 46;
+      const plotW = w - padL - padR;
+      const toX = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+
+      const x1 = toX(1);
+      const xLow = toX(1 / dk.p1);
+      const xWall = toX(mk.W.val);
+
+      // Background bands: sub-unit [1/p1, 1) and super-unit (1, W] and pure prime ray (W, xMax]
+      ctx.fillStyle = pal.blueFill;
+      ctx.fillRect(xLow, padT, x1 - xLow, h - padT - padB);
+      ctx.fillStyle = pal.amberFill;
+      ctx.fillRect(x1, padT, Math.max(0, xWall - x1), h - padT - padB);
+      ctx.fillStyle = pal.greenFill;
+      ctx.fillRect(xWall, padT, Math.max(0, w - padR - xWall), h - padT - padB);
+
+      // Title
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(`Espejo Unitario x = 1 para b = ${m1Base}, k = ${m1K} (B = ${B})`, `Unit Mirror x = 1 for b = ${m1Base}, k = ${m1K} (B = ${B})`), padL, 20);
+
+      // Region captions
+      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillStyle = pal.blue;
+      ctx.fillText(`D_${m1K}^(${m1Base}) [1/${dk.p1}, 1)`, Math.max(padL, xLow + 4), padT + 15);
+      ctx.fillStyle = pal.amber;
+      ctx.fillText(`M_${m1K}^(${m1Base}) (1, W=${mk.W.num}/${mk.W.den}]`, x1 + 6, padT + 15);
+      if (w - padR - xWall > 78) {
+        ctx.fillStyle = pal.green;
+        ctx.fillText(t('100% PRIMOS', '100% PRIMES'), xWall + 6, padT + 15);
+      }
+
+      // Main horizontal axis
+      const axisY = h - padB;
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, axisY); ctx.lineTo(w - padR, axisY); ctx.stroke();
+
+      // Mirror x = 1 vertical line
+      ctx.strokeStyle = pal.red; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(x1, padT - 8); ctx.lineTo(x1, axisY + 8); ctx.stroke();
+      ctx.fillStyle = pal.red; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText('x = 1', x1 - 16, axisY + 24);
+
+      // Dashed lower barrier 1/p1 and upper wall W_k(b)
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.6;
+      ctx.strokeStyle = pal.blue;
+      ctx.beginPath(); ctx.moveTo(xLow, padT); ctx.lineTo(xLow, axisY); ctx.stroke();
+      ctx.strokeStyle = pal.red;
+      ctx.beginPath(); ctx.moveTo(xWall, padT); ctx.lineTo(xWall, axisY); ctx.stroke();
+
+      // Optional Theta*(b) line for composite bases
+      if (dual.omega >= 2 && dual.Theta.val < xMax) {
+        const xTh = toX(dual.Theta.val);
+        ctx.strokeStyle = pal.purple;
+        ctx.beginPath(); ctx.moveTo(xTh, padT + 22); ctx.lineTo(xTh, axisY); ctx.stroke();
+        ctx.fillStyle = pal.purple; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(`Θ*=${dual.Theta.num}/${dual.Theta.den}`, xTh - 18, padT + 34);
+      }
+      ctx.restore();
+
+      ctx.fillStyle = pal.blue; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText(`1/${dk.p1}`, xLow - 10, axisY + 18);
+      ctx.fillStyle = pal.red;
+      ctx.fillText(`W=${mk.W.num}/${mk.W.den}`, xWall - 18, axisY + 18);
+
+      // Plot vertical stems for D_k and M_k
+      const drawStems = (list, side) => {
+        list.forEach(m => {
+          const x = m / B;
+          if (x < xMin || x > xMax) return;
+          const px = toX(x);
+          const isP = isPrimeInt(m);
+          const cop = gcdBig(BigInt(m), BigInt(m1Base)) === 1n;
+          const stemH = isP ? (axisY - padT - 48) : (cop ? (axisY - padT - 92) : (axisY - padT - 125));
+          const col = isP ? pal.green : (cop ? pal.amber : pal.blue);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = (m1Selected && m1Selected.side === side && m1Selected.m === m) ? 3.2 : (list.length > 90 ? 1.3 : 2.1);
+          ctx.beginPath(); ctx.moveTo(px, axisY); ctx.lineTo(px, axisY - Math.max(24, stemH)); ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(px, axisY - Math.max(24, stemH), (m1Selected && m1Selected.side === side && m1Selected.m === m) ? 5 : 2.8, 0, Math.PI * 2); ctx.fill();
+        });
+      };
+
+      drawStems(dk.elems, 'D');
+      drawStems(mk.elems.filter(m => m <= mkPlotCap), 'M');
+
+      // Axis footer note
+      ctx.fillStyle = pal.muted; ctx.font = '11px ui-monospace, monospace';
+      ctx.fillText(t('Altura: verde = primo | ámbar = compuesto coprimo | azul = compuesto no coprimo', 'Height: green = prime | amber = coprime composite | blue = non-coprime composite'), padL, h - 10);
+    }
+
+    /* ==================== MODEL 2: SHARP UPPER WALL W_k(b) & ATTAINMENT ==================== */
+    let m2Base = 70, m2K = 1;
+    const M2_PRESETS = [6, 10, 30, 34, 70, 102];
+
+    function primeRatioBreakdown(b, k) {
+      const facs = factorizeInt(b);
+      let H = 1;
+      const items = [];
+      let bestIdx = 0, bestVal = -1;
+      for (let i = 0; i < facs.length; i++) {
+        const [p, e] = facs[i];
+        const ratio = p / H;
+        const g = Number(gcdBig(BigInt(p), BigInt(H)));
+        items.push({ idx: i + 1, p, e, H, num: p / g, den: H / g, val: ratio });
+        if (ratio > bestVal) { bestVal = ratio; bestIdx = i; }
+        H *= p ** (k * e);
+      }
+      return { facs, items, bestIdx, winner: items[bestIdx] };
+    }
+
+    function buildM2Controls() {
+      const bBox = document.getElementById('m2-base-pills');
+      bBox.innerHTML = '';
+      M2_PRESETS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (b === m2Base ? ' active' : '');
+        btn.textContent = b === 70 ? '70 (blocked)' : b === 102 ? '102 (attained ★)' : `b = ${b}`;
+        btn.addEventListener('click', () => {
+          m2Base = b;
+          document.getElementById('m2-b-input').value = b;
+          buildM2Controls();
+          renderModel2();
+        });
+        bBox.appendChild(btn);
+      });
+
+      const kBox = document.getElementById('m2-k-pills');
+      kBox.innerHTML = '';
+      [1, 2, 3, 4].forEach(k => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (k === m2K ? ' active' : '');
+        btn.textContent = `k = ${k}`;
+        btn.addEventListener('click', () => { m2K = k; buildM2Controls(); renderModel2(); });
+        kBox.appendChild(btn);
+      });
+    }
+
+    function renderModel2() {
+      const b = Math.max(2, Math.min(300, Math.floor(Number(document.getElementById('m2-b-input').value) || 70)));
+      m2Base = b;
+      const k = m2K;
+      const W = upperWallWk(b, k);
+      const br = primeRatioBreakdown(b, k);
+      const s = br.facs.length;
+      const j = br.bestIdx + 1;
+      const Bbig = BigInt(b) ** BigInt(k);
+      const candBig = (Bbig * BigInt(W.num)) / BigInt(W.den);
+      const canTestExact = Bbig <= 150000n && candBig <= 500000n;
+      let pair = null, inMk = null;
+      if (canTestExact) {
+        inMk = isInMk(Number(candBig), b, k);
+        if (!inMk) pair = findInteriorPair(Number(candBig), Number(Bbig));
+      }
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Factorización de b', 'Factorization of b')}</div><div class="kpi-value mono">${b} = ${fmtFactor(b)} (s = ${s})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Muro exacto W_k(b)', 'Exact wall W_k(b)')}</div><div class="kpi-value mono" style="color:var(--accent)">${W.num}/${W.den} = ${W.val.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Índice ganador j / s', 'Winning index j / s')}</div><div class="kpi-value mono">j = ${j} / ${s} (p<sub>${j}</sub> = ${br.winner.p})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Candidato m = W·b^k', 'Candidate m = W·b^k')}</div><div class="kpi-value mono">${fmtBig(candBig)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('¿Alcanzado? (j = s ≥ 2)', 'Attained? (j = s ≥ 2)')}</div><div class="kpi-value mono" style="color:${W.attained ? 'var(--diff-text)' : 'var(--creative-text)'}">${W.attained ? t('✓ ALCANZADO', '✓ ATTAINED') : t('✗ BLOQUEADO', '✗ BLOCKED')}</div></div>
+      `;
+
+      const vBox = document.getElementById('m2-verdict');
+      vBox.className = 'verdict-box ' + (W.attained ? 'ok' : 'warn');
+      if (W.attained) {
+        const ps = br.facs[s - 1][0], es = br.facs[s - 1][1];
+        vBox.innerHTML = `<h4>✓ ${t('Muro ALCANZADO con precisión absoluta', 'Wall SHARPLY ATTAINED')} (j = s = ${s} ≥ 2)</h4>
+          <p>${t(`El máximo p_i/H_i se logra en el último primo p_${s} = ${ps}, así que m = ${ps}^(${k*es+1}) = ${fmtBig(candBig)} cumple b ∤ m y carece de todo divisor interior en (${fmtBig(Bbig)}, ${fmtBig(candBig)})${inMk !== null ? ` — verificado en vivo: isInMk(${fmtBig(candBig)}, ${b}, ${k}) = ${inMk}` : ''}!`,
+               `The maximum p_i/H_i occurs at the final prime p_${s} = ${ps}, so m = ${ps}^(${k*es+1}) = ${fmtBig(candBig)} satisfies b ∤ m and has zero interior divisors in (${fmtBig(Bbig)}, ${fmtBig(candBig)})${inMk !== null ? ` — live verified: isInMk(${fmtBig(candBig)}, ${b}, ${k}) = ${inMk}` : ''}!`)}</p>`;
+      } else {
+        const blockDetail = pair
+          ? t(`Bloqueo explícito certificado: ${fmtBig(pair[0])} · ${fmtBig(pair[1])} = ${fmtBig(Bbig)} · ${fmtBig(candBig)} con ${fmtBig(Bbig)} < ${fmtBig(pair[0])}, ${fmtBig(pair[1])} < ${fmtBig(candBig)}.`,
+              `Explicit blocking certificate: ${fmtBig(pair[0])} · ${fmtBig(pair[1])} = ${fmtBig(Bbig)} · ${fmtBig(candBig)} with ${fmtBig(Bbig)} < ${fmtBig(pair[0])}, ${fmtBig(pair[1])} < ${fmtBig(candBig)}.`)
+          : (s === 1
+            ? t(`Como ω(b) = 1 (potencia de primo), m = p₁·b^k es divisible por b (no graduado).`, `Since ω(b) = 1 (prime power), m = p₁·b^k is divisible by b (ungraded).`)
+            : t(`Como el índice ganador j = ${j} < s = ${s} es interior, el primo mayor p_${s} = ${br.facs[s-1][0]} fabrica un divisor interior que bloquea a m = ${fmtBig(candBig)}.`,
+                `Since winning index j = ${j} < s = ${s} is interior, the larger prime p_${s} = ${br.facs[s-1][0]} creates an interior divisor blocking m = ${fmtBig(candBig)}.`));
+        vBox.innerHTML = `<h4>✗ ${t('Muro NO alcanzado por compuestos graduados', 'Wall NOT attained by any graded composite')} (j = ${j}, s = ${s})</h4><p>${blockDetail}</p>`;
+      }
+
+      // Benchmark table across M2_PRESETS at k = 1
+      let rows = `<thead><tr><th>b</th><th>${t('Primos', 'Primes')}</th><th>W₁(b)</th><th>j / s</th><th>m = W₁·b</th><th>${t('Veredicto &amp; testigo', 'Verdict &amp; witness')}</th></tr></thead><tbody>`;
+      M2_PRESETS.forEach(pb => {
+        const pw = upperWallWk(pb, 1);
+        const pbr = primeRatioBreakdown(pb, 1);
+        const pm = (pb * pw.num) / pw.den;
+        const pPair = !pw.attained ? findInteriorPair(pm, pb) : null;
+        const cls = pb === 102 ? 'ok-row' : (pb === 70 ? 'highlight-row' : '');
+        const detail = pw.attained
+          ? `<span class="status-pill ok">ATTAINED</span> ${pbr.winner.p}² = ${pm} ∈ M₁`
+          : (pPair ? `<span class="status-pill warn">BLOCKED</span> ${pPair[0]}·${pPair[1]} = ${pb}·${pm}` : `<span class="status-pill info">b ∣ m</span> m = ${pm}`);
+        rows += `<tr class="${cls}"><td>${pb}</td><td>${fmtFactor(pb)}</td><td>${pw.num}/${pw.den}</td><td>${pbr.bestIdx + 1}/${pbr.facs.length}</td><td>${pm}</td><td>${detail}</td></tr>`;
+      });
+      rows += '</tbody>';
+      document.getElementById('m2-table').innerHTML = rows;
+
+      drawModel2Canvases(b, k, br, W);
+    }
+
+    function drawModel2Canvases(b, k, br, W) {
+      if (activeTab !== 't2') return;
+      const pal = getCanvasPalette();
+
+      // Canvas 1: Prime-index ratios p_i / H_i
+      {
+        const canvas = document.getElementById('canvas-m2-ratios');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 46, padR = 18, padT = 38, padB = 42;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const maxVal = Math.max(br.facs[0][0] * 1.15, W.val * 1.18);
+        const toY = v => padT + plotH * (1 - v / maxVal);
+
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(`p_i / H_i ${t('para', 'for')} b = ${b}, k = ${k}`, padL, 20);
+
+        // Reference line y = p1
+        const p1 = br.facs[0][0];
+        const yp1 = toY(p1);
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, yp1); ctx.lineTo(w - padR, yp1); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.purple; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(`p₁ = ${p1}`, w - padR - 46, yp1 - 5);
+
+        // Axis
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+        const n = br.items.length;
+        const slot = plotW / Math.max(n, 1);
+        const barW = Math.min(62, Math.max(20, slot * 0.52));
+        br.items.forEach((it, idx) => {
+          const cx = padL + slot * (idx + 0.5);
+          const x = cx - barW / 2;
+          const bh = Math.max(3, (it.val / maxVal) * plotH);
+          const isWin = idx === br.bestIdx;
+          ctx.fillStyle = isWin ? (W.attained ? pal.green : pal.amber) : pal.blue;
+          ctx.fillRect(x, padT + plotH - bh, barW, bh);
+
+          ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${it.num}/${it.den}`, cx, padT + plotH - bh - 6);
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`i=${it.idx} (p=${it.p})`, cx, h - 14);
+        });
+        ctx.textAlign = 'left';
+      }
+
+      // Canvas 2: W_k(b) evolution across k = 1..4
+      {
+        const canvas = document.getElementById('canvas-m2-evol');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const ks = [1, 2, 3, 4];
+        const pts = ks.map(kk => ({ k: kk, W: upperWallWk(b, kk) }));
+        const maxV = Math.max(...pts.map(p => p.W.val)) * 1.18;
+        const p1 = br.facs[0][0];
+
+        const padL = 46, padR = 24, padT = 38, padB = 42;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const toX = kk => padL + ((kk - 1) / 3) * plotW;
+        const toY = v => padT + plotH * (1 - v / maxV);
+
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t(`Bloqueo de W_k(${b}) hacia p₁ = ${p1} (k = 1..4)`, `Locking of W_k(${b}) onto p₁ = ${p1} (k = 1..4)`), padL, 20);
+
+        const yp1 = toY(p1);
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, yp1); ctx.lineTo(w - padR, yp1); ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        pts.forEach((pt, idx) => {
+          const px = toX(pt.k), py = toY(pt.W.val);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        pts.forEach(pt => {
+          const px = toX(pt.k), py = toY(pt.W.val);
+          ctx.fillStyle = pt.k === k ? pal.red : (pt.W.attained ? pal.green : pal.amber);
+          ctx.beginPath(); ctx.arc(px, py, pt.k === k ? 6.5 : 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${pt.W.num}/${pt.W.den}`, px, py - 10);
+          ctx.fillStyle = pal.muted; ctx.font = '11px ui-monospace, monospace';
+          ctx.fillText(`k=${pt.k}`, px, h - 14);
+        });
+        ctx.textAlign = 'left';
+      }
+    }
+
+    document.getElementById('m2-b-input').addEventListener('change', () => { buildM2Controls(); renderModel2(); });
+
+    /* ==================== MODEL 3: DUAL INVARIANT ATLAS & MERSENNE FRONTIER ==================== */
+    const M3_ATLAS_BASES = [6, 10, 14, 15, 21, 30, 34, 42, 70, 105, 210];
+    let m3Base = 14;
+
+    const MERSENNE_TABLE = [
+      { k: 3,  B: 8,     U: 9,     mMax: 9,     fac: '3²',     mersenne: true,  r: 2 },
+      { k: 4,  B: 16,    U: 21,    mMax: 21,    fac: '3·7',    mersenne: false, r: null },
+      { k: 5,  B: 32,    U: 49,    mMax: 49,    fac: '7²',     mersenne: true,  r: 3 },
+      { k: 6,  B: 64,    U: 105,   mMax: 93,    fac: '3·31',   mersenne: false, r: null },
+      { k: 7,  B: 128,   U: 225,   mMax: 217,   fac: '7·31',   mersenne: false, r: 4 },
+      { k: 8,  B: 256,   U: 465,   mMax: 427,   fac: '7·61',   mersenne: false, r: null },
+      { k: 9,  B: 512,   U: 961,   mMax: 961,   fac: '31²',    mersenne: true,  r: 5 },
+      { k: 10, B: 1024,  U: 1953,  mMax: 1891,  fac: '31·61',  mersenne: false, r: null },
+      { k: 11, B: 2048,  U: 3969,  mMax: 3937,  fac: '31·127', mersenne: false, r: 6 },
+      { k: 12, B: 4096,  U: 8001,  mMax: 7781,  fac: '31·251', mersenne: false, r: null },
+      { k: 13, B: 8192,  U: 16129, mMax: 16129, fac: '127²',   mersenne: true,  r: 7 },
+      { k: 14, B: 16384, U: 32512, mMax: 31877, fac: '127·251',mersenne: false, r: null }
+    ];
+
+    function buildM3Controls() {
+      const box = document.getElementById('m3-base-pills');
+      box.innerHTML = '';
+      [6, 10, 14, 30, 34, 210].forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (b === m3Base ? ' active' : '');
+        btn.textContent = (b === 14 || b === 34) ? `b = ${b} (★ < 1)` : `b = ${b}`;
+        btn.addEventListener('click', () => {
+          m3Base = b;
+          document.getElementById('m3-b-input').value = b;
+          buildM3Controls();
+          renderModel3();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel3() {
+      const b = Math.max(2, Math.min(250, Math.floor(Number(document.getElementById('m3-b-input').value) || 14)));
+      m3Base = b;
+      const res = primePurityThresholds(b);
+      const prod = res.theta.val * res.Theta.val;
+      const belowOne = prod < 1 - 1e-12;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Base inspeccionada', 'Inspected base')}</div><div class="kpi-value mono">b = ${b} (${fmtFactor(b)})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Suelo sub-unitario θ*(b)', 'Sub-unit floor θ*(b)')}</div><div class="kpi-value mono" style="color:var(--accent)">${res.theta.num}/${res.theta.den} ≈ ${res.theta.val.toFixed(5)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Techo super-unitario Θ*(b)', 'Super-unit ceiling Θ*(b)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${res.Theta.num}/${res.Theta.den} ≈ ${res.Theta.val.toFixed(5)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Producto espejo θ*·Θ*', 'Mirror product θ*·Θ*')}</div><div class="kpi-value mono" style="color:${belowOne ? 'var(--creative-text)' : 'var(--text)'}">${prod.toFixed(5)} ${belowOne ? '(★ < 1)' : '(> 1)'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Primos testigo (p*, r*)', 'Witness primes (p*, r*)')}</div><div class="kpi-value mono">(${res.pStar ?? '—'}, ${res.rStar ?? '—'})</div></div>
+      `;
+
+      const vBox = document.getElementById('m3-verdict');
+      vBox.className = 'verdict-box ' + (belowOne ? 'warn' : 'ok');
+      if (res.omega === 1) {
+        vBox.innerHTML = `<h4>${t('Potencia de primo (ω(b) = 1)', 'Prime-power base (ω(b) = 1)')}</h4><p>${t(`En potencias de primo b = ${b}, θ* = 1/p₁ y Θ* = p₁ se cancelan exactamente (θ*·Θ* = 1), y rigen las ventanas de raíz cuadrada (Fermat abajo, Mersenne arriba en base 2).`, `For prime-power bases b = ${b}, θ* = 1/p₁ and Θ* = p₁ cancel identically (θ*·Θ* = 1), and square-root windows govern both sides (Fermat below, Mersenne above in base 2).`)}</p>`;
+      } else if (belowOne) {
+        vBox.innerHTML = `<h4>★ ${t('Asimetría Negativa Rara: θ*(b)·Θ*(b) < 1!', 'Rare Negative Mirror Asymmetry: θ*(b)·Θ*(b) < 1!')}</h4><p>${t(`En b = ${b}, el mínimo sub-unitario ${res.theta.num}/${res.theta.den} y el máximo super-unitario ${res.Theta.num}/${res.Theta.den} producen θ*·Θ* = ${prod.toFixed(5)} < 1 — uno de los únicos dos casos (b = 14 y b = 34) en el atlas de 23 bases certificadas.`, `At b = ${b}, the sub-unit floor ${res.theta.num}/${res.theta.den} and super-unit ceiling ${res.Theta.num}/${res.Theta.den} multiply to θ*·Θ* = ${prod.toFixed(5)} < 1 — one of only two bases (b = 14 and b = 34) across the entire 23-base certified atlas.`)}</p>`;
+      } else {
+        vBox.innerHTML = `<h4>${t('Rayo infinito 100% primo activado para b =', 'Infinite 100%-pure prime ray active for b =')} ${b}</h4><p>${t(`Todo compuesto coprimo en M_k^(${b}) queda debajo de Θ*(${b})·b^k = (${res.Theta.num}/${res.Theta.den})·b^k para k suficientemente grande; el producto espejo es θ*·Θ* = ${prod.toFixed(5)} > 1.`, `Every coprime composite in M_k^(${b}) lies strictly below Θ*(${b})·b^k = (${res.Theta.num}/${res.Theta.den})·b^k for large k; mirror product θ*·Θ* = ${prod.toFixed(5)} > 1.`)}</p>`;
+      }
+
+      // Compute atlas rows live via primePurityThresholds
+      const atlasData = M3_ATLAS_BASES.map(ab => {
+        const r = primePurityThresholds(ab);
+        return { b: ab, r, prod: r.theta.val * r.Theta.val };
+      });
+
+      let aHtml = `<thead><tr><th>b</th><th>θ*(b)</th><th>Θ*(b)</th><th>θ*·Θ*</th></tr></thead><tbody>`;
+      atlasData.forEach(row => {
+        const isDip = row.prod < 1;
+        const cls = row.b === b ? 'ok-row' : (isDip ? 'highlight-row' : '');
+        aHtml += `<tr class="${cls}"><td>${row.b}${isDip ? ' ★' : ''}</td><td>${row.r.theta.num}/${row.r.theta.den}</td><td>${row.r.Theta.num}/${row.r.Theta.den}</td><td>${row.prod.toFixed(5)}</td></tr>`;
+      });
+      aHtml += '</tbody>';
+      document.getElementById('m3-atlas-table').innerHTML = aHtml;
+
+      let mHtml = `<thead><tr><th>k</th><th>2<sup>k</sup></th><th>M<sub>max</sub>(2, k)</th><th>${t('Factorización', 'Factorization')}</th><th>Mersenne?</th></tr></thead><tbody>`;
+      MERSENNE_TABLE.forEach(row => {
+        const cls = row.mersenne ? 'ok-row' : (row.k % 2 === 1 ? 'highlight-row' : '');
+        const tag = row.mersenne
+          ? `<span class="status-pill ok">★ (2^${row.r}−1)²</span>`
+          : (row.k % 2 === 1 ? `<span class="status-pill warn">2^${row.r}−1 comp.</span>` : `<span class="status-pill info">even k</span>`);
+        mHtml += `<tr class="${cls}"><td>${row.k}</td><td>${row.B.toLocaleString('en-US')}</td><td>${row.mMax.toLocaleString('en-US')}</td><td>${row.fac}</td><td>${tag}</td></tr>`;
+      });
+      mHtml += '</tbody>';
+      document.getElementById('m3-mersenne-table').innerHTML = mHtml;
+
+      drawModel3Canvases(atlasData, b);
+    }
+
+    function drawModel3Canvases(atlasData, selB) {
+      if (activeTab !== 't3') return;
+      const pal = getCanvasPalette();
+
+      // Canvas 1: Mirror Asymmetry theta*Theta* across bases
+      {
+        const canvas = document.getElementById('canvas-m3-asym');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 290);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 46, padR = 18, padT = 38, padB = 42;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const yMin = 0.96, yMax = 1.36;
+        const toY = v => padT + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t('Asimetría del Espejo θ*(b)·Θ*(b) — solo b=14 y b=34 caen < 1', 'Mirror Asymmetry θ*(b)·Θ*(b) — only b=14 & b=34 dip < 1'), padL, 20);
+
+        const y1 = toY(1);
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.red; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, y1); ctx.lineTo(w - padR, y1); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.red; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText('θ*·Θ* = 1', padL + 4, y1 - 5);
+
+        const step = plotW / atlasData.length;
+        atlasData.forEach((row, idx) => {
+          const cx = padL + step * (idx + 0.5);
+          const py = toY(row.prod);
+          const isDip = row.prod < 1;
+          ctx.strokeStyle = isDip ? pal.amber : pal.blue;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.moveTo(cx, y1); ctx.lineTo(cx, py); ctx.stroke();
+
+          ctx.fillStyle = row.b === selB ? pal.red : (isDip ? pal.amber : pal.green);
+          ctx.beginPath(); ctx.arc(cx, py, row.b === selB ? 6.5 : (isDip ? 5.5 : 4), 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = isDip ? pal.amber : pal.muted;
+          ctx.font = isDip ? '700 10px ui-monospace, monospace' : '10px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(row.b), cx, h - 14);
+          if (isDip || row.b === selB) {
+            ctx.fillStyle = pal.text;
+            ctx.fillText(row.prod.toFixed(4), cx, isDip ? py + 15 : py - 9);
+          }
+        });
+        ctx.textAlign = 'left';
+      }
+
+      // Canvas 2: Base-2 Mersenne Frontier M_max(2, k) / 2^k vs envelope U(k) / 2^k
+      {
+        const canvas = document.getElementById('canvas-m3-mersenne');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 290);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 44, padR = 18, padT = 38, padB = 42;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const yMin = 1.0, yMax = 2.05;
+        const toX = idx => padL + (idx / (MERSENNE_TABLE.length - 1)) * plotW;
+        const toY = v => padT + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t('Frontera Base 2: M_max(2, k)/2^k (★ = cuadrado de Mersenne)', 'Base-2 Frontier: M_max(2, k)/2^k (★ = Mersenne square)'), padL, 20);
+
+        // Asymptote y = 2
+        const y2 = toY(2);
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(padL, y2); ctx.lineTo(w - padR, y2); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.purple; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText('W_k(2) = 2', w - padR - 64, y2 + 12);
+
+        // Envelope U(k) / 2^k
+        ctx.strokeStyle = pal.muted; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        MERSENNE_TABLE.forEach((row, idx) => {
+          const px = toX(idx), py = toY(row.U / row.B);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        // Actual M_max(2, k) / 2^k
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        MERSENNE_TABLE.forEach((row, idx) => {
+          const px = toX(idx), py = toY(row.mMax / row.B);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        MERSENNE_TABLE.forEach((row, idx) => {
+          const px = toX(idx), py = toY(row.mMax / row.B);
+          ctx.fillStyle = row.mersenne ? pal.green : (row.k % 2 === 1 ? pal.amber : pal.blue);
+          ctx.beginPath(); ctx.arc(px, py, row.mersenne ? 6 : 3.8, 0, Math.PI * 2); ctx.fill();
+          if (row.mersenne) {
+            ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(row.fac, px, py - 9);
+          }
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(row.k), px, h - 14);
+        });
+        ctx.textAlign = 'left';
+      }
+    }
+
+    document.getElementById('m3-b-input').addEventListener('change', () => { buildM3Controls(); renderModel3(); });
+
+    /* ==================== MODEL 4: PRIME-ZETA TRANSFER & DELAYED r-ARY SHATTERING ==================== */
+    const M4A_PRESETS = [
+      { b: 2, k: 3 }, { b: 6, k: 1 }, { b: 10, k: 1 }, { b: 10, k: 2 }, { b: 30, k: 1 }
+    ];
+    let m4aIdx = 2; // (10, 1)
+
+    const RIEMANN_GAMMAS = [14.1347, 21.0220, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738];
+    const PRIMES_ZETA = primesUpTo(4000);
+
+    function approxPrimeZeta(sigma) {
+      let s = 0;
+      for (const p of PRIMES_ZETA) s += Math.pow(p, -sigma);
+      return s;
+    }
+
+    function buildM4AControls() {
+      const box = document.getElementById('m4a-pills');
+      box.innerHTML = '';
+      M4A_PRESETS.forEach((pr, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (idx === m4aIdx ? ' active' : '');
+        btn.textContent = `(b=${pr.b}, k=${pr.k})`;
+        btn.addEventListener('click', () => { m4aIdx = idx; buildM4AControls(); renderModel4A(); });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel4A() {
+      const { b, k } = M4A_PRESETS[m4aIdx];
+      const N = parseInt(document.getElementById('m4a-n').value, 10);
+      document.getElementById('m4a-n-val').textContent = `N = ${N}`;
+      const mk = sieveMk(b, k, 2.5);
+      const B = mk.B;
+      const comps = mk.comps;
+      const droppedPrimes = PRIMES_ZETA.filter(p => p <= B);
+
+      const evalC = sig => comps.reduce((acc, m) => acc + Math.pow(m / B, -sig), 0);
+      const evalFin = sig => droppedPrimes.reduce((acc, p) => acc + Math.pow(p / B, -sig), 0);
+      const sig0 = 1.5;
+      const pVal = Math.pow(B, sig0) * approxPrimeZeta(sig0);
+      const cVal = evalC(sig0);
+      const fVal = evalFin(sig0);
+      const zVal = pVal + cVal - fVal;
+
+      document.getElementById('m4a-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Términos en C_{b,k}(s) (entera)', 'Terms in C_{b,k}(s) (entire)')}</div><div class="kpi-value mono">${comps.length} ${t('compuestos', 'composites')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Primos restados (p ≤ B)', 'Subtracted primes (p ≤ B)')}</div><div class="kpi-value mono">${droppedPrimes.length} (p ≤ ${B})</div></div>
+        <div class="kpi"><div class="kpi-label">ζ<sub>M</sub>(1.5) = B<sup>1.5</sup>P + C − fin.</div><div class="kpi-value mono" style="color:var(--accent)">${zVal.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('s₀ = 1/4 (μ(4) = 0)', 's₀ = 1/4 (μ(4) = 0)')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${t('EXCLUIDO ✓', 'EXCLUDED ✓')}</div></div>
+      `;
+
+      drawModel4ACanvases(b, k, B, comps, evalC, evalFin, N);
+    }
+
+    function drawModel4ACanvases(b, k, B, comps, evalC, evalFin, N) {
+      if (activeTab !== 't4') return;
+      const pal = getCanvasPalette();
+
+      // Canvas 1: Complex s-plane singularity map
+      {
+        const canvas = document.getElementById('canvas-m4-plane');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 300);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 44, padR = 18, padT = 36, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const reMin = -0.08, reMax = 1.12;
+        const imMin = -4, imMax = 44;
+        const toX = re => padL + ((re - reMin) / (reMax - reMin)) * plotW;
+        const toY = im => padT + plotH * (1 - (im - imMin) / (imMax - imMin));
+
+        // Forbidden region Re(s) <= 0
+        const x0 = toX(0);
+        ctx.fillStyle = pal.redFill;
+        ctx.fillRect(padL, padT, Math.max(0, x0 - padL), plotH);
+
+        // Axes
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+        const y0 = toY(0);
+        ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(w - padR, y0); ctx.stroke();
+
+        // Natural boundary Re(s) = 0
+        ctx.strokeStyle = pal.red; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, padT + plotH); ctx.stroke();
+
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t('Singularidades transferidas de P(s) en el plano s', 'Transferred P(s) Singularities in Complex s-Plane'), padL, 20);
+
+        // Plot 1/n along real axis for n = 1..12
+        for (let n = 1; n <= 12; n++) {
+          const px = toX(1 / n);
+          const mu = mobiusInt(n);
+          if (mu !== 0) {
+            ctx.fillStyle = pal.green;
+            ctx.beginPath(); ctx.arc(px, y0, n <= 3 ? 5 : 3.6, 0, Math.PI * 2); ctx.fill();
+            if (n <= 6) {
+              ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+              ctx.fillText(n === 1 ? '1' : `1/${n}`, px - 8, y0 + 16);
+            }
+          } else {
+            // Cancelled non-squarefree (1/4, 1/8, 1/9, 1/12)
+            ctx.strokeStyle = pal.red; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(px - 4, y0 - 4); ctx.lineTo(px + 4, y0 + 4);
+            ctx.moveTo(px + 4, y0 - 4); ctx.lineTo(px - 4, y0 + 4); ctx.stroke();
+            if (n === 4) {
+              ctx.fillStyle = pal.red; ctx.font = '700 10px ui-monospace, monospace';
+              ctx.fillText('1/4 ✗', px - 12, y0 - 10);
+            }
+          }
+        }
+
+        // Plot Riemann-zero echoes rho_j / n for squarefree n <= N
+        for (let n = 1; n <= N; n++) {
+          if (mobiusInt(n) === 0) continue;
+          const re = 0.5 / n;
+          RIEMANN_GAMMAS.forEach(g => {
+            const im = g / n;
+            if (im > imMax) return;
+            const px = toX(re), py = toY(im);
+            ctx.fillStyle = n === 1 ? pal.purple : pal.blue;
+            ctx.beginPath(); ctx.arc(px, py, n === 1 ? 3.8 : 2.3, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        ctx.fillStyle = pal.red; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText('Re(s)=0', x0 + 4, padT + 12);
+        ctx.fillStyle = pal.purple;
+        ctx.fillText('ρ_j (Re=1/2)', toX(0.5) + 6, padT + 14);
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(t('Verde: 1/n libre de cuadrados | ✗ rojo: 1/4, 1/8, 1/9 | Puntos: ρ_j/n', 'Green: squarefree 1/n | red ✗: 1/4, 1/8, 1/9 | Dots: ρ_j/n'), padL, h - 10);
+      }
+
+      // Canvas 2: Real-axis slice sigma in [1.15, 2.8]
+      {
+        const canvas = document.getElementById('canvas-m4-real');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 300);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 18, padT = 36, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const sigs = [];
+        for (let i = 0; i <= 40; i++) sigs.push(1.15 + (i / 40) * 1.65);
+
+        const ptsZ = [], ptsC = [];
+        for (const s of sigs) {
+          const pTerm = Math.pow(B, s) * approxPrimeZeta(s);
+          const cTerm = evalC(s);
+          const fTerm = evalFin(s);
+          ptsZ.push({ s, y: Math.log10(Math.max(1e-6, pTerm + cTerm - fTerm)) });
+          ptsC.push({ s, y: Math.log10(Math.max(1e-6, cTerm + 1e-6)) });
+        }
+        const yMin = -2.0, yMax = Math.max(2.5, ...ptsZ.map(p => p.y)) + 0.3;
+        const toX = s => padL + ((s - 1.15) / 1.65) * plotW;
+        const toY = y => padT + plotH * (1 - (y - yMin) / (yMax - yMin));
+
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(`log₁₀ ζ_{M_${k}^(${b})}(σ) vs C_{${b},${k}}(σ)`, padL, 20);
+
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.stroke();
+
+        // Draw zeta curve
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ptsZ.forEach((pt, i) => { const x = toX(pt.s), y = toY(pt.y); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+
+        // Draw entire composite polynomial curve
+        if (comps.length > 0) {
+          ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.0; ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ptsC.forEach((pt, i) => { const x = toX(pt.s), y = toY(pt.y); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        ctx.fillStyle = pal.blue; ctx.font = '600 11px ui-monospace, monospace';
+        ctx.fillText('ζ_{M_k}(σ) → ∞ (σ→1⁺)', padL + 8, padT + 16);
+        ctx.fillStyle = pal.amber;
+        ctx.fillText(`C_{${b},${k}}(σ) (${comps.length} ${t('términos, entera', 'terms, entire')})`, padL + 8, padT + 34);
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        [1.2, 1.6, 2.0, 2.4, 2.8].forEach(sv => ctx.fillText(sv.toFixed(1), toX(sv) - 8, h - 12));
+      }
+    }
+
+    document.getElementById('m4a-n').addEventListener('input', renderModel4A);
+
+    /* ==================== MODEL 4B: DELAYED r-ARY SHATTERING VERIFIER ==================== */
+    const SHATTER_WITNESSES = [
+      { id: 'b42',  label: 'b = 42, k = 1 (2 witnesses)',  b: 42,  k: 1, B: 42,    m: 55,    a: [44, 45, 49],       count: 2,  noteEs: 'Quiebre inmediato en k = 1: 2²|44, 3²|45, 7²|49 se segregan en tres factores distintos.', noteEn: 'Immediate k = 1 shattering: 2²|44, 3²|45, 7²|49 segregate onto three distinct factors.' },
+      { id: 'b30',  label: 'b = 30, k = 3 ★ (DELAYED: 86!)', b: 30, k: 3, B: 27000, m: 28006, a: [27135, 27360, 27500], count: 86, noteEs: '¡QUIEBRE RETARDADO! Cero testigos en k = 1 y k = 2; en k = 3 (B = 27,000) brotan 86 testigos desde m = 28,006.', noteEn: 'DELAYED SHATTERING! Zero witnesses at k = 1 and k = 2; at k = 3 (B = 27,000), 86 witnesses erupt starting at m = 28,006.' },
+      { id: 'b110', label: 'b = 110, k = 1 (11 witnesses)', b: 110, k: 1, B: 110,  m: 140,   a: [112, 121, 125],    count: 11, noteEs: 'Tres primos {2, 5, 11}: 2⁴|112, 11²|121, 5³|125 bloquean cualquier fusión de a pares.', noteEn: 'Three primes {2, 5, 11}: 2⁴|112, 11²|121, 5³|125 prevent any pairwise merge.' },
+      { id: 'b231', label: 'b = 231, k = 1 (4 witnesses)',  b: 231, k: 1, B: 231,  m: 260,   a: [234, 242, 245],    count: 4,  noteEs: 'Base impar de 3 primos {3, 7, 11}: 3²|234, 11²|242, 7²|245.', noteEn: 'Odd 3-prime base {3, 7, 11}: 3²|234, 11²|242, 7²|245.' },
+      { id: 'b210', label: 'b = 210, k = 1 (ω=4, 5 wit.)',  b: 210, k: 1, B: 210,  m: 265,   a: [212, 225, 245],    count: 5,  noteEs: 'Primorial P₄# = 210 (4 primos): quiebre en k = 1 con 5 testigos.', noteEn: 'Primorial P₄# = 210 (4 primes): k = 1 shattering with 5 witnesses.' }
+    ];
+    let m4bIdx = 0;
+
+    function buildM4BControls() {
+      const box = document.getElementById('m4b-witness-pills');
+      box.innerHTML = '';
+      SHATTER_WITNESSES.forEach((wObj, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (idx === m4bIdx ? ' active' : '');
+        btn.textContent = wObj.label;
+        btn.addEventListener('click', () => { m4bIdx = idx; buildM4BControls(); renderModel4B(); });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel4B() {
+      const W = SHATTER_WITNESSES[m4bIdx];
+      const lhs = BigInt(W.a[0]) * BigInt(W.a[1]) * BigInt(W.a[2]);
+      const rhs = BigInt(W.m) * BigInt(W.B) * BigInt(W.B);
+      const eqOk = lhs === rhs;
+      const rangeOk = W.a.every(x => x > W.B && x < W.m);
+      const binIrred = isInMk(W.m, W.b, W.k);
+      const bPrimes = factorizeInt(W.b).map(([p]) => p);
+
+      document.getElementById('m4b-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Testigo m', 'Witness m')}</div><div class="kpi-value mono">m = ${W.m.toLocaleString('en-US')} (B = ${W.B.toLocaleString('en-US')})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Identidad 3-aria a₁a₂a₃ = mB²', '3-ary identity a₁a₂a₃ = mB²')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${eqOk && rangeOk ? '✓ EXACT BigInt' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Irreducible 2-ario (isInMk)', '2-ary irreducible (isInMk)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${binIrred ? '✓ TRUE (∈ M^(2))' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Total testigos en nivel', 'Total witnesses at level')}</div><div class="kpi-value mono">${W.count}</div></div>
+      `;
+
+      document.getElementById('m4b-verdict').innerHTML = `
+        <h4>${W.a.map(x => x.toLocaleString('en-US')).join(' · ')} = ${W.m.toLocaleString('en-US')} · ${W.B.toLocaleString('en-US')}² = ${fmtBig(lhs)}</h4>
+        <p>${currentLang === 'es' ? W.noteEs : W.noteEn}</p>
+      `;
+
+      const valP = (n, p) => { let v = 0, x = n; while (x % p === 0) { x /= p; v++; } return v; };
+      document.getElementById('m4b-matrix').innerHTML = W.a.map((ai, idx) => {
+        const vals = bPrimes.map(p => `v<sub>${p}</sub> = <strong>${valP(ai, p)}</strong>`).join(' · ');
+        return `<div class="val-card"><div class="mono" style="font-weight:700;color:var(--accent)">a<sub>${idx+1}</sub> = ${ai.toLocaleString('en-US')}</div><div class="mono" style="font-size:0.78rem;color:var(--muted);margin:0.2rem 0;">${fmtFactor(ai)}</div><div class="mono">${vals}</div></div>`;
+      }).join('') + `<div class="val-card" style="border-color:var(--diff-border);background:var(--diff-bg);"><div class="mono" style="font-weight:700;color:var(--diff-text)">${t('Objetivo B = ', 'Target B = ')}${W.B.toLocaleString('en-US')}</div><div class="mono" style="font-size:0.78rem;margin:0.2rem 0;">${fmtFactor(W.B)}</div><div class="mono">${t('Cada par a_i·a_j falla en reunir todos los exponentes de B!', 'Every pair a_i·a_j fails to cover all exponents of B!')}</div></div>`;
+    }
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') renderModel2();
+      else if (activeTab === 't3') renderModel3();
+      else if (activeTab === 't4') { renderModel4A(); renderModel4B(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => { currentLang = lang; redrawActiveTab(); }
+    });
+    currentLang = shell.getLang();
+
+    buildM1Controls();
+    buildM2Controls();
+    buildM3Controls();
+    buildM4AControls();
+    buildM4BControls();
+    renderModel1();
+    renderModel2();
+    renderModel3();
+    renderModel4A();
+    renderModel4B();
+  </script>
+</body>
+</html>

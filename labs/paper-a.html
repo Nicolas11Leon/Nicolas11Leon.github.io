@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper A Interactive Lab — Real-Base Carry Sieves &amp; Survival Polytopes | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Carry Sieves in Real Bases and Bounded-Precision Irreducibles' by Nicolás León Parra: real-base carry sieves S_b and M_b, first-kind discontinuities at p^{1/k}, survival polytopes Vol(P_k)=2^{-(k-1)}, alternating dyadic ladder, semiprime swap duality (A355514/A355515), hyperbolic extinction, and giant ninth CF partial quotient a_9." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/paper-a.html" />
+  <meta name="citation_title" content="Carry Sieves in Real Bases and Bounded-Precision Irreducibles: Exact Extension, Survival Polytopes, First-Kind Discontinuities, and Prime Powers" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/29" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Carry Sieves in Real Bases and Bounded-Precision Irreducibles: Exact Extension, Survival Polytopes, First-Kind Discontinuities, and Prime Powers",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-29",
+    "url": "https://nicolas11leon.github.io/labs/paper-a.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · Paper A" data-en="Mathematical Observatory · Paper A">Observatorio Matemático · Paper A</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="atlas.html">Atlas 33×33</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● FLAGSHIP PAPER A · 6 MODELOS EXACTOS" data-en="● FLAGSHIP PAPER A · 6 EXACT MODELS">● FLAGSHIP PAPER A · 6 MODELOS EXACTOS</span>
+        <span class="badge lean" data-es="Lean 4: W3.5 + 13 teoremas P29 (W3.1 en revisión de dominio ≥1)" data-en="Lean 4: W3.5 + 13 P29 theorems (W3.1 ≥1 domain fix tracked)">Lean 4: W3.5 + P29</span>
+        <span class="badge oeis">Cf. OEIS A355514, A355515</span>
+      </div>
+      <h1>Carry Sieves in Real Bases and Bounded-Precision Irreducibles: Exact Extension, Survival Polytopes, First-Kind Discontinuities, and Prime Powers</h1>
+      <p class="lead" data-es="¿Qué ocurre cuando extiendes los irreducibles de precisión acotada (<code>D_k^(b)</code> y su espejo <code>M_k^(b)</code>) desde bases enteras hasta <strong>cualquier base real b &gt; 1</strong> como <code>3/2</code>, <code>φ</code>, <code>e</code> o <code>π</code>? Una criba continua cuya intersección es exactamente los primos <code>S_b ∩ M_b = ℙ</code>, politopos de volumen <code>2^(−(k−1))</code>, una escalera diádica que aniquila todo compuesto con <code>Ω(n) ≥ 3</code> y un cociente parcial gigante <code>a₉</code> de más de mil dígitos." data-en="What happens when you extend bounded-precision irreducibles (<code>D_k^(b)</code> and its mirror <code>M_k^(b)</code>) from integer bases to <strong>any real base b &gt; 1</strong> such as <code>3/2</code>, <code>φ</code>, <code>e</code>, or <code>π</code>? A continuous carry sieve whose intersection is identically the primes <code>S_b ∩ M_b = ℙ</code>, survival polytopes of exact volume <code>2^(−(k−1))</code>, an alternating dyadic ladder that eliminates every composite with <code>Ω(n) ≥ 3</code>, and a giant ninth CF partial quotient <code>a₉</code> exceeding 1,295 digits."></p>
+
+      <div class="provenance-bar">
+        <span class="badge doi" data-es="Flagship Consolidado (P26 + P28 + P29)" data-en="Consolidated Flagship (P26 + P28 + P29)">Flagship Consolidado</span>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4: W3.5 &amp; P29</a>
+        <a class="badge oeis" href="https://oeis.org/A355514" target="_blank" rel="noopener">OEIS A355514</a>
+        <a class="badge oeis" href="https://oeis.org/A355515" target="_blank" rel="noopener">OEIS A355515</a>
+        <a class="badge" href="p22.html">P22</a>
+        <a class="badge" href="p23.html">P23</a>
+        <a class="badge" href="p24.html">P24</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Criba Real S_b / M_b &amp; Saltos p^(1/k)" data-en="1. Real Sieve S_b / M_b &amp; p^(1/k) Jumps">1. Criba Real S_b / M_b</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Politopos P_k / Q_k &amp; Escalera Diádica" data-en="2. Polytopes P_k / Q_k &amp; Dyadic Ladder">2. Politopos &amp; Escalera Diádica</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Dualidad Semiprima (A355514/15) &amp; Hiperbólicas" data-en="3. Semiprime Swap (A355514/15) &amp; Hyperbolic">3. Dualidad &amp; Hiperbólicas</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Gigante CF a₉ de C(M_{2r}^(2))" data-en="4. Giant CF a₉ of C(M_{2r}^(2))">4. Gigante CF a₉</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: REAL SIEVE & JUMPS ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="El «peso en dígitos» de un número en base π o φ" data-en="The 'digit length' of a number in base π or φ">El peso en dígitos en cualquier base real</h2>
+          <p data-es="En base 10, multiplicar <code>3 × 4 = 12</code> provoca un «acarreo» porque pasamos de 1 dígito + 1 dígito a 2 dígitos. Pero la longitud logarítmica <code>L_b(n) = ⌊log_b n⌋</code> funciona para <strong>cualquier base real b &gt; 1</strong>. Un número entra en <code>S_b</code> si ninguna factorización suya produce acarreo, y en su espejo <code>M_b</code> si ninguna factorización evita el acarreo. ¡Solo los primos —que no tienen factorizaciones propias— pasan SIEMPRE ambos filtros a la vez!" data-en="In base 10, multiplying <code>3 × 4 = 12</code> triggers a carry because two 1-digit numbers jump up to 2 digits. The logarithmic length <code>L_b(n) = ⌊log_b n⌋</code> works for <strong>any real base b &gt; 1</strong>! A number enters <code>S_b</code> if no nontrivial factorization causes a carry, and enters the mirror <code>M_b</code> if no factorization avoids a carry. Only primes — having no proper factors — survive BOTH sieves simultaneously!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué aporta frente a P18–P24?" data-en="⚖️ What extends beyond P18–P24?">⚖️ Salto de entero a continuo</div>
+          <h2 data-es="Unificación continua y saltos bruscos en b₀ = p^(1/k)" data-en="Continuous unification &amp; cliff jumps at b₀ = p^(1/k)">Unificación continua y saltos en p^(1/k)</h2>
+          <p data-es="En bases enteras, <code>D_k^(b)</code> y <code>M_k^(b)</code> parecían objetos discretos distintos nivel a nivel. En <strong>Paper A</strong> demostramos que <code>S_b</code> y <code>M_b</code> extienden exactamente <code>U_k^(b)</code> (y <code>D_k^(p), M_k^(p)</code> en bases primas), pero al mover <code>b</code> continuamente la población de compuestos da un <strong>salto de primera especie</strong> justo al cruzar cada raíz prima <code>b₀ = p^(1/k)</code>: <code>S_b</code> pierde miles de múltiplos de <code>p</code> al instante y <code>M_b</code> los gana." data-en="In integer bases, <code>D_k^(b)</code> and <code>M_k^(b)</code> looked like separate level-by-level discrete sets. Paper A proves that <code>S_b</code> and <code>M_b</code> extend <code>U_k^(b)</code> (and exactly <code>D_k^(p), M_k^(p)</code> for prime bases), while sliding <code>b</code> continuously reveals sharp <strong>first-kind discontinuities</strong> right at prime roots <code>b₀ = p^(1/k)</code>: <code>S_b</code> instantly drops composite multiples of <code>p</code> while <code>M_b</code> absorbs them!"></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas de Extensión &amp; Discontinuidad" data-en="📐 Extension &amp; Discontinuity Theorems">📐 Teoremas de Extensión</div>
+          <h2 data-es="S_b ∩ M_b = ℙ y saltos exactos en b₀ + η" data-en="S_b ∩ M_b = ℙ and exact jumps at b₀ + η">S<sub>b</sub> ∩ M<sub>b</sub> = ℙ</h2>
+          <div class="math-formula">
+            S<sub>b</sub> := { n ≥ 2 : ∀ d·q = n (1 &lt; d &lt; n), L<sub>b</sub>(d) + L<sub>b</sub>(q) = L<sub>b</sub>(n) }<br/>
+            M<sub>b</sub> := { n ≥ 2 : ∀ d·q = n (1 &lt; d &lt; n), L<sub>b</sub>(d) + L<sub>b</sub>(q) &lt; L<sub>b</sub>(n) }, &nbsp; S<sub>b</sub> ∩ M<sub>b</sub> = ℙ
+          </div>
+          <p data-es="Ambas cribas son continuas por la izquierda en <code>b₀ = p^(1/k)</code>. Al pasar a <code>b₀ + η</code>, <code>S_{b₀+η}</code> pierde exactamente <code>|S_{b₀} ∩ [2, N/p]|</code> múltiplos compuestos de <code>p</code>." data-en="Both sieves are left-continuous at <code>b₀ = p^(1/k)</code>. Stepping to <code>b₀ + η</code> removes exactly <code>|S_{b₀} ∩ [2, N/p]|</code> composite multiples of <code>p</code> from <code>S</code> and adds them to <code>M</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live Real-Base Carry Sieve -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Criba Continua en Base Real S_b y M_b (con verificación S_b ∩ M_b = ℙ)" data-en="Model 1 · Live Real-Base Carry Sieve S_b &amp; M_b (verifying S_b ∩ M_b = ℙ)">Modelo 1 · Criba Continua S<sub>b</sub> / M<sub>b</sub></h3>
+            <p data-es="Elige una base real famosa o mueve el deslizador para ver qué números sobreviven a S_b (azul), a M_b (violeta) o a ambos (verde: ¡100% primos!)." data-en="Pick a landmark real base or drag the slider to inspect survivors in S_b (blue), M_b (violet), or both (emerald: 100% primes!)."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m1-presets">
+          <button class="obs-btn mono" data-b="1.14912">b* = 1.14912</button>
+          <button class="obs-btn mono" data-b="1.41421356237">√2</button>
+          <button class="obs-btn mono" data-b="1.5">3/2</button>
+          <button class="obs-btn mono" data-b="1.61803398875">φ</button>
+          <button class="obs-btn mono" data-b="2">2 (exact)</button>
+          <button class="obs-btn mono" data-b="2.001">2 + η</button>
+          <button class="obs-btn mono" data-b="2.41421356237">1 + √2</button>
+          <button class="obs-btn mono" data-b="2.71828182846">e</button>
+          <button class="obs-btn mono" data-b="3.14159265359">π</button>
+        </div>
+        <div class="lab-grid-2" style="margin:0.75rem 0;">
+          <div class="slider-group">
+            <label><span data-es="Base real b" data-en="Real base b">Base real b</span><span class="mono" id="m1-b-val">b = 1.618034</span></label>
+            <input type="range" id="m1-b" min="1.1" max="4.0" step="0.001" value="1.618" />
+          </div>
+          <div class="slider-group">
+            <label><span data-es="Tope N" data-en="Cutoff N">Tope N</span><span class="mono" id="m1-n-val">N = 200</span></label>
+            <input type="range" id="m1-n" min="60" max="400" step="10" value="200" />
+          </div>
+        </div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div class="canvas-frame"><canvas id="canvas-sieve" height="240"></canvas></div>
+        <div class="step-item" id="m1-samples" style="margin-top:0.7rem;"></div>
+      </div>
+
+      <!-- Model 2: First-Kind Discontinuity Cliff Simulator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Microscopio de Saltos de Primera Especie en b₀ = 2 y √2" data-en="Model 2 · First-Kind Discontinuity Cliff Microscope at b₀ = 2 &amp; √2">Modelo 2 · Saltos de Primera Especie</h3>
+            <p data-es="Observa cómo |S_b ∩ [2, N]| cae en picada y |M_b ∩ [2, N]| salta hacia arriba justo al cruzar b₀ = p^(1/k), cumpliendo la fórmula exacta del teorema." data-en="Watch |S_b ∩ [2, N]| plummet and |M_b ∩ [2, N]| leap upward right across b₀ = p^(1/k), matching the exact drop/gain formula."></p>
+          </div>
+          <div class="pill-row" style="margin:0;">
+            <button class="obs-btn active" id="m2-b2">b₀ = 2 (p=2, k=1)</button>
+            <button class="obs-btn" id="m2-sqrt2">b₀ = √2 (p=2, k=2)</button>
+            <button class="obs-btn" id="m2-b3">b₀ = 3 (p=3, k=1)</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div class="canvas-frame"><canvas id="canvas-jump" height="250"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: POLYTOPES & DYADIC LADDER ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Atrapar semiprimos dentro de un triángulo que se encoge a (1/3, 1/3)" data-en="Trapping semiprimes inside a triangle shrinking onto (1/3, 1/3)">Triángulo que encoge hacia (1/3, 1/3)</h2>
+          <p data-es="Toma la parte fraccionaria de los logaritmos de dos primos <code>(x, y) = ({log_b p}, {log_b q})</code> dentro de un cuadrado unitario. En <code>S_b</code> sobrevive el triángulo inferior <code>x + y &lt; 1</code> (área <code>1/2</code>). Si ahora aplicas la criba espejo <code>M_{√b}</code> con raíz cuadrada de la base, vuelves a cortar el triángulo por la mitad… y al alternar <code>S, M, S, M</code> con raíces <code>b^(2^(−j))</code>, ¡al tercer paso <strong>ningún</strong> número con 3 o más factores primos cabe dentro!" data-en="Plot the fractional parts <code>(x, y) = ({log_b p}, {log_b q})</code> of two primes inside the unit square. Surviving <code>S_b</code> requires landing in the lower triangle <code>x + y &lt; 1</code> (area <code>1/2</code>). Intersecting with the mirror sieve <code>M_{√b}</code> slices that triangle again — and alternating <code>S, M, S, M</code> across roots <code>b^(2^(−j))</code> kills <strong>every</strong> integer with 3 or more prime factors by depth 3!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ La Escalera Diádica Alternante" data-en="⚖️ The Alternating Dyadic Ladder">⚖️ Escalera Diádica Alternante</div>
+          <h2 data-es="Pureza 99.999%+ en 10⁷ y la única excepción b = p^(3/(3m+1))" data-en="99.999%+ prime purity up to 10⁷ and sole exception b = p^(3/(3m+1))">Pureza &gt; 99.999% hasta 10⁷</h2>
+          <p data-es="A diferencia de una criba de Eratóstenes que tacha primo por primo, la escalera <code>L_b^(d)</code> usa solo raíces cuadradas de <code>b</code>. Desde <code>d = 3</code> quedan <strong>cero</strong> compuestos con <code>Ω(n) ≥ 3</code> incondicionalmente. En el límite infinito <code>⋂ L_b^(d) = ℙ</code> para casi toda base real, excepto cuando <code>b = p^(3/(3m+1))</code> (como <code>2^(3/4)</code>), donde <code>p² = 4</code> sobrevive eternamente." data-en="Unlike Eratosthenes' sieve, which crosses out multiples prime by prime, the ladder <code>L_b^(d)</code> relies purely on repeated square roots of <code>b</code>. From <code>d = 3</code> onward, <strong>zero</strong> composites with <code>Ω(n) ≥ 3</code> survive unconditionally. In the infinite limit <code>⋂ L_b^(d) = ℙ</code> except when <code>b = p^(3/(3m+1))</code> (such as <code>2^(3/4)</code>), where <code>p² = 4</code> survives forever!"></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas de Politopos &amp; Escalera" data-en="📐 Polytope &amp; Ladder Theorems">📐 Politopos &amp; Escalera</div>
+          <h2 data-es="Vol(P_k) = 2^(−(k−1)) y área T_d = 2^(−(2d−1))" data-en="Vol(P_k) = 2^(−(k−1)) and area T_d = 2^(−(2d−1))">Vol(P<sub>k</sub>) = 2<sup>−(k−1)</sup></h2>
+          <div class="math-formula">
+            Vol(P<sub>k</sub>) = Vol(Q<sub>k</sub>) = 2<sup>−(k−1)</sup>, &nbsp; Vol(P<sub>k</sub>(b) ∩ Q<sub>k</sub>(√b)) = 1 / (2<sup>k</sup>(k−1)k!)<br/>
+            Area(T<sub>d</sub>) = 2<sup>−(2d−1)</sup> → (1/3, 1/3), &nbsp; Ω(n) ≥ 3 ⇒ n ∉ L<sub>b</sub><sup>(d)</sup> (∀ d ≥ 3)
+          </div>
+          <p data-es="Hasta <code>10⁷</code>: <code>L_e^(10)</code> deja solo 7 compuestos (99.99895%), <code>L_π^(10)</code> deja 3 (99.99955%) y <code>L_{b*}^{(10)}</code> alcanza <strong>0 compuestos (100.00000%)</strong>." data-en="Up to <code>10⁷</code>: <code>L_e^(10)</code> leaves 7 composites (99.99895%), <code>L_π^(10)</code> leaves 3 (99.99955%), and <code>L_{b*}^{(10)}</code> achieves <strong>0 composites (100.00000%)</strong>."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Polytope Layers & Shrinking Triangle T_d -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Politopos de Supervivencia P_k / Q_k y Triángulo T_d en [0,1)²" data-en="Model 3 · Survival Polytopes P_k / Q_k &amp; Shrinking Triangle T_d in [0,1)²">Modelo 3 · Politopos P<sub>k</sub> &amp; Triángulo T<sub>d</sub></h3>
+            <p data-es="Aumenta la profundidad d de la escalera diádica para ver cómo el triángulo permitido T_d (área 2^(−(2d−1))) colapsa hacia el punto fijo (1/3, 1/3), e inspecciona los volúmenes exactos de Lasserre para k = 2..6." data-en="Increase the dyadic ladder depth d to watch the surviving semiprime triangle T_d (area 2^(−(2d−1))) collapse onto (1/3, 1/3), alongside exact Lasserre layer volumes for k = 2..6."></p>
+          </div>
+          <div class="pill-row" id="m3-k-btns" style="margin:0;"></div>
+        </div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame"><canvas id="canvas-tri" height="310"></canvas></div>
+          <div>
+            <div class="slider-group" style="margin-bottom:0.75rem;">
+              <label><span data-es="Profundidad d del triángulo T_d" data-en="Triangle depth d">Profundidad d</span><span class="mono" id="m3-d-val">d = 3</span></label>
+              <input type="range" id="m3-d" min="1" max="6" value="3" />
+            </div>
+            <div class="kpi-grid" id="m3-kpis"></div>
+            <div style="overflow-x:auto;"><table class="obs-table mono" id="m3-table"></table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model 4: Live Dyadic Ladder Simulator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Simulador Vivo de la Escalera Diádica Alternante L_b^(d)" data-en="Model 4 · Live Alternating Dyadic Ladder Simulator L_b^(d)">Modelo 4 · Escalera Diádica L<sub>b</sub><sup>(d)</sup></h3>
+            <p data-es="Verifica en vivo que a partir de d = 3 el conteo de compuestos con Ω(n) ≥ 3 cae a CERO absoluto, y prueba la base excepcional b = 2^(3/4) donde 4 = 2² sobrevive a todos los niveles." data-en="Verify live that from d = 3 onward the count of Ω(n) ≥ 3 composites drops to exact ZERO, and test the exceptional base b = 2^(3/4) where 4 = 2² survives every single layer."></p>
+          </div>
+          <div class="pill-row" id="m4-base-btns" style="margin:0;">
+            <button class="obs-btn active mono" data-b="2.71828182846">b = e</button>
+            <button class="obs-btn mono" data-b="3.14159265359">b = π</button>
+            <button class="obs-btn mono" data-b="1.14912">b* = 1.14912</button>
+            <button class="obs-btn mono" data-b="1.68179283051">b = 2^(3/4) ★</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="m4-kpis"></div>
+        <div class="lab-grid-2">
+          <div class="canvas-frame"><canvas id="canvas-ladder" height="250"></canvas></div>
+          <div style="overflow-x:auto;"><table class="obs-table mono" id="m4-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: SEMIPRIME SWAP & HYPERBOLIC ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="El intercambio perfecto entre potencias de 2 y de 3 en base 6" data-en="The exact swap between powers of 2 and 3 in base 6">Intercambio exacto de potencias en base pq</h2>
+          <p data-es="En base <code>6 = 2 × 3</code>, ¿qué potencias <code>2^e</code> sobreviven en el filtro inferior <code>D^(6)</code>? Los exponentes <code>2, 5, 18, 31…</code> (¡exactamente <code>OEIS A355515</code>!). Ahora pregunta qué potencias <code>3^e</code> sobreviven en el espejo superior <code>M^(6)</code>: <strong>¡EXACTAMENTE LOS MISMOS EXPONENTES <code>2, 5, 18, 31…</code>!</strong> Y los de <code>3^e ∈ D^(6)</code> (<code>1, 3, 8, 13, 44…</code>, <code>A355514</code>) son los de <code>2^e ∈ M^(6)</code> más el 1." data-en="In base <code>6 = 2 × 3</code>, which powers <code>2^e</code> survive in the sub-unit sieve <code>D^(6)</code>? Exponents <code>2, 5, 18, 31…</code> (exactly <code>OEIS A355515</code>!). Now ask which powers <code>3^e</code> survive in the super-unit mirror <code>M^(6)</code>: <strong>THE EXACT SAME EXPONENTS <code>2, 5, 18, 31…</code>!</strong> And the exponents of <code>3^e ∈ D^(6)</code> (<code>1, 3, 8, 13, 44…</code>, <code>A355514</code>) are precisely those of <code>2^e ∈ M^(6)</code> together with 1!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Extinción Hiperbólica Total" data-en="⚖️ Total Hyperbolic Extinction">⚖️ Extinción Hiperbólica Total</div>
+          <h2 data-es="Unidades cuadráticas ε_C: 100% aniquilación de compuestos" data-en="Quadratic units ε_C: 100% composite annihilation">Unidades hiperbólicas ε<sub>C</sub></h2>
+          <p data-es="En una base hiperbólica <code>ε_C = (C + √(C²−4))/2</code> (<code>C ≥ 3</code>), la sucesión de Lucas <code>V_n^(C) = ε_C^n + ε_C^(−n)</code> sobrevive en <code>S_{ε_C}</code> <strong>si y solo si es prima</strong>. En particular, para todo <code>C ≥ 4</code> par (donde <code>V_n</code> es siempre par), la extinción es del <strong>100%</strong>." data-en="In a hyperbolic unit base <code>ε_C = (C + √(C²−4))/2</code> (<code>C ≥ 3</code>), the Lucas trace <code>V_n^(C) = ε_C^n + ε_C^(−n)</code> survives <code>S_{ε_C}</code> <strong>if and only if it is prime</strong>. For every even <code>C ≥ 4</code>, every term is even and composite, forcing <strong>100% extinction</strong>."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Dualidad de Semiconvergentes &amp; Extinción" data-en="📐 Semi-Convergent Duality &amp; Extinction">📐 Teorema de Dualidad</div>
+          <h2 data-es="Identidad exacta de intercambio para todo b = pq" data-en="Exact swap identity for every semiprime base b = pq">Identidad de intercambio en b = pq</h2>
+          <div class="math-formula">
+            { e ≥ 1 : q<sup>e</sup> ∈ D<sup>(pq)</sup> } = {1} ⊔ { e ≥ 1 : p<sup>e</sup> ∈ M<sup>(pq)</sup> }<br/>
+            { e ≥ 1 : q<sup>e</sup> ∈ M<sup>(pq)</sup> } = {2, …, ⌊log<sub>p</sub> q⌋} ⊔ { e ≥ 1 : p<sup>e</sup> ∈ D<sup>(pq)</sup> }
+          </div>
+          <p data-es="Determinado por los récords fraccionarios mínimos y máximos de <code>{k log_p q}</code> (semiconvergentes de la fracción continua de <code>log_p q</code>). Conecta directamente con los EDO musicales de <a href='p33.html'>P33</a>." data-en="Governed by the lower and upper fractional-part records of <code>{k log_p q}</code> (continued-fraction semi-convergents of <code>log_p q</code>). Connects directly to the bilateral musical EDO atlas in <a href='p33.html'>P33</a>."></p>
+        </article>
+      </div>
+
+      <!-- Model 5: Semiprime Swap Duality + Hyperbolic Extinction -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 5 · Dualidad de Intercambio en Base b = pq &amp; Extinción Hiperbólica V_n^(C)" data-en="Model 5 · Semiprime Base Swap Duality (b = pq) &amp; Hyperbolic Extinction V_n^(C)">Modelo 5 · Intercambio b = pq &amp; Extinción Hiperbólica</h3>
+            <p data-es="Izquierda: comprueba en vivo el intercambio exacto entre D^(pq) y M^(pq) para (2,3), (2,5), (3,5), (2,7). Derecha: verifica que V_n^(C) sobrevive en S_{ε_C} ⟺ V_n^(C) es primo." data-en="Left: verify the exact swap between D^(pq) and M^(pq) for (2,3), (2,5), (3,5), (2,7). Right: verify V_n^(C) survives S_{ε_C} ⟺ V_n^(C) is prime."></p>
+          </div>
+        </div>
+        <div class="lab-grid-2">
+          <div>
+            <div class="pill-row" id="m5-pq-btns">
+              <button class="obs-btn active mono" data-p="2" data-q="3">b = 6 (2·3 · A355514/15)</button>
+              <button class="obs-btn mono" data-p="2" data-q="5">b = 10 (2·5)</button>
+              <button class="obs-btn mono" data-p="3" data-q="5">b = 15 (3·5)</button>
+              <button class="obs-btn mono" data-p="2" data-q="7">b = 14 (2·7)</button>
+            </div>
+            <div id="m5-swap-box"></div>
+          </div>
+          <div>
+            <div class="slider-group" style="margin-bottom:0.65rem;">
+              <label><span data-es="Traza hiperbólica C" data-en="Hyperbolic trace C">Traza hiperbólica C</span><span class="mono" id="m5-c-val">C = 3 (φ²)</span></label>
+              <input type="range" id="m5-c" min="3" max="10" value="3" />
+            </div>
+            <div style="overflow-x:auto;"><table class="obs-table mono" id="m5-hyp-table"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: GIANT CF a_9 ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un «terremoto» de 1,295 dígitos en el 9.º término de una fracción continua" data-en="A 1,295-digit earthquake in the 9th partial quotient of a continued fraction">Terremoto en el 9.º término CF</h2>
+          <p data-es="Si concatenas en binario todos los elementos del espejo <code>M_{2r}^(2)</code>, al principio parece una progresión perfecta sin huecos… hasta que llega el primer número faltante: el cuadrado <code>(2^r + 1)²</code>. Ese micro-hueco lejano crea una resonancia racional tan exacta que el <strong>noveno cociente parcial <code>a₉</code></strong> explota doblemente exponencial: ¡en <code>r = 8</code> tiene <strong>4,300 bits (1,295 dígitos decimales)</strong>!" data-en="Concatenate all binary mirror irreducibles <code>M_{2r}^(2)</code> in base 2: at first the string looks like a flawless geometric progression — until the very first omitted composite <code>(2^r + 1)²</code> strikes far down the expansion! That razor-sharp rational resonance makes the <strong>ninth partial quotient <code>a₉</code></strong> explode doubly exponentially: at <code>r = 8</code> it spans <strong>4,300 bits (1,295 decimal digits)</strong>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Puente P01 × P23 × P24 → Paper A" data-en="⚖️ Bridge P01 × P23 × P24 → Paper A">⚖️ Puente entre 3 líneas</div>
+          <h2 data-es="Óptimo desde r = 3 (falla limpiamente en r = 2)" data-en="Sharp onset at r = 3 (cleanly fails at r = 2)">Umbral óptimo r = 3</h2>
+          <p data-es="Mientras que en Champernowne el primer gigante es <code>a₁₈</code> (166 dígitos), en la concatenación binaria del espejo <code>C(M_{2r}^(2))</code> los primeros 8 cocientes parciales siguen una fórmula universal explícita en <code>t_r = (4^(r−1) − 1)/3</code> y el gigante golpea siempre en el índice <code>9</code> desde <code>r ≥ 3</code>." data-en="Whereas Champernowne's first giant lands at <code>a₁₈</code> (166 digits), the binary mirror concatenation <code>C(M_{2r}^(2))</code> locks its first 8 partial quotients to an explicit algebraic formula in <code>t_r = (4^(r−1) − 1)/3</code> and triggers its giant peak identically at index <code>9</code> for every <code>r ≥ 3</code>."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema del Gigante a₉" data-en="📐 Giant a₉ Theorem">📐 Teorema del Gigante a<sub>9</sub></div>
+          <h2 data-es="Ley exacta de longitud binaria" data-en="Exact binary bit-length law">Ley exacta de bits de a<sub>9</sub></h2>
+          <div class="math-formula">
+            C(M<sub>2r</sub><sup>(2)</sup>) = [0; 1, 1, 4t<sub>r</sub>, 2, 4, t<sub>r</sub>, 7, 1, a<sub>9</sub>, …], &nbsp; t<sub>r</sub> = (4<sup>r−1</sup> − 1)/3<br/>
+            ⌊log<sub>2</sub> a<sub>9</sub>(C(M<sub>2r</sub><sup>(2)</sup>))⌋ = 2<sup>r</sup>(2r + 1) − (6r + 4) &nbsp;&nbsp; (∀ r ≥ 3)
+          </div>
+          <p data-es="Consecuencia exacta de la convergente racional <code>p₈/q₈ = (2B² + B + 1)/(W − 1)²</code> (<code>B = 2^(2r), W = 2^(2r+1)</code>) perturbada en la primera omisión <code>m₁ = (2^r + 1)²</code>." data-en="Exact consequence of the rational convergent <code>p₈/q₈ = (2B² + B + 1)/(W − 1)²</code> (<code>B = 2^(2r), W = 2^(2r+1)</code>) perturbed at the first omission <code>m₁ = (2^r + 1)²</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 6: Giant a_9 Bit-Length Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 6 · Sismógrafo Exacto del Gigante a₉ de C(M_{2r}^(2)) (r = 3..10)" data-en="Model 6 · Exact Giant a₉ Seismograph for C(M_{2r}^(2)) (r = 3..10)">Modelo 6 · Sismógrafo del Gigante a<sub>9</sub></h3>
+            <p data-es="Desliza r para calcular en BigInt exacto el prefijo universal [0; 1, 1, 4t_r, 2, 4, t_r, 7, 1] y la explosión de bits y dígitos decimales de a₉." data-en="Slide r to compute the exact BigInt universal prefix [0; 1, 1, 4t_r, 2, 4, t_r, 7, 1] and watch the bit-length and decimal-digit explosion of a₉."></p>
+          </div>
+        </div>
+        <div class="slider-group" style="max-width:420px;margin-bottom:0.85rem;">
+          <label><span data-es="Parámetro de espejo r (nivel 2r)" data-en="Mirror parameter r (level 2r)">Parámetro r</span><span class="mono" id="m6-r-val">r = 5 (nivel 10)</span></label>
+          <input type="range" id="m6-r" min="3" max="10" value="5" />
+        </div>
+        <div class="kpi-grid" id="m6-kpis"></div>
+        <div class="math-formula mono" id="m6-prefix"></div>
+        <div class="canvas-frame"><canvas id="canvas-a9" height="260"></canvas></div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
+      <div>Flagship Paper A · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { fmtBig } from './core/math-engine.js';
+    import {
+      isPrimeInt, realCarrySieve, dyadicLadder, POLYTOPE_LAYERS,
+      semiprimeSwapExponents, giantMirrorCFInfo, hyperbolicExtinction
+    } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    /* ==================== MODEL 1: REAL-BASE CARRY SIEVE ==================== */
+    function renderModel1() {
+      const b = parseFloat(document.getElementById('m1-b').value);
+      const N = parseInt(document.getElementById('m1-n').value, 10);
+      document.getElementById('m1-b-val').textContent = `b = ${b.toFixed(5)}`;
+      document.getElementById('m1-n-val').textContent = `N = ${N}`;
+
+      const sv = realCarrySieve(b, N);
+      let primesCount = 0, interMatchesPrimes = true;
+      for (let n = 2; n <= N; n++) {
+        const pr = isPrimeInt(n);
+        if (pr) primesCount++;
+        if (Boolean(sv.inS[n] && sv.inM[n]) !== pr) interMatchesPrimes = false;
+      }
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">|S<sub>b</sub> ∩ [2, N]|</div><div class="kpi-value mono" style="color:var(--accent)">${sv.S.length} (${sv.Scomp.length} ${t('comp.', 'comp.')})</div></div>
+        <div class="kpi"><div class="kpi-label">|M<sub>b</sub> ∩ [2, N]|</div><div class="kpi-value mono" style="color:var(--theory-text)">${sv.M.length} (${sv.Mcomp.length} ${t('comp.', 'comp.')})</div></div>
+        <div class="kpi"><div class="kpi-label">π(N) (${t('primos', 'primes')})</div><div class="kpi-value mono" style="color:var(--diff-text)">${primesCount}</div></div>
+        <div class="kpi"><div class="kpi-label">S<sub>b</sub> ∩ M<sub>b</sub> = ℙ</div><div class="kpi-value mono" style="color:var(--diff-text)">${interMatchesPrimes ? '✓ 100% EXACT' : '✗'}</div></div>
+      `;
+
+      document.getElementById('m1-samples').innerHTML = `
+        <strong>${t('Primeros compuestos en S_b', 'First composites in S_b')}:</strong> <span class="mono">${sv.Scomp.slice(0, 14).join(', ') || '∅'}</span><br/>
+        <strong>${t('Primeros compuestos en M_b', 'First composites in M_b')}:</strong> <span class="mono">${sv.Mcomp.slice(0, 14).join(', ') || '∅'}</span>
+      `;
+
+      if (activeTab !== 't1') return;
+      const canvas = document.getElementById('canvas-sieve');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 240);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const cols = Math.min(25, Math.max(15, Math.floor((w - 28) / 18)));
+      const rows = Math.ceil((N - 1) / cols);
+      const cellW = (w - 28) / cols;
+      const cellH = Math.min(22, (h - 42) / Math.max(1, rows));
+
+      ctx.fillStyle = pal.text; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(t('Verde = Primos (S_b ∩ M_b) | Azul = Compuestos en S_b | Violeta = Compuestos en M_b', 'Emerald = Primes (S_b ∩ M_b) | Blue = Composites in S_b | Violet = Composites in M_b'), 14, 18);
+
+      for (let n = 2; n <= N; n++) {
+        const idx = n - 2;
+        const r = Math.floor(idx / cols), c = idx % cols;
+        const x = 14 + c * cellW, y = 28 + r * cellH;
+        const inS = sv.inS[n], inM = sv.inM[n];
+        ctx.fillStyle = (inS && inM) ? pal.green : inS ? pal.blue : inM ? pal.purple : pal.grid;
+        ctx.fillRect(x + 1, y + 1, Math.max(3, cellW - 2), Math.max(3, cellH - 2));
+      }
+    }
+
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m1-b').value = btn.getAttribute('data-b');
+        renderModel1();
+      });
+    });
+    document.getElementById('m1-b').addEventListener('input', renderModel1);
+    document.getElementById('m1-n').addEventListener('input', renderModel1);
+
+    /* ==================== MODEL 2: JUMP DISCONTINUITIES ==================== */
+    let jumpMode = 'b2';
+    function renderModel2() {
+      const cfg = jumpMode === 'b2' ? { b0: 2, p: 2, lbl: '2' }
+        : jumpMode === 'sqrt2' ? { b0: Math.SQRT2, p: 2, lbl: '√2' }
+        : { b0: 3, p: 3, lbl: '3' };
+      const N = 300;
+      const before = realCarrySieve(cfg.b0, N);
+      const after = realCarrySieve(cfg.b0 + 0.0005, N);
+      const predDrop = realCarrySieve(cfg.b0, Math.floor(N / cfg.p)).S.length;
+      const actualDrop = before.S.length - after.S.length;
+      const actualGainM = after.M.length - before.M.length;
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">|S| ${t('en', 'at')} b₀ = ${cfg.lbl}</div><div class="kpi-value mono">${before.S.length} → ${after.S.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Caída exacta en S', 'Exact drop in S')}</div><div class="kpi-value mono" style="color:var(--creative-text)">−${actualDrop} (th. −${predDrop})</div></div>
+        <div class="kpi"><div class="kpi-label">|M| ${t('en', 'at')} b₀ = ${cfg.lbl}</div><div class="kpi-value mono">${before.M.length} → ${after.M.length}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Ganancia exacta en M', 'Exact gain in M')}</div><div class="kpi-value mono" style="color:var(--diff-text)">+${actualGainM}</div></div>
+      `;
+
+      if (activeTab !== 't1') return;
+      const canvas = document.getElementById('canvas-jump');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 250);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const offsets = [-0.03, -0.02, -0.01, -0.003, 0, 0.0005, 0.005, 0.015, 0.03];
+      const pts = offsets.map(dx => {
+        const s = realCarrySieve(cfg.b0 + dx, N);
+        return { dx, sLen: s.S.length, mLen: s.M.length };
+      });
+      const maxY = Math.max(...pts.map(p => Math.max(p.sLen, p.mLen))) * 1.12;
+      const padL = 44, padR = 20, padT = 32, padB = 30;
+      const pW = w - padL - padR, pH = h - padT - padB;
+      const toX = dx => padL + ((dx + 0.03) / 0.06) * pW;
+      const toY = v => padT + pH * (1 - v / maxY);
+
+      // Cliff line at dx = 0
+      const x0 = toX(0);
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.red; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, h - padB); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = pal.red; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(`b₀ = ${cfg.lbl}`, x0 + 5, padT + 14);
+
+      const plotLine = (key, col) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.beginPath();
+        pts.forEach((pt, i) => { const x = toX(pt.dx), y = toY(pt[key]); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.stroke();
+        pts.forEach(pt => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(toX(pt.dx), toY(pt[key]), 3.5, 0, Math.PI * 2); ctx.fill(); });
+      };
+      plotLine('sLen', pal.blue);
+      plotLine('mLen', pal.purple);
+
+      ctx.fillStyle = pal.text; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(t('Azul = |S_b| (cae en b₀+) | Violeta = |M_b| (salta en b₀+) · N = 300', 'Blue = |S_b| (drops at b₀+) | Violet = |M_b| (jumps at b₀+) · N = 300'), padL, 18);
+    }
+
+    ['b2', 'sqrt2', 'b3'].forEach(id => {
+      document.getElementById(`m2-${id}`).addEventListener('click', () => {
+        jumpMode = id;
+        ['b2', 'sqrt2', 'b3'].forEach(k => document.getElementById(`m2-${k}`).classList.toggle('active', k === id));
+        renderModel2();
+      });
+    });
+
+    /* ==================== MODEL 3: POLYTOPES & TRIANGLE T_d ==================== */
+    let activeK = 4;
+    function buildKButtons() {
+      const box = document.getElementById('m3-k-btns');
+      box.innerHTML = '';
+      [2, 3, 4, 5, 6].forEach(k => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn mono' + (k === activeK ? ' active' : '');
+        b.textContent = `k = ${k}`;
+        b.addEventListener('click', () => { activeK = k; buildKButtons(); renderModel3(); });
+        box.appendChild(b);
+      });
+    }
+
+    function renderModel3() {
+      const d = parseInt(document.getElementById('m3-d').value, 10);
+      document.getElementById('m3-d-val').textContent = `d = ${d}`;
+      const m = Math.floor((d + 1) / 2);
+      const Ld = (1 - Math.pow(4, -(m - 1))) / 3;
+      const side = Math.pow(2, -(d - 1));
+      const Ud = Ld + side;
+      const info = POLYTOPE_LAYERS[activeK];
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">Vol(P<sub>${activeK}</sub>)</div><div class="kpi-value mono" style="color:var(--accent)">${info.total}</div></div>
+        <div class="kpi"><div class="kpi-label">Vol(P<sub>${activeK}</sub>∩Q<sub>${activeK}</sub>(√b))</div><div class="kpi-value mono">${info.coupled}</div></div>
+        <div class="kpi"><div class="kpi-label">Area(T<sub>${d}</sub>)</div><div class="kpi-value mono" style="color:var(--diff-text)">1 / ${1 << (2 * d - 1)}</div></div>
+        <div class="kpi"><div class="kpi-label">[L<sub>${d}</sub>, U<sub>${d}</sub>]</div><div class="kpi-value mono">[${Ld.toFixed(4)}, ${Ud.toFixed(4)}]</div></div>
+      `;
+
+      let rows = `<thead><tr><th>r</th><th>V<sub>${activeK},r</sub></th><th>${t('Cámaras', 'Chambers')}</th></tr></thead><tbody>`;
+      info.layers.forEach((v, r) => { rows += `<tr><td>${r}</td><td>${v}</td><td>${info.chambers[r]}</td></tr>`; });
+      rows += '</tbody>';
+      document.getElementById('m3-table').innerHTML = rows;
+
+      if (activeTab !== 't2') return;
+      const canvas = document.getElementById('canvas-tri');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const sz = Math.min(w - 72, h - 56);
+      const ox = (w - sz) / 2, oy = h - 28;
+      const toXY = (u, v) => [ox + u * sz, oy - v * sz];
+
+      // Unit square & P_2 / Q_2 diagonal
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.4;
+      ctx.strokeRect(ox, oy - sz, sz, sz);
+      ctx.fillStyle = pal.blueFill;
+      ctx.beginPath(); ctx.moveTo(...toXY(0, 0)); ctx.lineTo(...toXY(1, 0)); ctx.lineTo(...toXY(0, 1)); ctx.closePath(); ctx.fill();
+
+      // Draw nested triangles T_1 .. T_d
+      for (let j = 1; j <= d; j++) {
+        const mj = Math.floor((j + 1) / 2);
+        const lj = (1 - Math.pow(4, -(mj - 1))) / 3;
+        const sj = Math.pow(2, -(j - 1));
+        const uj = lj + sj;
+        ctx.fillStyle = j === d ? pal.greenFill : 'rgba(139,92,246,0.09)';
+        ctx.strokeStyle = j === d ? pal.green : pal.purple;
+        ctx.lineWidth = j === d ? 2.4 : 1.1;
+        ctx.beginPath();
+        if (j % 2 === 1) {
+          ctx.moveTo(...toXY(lj, lj)); ctx.lineTo(...toXY(uj, lj)); ctx.lineTo(...toXY(lj, uj));
+        } else {
+          ctx.moveTo(...toXY(uj, uj)); ctx.lineTo(...toXY(lj, uj)); ctx.lineTo(...toXY(uj, lj));
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      // Fixed point (1/3, 1/3)
+      const fp = toXY(1 / 3, 1 / 3);
+      ctx.fillStyle = pal.red; ctx.beginPath(); ctx.arc(fp[0], fp[1], 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText('(1/3, 1/3)', fp[0] + 7, fp[1] - 6);
+      ctx.fillStyle = pal.text;
+      ctx.fillText(`T_${d} ⊂ [0,1)² · Area = 2^-${2*d-1}`, 14, 18);
+    }
+
+    document.getElementById('m3-d').addEventListener('input', renderModel3);
+
+    /* ==================== MODEL 4: LIVE DYADIC LADDER ==================== */
+    let activeLadderB = Math.E;
+    function renderModel4() {
+      const N = 400;
+      const hist = dyadicLadder(activeLadderB, 6, N);
+      const d3 = hist[2], last = hist[hist.length - 1];
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">Ω ≥ 3 ${t('en', 'at')} d = 3</div><div class="kpi-value mono" style="color:var(--diff-text)">${d3.omega3} (✓ 0)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Compuestos en d = 6', 'Composites at d = 6')}</div><div class="kpi-value mono">${last.semis + last.omega3}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Pureza prima d = 6', 'Prime purity d = 6')}</div><div class="kpi-value mono" style="color:var(--accent)">${(last.purity * 100).toFixed(2)}%</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Sobrevivientes comp.', 'Surviving comp.')}</div><div class="kpi-value mono">${last.comps.slice(0, 6).join(', ') || '∅'}</div></div>
+      `;
+
+      let rows = `<thead><tr><th>d</th><th>${t('Modo', 'Mode')}</th><th>${t('Primos', 'Primes')}</th><th>Ω=2</th><th>Ω≥3</th><th>${t('Pureza', 'Purity')}</th></tr></thead><tbody>`;
+      hist.forEach(h => {
+        rows += `<tr><td>${h.d}</td><td>${h.mode}</td><td>${h.primes}</td><td>${h.semis}</td><td style="color:${h.omega3===0?'var(--diff-text)':'inherit'};font-weight:${h.omega3===0?'700':'400'}">${h.omega3}</td><td>${(h.purity*100).toFixed(1)}%</td></tr>`;
+      });
+      rows += '</tbody>';
+      document.getElementById('m4-table').innerHTML = rows;
+
+      if (activeTab !== 't2') return;
+      const canvas = document.getElementById('canvas-ladder');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 250);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 16, padT = 32, padB = 30;
+      const pW = w - padL - padR, pH = h - padT - padB;
+      const maxC = Math.max(1, ...hist.map(x => x.semis + x.omega3));
+      const step = pW / hist.length;
+      ctx.fillStyle = pal.text; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(t('Compuestos sobrevivientes (Azul = Ω=2, Rojo = Ω≥3) · N = 400', 'Surviving composites (Blue = Ω=2, Red = Ω≥3) · N = 400'), padL, 18);
+
+      hist.forEach((row, i) => {
+        const x = padL + i * step + 8;
+        const bw = Math.max(12, step - 18);
+        const h2 = (row.semis / maxC) * pH;
+        const h3 = (row.omega3 / maxC) * pH;
+        ctx.fillStyle = pal.blue; ctx.fillRect(x, padT + pH - h2, bw, h2);
+        ctx.fillStyle = pal.red; ctx.fillRect(x, padT + pH - h2 - h3, bw, h3);
+        ctx.fillStyle = pal.muted; ctx.font = '11px ui-monospace, monospace';
+        ctx.fillText(`d=${row.d}`, x, h - 10);
+      });
+    }
+
+    document.querySelectorAll('#m4-base-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeLadderB = parseFloat(btn.getAttribute('data-b'));
+        document.querySelectorAll('#m4-base-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel4();
+      });
+    });
+
+    /* ==================== MODEL 5: SEMIPRIME SWAP & HYPERBOLIC ==================== */
+    let swapP = 2, swapQ = 3;
+    function renderModel5() {
+      const sw = semiprimeSwapExponents(swapP, swapQ, 65);
+      document.getElementById('m5-swap-box').innerHTML = `
+        <div class="step-item" style="margin-bottom:0.5rem;">
+          <strong>${sw.p}<sup>e</sup> ∈ D<sup>(${sw.b})</sup>:</strong> <span class="mono" style="color:var(--accent)">${sw.pInD.join(', ')}</span><br/>
+          <strong>${sw.q}<sup>e</sup> ∈ M<sup>(${sw.b})</sup>:</strong> <span class="mono" style="color:var(--accent)">${sw.qInM.join(', ')}</span>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:0.2rem;">${t('Idénticos salvo prefijo {2..a₀} con a₀ = ' + sw.a0, 'Identical up to prefix {2..a₀} with a₀ = ' + sw.a0)}</div>
+        </div>
+        <div class="step-item" style="border-color:var(--diff-border);background:var(--diff-bg);">
+          <strong>${sw.q}<sup>e</sup> ∈ D<sup>(${sw.b})</sup>:</strong> <span class="mono" style="color:var(--diff-text)">${sw.qInD.join(', ')}</span><br/>
+          <strong>${sw.p}<sup>e</sup> ∈ M<sup>(${sw.b})</sup>:</strong> <span class="mono" style="color:var(--diff-text)">${sw.pInM.join(', ')}</span>
+          <div style="font-size:0.78rem;color:var(--diff-text);margin-top:0.2rem;">✓ {e : ${sw.q}^e ∈ D} = {1} ⊔ {e : ${sw.p}^e ∈ M}</div>
+        </div>
+      `;
+
+      const C = parseInt(document.getElementById('m5-c').value, 10);
+      document.getElementById('m5-c-val').textContent = `C = ${C} (ε = ${((C + Math.sqrt(C*C - 4))/2).toFixed(4)})`;
+      const hyp = hyperbolicExtinction(C, 10);
+      let rows = `<thead><tr><th>n</th><th>V<sub>n</sub><sup>(${C})</sup></th><th>${t('Primo / Sobrevive S', 'Prime / Survives S')}</th></tr></thead><tbody>`;
+      hyp.rows.forEach(r => {
+        const badge = r.prime === null ? '—' : (r.prime ? `<span style="color:var(--diff-text);font-weight:700;">✓ ${t('PRIMO (sobrevive)', 'PRIME (survives)')}</span>` : `<span style="color:var(--muted);">✗ ${t('Compuesto (extinto)', 'Composite (killed)')}</span>`);
+        rows += `<tr><td>${r.n}</td><td>${fmtBig(r.val)}</td><td>${badge}</td></tr>`;
+      });
+      rows += '</tbody>';
+      document.getElementById('m5-hyp-table').innerHTML = rows;
+    }
+
+    document.querySelectorAll('#m5-pq-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        swapP = parseInt(btn.getAttribute('data-p'), 10);
+        swapQ = parseInt(btn.getAttribute('data-q'), 10);
+        document.querySelectorAll('#m5-pq-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel5();
+      });
+    });
+    document.getElementById('m5-c').addEventListener('input', renderModel5);
+
+    /* ==================== MODEL 6: GIANT CF a_9 ==================== */
+    function renderModel6() {
+      const r = parseInt(document.getElementById('m6-r').value, 10);
+      document.getElementById('m6-r-val').textContent = `r = ${r} (${t('nivel', 'level')} 2r = ${2*r})`;
+      const info = giantMirrorCFInfo(r);
+      document.getElementById('m6-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">t<sub>${r}</sub> = (4<sup>${r-1}</sup>−1)/3</div><div class="kpi-value mono">${fmtBig(info.tr)}</div></div>
+        <div class="kpi"><div class="kpi-label">⌊log<sub>2</sub> a<sub>9</sub>⌋ (${t('bits', 'bits')})</div><div class="kpi-value mono" style="color:var(--accent)">${info.log2a9.toLocaleString('en-US')} bits</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Dígitos decimales de a₉', 'Decimal digits of a₉')}</div><div class="kpi-value mono" style="color:var(--diff-text)">~${info.decDigits.toLocaleString('en-US')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Primera omisión m₁', 'First omission m₁')}</div><div class="kpi-value mono">(${(1<<r)+1})² = ${((1<<r)+1)**2}</div></div>
+      `;
+      document.getElementById('m6-prefix').textContent = `C(M_${2*r}^(2)) = [0; ${info.prefix.slice(1).map(String).join(', ')}, a_9 (≈ 2^${info.log2a9}), ...]`;
+
+      if (activeTab !== 't4') return;
+      const canvas = document.getElementById('canvas-a9');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 260);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const vals = [3, 4, 5, 6, 7, 8, 9, 10].map(k => giantMirrorCFInfo(k));
+      const maxLog = Math.log10(vals[vals.length - 1].log2a9);
+      const padL = 48, padR = 18, padT = 32, padB = 30;
+      const pW = w - padL - padR, pH = h - padT - padB;
+      const step = pW / vals.length;
+
+      ctx.fillStyle = pal.text; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(t('Bits exactos de a₉ (escala log₁₀) · r = 3..10', 'Exact bit-length of a₉ (log₁₀ scale) · r = 3..10'), padL, 18);
+
+      vals.forEach((v, i) => {
+        const bh = (Math.log10(v.log2a9) / maxLog) * pH;
+        const x = padL + i * step + 6;
+        const bw = Math.max(12, step - 12);
+        ctx.fillStyle = v.r === r ? pal.amber : pal.blue;
+        ctx.fillRect(x, padT + pH - bh, bw, bh);
+        ctx.fillStyle = pal.text; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`${v.log2a9}b`, x, padT + pH - bh - 5);
+        ctx.fillStyle = pal.muted;
+        ctx.fillText(`r=${v.r}`, x + 2, h - 10);
+      });
+    }
+
+    document.getElementById('m6-r').addEventListener('input', renderModel6);
+
+    function redrawActiveTab() {
+      if (activeTab === 't1') { renderModel1(); renderModel2(); }
+      else if (activeTab === 't2') { renderModel3(); renderModel4(); }
+      else if (activeTab === 't3') { renderModel5(); }
+      else if (activeTab === 't4') { renderModel6(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+    const shell = initShell({ onThemeChange: redrawActiveTab, onLangChange: (l) => { currentLang = l; redrawActiveTab(); } });
+    currentLang = shell.getLang();
+    buildKButtons();
+    renderModel1(); renderModel2(); renderModel3(); renderModel4(); renderModel5(); renderModel6();
+  </script>
+</body>
+</html>

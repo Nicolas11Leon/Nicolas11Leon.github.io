@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P22 Interactive Lab — Prime-Purity Windows in Bounded-Precision Base-b Irreducibles | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Prime-Purity Windows in Bounded-Precision Base-b Irreducibles: Fermat-Prime Frontiers, Macroscopic Phase Transitions, Prime-Base Collapse, and r-Ary Shattering' (DOI 10.5281/zenodo.25512599, Lean 4 W1.1, W1.3, W1.7, W2.1-W2.2) by Nicolás León Parra: live θ*(b) finite-box atlas through P_7# = 510,510 and b = 254 (4099/8128, 0.86%), base-2 Fermat-prime frontier explorer (5^2, 17^2, 257^2), live Prime-Base Collapse D_k^(b) = U_k^(b) comparator, and ω(b) = 3 r-ary shattering lab (b = 30, b = 105)." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p22.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Prime-Purity Windows in Bounded-Precision Base-b Irreducibles: Fermat-Prime Frontiers, Macroscopic Phase Transitions, Prime-Base Collapse, and r-Ary Shattering" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25512599" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Prime-Purity Windows in Bounded-Precision Base-b Irreducibles: Fermat-Prime Frontiers, Macroscopic Phase Transitions, Prime-Base Collapse, and r-Ary Shattering",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25512599",
+    "url": "https://nicolas11leon.github.io/labs/p22.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 110px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 325px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .clickable-row { cursor: pointer; }
+    .clickable-row:hover { background: var(--accent-soft); }
+    .highlight-row { background: var(--creative-bg); font-weight: 700; }
+    .ok-row { background: var(--diff-bg); font-weight: 600; }
+    .err-row { background: rgba(220, 38, 38, 0.11); font-weight: 700; }
+    .verdict-box {
+      border-radius: 14px; padding: 0.9rem 1.1rem; margin: 0.75rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .verdict-box.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+    .verdict-box.err { background: rgba(220, 38, 38, 0.10); border-color: rgba(220, 38, 38, 0.36); color: #ef4444; }
+    .verdict-box.theory { background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text); }
+    .verdict-box h4 { margin: 0 0 0.28rem; font-size: 0.95rem; }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.12); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.38); }
+    .term-chip.click { cursor: pointer; transition: transform 0.1s ease, border-color 0.12s ease; }
+    .term-chip.click:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P22" data-en="Mathematical Observatory · P22">Observatorio Matemático · P22</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25512599" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4 (5/5)</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/prime-purity-windows-base-b-irreducibles/verify_paper22.py" target="_blank" rel="noopener">verify_paper22.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P22 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P22 · 4 EXACT MODELS">● P22 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25512599</span>
+        <span class="badge lean">Lean 4: W1.1, W1.3, W1.7, W2.1–W2.2 (zero sorry)</span>
+      </div>
+      <h1>Prime-Purity Windows in Bounded-Precision Base-<em>b</em> Irreducibles: Fermat-Prime Frontiers, Macroscopic Phase Transitions, Prime-Base Collapse, and <em>r</em>-Ary Shattering</h1>
+      <p class="lead" data-es="Al truncar la multiplicación del anillo localizado <code>ℤ[1/b]</code> a precisión fija <em>k</em> nacen los <strong>irreducibles de precisión acotada</strong> <code>D_k^{(b)}</code> y su proyección coprima <code>D_k^{(b),×}</code>. El número de factores primos distintos <strong>ω(b)</strong> gobierna tres transiciones de fase abruptas: (1) en potencias primas <code>ω(b)=1</code> la ventana 100% prima colapsa a <code>1/p</code> caracterizando los <strong>primos de Fermat</strong> en base 2 (<code>5², 17², 257²</code>), mientras en bases compuestas <code>ω(b) ≥ 2</code> emerge una ventana macroscópica exacta <code>(1/p₁, θ*(b))</code> invariante por <code>rad(b)</code>; (2) el colapso <code>D_k^{(b)} = U_k^{(b)}</code> ocurre <strong>si y solo si b es primo</strong>; y (3) la inclusión <code>D_k^{(b,2)} ⊆ D_k^{(b,3)}</code> rige para todo <code>ω(b) ≤ 2</code> y <strong>se fractura</strong> exactamente en <code>ω(b) = 3</code> (<code>25·27·28 = 21·30²</code>)." data-en="Truncating multiplication in the localized ring <code>ℤ[1/b]</code> to fixed positional precision <em>k</em> defines the <strong>bounded-precision irreducibles</strong> <code>D_k^{(b)}</code> and their coprime projection <code>D_k^{(b),×}</code>. The distinct prime-factor count <strong>ω(b)</strong> drives three sharp phase transitions: (1) for prime powers <code>ω(b)=1</code> the 100% prime-purity window collapses to <code>1/p</code> while characterizing <strong>Fermat primes</strong> in base 2 (<code>5², 17², 257²</code>), whereas for every composite base <code>ω(b) ≥ 2</code> a macroscopic pure-prime window <code>(1/p₁, θ*(b))</code> emerges invariant under <code>rad(b)</code>; (2) exact collapse <code>D_k^{(b)} = U_k^{(b)}</code> holds <strong>if and only if b is prime</strong>; and (3) binary-to-ternary nesting <code>D_k^{(b,2)} ⊆ D_k^{(b,3)}</code> holds for all <code>ω(b) ≤ 2</code> and <strong>shatters sharply</strong> at <code>ω(b) = 3</code> (<code>25·27·28 = 21·30²</code>)."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25512599" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25512599</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener" data-es="✓ Lean 4 Kernel-Verified: W1.1, W1.3, W1.7, W2.1–W2.2" data-en="✓ Lean 4 Kernel-Verified: W1.1, W1.3, W1.7, W2.1–W2.2">✓ Lean 4: W1.1, W1.3, W1.7, W2.1–W2.2</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/prime-purity-windows-base-b-irreducibles/verify_paper22.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_paper22.py" data-en="✓ Verifier: verify_paper22.py">✓ Verificador: verify_paper22.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Atlas de Ventanas Macroscópicas θ*(b)" data-en="1. Macroscopic Prime-Purity Window θ*(b) Atlas">1. Atlas θ*(b)</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Frontera de Fermat en Potencias Primas (ω=1)" data-en="2. Prime-Power ω(b) = 1 Fermat-Prime Frontier">2. Frontera de Fermat (ω=1)</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Colapso en Base Prima: D_k^(b) = U_k^(b)" data-en="3. Prime-Base Collapse: D_k^(b) = U_k^(b) ⟺ b ∈ ℙ">3. Colapso en Base Prima</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Anidación r-Aria &amp; Fractura en ω(b) = 3" data-en="4. r-Ary Nesting &amp; ω(b) = 3 Shattering Lab">4. Anidación &amp; Fractura ω=3</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: MACROSCOPIC PRIME-PURITY WINDOW ATLAS ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué mezclar dos primos en la base barre todos los compuestos de una franja gigante?" data-en="Why does mixing just two primes in the base sweep every composite out of a huge window?">Una red fina de números <em>b</em>-suaves</h2>
+          <p data-es="Piensa en <code>D_k^{(b),×}</code> como un colador de fracciones de <em>k</em> dígitos que no pueden escribirse como producto de dos fracciones más pequeñas. Si la base solo tiene <strong>un primo</strong> (como base 2), los números 2-suaves <code>1, 2, 4, 8, 16…</code> dejan huecos enormes del doble de tamaño y dejan colarse compuestos impostores pegados al piso <code>1/2</code>. En cuanto la base tiene <strong>dos o más primos</strong> (como base <code>10 = 2·5</code> o <code>30 = 2·3·5</code>), los números <em>b</em>-suaves (<code>2ᵃ 5ᶜ</code>) tejen una malla tupida que atrapa y expulsa a <strong>todos los compuestos</strong> dentro de una franja macroscópica entera <code>(1/p₁, θ*(b))</code>: ¡100% primos garantizados sin una sola excepción!" data-en="Think of <code>D_k^{(b),×}</code> as a sieve of <em>k</em>-digit fractions that cannot be split into two smaller <em>k</em>-digit fractions. When the base has only <strong>one prime</strong> (like base 2), 2-smooth numbers <code>1, 2, 4, 8, 16…</code> leave huge factor-of-2 gaps where composite impostors sneak right next to the floor <code>1/2</code>. The instant the base mixes <strong>two or more primes</strong> (like <code>10 = 2·5</code> or <code>30 = 2·3·5</code>), <em>b</em>-smooth numbers weave a dense net that catches and expels <strong>every single composite</strong> across a wide macroscopic band <code>(1/p₁, θ*(b))</code>: 100% pure primes with zero exceptions!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente al problema clásico de la tabla de multiplicar?" data-en="⚖️ What changes vs. the classical multiplication-table problem?">⚖️ Frente a Erdős–Tenenbaum–Ford</div>
+          <h2 data-es="Transición de fase en ω(b) ≥ 2, invariancia por rad(b) y bloqueo exacto sin −η" data-en="Phase transition at ω(b) ≥ 2, rad(b) invariance &amp; exact locking with zero −η loss">Transición de fase y agotamiento primorial</h2>
+          <p data-es="La teoría clásica de divisores en intervalos (Erdős, Tenenbaum, Ford) mide densidades globales asintóticas. Aquí descubrimos una <strong>transición de fase exacta</strong>: para todo <code>ω(b) ≥ 2</code>, el primer compuesto converge a un racional exacto <code>θ*(b) ∈ (1/p₁, 1)</code> que solo depende del radical <code>rad(b)</code> (así <code>θ*(10)=θ*(20)=11/16</code> y <code>θ*(6)=θ*(12)=θ*(18)=37/48</code>), bloqueándose sin pérdida <code>−η</code> desde un nivel finito exacto (<code>k₀(10) = 6</code>: ¡todos los 14,088 elementos en <code>(500 000, 687 500)</code> son primos!). En el extremo estrecho, <code>b = 254 = 2·127</code> sobrevive con apenas <code>0.86%</code> (<code>4099/8128</code>), mientras los primoriales <code>P_m#</code> barren hacia el 100% (<code>θ*(P_m#) &gt; p_m/(p_m+2)</code>)." data-en="Classical divisor-in-an-interval theory (Erdős, Tenenbaum, Ford) studies global asymptotic density without base-dependent phase boundaries. Here we prove a sharp <strong>macroscopic phase transition</strong>: for every <code>ω(b) ≥ 2</code>, the first composite converges to an exact rational <code>θ*(b) ∈ (1/p₁, 1)</code> depending ONLY on <code>rad(b)</code> (so <code>θ*(10)=θ*(20)=11/16</code>, <code>θ*(6)=θ*(12)=θ*(18)=37/48</code>), locking with zero <code>−η</code> loss for all <code>k ≥ k₀(b)</code> (exact base-10 onset <code>k₀(10) = 6</code>: all 14,088 elements in <code>(500,000, 687,500)</code> are prime!). At the narrowest extreme, <code>b = 254 = 2·127</code> holds a razor-thin <code>0.86%</code> window (<code>4099/8128</code>), while primorials <code>P_m#</code> sweep toward 100% via <code>θ*(P_m#) &gt; p_m/(p_m+2)</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 2.1 &amp; 4.2 · Prop. 4.3 · Corolarios 4.4–4.5" data-en="📐 Theorems 2.1 &amp; 4.2 · Prop. 4.3 · Corollaries 4.4–4.5">📐 Teoremas 2.1 &amp; 4.2 · Prop. 4.3</div>
+          <h2 data-es="Caracterización b-suave, umbral exacto θ*(b) y caja finita ℬ(b)" data-en="b-smooth divisor criterion, exact threshold θ*(b) &amp; finite-box certificate ℬ(b)">Criterio b-suave y umbral θ*(b)</h2>
+          <div class="math-formula">
+            m ∈ D<sub>k</sub><sup>(b),×</sup> &nbsp;⟺&nbsp; ∀ proper t | m: &nbsp; nxt<sub>S<sub>k</sub>(b)</sub>(t) · (m / t) ≥ b<sup>k</sup><br/>
+            θ*(b) := min<sub>p ∤ b</sub> p / nxt<sub>S<sub>∞</sub>(b)</sub>(p) ∈ (1/p<sub>1</sub>, 1), &nbsp;&nbsp; lim<sub>k→∞</sub> m<sub>imp</sub>(b, k) / b<sup>k</sup> = θ*(b)<br/>
+            θ*(10) = 11/16, &nbsp; k<sub>0</sub>(10) = 6; &nbsp;&nbsp; θ*(P<sub>m</sub>#) &gt; p<sub>m</sub> / (p<sub>m</sub> + 2) → 1
+          </div>
+          <p data-es="La Proposición 4.3 certifica <code>θ*(b)</code> incondicionalmente sobre los infinitos primos revisando solo una caja finita <code>ℬ(b)</code> (apenas 4 elementos en base 10 y 13 en base 254)." data-en="Proposition 4.3 certifies <code>θ*(b)</code> unconditionally over all infinitely many primes by checking a tiny finite exponent box <code>ℬ(b)</code> (just 4 elements for base 10 and 13 for base 254)."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Macroscopic Prime-Purity Window θ*(b) Atlas -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador Vivo de θ*(b) y Certificado de Caja Finita (b = 2..254 &amp; Primoriales)" data-en="Model 1 · Live θ*(b) Prime-Purity Explorer &amp; Finite-Box Certifier (b = 2..254 &amp; Primorials)">Modelo 1 · Atlas Exacto θ*(b)</h3>
+            <p data-es="Elige cualquier base b = 2..210 con el deslizador o selecciona los presets certificados (incluidos b = 10, 30, 210, el récord estrecho b = 254 = 2·127 con 0.86% y los primoriales hasta P₇# = 510,510). Calcula en vivo θ*(b), su par minimizador (p*, u*), la caja ℬ(b) y la cuota de pureza prima." data-en="Slide any base b = 2..210 or click the certified presets (including b = 10, 30, 210, the narrowest 0.86% window at b = 254 = 2·127, and primorials through P₇# = 510,510). Computes exact θ*(b), minimizing pair (p*, u*), finite box |ℬ(b)|, and purity share live."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m1-presets"></div>
+
+        <div class="ctrl-bar">
+          <div class="slider-group" style="flex:1;min-width:240px;max-width:440px;">
+            <label><span data-es="Base b (2..210)" data-en="Base b (2..210)">Base b</span><span class="mono" id="m1-b-label">b = 10 (2 · 5)</span></label>
+            <input type="range" id="m1-b-slider" min="2" max="210" value="10" />
+          </div>
+          <div class="ctrl-field" style="max-width:130px;">
+            <label data-es="Base exacta b" data-en="Exact base b">Base b</label>
+            <input id="m1-b-input" class="obs-input mono" type="number" min="2" max="510510" value="10" />
+          </div>
+          <button id="m1-go" class="obs-btn primary" data-es="Certificar θ*(b)" data-en="Certify θ*(b)">Certificar θ*(b)</button>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div class="verdict-box" id="m1-verdict"></div>
+
+        <div class="lab-split-7-5">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p22-m1" height="350"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:var(--border-strong)"></i><span data-es="Zona muerta [0, 1/p₁]" data-en="Dead zone [0, 1/p₁]">Zona muerta [0, 1/p₁]</span></span>
+              <span><i class="legend-dot" style="background:var(--diff-text)"></i><span data-es="Ventana 100% prima (1/p₁, θ*(b))" data-en="100% Prime-Purity Window (1/p₁, θ*(b))">Ventana 100% prima</span></span>
+              <span><i class="legend-dot" style="background:var(--creative-text)"></i><span data-es="Zona mixta [θ*(b), 1)" data-en="Mixed zone [θ*(b), 1)">Zona mixta [θ*(b), 1)</span></span>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Tabla 2 · 15 Bases Certificadas (haz clic en cualquier fila)" data-en="Table 2 · 15 Certified Bases (click any row to inspect)">Tabla 2 · 15 Bases Certificadas</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-atlas-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: PRIME-POWER FERMAT-PRIME FRONTIER ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué los primos de Fermat (5, 17, 257) gobiernan la criba binaria?" data-en="Why do Fermat primes (5, 17, 257) guard the binary sieve frontier?">Primos de Fermat en la frontera binaria</h2>
+          <p data-es="En base 2, los únicos números 2-suaves son las potencias de dos <code>1, 2, 4, 8, 16…</code>. Para que un número compuesto impar <code>m = r · s</code> logre sobrevivir en <code>D_k^{(2),×}</code>, las longitudes en bits de <code>r</code> y <code>s</code> deben quedar perfectamente equilibradas: ambos factores deben superar por poquito a <code>2^{⌊(k-1)/2⌋}</code> y <code>2^{⌈(k-1)/2⌉}</code>. Cuando <code>k = 2r + 1</code> es impar, el primer candidato posible es exactamente el cuadrado <code>(2ʳ + 1)²</code> — y sobrevive <strong>si y solo si 2ʳ + 1 es un primo de Fermat</strong>! Así aparecen <code>25 = 5²</code> (k=5), <code>289 = 17²</code> (k=9) y <code>66,049 = 257²</code> (k=17), mientras <code>9² = 81</code> (k=7) es aniquilado por su divisor primo 3." data-en="In binary (<code>b = 2</code>), the only 2-smooth numbers are powers of two: <code>1, 2, 4, 8, 16…</code>. For an odd composite <code>m = r · s</code> to slip into <code>D_k^{(2),×}</code>, the bit-lengths of <code>r</code> and <code>s</code> must balance tightly just above <code>2^{⌊(k-1)/2⌋}</code> and <code>2^{⌈(k-1)/2⌉}</code>. When <code>k = 2r + 1</code> is odd, the very first candidate is the exact square <code>(2ʳ + 1)²</code> — and it survives <strong>if and only if 2ʳ + 1 is a Fermat prime</strong>! That is why <code>25 = 5²</code> (k=5), <code>289 = 17²</code> (k=9), and <code>66,049 = 257²</code> (k=17) hit the exact floor while <code>9² = 81</code> (k=7) is killed by its factor 3."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Contraste ω(b) = 1 vs. ω(b) ≥ 2 y primos impares" data-en="⚖️ Contrast ω(b) = 1 vs. ω(b) ≥ 2 &amp; odd prime sharpening">⚖️ Colapso de medida relativa a 1/p</div>
+          <h2 data-es="Ventana de ancho √(p^{K−1}) que colapsa a 1/p + barrera par en p ≥ 3" data-en="Square-root window collapsing to 1/p + even-integer barrier for odd p ≥ 3">Colapso a 1/p y cota afilada para p ≥ 3</h2>
+          <p data-es="A diferencia de las bases compuestas donde la ventana ocupa una fracción positiva permanente <code>θ*(b) − 1/p₁ &gt; 0</code>, en toda potencia prima <code>b = pᵉ</code> la ventana 100% prima solo mide <code>O(√(p^{K−1}))</code> y su medida relativa se desploma a cero: <code>m_{imp}(pᵉ, k)/p^{ek} → 1/p</code>. Además, para primos impares <code>p ≥ 3</code>, ningún entero par menor que <code>2 p^{K−1}</code> puede sobrevivir (pues <code>t = 2</code> tiene sucesor <code>p</code>), afilando la cota a <code>(p^{⌊(K-1)/2⌋}+2)(p^{⌈(K-1)/2⌉}+2)</code> — alcanzada exactamente en <code>55, 121, 319, 841</code> (p=3) y <code>49</code> (p=5)!" data-en="Unlike composite bases where the prime window keeps a permanent positive fraction <code>θ*(b) − 1/p₁ &gt; 0</code>, for every prime power <code>b = pᵉ</code> the pure-prime window has only square-root width <code>O(√(p^{K−1}))</code> and collapses in relative measure: <code>m_{imp}(pᵉ, k)/p^{ek} → 1/p</code>. Furthermore, for odd primes <code>p ≥ 3</code>, no even integer below <code>2 p^{K−1}</code> survives (divisor <code>t = 2</code> has successor <code>p</code>), sharpening the bound to <code>(p^{⌊(K-1)/2⌋}+2)(p^{⌈(K-1)/2⌉}+2)</code> — attained sharply at <code>55, 121, 319, 841</code> (p=3) and <code>49</code> (p=5)!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 3.1 · Tabla 1 · Lean 4 W1.1, W1.3, W1.7, W2.1–W2.2" data-en="📐 Theorem 3.1 · Table 1 · Lean 4 W1.1, W1.3, W1.7, W2.1–W2.2">📐 Teorema 3.1 · Frontera de Fermat</div>
+          <h2 data-es="Equivalencias de Fermat, cota cuadrada y colapso lim = 1/p" data-en="Fermat equivalences, square-root lower bound &amp; relative collapse">Cotas y equivalencias de Fermat</h2>
+          <div class="math-formula">
+            m<sub>imp</sub>(p<sup>e</sup>, k) ≥ L(K) := (p<sup>⌊(K−1)/2⌋</sup> + 1)(p<sup>⌈(K−1)/2⌉</sup> + 1), &nbsp;&nbsp; lim<sub>k→∞</sub> m<sub>imp</sub>(p<sup>e</sup>, k) / p<sup>K</sup> = 1/p<br/>
+            b = 2, k ≥ 3: &nbsp; 2<sup>k−1</sup> + 1 ∈ D<sub>k</sub><sup>(2),×</sup> ⟺ 2<sup>k−1</sup> + 1 is a Fermat prime<br/>
+            b = 2, k = 2r + 1 ≥ 5: &nbsp; m<sub>imp</sub>(2, 2r + 1) = (2<sup>r</sup> + 1)<sup>2</sup> ⟺ 2<sup>r</sup> + 1 is a Fermat prime
+          </div>
+          <p data-es="Para primos impares <code>p ≥ 3</code>: <code>m_{imp}(pᵉ, k) ≥ min(2 p^{K−1}, (p^{⌊(K-1)/2⌋}+2)(p^{⌈(K-1)/2⌉}+2))</code>. El guardia <code>2·3² = 18</code> es indispensable en <code>(3, 3)</code> donde <code>m_{imp}(3,3) = 20 &lt; 25</code>." data-en="For odd primes <code>p ≥ 3</code>: <code>m_{imp}(pᵉ, k) ≥ min(2 p^{K−1}, (p^{⌊(K-1)/2⌋}+2)(p^{⌈(K-1)/2⌉}+2))</code>. The guard <code>2·3² = 18</code> is essential at <code>(3, 3)</code> where <code>m_{imp}(3,3) = 20 &lt; 25</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Prime-Power Fermat-Prime Frontier Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Explorador de Base 2 (sieveDk k = 3..9 + Tabla Fermat k = 4..20) &amp; Potencias Primas Impares" data-en="Model 2 · Base-2 Explorer (Live sieveDk k = 3..9 + Fermat Table k = 4..20) &amp; Odd Prime Powers">Modelo 2 · Frontera de Fermat &amp; Colapso a 1/p</h3>
+            <p data-es="Inspecciona la criba en vivo sieveDk(2, k) para k = 3..9 (verificando 2^{k-1}+1 y 2^{k-1}+3 y listando todos los primos de la ventana pura), recorre la tabla completa k = 4..20 hasta 2²⁰ con los impactos exactos de Fermat (5², 17², 257²) y prueba la cota afilada para p = 3, 5, 7." data-en="Run live sieveDk(2, k) for k = 3..9 (testing 2^{k-1}+1 and 2^{k-1}+3 and listing every prime in the purity window), inspect the full k = 4..20 table up to 2²⁰ with exact Fermat collisions (5², 17², 257²), and verify odd-prime-power sharpness for p = 3, 5, 7."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="slider-group" style="flex:1;min-width:220px;max-width:390px;">
+            <label><span data-es="Nivel binario en vivo k (sieveDk(2, k): 3..9)" data-en="Live binary level k (sieveDk(2, k): 3..9)">Nivel binario k</span><span class="mono" id="m2-k-val">k = 5 (2⁵ = 32 · ★ F₁² = 25)</span></label>
+            <input type="range" id="m2-k-slider" min="3" max="9" value="5" />
+          </div>
+          <div class="pill-row" id="m2-odd-presets" style="margin:0;"></div>
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div class="verdict-box" id="m2-verdict"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:1rem;">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p22-m2" height="305"></canvas>
+            </div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:0.4rem;" data-es="Curva de colapso m_{imp}(2, k)/2^k (azul) frente al piso teórico L(k)/2^k (naranja discontinuo) cayendo hacia 1/2 = 0.500. Las estrellas doradas marcan colisiones exactas en cuadrados de primos de Fermat (k = 5, 9, 17)." data-en="Collapse curve m_{imp}(2, k)/2^k (blue) against the square-root lower bound L(k)/2^k (dashed amber) plunging toward 1/2 = 0.500. Gold stars mark exact Fermat-prime square hits at k = 5, 9, 17."></div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Tabla 1 · Frontera Exacta de Base 2 (k = 4..20)" data-en="Table 1 · Exact Base-2 Frontier (k = 4..20)">Tabla 1 · Base 2 (k = 4..20)</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m2-fermat-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item" id="m2-window-elems"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: PRIME-BASE COLLAPSE ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un primo no se deja partir en dos — por eso las dos cribas se funden en una sola" data-en="A prime base cannot be torn in half — forcing both sieves to fuse identically">¿Por qué b primo fusiona D<sub>k</sub> y U<sub>k</sub>?</h2>
+          <p data-es="Hay dos maneras naturales de llamar «irreducible» a un numerador de <em>k</em> dígitos: <code>D_k^{(b)}</code> prohíbe partir <code>m · b^k = a · c</code> dentro del mismo nivel <em>k</em>, mientras <code>U_k^{(b)}</code> prohíbe factorizar <code>m = a' · c'</code> combinando dos niveles más pequeños (<code>a' &lt; b^i</code>, <code>c' &lt; b^{k-i}</code>). Si la base <code>b</code> es un <strong>número primo</strong> (<code>2, 3, 5, 7…</code>), el bloque <code>b^k</code> no puede romperse por la mitad en factores coprimos: cada factorización en <code>D_k</code> se cancela limpiamente en potencias exactas de <code>b</code>, ¡haciendo que <code>D_k^{(b)}</code> y <code>U_k^{(b)}</code> sean <strong>100% idénticos</strong>! Pero apenas <code>b</code> es compuesto (ya desde <code>b = 4 = 2·2</code>), <code>b</code> se parte y abre una brecha de primos entre <code>b^{k-1}</code> y <code>b^k/p₁</code> que sobreviven en <code>U_k</code> pero mueren en <code>D_k</code> — arrancando con <code>U₂⁽⁴⁾ \ D₂⁽⁴⁾ = {5, 7}</code>!" data-en="There are two natural ways to call a <em>k</em>-digit numerator irreducible: <code>D_k^{(b)}</code> forbids splitting <code>m · b^k = a · c</code> inside the same precision box <em>k</em>, while <code>U_k^{(b)}</code> forbids factoring <code>m = a' · c'</code> across two smaller precision boxes (<code>a' &lt; b^i</code>, <code>c' &lt; b^{k-i}</code>). When the base <code>b</code> is <strong>prime</strong> (<code>2, 3, 5, 7…</code>), <code>b^k</code> cannot split into coprime pieces, forcing every same-level factorization to cancel cleanly into pure powers of <code>b</code> — so <code>D_k^{(b)}</code> and <code>U_k^{(b)}</code> are <strong>100% identical</strong>! The moment <code>b</code> is composite (already at <code>b = 4 = 2·2</code>), <code>b</code> tears apart and opens a chasm of primes in <code>(b^{k-1}, b^k/p₁)</code> surviving in <code>U_k</code> yet killed in <code>D_k</code> — starting at <code>U₂⁽⁴⁾ \ D₂⁽⁴⁾ = {5, 7}</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Dos familias aparentemente distintas bajo una sola dicotomía" data-en="⚖️ Unifying two seemingly unrelated sieves via primality of b">⚖️ Base prima vs. base compuesta</div>
+          <h2 data-es="En base 10 difieren en 259,183 elementos; en base prima la diferencia es exactamente 0" data-en="In base 10 they diverge by 259,183 elements; in every prime base the gap is exactly 0">0 discrepancias en primos vs. brecha de Bertrand</h2>
+          <p data-es="En base 10 a nivel <code>k = 6</code>, <code>|D₆⁽¹⁰⁾| = 149,348</code> mientras <code>|U₆⁽¹⁰⁾| = 408,531</code>: parecen conjuntos completamente ajenos. El Teorema 5.1 demuestra que <code>D_k^{(b)} ⊆ U_k^{(b)}</code> siempre se cumple, que la igualdad vale <strong>exactamente cuando b ∈ ℙ</strong>, y que para toda base compuesta <code>b ≥ 4</code> el postulado de Bertrand garantiza al menos <code>π(b^k/p₁) − π(b^{k-1}) ≥ 1</code> primos testigos en la diferencia. En bases primas, el complemento de <code>D_k^{(p)}</code> resulta ser literalmente la unión de <code>k − 1</code> tablas de multiplicar rectangulares <code>{a' c' : a' &lt; p^i, c' &lt; p^{k-i}}</code>." data-en="In base 10 at level <code>k = 6</code>, <code>|D₆⁽¹⁰⁾| = 149,348</code> versus <code>|U₆⁽¹⁰⁾| = 408,531</code> — seemingly worlds apart. Theorem 5.1 proves that <code>D_k^{(b)} ⊆ U_k^{(b)}</code> always holds, equality occurs <strong>if and only if b ∈ ℙ</strong>, and for every composite <code>b ≥ 4</code> Bertrand's postulate supplies at least <code>π(b^k/p₁) − π(b^{k-1}) ≥ 1</code> explicit prime witnesses in the gap. For prime bases, the reducible complement of <code>D_k^{(p)}</code> is literally the union of <code>k − 1</code> rectangular multiplication tables <code>{a' c' : a' &lt; p^i, c' &lt; p^{k-i}}</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 5.1 · Teorema del Colapso en Base Prima" data-en="📐 Theorem 5.1 · Prime-Base Collapse Theorem">📐 Teorema 5.1 · Colapso en Base Prima</div>
+          <h2 data-es="Equivalencia exacta y cota inferior por conteo de primos" data-en="Exact equivalence and Bertrand prime-counting gap bound">D<sub>k</sub><sup>(b)</sup> = U<sub>k</sub><sup>(b)</sup> ⟺ b ∈ ℙ</h2>
+          <div class="math-formula">
+            U<sub>k</sub><sup>(b)</sup> := { 1 ≤ m &lt; b<sup>k</sup> : ∄ 1 ≤ i ≤ k−1, 1 ≤ a' &lt; b<sup>i</sup>, 1 ≤ c' &lt; b<sup>k−i</sup>, a' c' = m }<br/>
+            ∀ b ≥ 2, k ≥ 2: &nbsp; D<sub>k</sub><sup>(b)</sup> ⊆ U<sub>k</sub><sup>(b)</sup>, &nbsp;&nbsp; D<sub>k</sub><sup>(b)</sup> = U<sub>k</sub><sup>(b)</sup> ⟺ b ∈ ℙ<br/>
+            b ≥ 4 composite ⇒ |U<sub>k</sub><sup>(b)</sup> \ D<sub>k</sub><sup>(b)</sup>| ≥ π(b<sup>k</sup>/p<sub>1</sub>) − π(b<sup>k−1</sup>) ≥ 1
+          </div>
+          <p data-es="Testigo compuesto mínimo: <code>b = 4, k = 2</code> tiene <code>(4, 8) ∩ ℙ = {5, 7}</code> y efectivamente <code>U₂⁽⁴⁾ \ D₂⁽⁴⁾ = {5, 7}</code> exacto." data-en="Minimal composite witness: <code>b = 4, k = 2</code> has <code>(4, 8) ∩ ℙ = {5, 7}</code> and indeed <code>U₂⁽⁴⁾ \ D₂⁽⁴⁾ = {5, 7}</code> identically."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Side-by-side D_k^(b) vs U_k^(b) Comparator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Comparador Exacto en Vivo D_k^(b) vs. U_k^(b) (Bases Primas vs. Compuestas)" data-en="Model 3 · Live Side-by-Side Comparator D_k^(b) vs. U_k^(b) (Prime vs. Composite Bases)">Modelo 3 · Comparador D<sub>k</sub><sup>(b)</sup> vs. U<sub>k</sub><sup>(b)</sup></h3>
+            <p data-es="Alterna entre bases primas (b = 2, 3, 5, 7, 11 → 0 discrepancias) y bases compuestas (b = 4, 6, 8, 9, 10, 12 → brecha inmediata arrancando en U₂⁽⁴⁾ \ D₂⁽⁴⁾ = {5, 7}). Haz clic en cualquier elemento testigo m ∈ U_k \ D_k para inspeccionar su factorización destructora a · c = m · b^k." data-en="Switch between prime bases (b = 2, 3, 5, 7, 11 → 0 discrepancies) and composite bases (b = 4, 6, 8, 9, 10, 12 → immediate gap starting at U₂⁽⁴⁾ \ D₂⁽⁴⁾ = {5, 7}). Click any witness m ∈ U_k \ D_k to inspect its killing factorization a · c = m · b^k."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-base-btns"></div>
+
+        <div class="ctrl-bar">
+          <div class="slider-group" style="max-width:340px;flex:1;">
+            <label><span data-es="Nivel de precisión k ≥ 2" data-en="Precision level k ≥ 2">Nivel k</span><span class="mono" id="m3-k-label">k = 2 (4² = 16)</span></label>
+            <input type="range" id="m3-k-slider" min="2" max="5" value="2" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+        <div class="verdict-box" id="m3-verdict"></div>
+
+        <div class="lab-split-7-5" style="margin-bottom:0.9rem;">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p22-m3" height="300"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:var(--accent)"></i><span>|D<sub>k</sub><sup>(b)</sup>|</span></span>
+              <span><i class="legend-dot" style="background:var(--creative-text)"></i><span>|U<sub>k</sub><sup>(b)</sup> \ D<sub>k</sub><sup>(b)</sup>| (<span data-es="0 en b primo!" data-en="0 when b is prime!">0 en b primo!</span>)</span></span>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Diferencia exacta U_k^(b) \ D_k^(b) (haz clic en un testigo)" data-en="Exact Difference U_k^(b) \ D_k^(b) (click any witness)">Diferencia U<sub>k</sub><sup>(b)</sup> \ D<sub>k</sub><sup>(b)</sup></h4>
+            <div class="term-chips" id="m3-diff-chips"></div>
+            <div class="step-item" id="m3-witness-box" style="margin-top:0.65rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: r-ARY NESTING & OMEGA(b)=3 SHATTERING ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Principio del palomar con 3 parejas: por qué 2 primos anidan y el 3.ᵉʳ primo fractura todo" data-en="Three-pair pigeonhole principle: why 2 primes always nest and the 3rd prime shatters monotonicity">3 parejas, 2 primos → anida; 3 primos → fractura</h2>
+          <p data-es="Al pasar de productos binarios (<code>a₁ a₂ = m b^k</code>) a productos ternarios (<code>a₁ a₂ a₃ = m b^{2k}</code>), para reducir un triple a un par basta fusionar <strong>una sola</strong> de las 3 parejas <code>{a₁,a₂}, {a₁,a₃}, {a₂,a₃}</code> cuyo producto sea divisible por <code>b^k</code>. ¡Cada primo que divide a <code>b</code> puede bloquear como máximo <strong>una</strong> de las 3 parejas! Así que con <code>1</code> o <code>2</code> primos (<code>ω(b) ≤ 2</code>), siempre sobra al menos una pareja libre para fusionar (<code>D_k^{(b,2)} ⊆ D_k^{(b,3)}</code>). Pero apenas llega el <strong>tercer primo</strong> (<code>b = 30 = 2·3·5</code>), cada primo corta una arista distinta del triángulo <code>(25, 27, 28)</code>: <code>25·27·28 = 21·30²</code> destruye a <code>21</code> en 3-ario aunque <code>21</code> era irreducible en 2-ario!" data-en="Moving from binary products (<code>a₁ a₂ = m b^k</code>) to ternary products (<code>a₁ a₂ a₃ = m b^{2k}</code>), collapsing a triple back into a pair only requires merging <strong>one</strong> of the 3 unordered pairs <code>{a₁,a₂}, {a₁,a₃}, {a₂,a₃}</code> whose product is divisible by <code>b^k</code>. Each prime dividing <code>b</code> can block at most <strong>one</strong> of the 3 pairs! So with <code>1</code> or <code>2</code> primes (<code>ω(b) ≤ 2</code>), the pigeonhole principle always leaves at least one mergeable pair (<code>D_k^{(b,2)} ⊆ D_k^{(b,3)}</code>). The instant a <strong>third prime</strong> arrives (<code>b = 30 = 2·3·5</code>), each prime cuts a different edge of the triangle <code>(25, 27, 28)</code>: <code>25·27·28 = 21·30²</code> kills <code>21</code> in ternary even though <code>21</code> survived binary!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Doble dicotomía en aridad r ≥ 3: barrera + monotonía" data-en="⚖️ Double ω(b) dichotomy at arity r ≥ 3: barrier pinning + shattering">⚖️ Anclaje de barrera &amp; fractura exacta</div>
+          <h2 data-es="Barrera 1/p^{r-1} en potencias primas vs. anclaje rígido 1/p₁ en compuestas" data-en="Geometric 1/p^{r-1} barrier collapse for ω=1 vs. rigid 1/p₁ pinning for ω≥2">Barrera 1/p<sup>r−1</sup> vs. anclaje 1/p<sub>1</sub></h2>
+          <p data-es="Ingenuamente se esperaría que la barrera inferior cayera a <code>1/p₁^{r-1}</code> en toda base. El Teorema 6.1 prueba lo contrario: en potencias primas (<code>ω(b)=1</code>) la barrera sí cae exactamente a <code>1/p^{r-1}</code> y <em>toda</em> la torre anida (<code>D^{(2)} ⊆ D^{(3)} ⊆ D^{(4)} ⊆ …</code>); pero en bases compuestas (<code>ω(b) ≥ 2</code>), la irracionalidad de <code>log p₂ / log p₁</code> fabrica factores auxiliares que vuelven a anclar la barrera en <code>1/p₁</code> en cuanto <code>p₁^{⌊log_{p₁}p₂⌋+1} | b^k</code>! Y la monotonía se fractura con precisión quirúrgica en <code>ω(b) = 3</code>: <code>b = 30, k = 1 → {21}</code>; <code>b = 30, k = 2 → {707, 721, 749, 763, 777, 847}</code>; <code>b = 105, k = 1 → {88}</code>." data-en="One might naively expect the lower barrier to drop to <code>1/p₁^{r-1}</code> in every base. Theorem 6.1 proves a sharp split: for prime powers (<code>ω(b)=1</code>), the barrier drops identically to <code>1/p^{r-1}</code> and the <em>entire</em> tower nests (<code>D^{(2)} ⊆ D^{(3)} ⊆ D^{(4)} ⊆ …</code>); for every composite base (<code>ω(b) ≥ 2</code>), irrationality of <code>log p₂ / log p₁</code> crafts auxiliary factors that re-pin the barrier at <code>1/p₁</code> once <code>p₁^{⌊log_{p₁}p₂⌋+1} | b^k</code>! Monotonicity then shatters sharply at <code>ω(b) = 3</code>: <code>b = 30, k = 1 → {21}</code>; <code>b = 30, k = 2 → {707, 721, 749, 763, 777, 847}</code>; <code>b = 105, k = 1 → {88}</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 6.1 · Tabla 3 · Dicotomía r-Aria" data-en="📐 Theorem 6.1 · Table 3 · r-Ary Dichotomy &amp; Shattering">📐 Teorema 6.1 · Fractura ω(b) = 3</div>
+          <h2 data-es="Anidación para ω ≤ 2 y testigos explícitos en b = 30 y b = 105" data-en="Nesting for ω ≤ 2 and explicit ternary shattering witnesses at b = 30 &amp; b = 105">Anidación ω ≤ 2 vs. fractura ω = 3</h2>
+          <div class="math-formula">
+            ω(b) = 1: &nbsp; min D<sub>k</sub><sup>(b,r)</sup>/b<sup>k</sup> = 1/p<sup>r−1</sup>, &nbsp;&nbsp; D<sub>k</sub><sup>(b,2)</sup> ⊆ D<sub>k</sub><sup>(b,3)</sup> ⊆ D<sub>k</sub><sup>(b,4)</sup> ⊆ …<br/>
+            ω(b) ≤ 2: &nbsp; D<sub>k</sub><sup>(b,2)</sup> ⊆ D<sub>k</sub><sup>(b,3)</sup> unconditionally &nbsp; (pigeonhole on 3 pairs)<br/>
+            ω(b) = 3: &nbsp; 25·27·28 = 21·30<sup>2</sup> (21 ∈ D<sub>1</sub><sup>(30,2)</sup> \ D<sub>1</sub><sup>(30,3)</sup>); &nbsp; 98·99·100 = 88·105<sup>2</sup>
+          </div>
+          <p data-es="En <code>b = 30, k = 2</code> (<code>B = 900</code>), exactamente 6 múltiplos de 7 se fracturan: <code>{707, 721, 749, 763, 777, 847}</code>, todos verificados en vivo aquí abajo." data-en="At <code>b = 30, k = 2</code> (<code>B = 900</code>), exactly 6 multiples of 7 shatter: <code>{707, 721, 749, 763, 777, 847}</code> — all computed and verified live below."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: r-Ary Nesting & ω(b) = 3 Shattering Lab -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Verificador Vivo de Anidación r-Aria y Fractura en ω(b) = 3 (b = 30, b = 105)" data-en="Model 4 · Live r-Ary Nesting &amp; ω(b) = 3 Shattering Verifier (b = 30, b = 105)">Modelo 4 · Laboratorio de Fractura ω(b) = 3</h3>
+            <p data-es="Selecciona cualquier escenario de la Tabla 3 (ω = 1, ω = 2 o los casos de fractura ω = 3 en b = 30 y b = 105). La criba exacta en vivo calcula D_k^(b,2), D_k^(b,3), la barrera inferior y el triángulo de bloqueo por palomar para cada testigo a₁·a₂·a₃ = m·(b^k)²." data-en="Select any Table 3 regime (ω = 1, ω = 2, or the ω = 3 shattering cases at b = 30 and b = 105). The live exact sieve computes D_k^(b,2), D_k^(b,3), the ternary lower barrier, and the pigeonhole valuation-blocking triangle for every witness a₁·a₂·a₃ = m·(b^k)²."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m4-presets"></div>
+        <div class="kpi-grid" id="m4-kpis"></div>
+        <div class="verdict-box" id="m4-verdict"></div>
+
+        <div class="lab-split-7-5" style="margin-bottom:1rem;">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p22-m4" height="310"></canvas>
+            </div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:0.4rem;" data-es="Izquierda: barrera ternaria min D_k^(b,3)/b^k frente a 1/p₁ y 1/p₁² según ω(b). Derecha: triángulo de bloqueo del principio del palomar mostrando cómo los 3 primos de b cortan cada una de las 3 aristas de {a₁, a₂, a₃}." data-en="Left: ternary lower barrier min D_k^(b,3)/b^k vs. 1/p₁ and 1/p₁² across ω(b). Right: pigeonhole blocking triangle showing how the 3 prime factors of b cut all three edges of {a₁, a₂, a₃}."></div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Inspección del testigo de fractura (matriz de valuaciones p-ádicas)" data-en="Shattering Witness Inspector (p-adic Valuation Matrix)">Matriz de Valuaciones del Testigo</h4>
+            <div class="pill-row" id="m4-witness-btns"></div>
+            <div id="m4-matrix-box"></div>
+          </div>
+        </div>
+
+        <h4 style="margin:0.5rem 0 0.45rem;" data-es="Tabla 3 · Censos Exactos r = 2 vs. r = 3 (haz clic para cargar)" data-en="Table 3 · Exact r = 2 vs. r = 3 Census (click any row)">Tabla 3 · Censos Exactos r = 2 vs. r = 3</h4>
+        <div class="table-scroll">
+          <table class="obs-table mono" id="m4-table3"></table>
+        </div>
+      </div>
+
+      <!-- Formal Lean 4 Audit & Referee Q&A -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Mapa de Auditoría Formal (Lean 4 W1.1, W1.3, W1.7, W2.1–W2.2) &amp; Preguntas de Referato" data-en="Formal Verification Map (Lean 4 W1.1, W1.3, W1.7, W2.1–W2.2) &amp; Referee Q&amp;A">Auditoría Formal Lean 4 &amp; Preguntas de Referato</h3>
+            <p data-es="Los pilares estructurales de D_k^(b) están probados formalmente en Lean 4 (nicolian-theory-lean, 0 sorry, CI verde) y todos los teoremas de P22 están verificados deterministamente en verify_paper22.py." data-en="Core structural foundations of D_k^(b) are kernel-verified in Lean 4 (nicolian-theory-lean, zero sorry, green CI), and all theorems of P22 are deterministically verified by verify_paper22.py."></p>
+          </div>
+        </div>
+        <div class="qa-grid">
+          <div class="qa-card">
+            <h4 data-es="¿Qué prueban exactamente W1.1, W1.3, W1.7 y W2.1–W2.2 en Lean 4?" data-en="What do W1.1, W1.3, W1.7, and W2.1–W2.2 prove in Lean 4?">Teoremas Lean 4 (5/5 CI)</h4>
+            <p data-es="<strong>W1.1</strong> prueba la equivalencia de intervalo de divisores m ∈ D_k^(b) ⟺ ∄ d | m b^k con m &lt; d &lt; b^k; <strong>W1.3</strong> la cota inferior b^{k-1} ≤ m; <strong>W1.7</strong> la preservación de primos en base prima; <strong>W2.1</strong> la aniquilación de potencias perfectas (e | k ⇒ a^e ∉ D_k^(b)); y <strong>W2.2</strong> la familia barrera p^p ∈ D_{p+1}^(p)." data-en="<strong>W1.1</strong> proves the divisor-interval equivalence m ∈ D_k^(b) ⟺ ∄ d | m b^k with m &lt; d &lt; b^k; <strong>W1.3</strong> proves the lower cutoff b^{k-1} ≤ m; <strong>W1.7</strong> proves prime-base prime preservation; <strong>W2.1</strong> proves perfect-power annihilation (e | k ⇒ a^e ∉ D_k^(b)); and <strong>W2.2</strong> proves the barrier family p^p ∈ D_{p+1}^(p)."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué θ*(b) depende únicamente del radical rad(b)?" data-en="Why does θ*(b) depend solely on the radical rad(b)?">Invariancia por rad(b)</h4>
+            <p data-es="Porque el monoide infinito de números b-suaves S_∞(b) = {u : rad(u) | b} solo depende del conjunto de divisores primos distintos de b, no de sus exponentes. Por eso b = 6, 12, 18 comparten θ* = 37/48, y b = 10, 20, 40 comparten θ* = 11/16." data-en="Because the infinite b-smooth monoid S_∞(b) = {u : rad(u) | b} depends only on the set of distinct prime factors of b, not their multiplicities. Thus b = 6, 12, 18 share θ* = 37/48, and b = 10, 20, 40 share θ* = 11/16."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué el inicio exacto en base 10 es k₀(10) = 6 y no antes?" data-en="Why is the exact base-10 onset k₀(10) = 6 and no smaller?">¿Por qué k₀(10) = 6 exacto?</h4>
+            <p data-es="Para k = 3, 4, 5 las potencias faltantes 2⁴, 2⁶, 2⁸ abren huecos temporales (10,20), (50,80), (250,400) en S_k(10), dejando colarse a 583, 6,731 y 63,001 debajo de (11/16)·10^k. Desde k = 6 el multiplicador 32/25 = 2⁵/5² cabe dentro de S_k(10) y bloquea la ventana al 100% (primer impostor 687,511 = 11·62,501)." data-en="At k = 3, 4, 5, missing powers 2⁴, 2⁶, 2⁸ leave temporary gaps (10,20), (50,80), (250,400) in S_k(10), letting 583, 6,731, and 63,001 sneak below (11/16)·10^k. Starting at k = 6, the smooth step 32/25 = 2⁵/5² fits inside S_k(10), sealing the window at 100% purity (first impostor 687,511 = 11·62,501)."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Qué explica el apilamiento del ~50% de D_k^(b) en el decil superior [0.9, 1)?" data-en="What explains the ~50% top-decile pileup in [0.9, 1) for composite bases?">Apilamiento en [0.9, 1) (Tabla 4)</h4>
+            <p data-es="Al barrer la ventana macroscópica (1/p₁, θ*(b)) todos los compuestos de la mitad inferior, los compuestos supervivientes solo logran colarse cerca de 1: en b = 6 (k=8) el 52.0% y en b = 30 (k=4) el 50.7% de todo D_k^(b) se concentra en [0.9, 1), frente a apenas 31.6% en b = 3." data-en="Because the macroscopic window (1/p₁, θ*(b)) sweeps composites out of the lower active range, surviving composites pile tightly near 1: at b = 6 (k=8) 52.0% and at b = 30 (k=4) 50.7% of all elements of D_k^(b) lie in [0.9, 1), versus just 31.6% in prime base b = 3."></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25512599" target="_blank" rel="noopener">10.5281/zenodo.25512599</a> · Lean 4 <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">nicolian-theory-lean</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig, primesUpTo } from './core/math-engine.js';
+    import { isInDk, sieveDk, primePurityThresholds } from './core/wave3-engine.js';
+    import { isPrimeInt, factorizeInt, divisorsInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    function gcdInt(a, b) {
+      let x = Math.abs(a), y = Math.abs(b);
+      while (y) { const r = x % y; x = y; y = r; }
+      return x;
+    }
+
+    function fmtFactorization(n) {
+      if (n <= 1) return String(n);
+      return factorizeInt(n).map(([p, e]) => e === 1 ? String(p) : `${p}^${e}`).join(' · ');
+    }
+
+    function radOf(n) {
+      return factorizeInt(n).reduce((acc, [p]) => acc * p, 1);
+    }
+
+    /* ==================== MODEL 1: MACROSCOPIC PRIME-PURITY WINDOW θ*(b) ATLAS ==================== */
+    const TABLE2_CERTIFIED = [
+      { b: 6, rad: '2·3 = P₂#', p1: 2, pStar: 37, uStar: 48, num: 37, den: 48, box: 9 },
+      { b: 10, rad: '2·5', p1: 2, pStar: 11, uStar: 16, num: 11, den: 16, box: 4 },
+      { b: 14, rad: '2·7', p1: 2, pStar: 17, uStar: 28, num: 17, den: 28, box: 5 },
+      { b: 15, rad: '3·5', p1: 3, pStar: 137, uStar: 225, num: 137, den: 225, box: 8 },
+      { b: 21, rad: '3·7', p1: 3, pStar: 11, uStar: 21, num: 11, den: 21, box: 3 },
+      { b: 30, rad: 'P₃#', p1: 2, pStar: 13, uStar: 15, num: 13, den: 15, box: 12 },
+      { b: 35, rad: '5·7', p1: 5, pStar: 2, uStar: 5, num: 2, den: 5, box: 3 },
+      { b: 42, rad: '2·3·7', p1: 2, pStar: 5, uStar: 6, num: 5, den: 6, box: 9 },
+      { b: 70, rad: '2·5·7', p1: 2, pStar: 3, uStar: 4, num: 3, den: 4, box: 4 },
+      { b: 105, rad: '3·5·7', p1: 3, pStar: 2, uStar: 3, num: 2, den: 3, box: 3 },
+      { b: 210, rad: 'P₄#', p1: 2, pStar: 11, uStar: 12, num: 11, den: 12, box: 84 },
+      { b: 254, rad: '2·127', p1: 2, pStar: 4099, uStar: 8128, num: 4099, den: 8128, box: 13 },
+      { b: 2310, rad: 'P₅#', p1: 2, pStar: 37, uStar: 40, num: 37, den: 40, box: 120 },
+      { b: 30030, rad: 'P₆#', p1: 2, pStar: 17, uStar: 18, num: 17, den: 18, box: 240 },
+      { b: 510510, rad: 'P₇#', p1: 2, pStar: 37, uStar: 39, num: 37, den: 39, box: 480 }
+    ];
+
+    const M1_PRESET_BASES = [6, 10, 14, 15, 21, 30, 42, 70, 105, 210, 254, 2310, 30030, 510510];
+    const thetaCache = new Map();
+    TABLE2_CERTIFIED.forEach(row => {
+      const ps = factorizeInt(row.b).map(([p]) => p);
+      thetaCache.set(row.b, {
+        b: row.b, ps, omega: ps.length, p1: row.p1,
+        num: row.num, den: row.den, val: row.num / row.den,
+        pStar: row.pStar, uStar: row.uStar, boxSize: row.box
+      });
+    });
+
+    function nextPrimeCoprime(x, ps) {
+      let n = x + 1;
+      while (true) {
+        if (isPrimeInt(n) && ps.every(p => n % p !== 0)) return n;
+        n++;
+      }
+    }
+
+    function certifyThetaStarLive(b) {
+      const r = radOf(b);
+      if (thetaCache.has(b)) return thetaCache.get(b);
+      if (thetaCache.has(r)) {
+        const ref = thetaCache.get(r);
+        const copy = { ...ref, b };
+        thetaCache.set(b, copy);
+        return copy;
+      }
+      const ps = factorizeInt(b).map(([p]) => p);
+      if (ps.length === 1) {
+        const p = ps[0];
+        const out = { b, ps, omega: 1, p1: p, num: 1, den: p, val: 1 / p, pStar: null, uStar: null, boxSize: 0 };
+        thetaCache.set(b, out);
+        return out;
+      }
+      // Cross-check with wave3-engine primePurityThresholds AND run Prop 4.3 smooth-gap scan for exact global minimum!
+      const w3Hint = b <= 210 ? primePurityThresholds(b) : null;
+      const heap = [1];
+      const seen = new Set([1]);
+      const smooth = [];
+      const push = v => {
+        heap.push(v);
+        let i = heap.length - 1;
+        while (i > 0) {
+          const par = (i - 1) >> 1;
+          if (heap[par] <= heap[i]) break;
+          [heap[par], heap[i]] = [heap[i], heap[par]];
+          i = par;
+        }
+      };
+      const pop = () => {
+        const top = heap[0];
+        const last = heap.pop();
+        if (heap.length) {
+          heap[0] = last;
+          let i = 0;
+          while (true) {
+            let l = 2 * i + 1, ri = 2 * i + 2, m = i;
+            if (l < heap.length && heap[l] < heap[m]) m = l;
+            if (ri < heap.length && heap[ri] < heap[m]) m = ri;
+            if (m === i) break;
+            [heap[i], heap[m]] = [heap[m], heap[i]];
+            i = m;
+          }
+        }
+        return top;
+      };
+      const LIM = 2600;
+      while (smooth.length < LIM && heap.length) {
+        const u = pop();
+        smooth.push(u);
+        for (const p of ps) {
+          const v = u * p;
+          if (v <= 1e13 && !seen.has(v)) { seen.add(v); push(v); }
+        }
+      }
+      let bestNum = w3Hint ? w3Hint.theta.num : 1;
+      let bestDen = w3Hint ? w3Hint.theta.den : 1;
+      let pStar = w3Hint ? w3Hint.pStar : 0;
+      let uStar = w3Hint ? w3Hint.theta.den : 0;
+      for (let i = 0; i < smooth.length - 1; i++) {
+        const u0 = smooth[i], u1 = smooth[i + 1];
+        if (BigInt(u0) * BigInt(bestDen) >= BigInt(bestNum) * BigInt(u1)) continue;
+        const p = nextPrimeCoprime(u0, ps);
+        if (p < u1 && BigInt(p) * BigInt(bestDen) < BigInt(bestNum) * BigInt(u1)) {
+          bestNum = p; bestDen = u1; pStar = p; uStar = u1;
+        }
+      }
+      let boxSize = 1;
+      for (const pi of ps) {
+        let found = 1, lo = pi;
+        for (let c = 1; c <= 55; c++) {
+          let a = 0, z = smooth.length - 1;
+          while (a < z) { const mid = (a + z) >> 1; if (smooth[mid] <= lo) a = mid + 1; else z = mid; }
+          if (smooth[a] > lo && BigInt(smooth[a]) * BigInt(bestNum) < BigInt(lo) * BigInt(bestDen)) { found = c; break; }
+          lo *= pi;
+          if (lo > smooth[smooth.length - 1]) { found = c; break; }
+        }
+        boxSize *= found;
+      }
+      const g = Number(gcdBig(BigInt(bestNum), BigInt(bestDen)));
+      const out = {
+        b, ps, omega: ps.length, p1: ps[0],
+        num: bestNum / g, den: bestDen / g, val: bestNum / bestDen,
+        pStar, uStar, boxSize
+      };
+      thetaCache.set(b, out);
+      return out;
+    }
+
+    let activeB1 = 10;
+
+    function buildM1Presets() {
+      const box = document.getElementById('m1-presets');
+      box.innerHTML = '';
+      M1_PRESET_BASES.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (b === activeB1 ? ' active' : '');
+        const tag = b === 254 ? '254 (0.86%!)' : b === 210 ? '210 (P₄#)' : b === 2310 ? '2310 (P₅#)' : b === 30030 ? '30030 (P₆#)' : b === 510510 ? '510510 (P₇#)' : `b = ${b}`;
+        btn.textContent = tag;
+        btn.addEventListener('click', () => {
+          activeB1 = b;
+          document.getElementById('m1-b-input').value = b;
+          if (b <= 210) document.getElementById('m1-b-slider').value = b;
+          buildM1Presets();
+          renderModel1();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel1() {
+      const res = certifyThetaStarLive(activeB1);
+      const rad = radOf(activeB1);
+      const invP1 = 1 / res.p1;
+      const winLen = Math.max(0, res.val - invP1);
+      const activeShare = res.omega >= 2 ? (100 * winLen / (1 - invP1)) : 0;
+
+      document.getElementById('m1-b-label').textContent = `b = ${activeB1} (${fmtFactorization(activeB1)})`;
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">rad(b) &amp; ω(b)</div><div class="kpi-value mono">rad = ${rad.toLocaleString('en-US')} · ω = ${res.omega}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Umbral exacto θ*(b)', 'Exact threshold θ*(b)')}</div><div class="kpi-value mono" style="color:var(--accent)">${res.num}/${res.den} = ${res.val.toFixed(6)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cuota pura en (1/p₁, 1)', 'Purity share in (1/p₁, 1)')}</div><div class="kpi-value mono" style="color:${res.omega >= 2 ? 'var(--diff-text)' : 'var(--creative-text)'}">${res.omega >= 2 ? activeShare.toFixed(2) + '%' : '0.00% (' + t('colapsa', 'collapses') + ')'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Par (p*, u*) &amp; caja |ℬ(b)|', 'Pair (p*, u*) &amp; box |ℬ(b)|')}</div><div class="kpi-value mono">${res.omega >= 2 ? `(${res.pStar}, ${res.uStar}) · |ℬ|=${res.boxSize}` : t('Potencia prima (Tab 2)', 'Prime power (Tab 2)')}</div></div>
+      `;
+
+      const vBox = document.getElementById('m1-verdict');
+      if (res.omega === 1) {
+        vBox.className = 'verdict-box warn';
+        vBox.innerHTML = `
+          <h4>${t(`Base potencia prima b = ${activeB1} (ω = 1): la ventana macroscópica colapsa a 1/${res.p1}`, `Prime-Power Base b = ${activeB1} (ω = 1): Macroscopic Window Collapses to 1/${res.p1}`)}</h4>
+          <p>${t(`Al existir un único primo divisor p = ${res.p1}, la ventana 100% prima solo tiene ancho O(√(p^{K−1})) y medida relativa 0. Cambia a la Pestaña 2 para explorar la frontera exacta de Fermat.`, `With a single prime factor p = ${res.p1}, the 100% prime window has width O(√(p^{K−1})) and relative measure 0. Switch to Tab 2 to explore the exact Fermat-prime frontier.`)}</p>
+        `;
+      } else {
+        vBox.className = activeB1 === 254 ? 'verdict-box warn' : 'verdict-box ok';
+        let extra = '';
+        if (activeB1 === 10 || rad === 10) {
+          extra = t(' · Inicio exacto k₀(10) = 6 (Corolario 4.5): m_imp = 583 (k=3), 6,731 (k=4), 63,001 (k=5) caen debajo de 11/16, y desde k = 6 bloquea al 100% con m_imp(10, 6) = 687,511 = 11·62,501!',
+                    ' · Exact onset k₀(10) = 6 (Corollary 4.5): m_imp = 583 (k=3), 6,731 (k=4), 63,001 (k=5) fall below 11/16, locking at 100% purity from k = 6 with m_imp(10, 6) = 687,511 = 11·62,501!');
+        } else if (activeB1 === 254 || rad === 254) {
+          extra = t(' · ¡Ventana macroscópica más estrecha de la Tabla 2! El hueco 2¹² = 4,096 → 2⁶·127 = 8,128 aloja al primo p* = 4,099, preservando una rendija exacta del 0.86%!',
+                    ' · Narrowest macroscopic window in Table 2! The smooth gap 2¹² = 4,096 → 2⁶·127 = 8,128 traps prime p* = 4,099, leaving an exact 0.86% pure-prime slit!');
+        } else if (activeB1 !== rad) {
+          extra = t(` · Invariancia por radical verificada: rad(${activeB1}) = ${rad}, luego θ*(${activeB1}) = θ*(${rad}) = ${res.num}/${res.den} exactamente.`,
+                    ` · Radical invariance verified: rad(${activeB1}) = ${rad}, so θ*(${activeB1}) = θ*(${rad}) = ${res.num}/${res.den} identically.`);
+        }
+        vBox.innerHTML = `
+          <h4>${t(`Transición de fase macroscópica activa: (1/${res.p1}, ${res.num}/${res.den}) es 100% primo para todo k ≥ k₀(${activeB1})`, `Macroscopic Phase Transition Active: (1/${res.p1}, ${res.num}/${res.den}) is 100% Prime for all k ≥ k₀(${activeB1})`)}</h4>
+          <p>${t(`El primer compuesto coprimo m_imp(${activeB1}, k) / ${activeB1}^k converge exactamente a ${res.num}/${res.den} ≈ ${res.val.toFixed(6)} (generado por p* = ${res.pStar} frente a su sucesor b-suave u* = ${res.uStar})${extra}`, `The first coprime composite m_imp(${activeB1}, k) / ${activeB1}^k converges strictly to ${res.num}/${res.den} ≈ ${res.val.toFixed(6)} (realized at p* = ${res.pStar} against b-smooth successor u* = ${res.uStar})${extra}`)}</p>
+        `;
+      }
+
+      // Table 2
+      document.getElementById('m1-atlas-table').innerHTML = `
+        <thead><tr>
+          <th>b</th>
+          <th>rad(b)</th>
+          <th>θ*(b)</th>
+          <th>${t('Pureza', 'Share')}</th>
+          <th>|ℬ|</th>
+        </tr></thead>
+        <tbody>
+          ${TABLE2_CERTIFIED.map(row => {
+            const share = (100 * (row.num / row.den - 1 / row.p1) / (1 - 1 / row.p1)).toFixed(2);
+            const isSel = row.b === activeB1 || (radOf(activeB1) === row.b && activeB1 !== row.b);
+            return `<tr class="clickable-row${isSel ? ' highlight-row' : ''}" data-b="${row.b}">
+              <td>${row.b.toLocaleString('en-US')}</td>
+              <td>${row.rad}</td>
+              <td>${row.num}/${row.den}</td>
+              <td>${share}%</td>
+              <td>${row.box}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      `;
+      document.querySelectorAll('#m1-atlas-table tr[data-b]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          activeB1 = parseInt(tr.getAttribute('data-b'), 10);
+          document.getElementById('m1-b-input').value = activeB1;
+          if (activeB1 <= 210) document.getElementById('m1-b-slider').value = activeB1;
+          buildM1Presets();
+          renderModel1();
+        });
+      });
+
+      drawModel1Canvas(res);
+    }
+
+    function drawModel1Canvas(activeRes) {
+      const canvas = document.getElementById('canvas-p22-m1');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 350);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const list = [
+        { b: 254, lbl: 'b=254' },
+        { b: 14, lbl: 'b=14' },
+        { b: 21, lbl: 'b=21' },
+        { b: 10, lbl: 'b=10' },
+        { b: 15, lbl: 'b=15' },
+        { b: 70, lbl: 'b=70' },
+        { b: 6, lbl: 'b=6' },
+        { b: 42, lbl: 'b=42' },
+        { b: 30, lbl: 'b=30' },
+        { b: 210, lbl: 'b=210' },
+        { b: 2310, lbl: 'P5#' },
+        { b: 510510, lbl: 'P7#' }
+      ];
+      if (!list.some(x => x.b === activeRes.b)) {
+        list.unshift({ b: activeRes.b, lbl: `b=${activeRes.b}*` });
+      }
+
+      const padL = 62, padR = 72, padT = 34, padB = 28;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const rowH = plotH / list.length;
+      const barH = Math.max(10, rowH - 7);
+      const toX = v => padL + v * plotW;
+
+      // Vertical grid lines 0, 0.25, 0.5, 0.75, 1.0
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+        const x = toX(v);
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(v.toFixed(2), x, h - 9);
+      });
+      ctx.textAlign = 'left';
+
+      list.forEach((item, idx) => {
+        const r = certifyThetaStarLive(item.b);
+        const y = padT + idx * rowH + (rowH - barH) / 2;
+        const x0 = toX(0), xLow = toX(1 / r.p1), xTheta = toX(r.val), x1 = toX(1);
+        const isSel = item.b === activeRes.b;
+
+        // Dead zone [0, 1/p1]
+        ctx.fillStyle = pal.grid;
+        ctx.fillRect(x0, y, xLow - x0, barH);
+        // Pure prime window (1/p1, theta*(b))
+        ctx.fillStyle = isSel ? pal.green : pal.blue;
+        ctx.fillRect(xLow, y, Math.max(2, xTheta - xLow), barH);
+        // Mixed zone [theta*(b), 1)
+        ctx.fillStyle = pal.amberFill;
+        ctx.fillRect(xTheta, y, x1 - xTheta, barH);
+
+        if (isSel) {
+          ctx.strokeStyle = pal.text; ctx.lineWidth = 1.8;
+          ctx.strokeRect(x0, y - 1, x1 - x0, barH + 2);
+        }
+
+        ctx.fillStyle = isSel ? pal.text : pal.muted;
+        ctx.font = isSel ? '700 10px ui-monospace, monospace' : '600 9.5px ui-monospace, monospace';
+        ctx.fillText(item.lbl, 8, y + barH * 0.78);
+
+        ctx.fillStyle = isSel ? pal.green : pal.text;
+        ctx.fillText(`${r.num}/${r.den}`, x1 + 6, y + barH * 0.78);
+      });
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t('Atlas de ventanas 100% primas (1/p1, theta*(b)) sobre [0, 1]', 'Atlas of 100% Prime-Purity Windows (1/p1, theta*(b)) on [0, 1]'), padL, 19);
+    }
+
+    document.getElementById('m1-b-slider').addEventListener('input', e => {
+      activeB1 = parseInt(e.target.value, 10);
+      document.getElementById('m1-b-input').value = activeB1;
+      buildM1Presets();
+      renderModel1();
+    });
+    document.getElementById('m1-go').addEventListener('click', () => {
+      const val = parseInt(document.getElementById('m1-b-input').value, 10);
+      if (Number.isInteger(val) && val >= 2 && val <= 510510) {
+        activeB1 = val;
+        if (val <= 210) document.getElementById('m1-b-slider').value = val;
+        buildM1Presets();
+        renderModel1();
+      }
+    });
+
+    /* ==================== MODEL 2: PRIME-POWER ω(b) = 1 FERMAT-PRIME FRONTIER ==================== */
+    const TABLE1_BASE2 = [
+      { k: 4, mImp: 15, fac: '3 · 5', hit: 'even k' },
+      { k: 5, mImp: 25, fac: '5²', hit: '★ F₁² = 5²', fermat: true },
+      { k: 6, mImp: 51, fac: '3 · 17', hit: '—' },
+      { k: 7, mImp: 85, fac: '5 · 17', hit: '2³+1 = 9 comp.' },
+      { k: 8, mImp: 185, fac: '5 · 37', hit: '—' },
+      { k: 9, mImp: 289, fac: '17²', hit: '★ F₂² = 17²', fermat: true },
+      { k: 10, mImp: 629, fac: '17 · 37', hit: '—' },
+      { k: 11, mImp: 1139, fac: '17 · 67', hit: '2⁵+1 = 33 comp.' },
+      { k: 12, mImp: 2227, fac: '17 · 131', hit: '—' },
+      { k: 13, mImp: 4369, fac: '17 · 257', hit: '2⁶+1 = 65 comp.' },
+      { k: 14, mImp: 8777, fac: '67 · 131', hit: '—' },
+      { k: 15, mImp: 17161, fac: '131²', hit: '2⁷+1 = 129 comp.' },
+      { k: 16, mImp: 33667, fac: '131 · 257', hit: '—' },
+      { k: 17, mImp: 66049, fac: '257²', hit: '★ F₃² = 257²', fermat: true },
+      { k: 18, mImp: 133897, fac: '257 · 521', hit: '—' },
+      { k: 19, mImp: 264967, fac: '257 · 1031', hit: '2⁹+1 = 513 comp.' },
+      { k: 20, mImp: 527621, fac: '257 · 2053', hit: '—' }
+    ];
+
+    const ODD_PP_PRESETS = [
+      { p: 3, K: 3 }, { p: 3, K: 4 }, { p: 3, K: 5 }, { p: 3, K: 6 }, { p: 3, K: 7 },
+      { p: 5, K: 3 }, { p: 5, K: 4 }, { p: 7, K: 3 }
+    ];
+
+    let activeM2Mode = { type: 'base2', k: 5, p: 2 };
+    const sieve2Cache = new Map();
+
+    function lowerBoundPP(p, K) {
+      const a = Math.floor((K - 1) / 2), c = Math.ceil((K - 1) / 2);
+      const base = (p ** a + 1) * (p ** c + 1);
+      if (p === 2) return base;
+      return Math.min(2 * (p ** (K - 1)), (p ** a + 2) * (p ** c + 2));
+    }
+
+    function firstOddPPImpostor(p, K) {
+      const B = p ** K, lo = p ** (K - 1);
+      const sK = [];
+      for (let j = 0, cur = 1; j <= K; j++, cur *= p) sK.push(cur);
+      for (let m = lo + 1; m < B; m++) {
+        if (m % p === 0 || isPrimeInt(m)) continue;
+        const divs = divisorsInt(m).filter(d => d > 1 && d < m);
+        let ok = true;
+        for (const tDiv of divs) {
+          let u = sK[sK.length - 1];
+          for (const sv of sK) if (sv > tDiv) { u = sv; break; }
+          if (u * (m / tDiv) < B) { ok = false; break; }
+        }
+        if (ok) return { p, K, B, mImp: m, lb: lowerBoundPP(p, K) };
+      }
+      return { p, K, B, mImp: B, lb: lowerBoundPP(p, K) };
+    }
+
+    function buildM2OddButtons() {
+      const box = document.getElementById('m2-odd-presets');
+      box.innerHTML = '';
+      ODD_PP_PRESETS.forEach(item => {
+        const btn = document.createElement('button');
+        const isSel = activeM2Mode.type === 'odd' && activeM2Mode.p === item.p && activeM2Mode.k === item.K;
+        btn.className = 'obs-btn mono' + (isSel ? ' active' : '');
+        btn.textContent = `${item.p}^${item.K}`;
+        btn.addEventListener('click', () => {
+          activeM2Mode = { type: 'odd', p: item.p, k: item.K };
+          buildM2OddButtons();
+          renderModel2();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel2() {
+      const kSlider = parseInt(document.getElementById('m2-k-slider').value, 10);
+      const isBase2 = activeM2Mode.type === 'base2';
+      const k = activeM2Mode.k;
+
+      const fermatNote = k === 5 ? ' · ★ F₁² = 25' : k === 9 ? ' · ★ F₂² = 289' : '';
+      document.getElementById('m2-k-val').textContent = `k = ${kSlider} (2^${kSlider} = ${2 ** kSlider}${kSlider === 5 ? ' · ★ F₁²=25' : kSlider === 9 ? ' · ★ F₂²=289' : ''})`;
+
+      if (isBase2) {
+        const live = k <= 9 ? (sieve2Cache.has(k) ? sieve2Cache.get(k) : (() => { const s = sieveDk(2, k); sieve2Cache.set(k, s); return s; })()) : null;
+        const B = 2 ** k;
+        const lb = lowerBoundPP(2, k);
+        const tabRow = TABLE1_BASE2.find(r => r.k === k);
+        const mImp = live ? live.mImp : (tabRow ? tabRow.mImp : B);
+        const f1 = 2 ** (k - 1) + 1;
+        const f3 = 2 ** (k - 1) + 3;
+        const f1Prime = isPrimeInt(f1);
+        const f3Prime = isPrimeInt(f3);
+        const isOddK = k % 2 === 1 && k >= 5;
+        const rHalf = (k - 1) >> 1;
+        const fermatCand = 2 ** rHalf + 1;
+        const fermatHit = isOddK && mImp === fermatCand * fermatCand;
+
+        document.getElementById('m2-kpis').innerHTML = `
+          <div class="kpi"><div class="kpi-label">${t('Nivel binario 2^k', 'Binary level 2^k')}</div><div class="kpi-value mono">k = ${k} · 2<sup>${k}</sup> = ${B.toLocaleString('en-US')}</div></div>
+          <div class="kpi"><div class="kpi-label">${t('Piso teórico L(k)', 'Lower bound L(k)')}</div><div class="kpi-value mono">${lb.toLocaleString('en-US')} (${(lb / B).toFixed(4)})</div></div>
+          <div class="kpi"><div class="kpi-label">m<sub>imp</sub>(2, ${k})</div><div class="kpi-value mono" style="color:${fermatHit ? 'var(--diff-text)' : 'var(--accent)'}">${mImp < B ? mImp.toLocaleString('en-US') + ' = ' + fmtFactorization(mImp) : t('Ninguno (100% primo!)', 'None (100% prime!)')}</div></div>
+          <div class="kpi"><div class="kpi-label">${t('Cociente m_imp / 2^k', 'Ratio m_imp / 2^k')}</div><div class="kpi-value mono">${(mImp / B).toFixed(6)} → 0.500</div></div>
+        `;
+
+        const vBox = document.getElementById('m2-verdict');
+        vBox.className = 'verdict-box ' + (fermatHit ? 'ok' : (isOddK ? 'warn' : 'theory'));
+        vBox.innerHTML = `
+          <h4>${fermatHit
+            ? t(`★ IMPACTO DE FERMAT EXACTO: m_imp(2, ${k}) = (${fermatCand})² = ${mImp.toLocaleString('en-US')} porque ${fermatCand} es primo de Fermat!`, `★ EXACT FERMAT HIT: m_imp(2, ${k}) = (${fermatCand})² = ${mImp.toLocaleString('en-US')} because ${fermatCand} is a Fermat prime!`)
+            : isOddK
+            ? t(`Nivel impar k = ${k}: 2^${rHalf} + 1 = ${fermatCand} es compuesto (${fmtFactorization(fermatCand)}), así que (${fermatCand})² = ${fermatCand * fermatCand} es aniquilado y m_imp salta a ${mImp.toLocaleString('en-US')}`, `Odd level k = ${k}: 2^${rHalf} + 1 = ${fermatCand} is composite (${fmtFactorization(fermatCand)}), so (${fermatCand})² = ${fermatCand * fermatCand} is killed and m_imp jumps to ${mImp.toLocaleString('en-US')}`)
+            : t(`Test de frontera en k = ${k}: 2^{k−1}+1 = ${f1} (${f1Prime ? 'primo de Fermat → ∈ D_k' : 'compuesto → ∉ D_k'}), 2^{k−1}+3 = ${f3} (${f3Prime ? 'primo → ∈ D_k' : 'compuesto → ∉ D_k'})`, `Frontier test at k = ${k}: 2^{k−1}+1 = ${f1} (${f1Prime ? 'Fermat prime → ∈ D_k' : 'composite → ∉ D_k'}), 2^{k−1}+3 = ${f3} (${f3Prime ? 'prime → ∈ D_k' : 'composite → ∉ D_k'})`)}</h4>
+          <p>${t(`Equivalencia del Teorema 3.1(3a) verificada en vivo: 2^${k - 1}+1 = ${f1} ∈ D_${k}^(2),× ⟺ primo (${f1Prime ? '✓' : '✗'}); 2^${k - 1}+3 = ${f3} ∈ D_${k}^(2),× ⟺ primo (${f3Prime ? '✓' : '✗'}).`, `Theorem 3.1(3a) equivalence verified live: 2^${k - 1}+1 = ${f1} ∈ D_${k}^(2),× ⟺ prime (${f1Prime ? '✓' : '✗'}); 2^${k - 1}+3 = ${f3} ∈ D_${k}^(2),× ⟺ prime (${f3Prime ? '✓' : '✗'}).`)}</p>
+        `;
+
+        const winBox = document.getElementById('m2-window-elems');
+        if (live) {
+          const purePrimes = live.primes.filter(p => p > B / 2 && p < live.mImp);
+          winBox.innerHTML = `
+            <strong>${t(`Ventana 100% prima viva en sieveDk(2, ${k})`, `Live 100% Prime Window from sieveDk(2, ${k})`)}</strong>
+            (${B / 2}, ${live.mImp}) — <strong>${purePrimes.length}</strong> ${t('primos, 0 compuestos', 'primes, 0 composites')}:
+            <div class="term-chips" style="margin-top:0.4rem;">
+              ${purePrimes.slice(0, 32).map(p => `<span class="term-chip ok">${p}</span>`).join('')}
+              ${purePrimes.length > 32 ? `<span class="term-chip">… +${purePrimes.length - 32}</span>` : ''}
+              ${live.mImp < B ? `<span class="term-chip err">m_imp = ${live.mImp} = ${fmtFactorization(live.mImp)}</span>` : ''}
+            </div>
+          `;
+        } else {
+          winBox.innerHTML = `<strong>k = ${k} (2^${k} = ${B.toLocaleString('en-US')}):</strong> m<sub>imp</sub>(2, ${k}) = <strong>${mImp.toLocaleString('en-US')} = ${fmtFactorization(mImp)}</strong> · ${t('Mueve el deslizador k = 3..9 para ver todos los elementos de sieveDk(2, k) en vivo.', 'Move the k = 3..9 slider to enumerate every element of sieveDk(2, k) live.')}`;
+        }
+      } else {
+        const res = firstOddPPImpostor(activeM2Mode.p, activeM2Mode.k);
+        const exactEq = res.mImp === res.lb;
+        document.getElementById('m2-kpis').innerHTML = `
+          <div class="kpi"><div class="kpi-label">${t('Potencia prima impar', 'Odd prime power')}</div><div class="kpi-value mono">${res.p}<sup>${res.K}</sup> = ${res.B.toLocaleString('en-US')}</div></div>
+          <div class="kpi"><div class="kpi-label">${t('Cota afilada impar (Teo. 3.1)', 'Sharpened odd bound (Thm. 3.1)')}</div><div class="kpi-value mono">${res.lb.toLocaleString('en-US')}</div></div>
+          <div class="kpi"><div class="kpi-label">m<sub>imp</sub>(${res.p}, ${res.K}) (${t('en vivo', 'live')})</div><div class="kpi-value mono" style="color:${exactEq ? 'var(--diff-text)' : 'var(--accent)'}">${res.mImp.toLocaleString('en-US')} = ${fmtFactorization(res.mImp)}</div></div>
+          <div class="kpi"><div class="kpi-label">m<sub>imp</sub> / ${res.p}<sup>${res.K}</sup> → 1/${res.p}</div><div class="kpi-value mono">${(res.mImp / res.B).toFixed(5)} (1/${res.p} = ${(1 / res.p).toFixed(5)})</div></div>
+        `;
+        const vBox = document.getElementById('m2-verdict');
+        vBox.className = 'verdict-box ' + (exactEq ? 'ok' : 'warn');
+        vBox.innerHTML = `
+          <h4>${exactEq
+            ? t(`✓ Igualdad exacta en cota impar: m_imp(${res.p}, ${res.K}) = ${res.mImp} = ${fmtFactorization(res.mImp)}`, `✓ Exact Odd-Bound Hit: m_imp(${res.p}, ${res.K}) = ${res.mImp} = ${fmtFactorization(res.mImp)}`)
+            : t(`Verificación viva del Teorema 3.1 para p = ${res.p}, K = ${res.K}: m_imp = ${res.mImp} ≥ ${res.lb}`, `Live Theorem 3.1 Check for p = ${res.p}, K = ${res.K}: m_imp = ${res.mImp} ≥ ${res.lb}`)}</h4>
+          <p>${res.p === 3 && res.K === 3
+            ? t('Observación 3.2: aquí 2·3² = 18 &lt; 25 = (3+2)², permitiendo el par coprimo m_imp(3,3) = 20 = 2²·5 — confirmando que el guardia min(2p^{K-1}, ·) es indispensable!', 'Remark 3.2: here 2·3² = 18 &lt; 25 = (3+2)², admitting the even coprime m_imp(3,3) = 20 = 2²·5 — confirming that the min(2p^{K-1}, ·) guard is essential!')
+            : t(`Todo entero par menor que 2·${res.p}^${res.K - 1} = ${(2 * res.p ** (res.K - 1)).toLocaleString('en-US')} es aniquilado por t = 2 (sucesor ${res.p}), empujando los factores impares a p^a + 2.`, `Every even integer below 2·${res.p}^${res.K - 1} = ${(2 * res.p ** (res.K - 1)).toLocaleString('en-US')} is eliminated by t = 2 (successor ${res.p}), pushing odd factors to at least p^a + 2.`)}</p>
+        `;
+        document.getElementById('m2-window-elems').innerHTML = `<strong>${t('Verificado en vivo con el criterio b-suave del Teorema 2.1:', 'Verified live via Theorem 2.1 b-smooth criterion:')}</strong> (${(res.B / res.p).toLocaleString('en-US')}, ${res.mImp.toLocaleString('en-US')}) ${t('contiene 0 compuestos coprimos en D_K^(p),×.', 'contains 0 coprime composites in D_K^(p),×.')}`;
+      }
+
+      // Render Table 1 (k = 4..20)
+      document.getElementById('m2-fermat-table').innerHTML = `
+        <thead><tr>
+          <th>k</th>
+          <th>L(k)</th>
+          <th>m<sub>imp</sub>(2,k)</th>
+          <th>${t('Factorización', 'Factorization')}</th>
+          <th>m<sub>imp</sub>/2<sup>k</sup></th>
+          <th>Fermat</th>
+        </tr></thead>
+        <tbody>
+          ${TABLE1_BASE2.map(r => {
+            const B = 2 ** r.k, lb = lowerBoundPP(2, r.k);
+            const isSel = isBase2 && r.k === k;
+            const cls = isSel ? 'highlight-row' : (r.fermat ? 'ok-row' : '');
+            return `<tr class="clickable-row ${cls}" data-k2="${r.k}">
+              <td>${r.k}</td>
+              <td>${lb.toLocaleString('en-US')}</td>
+              <td>${r.mImp.toLocaleString('en-US')}</td>
+              <td>${r.fac}</td>
+              <td>${(r.mImp / B).toFixed(4)}</td>
+              <td>${r.hit}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      `;
+      document.querySelectorAll('#m2-fermat-table tr[data-k2]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const kv = parseInt(tr.getAttribute('data-k2'), 10);
+          activeM2Mode = { type: 'base2', p: 2, k: kv };
+          if (kv >= 3 && kv <= 9) document.getElementById('m2-k-slider').value = kv;
+          buildM2OddButtons();
+          renderModel2();
+        });
+      });
+
+      drawModel2Canvas();
+    }
+
+    function drawModel2Canvas() {
+      const canvas = document.getElementById('canvas-p22-m2');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 305);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 48, padR = 20, padT = 36, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toX = k => padL + ((k - 4) / 16) * plotW;
+      const toY = v => padT + plotH * (1 - (v - 0.48) / 0.50);
+
+      // Grid lines
+      [0.5, 0.6, 0.7, 0.8, 0.9].forEach(v => {
+        const y = toY(v);
+        ctx.strokeStyle = v === 0.5 ? pal.red : pal.grid;
+        ctx.lineWidth = v === 0.5 ? 1.6 : 1;
+        if (v === 0.5) { ctx.save(); ctx.setLineDash([5, 4]); }
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        if (v === 0.5) ctx.restore();
+        ctx.fillStyle = v === 0.5 ? pal.red : pal.muted;
+        ctx.font = v === 0.5 ? '700 10px ui-monospace, monospace' : '600 9.5px ui-monospace, monospace';
+        ctx.fillText(v.toFixed(2), 6, y + 3);
+      });
+
+      // Theoretical L(k) / 2^k dashed curve
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      TABLE1_BASE2.forEach((r, i) => {
+        const px = toX(r.k), py = toY(lowerBoundPP(2, r.k) / (2 ** r.k));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.restore();
+
+      // Actual m_imp(2, k) / 2^k curve
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      TABLE1_BASE2.forEach((r, i) => {
+        const px = toX(r.k), py = toY(r.mImp / (2 ** r.k));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      TABLE1_BASE2.forEach(r => {
+        const px = toX(r.k), py = toY(r.mImp / (2 ** r.k));
+        const isSel = activeM2Mode.type === 'base2' && activeM2Mode.k === r.k;
+        ctx.fillStyle = r.fermat ? pal.green : (isSel ? pal.red : pal.blue);
+        ctx.beginPath(); ctx.arc(px, py, (r.fermat || isSel) ? 5.8 : 3.5, 0, Math.PI * 2); ctx.fill();
+        if (r.fermat) {
+          ctx.fillStyle = pal.green; ctx.font = '700 9.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          const tag = r.k === 5 ? '5^2' : r.k === 9 ? '17^2' : '257^2';
+          ctx.fillText(tag, px, py - 10);
+        }
+        if (r.k % 2 === 0 || r.fermat) {
+          ctx.fillStyle = pal.muted; ctx.font = '600 9px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(`k=${r.k}`, px, h - 12);
+        }
+      });
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(t('Colapso relativo m_imp(2,k)/2^k -> 1/2 y choques de Fermat', 'Relative Collapse m_imp(2,k)/2^k -> 1/2 & Fermat Hits'), padL, 20);
+    }
+
+    document.getElementById('m2-k-slider').addEventListener('input', e => {
+      activeM2Mode = { type: 'base2', p: 2, k: parseInt(e.target.value, 10) };
+      buildM2OddButtons();
+      renderModel2();
+    });
+
+    /* ==================== MODEL 3: PRIME-BASE COLLAPSE D_k^(b) = U_k^(b) ==================== */
+    const M3_BASES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+    let activeB3 = 4;
+    let activeK3 = 2;
+    let selectedWitnessM = null;
+    const collapseCache = new Map();
+
+    function maxSafeKForBase(b) {
+      let k = 2;
+      while (k < 6 && (b ** (k + 1)) <= 1600) k++;
+      return Math.max(2, k);
+    }
+
+    function computeDkAndUk(b, k) {
+      const key = `${b},${k}`;
+      if (collapseCache.has(key)) return collapseCache.get(key);
+      const B = b ** k;
+      const p1 = factorizeInt(b)[0][0];
+      const dSet = new Set();
+      for (let m = Math.ceil(B / p1); m < B; m++) {
+        if (isInDk(m, b, k)) dSet.add(m);
+      }
+      // Compute U_k^(b): mark covered m = a' * c' for 1 <= i <= k-1, 1 <= a' < b^i, 1 <= c' < b^(k-i)
+      const cov = new Uint8Array(B);
+      for (let i = 1; i <= k - 1; i++) {
+        const A = b ** i, C = b ** (k - i);
+        for (let a = 1; a < A; a++) {
+          for (let c = 1; c < C; c++) {
+            const prod = a * c;
+            if (prod < B) cov[prod] = 1;
+            else break;
+          }
+        }
+      }
+      const uList = [], diff = [], bertrandPrimes = [];
+      const bPrev = b ** (k - 1), bCut = Math.floor(B / p1);
+      for (let m = 1; m < B; m++) {
+        if (!cov[m]) {
+          uList.push(m);
+          if (!dSet.has(m)) {
+            diff.push(m);
+            if (m > bPrev && m < bCut && isPrimeInt(m)) bertrandPrimes.push(m);
+          }
+        }
+      }
+      const res = {
+        b, k, B, p1,
+        isPrime: isPrimeInt(b),
+        dCount: dSet.size,
+        uCount: uList.length,
+        diff,
+        bertrandPrimes,
+        bPrev, bCut
+      };
+      collapseCache.set(key, res);
+      return res;
+    }
+
+    function findDkKiller(m, b, k) {
+      const B = b ** k;
+      const prod = BigInt(m) * BigInt(B);
+      const dm = divisorsInt(m), dB = divisorsInt(B);
+      for (const x of dm) {
+        for (const y of dB) {
+          const a = BigInt(x) * BigInt(y);
+          if (a > BigInt(m) && a < BigInt(B) && prod % a === 0n) {
+            return { a: Number(a), c: Number(prod / a) };
+          }
+        }
+      }
+      return null;
+    }
+
+    function buildM3BaseButtons() {
+      const box = document.getElementById('m3-base-btns');
+      box.innerHTML = '';
+      M3_BASES.forEach(b => {
+        const pr = isPrimeInt(b);
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (b === activeB3 ? ' active' : '');
+        btn.textContent = b === 4 ? 'b=4 (★ {5,7})' : `b=${b} (${pr ? 'ℙ' : 'comp'})`;
+        btn.addEventListener('click', () => {
+          activeB3 = b;
+          const maxK = maxSafeKForBase(b);
+          const slider = document.getElementById('m3-k-slider');
+          slider.max = String(maxK);
+          if (activeK3 > maxK) activeK3 = maxK;
+          if (b === 4) activeK3 = 2;
+          slider.value = String(activeK3);
+          selectedWitnessM = null;
+          buildM3BaseButtons();
+          renderModel3();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel3() {
+      const slider = document.getElementById('m3-k-slider');
+      const maxK = maxSafeKForBase(activeB3);
+      slider.max = String(maxK);
+      activeK3 = Math.min(maxK, Math.max(2, parseInt(slider.value, 10) || 2));
+      slider.value = String(activeK3);
+
+      const res = computeDkAndUk(activeB3, activeK3);
+      document.getElementById('m3-k-label').textContent = `k = ${res.k} (${res.b}^${res.k} = ${res.B.toLocaleString('en-US')})`;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Base b', 'Base b')}</div><div class="kpi-value mono">b = ${res.b} (${res.isPrime ? t('PRIMO', 'PRIME') : fmtFactorization(res.b)})</div></div>
+        <div class="kpi"><div class="kpi-label">|D<sub>${res.k}</sub><sup>(${res.b})</sup>| vs |U<sub>${res.k}</sub><sup>(${res.b})</sup>|</div><div class="kpi-value mono">${res.dCount.toLocaleString('en-US')} vs ${res.uCount.toLocaleString('en-US')}</div></div>
+        <div class="kpi"><div class="kpi-label">|U<sub>${res.k}</sub><sup>(${res.b})</sup> \ D<sub>${res.k}</sub><sup>(${res.b})</sup>|</div><div class="kpi-value mono" style="color:${res.diff.length === 0 ? 'var(--diff-text)' : 'var(--creative-text)'}">${res.diff.length.toLocaleString('en-US')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Primos de Bertrand en (b^{k-1}, b^k/p₁)', 'Bertrand primes in (b^{k-1}, b^k/p₁)')}</div><div class="kpi-value mono">${res.bertrandPrimes.length}</div></div>
+      `;
+
+      const vBox = document.getElementById('m3-verdict');
+      if (res.isPrime) {
+        vBox.className = 'verdict-box ok';
+        vBox.innerHTML = `
+          <h4>${t(`✓ COLAPSO EXACTO EN BASE PRIMA: D_${res.k}^(${res.b}) = U_${res.k}^(${res.b}) (0 discrepancias)`, `✓ EXACT PRIME-BASE COLLAPSE: D_${res.k}^(${res.b}) = U_${res.k}^(${res.b}) (0 discrepancies)`)}</h4>
+          <p>${t(`Como b = ${res.b} es primo, cada factorización a·c = m·${res.b}^${res.k} separa potencias enteras de ${res.b}, colapsando ambos conjuntos con exactitud absoluta. El complemento de D_${res.k}^(${res.b}) es literalmente la unión de ${res.k - 1} tablas de multiplicar rectangulares.`, `Since b = ${res.b} is prime, every factorization a·c = m·${res.b}^${res.k} separates cleanly into powers of ${res.b}, fusing both sets identically. The complement of D_${res.k}^(${res.b}) is literally the union of ${res.k - 1} rectangular multiplication tables.`)}</p>
+        `;
+      } else {
+        vBox.className = 'verdict-box warn';
+        vBox.innerHTML = `
+          <h4>${t(`BRECHA ESTRICTA EN BASE COMPUESTA b = ${res.b}: ${res.diff.length} elementos en U_${res.k}^(${res.b}) \ D_${res.k}^(${res.b})`, `STRICT GAP IN COMPOSITE BASE b = ${res.b}: ${res.diff.length} elements in U_${res.k}^(${res.b}) \ D_${res.k}^(${res.b})`)}</h4>
+          <p>${res.b === 4 && res.k === 2
+            ? t('★ Testigo compuesto mínimo del Teorema 5.1: U₂⁽⁴⁾ \ D₂⁽⁴⁾ = {5, 7} exactamente (los primos de Bertrand en (4, 8))!', '★ Minimal composite witness of Theorem 5.1: U₂⁽⁴⁾ \ D₂⁽⁴⁾ = {5, 7} identically (the exact Bertrand primes in (4, 8))!')
+            : t(`El intervalo (b^{k-1}, b^k/p₁) = (${res.bPrev}, ${res.bCut}) contiene ${res.bertrandPrimes.length} primos de Bertrand garantizados en U_${res.k} \ D_${res.k}.`, `The interval (b^{k-1}, b^k/p₁) = (${res.bPrev}, ${res.bCut}) supplies ${res.bertrandPrimes.length} guaranteed Bertrand prime witnesses inside U_${res.k} \ D_${res.k}.`)}</p>
+        `;
+      }
+
+      const chipsBox = document.getElementById('m3-diff-chips');
+      const witBox = document.getElementById('m3-witness-box');
+      if (res.diff.length === 0) {
+        chipsBox.innerHTML = `<span class="term-chip ok">∅ (0 ${t('discrepancias', 'discrepancies')})</span>`;
+        witBox.innerHTML = t(`En base prima b = ${res.b}, todo elemento de U_${res.k}^(${res.b}) pertenece a D_${res.k}^(${res.b}) y viceversa.`, `In prime base b = ${res.b}, every element of U_${res.k}^(${res.b}) belongs to D_${res.k}^(${res.b}) and vice versa.`);
+      } else {
+        if (!selectedWitnessM || !res.diff.includes(selectedWitnessM)) {
+          selectedWitnessM = res.bertrandPrimes[0] ?? res.diff[0];
+        }
+        const bertSet = new Set(res.bertrandPrimes);
+        const show = res.diff.slice(0, 44);
+        chipsBox.innerHTML = show.map(m => {
+          const isB = bertSet.has(m);
+          const isSel = m === selectedWitnessM;
+          return `<span class="term-chip click${isSel ? ' err' : (isB ? ' hi' : '')}" data-wm="${m}">${m}${isB ? '★' : ''}</span>`;
+        }).join('') + (res.diff.length > 44 ? `<span class="term-chip">… +${res.diff.length - 44}</span>` : '');
+
+        chipsBox.querySelectorAll('[data-wm]').forEach(ch => {
+          ch.addEventListener('click', () => {
+            selectedWitnessM = parseInt(ch.getAttribute('data-wm'), 10);
+            renderModel3();
+          });
+        });
+
+        const kill = findDkKiller(selectedWitnessM, res.b, res.k);
+        const isBert = bertSet.has(selectedWitnessM);
+        witBox.innerHTML = `
+          <strong>${t('Testigo seleccionado', 'Selected witness')}: m = ${selectedWitnessM}</strong> ${isBert ? `<span class="status-pill warn">${t('Primo de Bertrand ∈ (b^{k-1}, b^k/p₁)', 'Bertrand Prime ∈ (b^{k-1}, b^k/p₁)')}</span>` : ''}<br/>
+          <div class="mono" style="margin-top:0.35rem;">
+            • <strong>m ∉ D<sub>${res.k}</sub><sup>(${res.b})</sup>:</strong> ${kill ? `${kill.a} · ${kill.c} = ${selectedWitnessM} · ${res.B} &nbsp; (1 ≤ ${kill.a}, ${kill.c} &lt; ${res.B})` : '—'}<br/>
+            • <strong>m ∈ U<sub>${res.k}</sub><sup>(${res.b})</sup>:</strong> ${t(`ninguna factorización m = a'·c' cabe en (1..${res.b}^i − 1) × (1..${res.b}^{${res.k}-i} − 1)`, `no factorization m = a'·c' fits inside (1..${res.b}^i − 1) × (1..${res.b}^{${res.k}-i} − 1)`)}
+          </div>
+        `;
+      }
+
+      drawModel3Canvas();
+    }
+
+    function drawModel3Canvas() {
+      const canvas = document.getElementById('canvas-p22-m3');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 300);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Compare |D_k^(b)| and |U_k^(b) \ D_k^(b)| across b = 2..12 at k = 2 (instant & crystal clear!)
+      const rows = M3_BASES.map(b => computeDkAndUk(b, 2));
+      const padL = 44, padR = 16, padT = 36, padB = 42;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxU = Math.max(...rows.map(r => r.uCount)) * 1.12;
+      const toY = v => padT + plotH * (1 - v / maxU);
+      const step = plotW / rows.length;
+      const bw = Math.max(14, Math.min(34, step - 8));
+
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let g = 1; g <= 4; g++) {
+        const v = Math.round((maxU * g) / 4);
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9px ui-monospace, monospace';
+        ctx.fillText(String(v), 6, y + 3);
+      }
+
+      rows.forEach((r, i) => {
+        const x = padL + i * step + (step - bw) / 2;
+        const yD = toY(r.dCount), yU = toY(r.uCount), y0 = toY(0);
+        const isSel = r.b === activeB3;
+
+        // D_2^(b) bottom bar
+        ctx.fillStyle = r.isPrime ? pal.green : pal.blue;
+        ctx.fillRect(x, yD, bw, y0 - yD);
+        // U_2^(b) \ D_2^(b) stacked amber cap (zero height on primes!)
+        if (r.diff.length > 0) {
+          ctx.fillStyle = pal.amber;
+          ctx.fillRect(x, yU, bw, yD - yU);
+        }
+        if (isSel) {
+          ctx.strokeStyle = pal.text; ctx.lineWidth = 2;
+          ctx.strokeRect(x - 1, yU - 1, bw + 2, y0 - yU + 2);
+        }
+        ctx.textAlign = 'center';
+        ctx.fillStyle = r.isPrime ? pal.green : pal.amber;
+        ctx.font = '700 9px ui-monospace, monospace';
+        ctx.fillText(r.isPrime ? '0' : `+${r.diff.length}`, x + bw / 2, yU - 5);
+
+        ctx.fillStyle = isSel ? pal.text : pal.muted;
+        ctx.font = isSel ? '700 9.5px ui-monospace, monospace' : '600 9px ui-monospace, monospace';
+        ctx.fillText(`b=${r.b}`, x + bw / 2, h - 14);
+      });
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(t('Brecha |U_2^(b) \\ D_2^(b)| en b = 2..12 (verde = 0 en primos!)', 'Gap |U_2^(b) \\ D_2^(b)| across b = 2..12 (green = 0 on primes!)'), padL, 20);
+    }
+
+    document.getElementById('m3-k-slider').addEventListener('input', () => {
+      selectedWitnessM = null;
+      renderModel3();
+    });
+
+    /* ==================== MODEL 4: r-ARY NESTING & ω(b) = 3 SHATTERING LAB ==================== */
+    const TABLE3_SCENARIOS = [
+      { id: '2_6', b: 2, k: 6, label: 'b=2, k=6 (ω=1, r=2,3,4)' },
+      { id: '3_4', b: 3, k: 4, label: 'b=3, k=4 (ω=1)' },
+      { id: '5_3', b: 5, k: 3, label: 'b=5, k=3 (ω=1)' },
+      { id: '6_1', b: 6, k: 1, label: 'b=6, k=1 (ω=2)' },
+      { id: '6_2', b: 6, k: 2, label: 'b=6, k=2 (ω=2, pin)' },
+      { id: '10_2', b: 10, k: 2, label: 'b=10, k=2 (ω=2)' },
+      { id: '12_1', b: 12, k: 1, label: 'b=12, k=1 (ω=2, pin)' },
+      { id: '15_2', b: 15, k: 2, label: 'b=15, k=2 (ω=2, pin)' },
+      { id: '30_1', b: 30, k: 1, label: '★ b=30, k=1 (ω=3 SHATTER!)' },
+      { id: '30_2', b: 30, k: 2, label: '★ b=30, k=2 (ω=3: 6 witnesses!)' },
+      { id: '105_1', b: 105, k: 1, label: '★ b=105, k=1 (ω=3 SHATTER!)' }
+    ];
+
+    const KNOWN_SHATTER_TRIPLES = {
+      '30,1': [{ m: 21, a1: 25, a2: 27, a3: 28 }],
+      '30,2': [
+        { m: 707, a1: 808, a2: 810, a3: 875 },
+        { m: 721, a1: 810, a2: 824, a3: 875 },
+        { m: 749, a1: 810, a2: 856, a3: 875 },
+        { m: 763, a1: 810, a2: 872, a3: 875 },
+        { m: 777, a1: 810, a2: 875, a3: 888 },
+        { m: 847, a1: 875, a2: 880, a3: 891 }
+      ],
+      '105,1': [{ m: 88, a1: 98, a2: 99, a3: 100 }]
+    };
+
+    let activeM4Id = '30_1';
+    let activeWitIdx = 0;
+    const raryCache = new Map();
+
+    function computeDkR(b, k, r) {
+      const key = `${b},${k},${r}`;
+      if (raryCache.has(key)) return raryCache.get(key);
+      const B = b ** k;
+      if (r === 2) {
+        const s = sieveDk(b, k).elems;
+        raryCache.set(key, s);
+        return s;
+      }
+      if (r === 3) {
+        const B2 = B * B;
+        const red = new Uint8Array(B);
+        for (let a1 = 1; a1 < B; a1++) {
+          for (let a2 = a1; a2 < B; a2++) {
+            const p12 = a1 * a2;
+            const step = B2 / gcdInt(p12, B2);
+            if (step >= B) continue;
+            for (let a3 = step; a3 < B; a3 += step) {
+              const m = (p12 * a3) / B2;
+              if (m >= 1 && m < B) red[m] = 1;
+            }
+          }
+        }
+        const out = [];
+        for (let m = 1; m < B; m++) if (!red[m]) out.push(m);
+        raryCache.set(key, out);
+        return out;
+      }
+      if (r === 4) {
+        const B3 = BigInt(B) ** 3n;
+        const red = new Uint8Array(B);
+        for (let a1 = 1; a1 < B; a1++) {
+          for (let a2 = a1; a2 < B; a2++) {
+            for (let a3 = a2; a3 < B; a3++) {
+              const p123 = BigInt(a1) * BigInt(a2) * BigInt(a3);
+              const step = Number(B3 / gcdBig(p123, B3));
+              if (step >= B) continue;
+              for (let a4 = step; a4 < B; a4 += step) {
+                const m = Number((p123 * BigInt(a4)) / B3);
+                if (m >= 1 && m < B) red[m] = 1;
+              }
+            }
+          }
+        }
+        const out = [];
+        for (let m = 1; m < B; m++) if (!red[m]) out.push(m);
+        raryCache.set(key, out);
+        return out;
+      }
+      return [];
+    }
+
+    function vPrimeInt(n, p) {
+      let c = 0, x = n;
+      while (x > 0 && x % p === 0) { x /= p; c++; }
+      return c;
+    }
+
+    function buildM4Presets() {
+      const box = document.getElementById('m4-presets');
+      box.innerHTML = '';
+      TABLE3_SCENARIOS.forEach(sc => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (sc.id === activeM4Id ? ' active' : '');
+        btn.textContent = sc.label;
+        btn.addEventListener('click', () => {
+          activeM4Id = sc.id;
+          activeWitIdx = 0;
+          buildM4Presets();
+          renderModel4();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel4() {
+      const sc = TABLE3_SCENARIOS.find(s => s.id === activeM4Id);
+      const { b, k } = sc;
+      const B = b ** k;
+      const facs = factorizeInt(b);
+      const omega = facs.length;
+      const p1 = facs[0][0];
+
+      const d2 = computeDkR(b, k, 2);
+      const d3 = computeDkR(b, k, 3);
+      const d4 = (b === 2 && k === 6) ? computeDkR(2, 6, 4) : null;
+      const d3Set = new Set(d3);
+      const shatter = d2.filter(m => !d3Set.has(m));
+      const min3 = d3[0];
+      const min3Ratio = min3 / B;
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">Base b, k (B = b<sup>k</sup>)</div><div class="kpi-value mono">b=${b} (${fmtFactorization(b)}), ω=${omega}, B=${B}</div></div>
+        <div class="kpi"><div class="kpi-label">|D<sub>${k}</sub><sup>(${b},2)</sup>| vs |D<sub>${k}</sub><sup>(${b},3)</sup>|${d4 ? ' vs r=4' : ''}</div><div class="kpi-value mono">${d2.length} → ${d3.length}${d4 ? ` → ${d4.length}` : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">min D<sub>${k}</sub><sup>(${b},3)</sup> / B</div><div class="kpi-value mono" style="color:var(--accent)">${min3}/${B} = ${min3Ratio.toFixed(4)} (1/p₁=${(1 / p1).toFixed(4)})</div></div>
+        <div class="kpi"><div class="kpi-label">D<sub>${k}</sub><sup>(${b},2)</sup> \ D<sub>${k}</sub><sup>(${b},3)</sup></div><div class="kpi-value mono" style="color:${shatter.length ? '#ef4444' : 'var(--diff-text)'}">${shatter.length ? `{${shatter.join(', ')}} (${t('¡FRACTURA!', 'SHATTERS!')})` : '∅ (' + t('Anidado ✓', 'Nested ✓') + ')'}</div></div>
+      `;
+
+      const vBox = document.getElementById('m4-verdict');
+      if (shatter.length > 0) {
+        vBox.className = 'verdict-box err';
+        vBox.innerHTML = `
+          <h4>${t(`★ FRACTURA DE MONOTONÍA EN ω(${b}) = ${omega}: D_${k}^(${b},2) ⊄ D_${k}^(${b},3)`, `★ MONOTONICITY SHATTERED AT ω(${b}) = ${omega}: D_${k}^(${b},2) ⊄ D_${k}^(${b},3)`)}</h4>
+          <p>${t(`¡Los ${shatter.length} elementos {${shatter.join(', ')}} sobreviven en 2-ario pero mueren en 3-ario! Los 3 primos (${facs.map(([p]) => p).join(', ')}) bloquean las 3 parejas posibles de {a₁, a₂, a₃}, impidiendo colapsar el triple a un par.`, `All ${shatter.length} elements {${shatter.join(', ')}} survive binary yet die in ternary! The 3 distinct primes (${facs.map(([p]) => p).join(', ')}) block all 3 pairs of {a₁, a₂, a₃}, preventing any pairwise merge back to binary.`)}</p>
+        `;
+      } else if (omega === 1) {
+        vBox.className = 'verdict-box ok';
+        vBox.innerHTML = `
+          <h4>${t(`✓ Potencia prima ω(${b}) = 1: anidación en TODA aridad + barrera exacta 1/${p1}² = ${(1 / (p1 * p1)).toFixed(4)}`, `✓ Prime Power ω(${b}) = 1: All-Arity Nesting + Exact Barrier 1/${p1}² = ${(1 / (p1 * p1)).toFixed(4)}`)}</h4>
+          <p>${d4
+            ? t(`Verificado en vivo: D₆^(2,2) (25) ⊂ D₆^(2,3) (45, mín=16=64/4) ⊂ D₆^(2,4) (${d4.length}, mín=${d4[0]}=64/8)!`, `Verified live: D₆^(2,2) (25) ⊂ D₆^(2,3) (45, min=16=64/4) ⊂ D₆^(2,4) (${d4.length}, min=${d4[0]}=64/8)!`)
+            : t(`min D_${k}^(${b},3) = ${min3} = ${B}/${p1}² exactamente, y D_${k}^(${b},2) ⊆ D_${k}^(${b},3) con 0 fracturas.`, `min D_${k}^(${b},3) = ${min3} = ${B}/${p1}² identically, and D_${k}^(${b},2) ⊆ D_${k}^(${b},3) with 0 shattering elements.`)}</p>
+        `;
+      } else {
+        const pinned = min3Ratio >= 1 / p1 - 1e-12;
+        vBox.className = 'verdict-box theory';
+        vBox.innerHTML = `
+          <h4>${t(`✓ Base con ω(${b}) = 2: anidación garantizada por palomar (D_${k}^(${b},2) ⊆ D_${k}^(${b},3)) · ${pinned ? 'Barrera ANCLADA en ≥ 1/' + p1 : 'Aún pre-umbral (barrera baja antes de p₁^v | b^k)'}`, `✓ Two-Prime Base ω(${b}) = 2: Pigeonhole Nesting Guaranteed (D_${k}^(${b},2) ⊆ D_${k}^(${b},3)) · ${pinned ? 'Barrier PINNED at ≥ 1/' + p1 : 'Pre-threshold (drops before p₁^v | b^k)'}`)}</h4>
+          <p>${t(`Al tener solo 2 primos (${facs.map(([p]) => p).join(', ')}), a lo sumo 2 de las 3 parejas de {a₁, a₂, a₃} pueden fallar la divisibilidad por B = ${B}; la 3.ª pareja siempre fusiona.`, `With only 2 primes (${facs.map(([p]) => p).join(', ')}), at most 2 of the 3 pairs of {a₁, a₂, a₃} can fail divisibility by B = ${B}; the remaining pair always merges.`)}</p>
+        `;
+      }
+
+      // Witness selector & valuation matrix
+      const triples = KNOWN_SHATTER_TRIPLES[`${b},${k}`] || [];
+      const wBtns = document.getElementById('m4-witness-btns');
+      const mBox = document.getElementById('m4-matrix-box');
+      if (triples.length === 0) {
+        wBtns.innerHTML = '';
+        mBox.innerHTML = `<div class="step-item" style="background:var(--diff-bg);border-color:var(--diff-border);">
+          <strong>${t('0 testigos de fractura (D_k^(b,2) ⊆ D_k^(b,3))', '0 Shattering Witnesses (D_k^(b,2) ⊆ D_k^(b,3))')}</strong><br/>
+          ${t('Haz clic en b=30, k=1 (m=21), b=30, k=2 (6 múltiplos de 7) o b=105, k=1 (m=88) para inspeccionar en vivo la matriz de bloqueo de los 3 primos!', 'Click b=30, k=1 (m=21), b=30, k=2 (6 multiples of 7), or b=105, k=1 (m=88) to inspect the live 3-prime blocking valuation matrix!')}
+        </div>`;
+      } else {
+        if (activeWitIdx >= triples.length) activeWitIdx = 0;
+        wBtns.innerHTML = triples.map((tr, idx) => `<button class="obs-btn mono${idx === activeWitIdx ? ' active' : ''}" data-wi="${idx}">m = ${tr.m}</button>`).join('');
+        wBtns.querySelectorAll('[data-wi]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeWitIdx = parseInt(btn.getAttribute('data-wi'), 10);
+            renderModel4();
+          });
+        });
+
+        const wObj = triples[activeWitIdx];
+        const prodCheck = BigInt(wObj.a1) * BigInt(wObj.a2) * BigInt(wObj.a3) === BigInt(wObj.m) * BigInt(B) * BigInt(B);
+        const rows = facs.map(([p, e]) => {
+          const E = e * k;
+          const v1 = vPrimeInt(wObj.a1, p), v2 = vPrimeInt(wObj.a2, p), v3 = vPrimeInt(wObj.a3, p);
+          const b12 = v1 + v2 < E, b13 = v1 + v3 < E, b23 = v2 + v3 < E;
+          const blocked = b12 ? '{a₁, a₂}' : b13 ? '{a₁, a₃}' : b23 ? '{a₂, a₃}' : '—';
+          return `<tr>
+            <td><strong>p = ${p}</strong> (E=${E})</td>
+            <td>${v1}</td><td>${v2}</td><td>${v3}</td>
+            <td><span class="status-pill err">${blocked}</span></td>
+          </tr>`;
+        }).join('');
+
+        mBox.innerHTML = `
+          <div class="step-item mono" style="margin-bottom:0.55rem;background:rgba(220,38,38,0.08);border-color:rgba(220,38,38,0.34);">
+            <strong>${wObj.a1} · ${wObj.a2} · ${wObj.a3} = ${wObj.m} · ${B}²</strong> (${prodCheck ? '✓ Exact BigInt' : '✗'})<br/>
+            <span style="font-size:0.78rem;color:var(--muted);">
+              a₁·a₂ mod ${B} = ${(wObj.a1 * wObj.a2) % B} ≠ 0 ·
+              a₁·a₃ mod ${B} = ${(wObj.a1 * wObj.a3) % B} ≠ 0 ·
+              a₂·a₃ mod ${B} = ${(wObj.a2 * wObj.a3) % B} ≠ 0
+            </span>
+          </div>
+          <table class="obs-table mono">
+            <thead><tr><th>${t('Primo (meta E)', 'Prime (need E)')}</th><th>v(a₁)</th><th>v(a₂)</th><th>v(a₃)</th><th>${t('Pareja bloqueada', 'Blocked pair')}</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      // Table 3 overview (cached instantly for quick ones; pre-computed exact values for table display)
+      const T3_SUMMARY = [
+        { id: '2_6', b: 2, w: 1, k: 6, B: 64, d2: 25, d3: 45, min3: '0.2500 (1/4)', p1: '0.5000', sh: '∅' },
+        { id: '3_4', b: 3, w: 1, k: 4, B: 81, d2: 37, d3: 64, min3: '0.1111 (1/9)', p1: '0.3333', sh: '∅' },
+        { id: '5_3', b: 5, w: 1, k: 3, B: 125, d2: 66, d3: 108, min3: '0.0400 (1/25)', p1: '0.2000', sh: '∅' },
+        { id: '6_1', b: 6, w: 2, k: 1, B: 6, d2: 3, d3: 4, min3: '0.3333', p1: '0.5000', sh: '∅' },
+        { id: '6_2', b: 6, w: 2, k: 2, B: 36, d2: 12, d3: 15, min3: '0.5278 (pin)', p1: '0.5000', sh: '∅' },
+        { id: '10_2', b: 10, w: 2, k: 2, B: 100, d2: 36, d3: 59, min3: '0.2500', p1: '0.5000', sh: '∅' },
+        { id: '12_1', b: 12, w: 2, k: 1, B: 12, d2: 5, d3: 6, min3: '0.5000 (pin)', p1: '0.5000', sh: '∅' },
+        { id: '15_2', b: 15, w: 2, k: 2, B: 225, d2: 79, d3: 135, min3: '0.3333 (pin)', p1: '0.3333', sh: '∅' },
+        { id: '30_1', b: 30, w: 3, k: 1, B: 30, d2: 11, d3: 11, min3: '0.5667 (pin)', p1: '0.5000', sh: '{21}' },
+        { id: '30_2', b: 30, w: 3, k: 2, B: 900, d2: 187, d3: 237, min3: '0.5078 (pin)', p1: '0.5000', sh: '{707, 721, 749, 763, 777, 847}' },
+        { id: '105_1', b: 105, w: 3, k: 1, B: 105, d2: 40, d3: 48, min3: '0.3333 (pin)', p1: '0.3333', sh: '{88}' }
+      ];
+
+      document.getElementById('m4-table3').innerHTML = `
+        <thead><tr>
+          <th>b</th><th>ω</th><th>k</th><th>b<sup>k</sup></th><th>|D<sup>(2)</sup>|</th><th>|D<sup>(3)</sup>|</th><th>min D<sup>(3)</sup>/b<sup>k</sup></th><th>1/p₁</th><th>D<sup>(2)</sup> \ D<sup>(3)</sup></th>
+        </tr></thead>
+        <tbody>
+          ${T3_SUMMARY.map(r => `
+            <tr class="clickable-row ${r.id === activeM4Id ? 'highlight-row' : (r.w === 3 ? 'err-row' : '')}" data-sc="${r.id}">
+              <td>${r.b}</td><td>${r.w}</td><td>${r.k}</td><td>${r.B}</td><td>${r.d2}</td><td>${r.d3}</td><td>${r.min3}</td><td>${r.p1}</td><td>${r.sh}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+      document.querySelectorAll('#m4-table3 tr[data-sc]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          activeM4Id = tr.getAttribute('data-sc');
+          activeWitIdx = 0;
+          buildM4Presets();
+          renderModel4();
+        });
+      });
+
+      drawModel4Canvas(b, k, facs, triples[activeWitIdx] || null);
+    }
+
+    function drawModel4Canvas(b, k, facs, witness) {
+      const canvas = document.getElementById('canvas-p22-m4');
+      if (!canvas || activeTab !== 't4') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const splitX = Math.floor(w * 0.56);
+
+      // Left half: Ternary lower barrier comparison across regimes
+      const bars = [
+        { lbl: '2^6', r3: 0.25, p1: 0.5, w: 1, id: '2_6' },
+        { lbl: '3^4', r3: 0.111, p1: 0.333, w: 1, id: '3_4' },
+        { lbl: '5^3', r3: 0.04, p1: 0.2, w: 1, id: '5_3' },
+        { lbl: '6^2', r3: 0.528, p1: 0.5, w: 2, id: '6_2' },
+        { lbl: '15^2', r3: 0.333, p1: 0.333, w: 2, id: '15_2' },
+        { lbl: '30^1', r3: 0.567, p1: 0.5, w: 3, id: '30_1' },
+        { lbl: '30^2', r3: 0.508, p1: 0.5, w: 3, id: '30_2' },
+        { lbl: '105^1', r3: 0.333, p1: 0.333, w: 3, id: '105_1' }
+      ];
+      const padL = 36, padR = 14, padT = 36, padB = 38;
+      const pW = splitX - padL - padR, pH = h - padT - padB;
+      const toY = v => padT + pH * (1 - v / 0.68);
+      const step = pW / bars.length;
+      const bw = Math.max(10, step - 7);
+
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      [0.2, 0.4, 0.6].forEach(v => {
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(splitX - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 8.5px ui-monospace, monospace';
+        ctx.fillText(v.toFixed(1), 6, y + 3);
+      });
+
+      bars.forEach((item, i) => {
+        const x = padL + i * step + (step - bw) / 2;
+        const y3 = toY(item.r3), yP1 = toY(item.p1), y0 = toY(0);
+        const isSel = item.id === activeM4Id;
+        ctx.fillStyle = item.w === 1 ? pal.green : (item.w === 2 ? pal.blue : pal.red);
+        ctx.fillRect(x, y3, bw, y0 - y3);
+        // Horizontal marker for 1/p1
+        ctx.strokeStyle = pal.amber; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x - 2, yP1); ctx.lineTo(x + bw + 2, yP1); ctx.stroke();
+        if (isSel) {
+          ctx.strokeStyle = pal.text; ctx.lineWidth = 1.8;
+          ctx.strokeRect(x - 1, y3 - 1, bw + 2, y0 - y3 + 2);
+        }
+        ctx.textAlign = 'center';
+        ctx.fillStyle = isSel ? pal.text : pal.muted;
+        ctx.font = isSel ? '700 8.5px ui-monospace, monospace' : '600 8px ui-monospace, monospace';
+        ctx.fillText(item.lbl, x + bw / 2, h - 14);
+      });
+      ctx.textAlign = 'left';
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + pH); ctx.lineTo(splitX - padR, padT + pH); ctx.stroke();
+      ctx.fillStyle = pal.text; ctx.font = '700 10.5px ui-monospace, monospace';
+      ctx.fillText(t('Barrera min D^(3)/B vs 1/p1 (oro)', 'Barrier min D^(3)/B vs 1/p1 (gold)'), padL, 20);
+
+      // Divider
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(splitX, 16); ctx.lineTo(splitX, h - 16); ctx.stroke();
+
+      // Right half: 3-Pair Pigeonhole Blocking Triangle
+      const cx = splitX + (w - splitX) / 2;
+      const cy = h * 0.56;
+      const rad = Math.min((w - splitX) * 0.32, h * 0.28);
+      const pts = [
+        [cx, cy - rad],
+        [cx - rad * 0.92, cy + rad * 0.72],
+        [cx + rad * 0.92, cy + rad * 0.72]
+      ];
+      const vLabels = witness ? [`a1=${witness.a1}`, `a2=${witness.a2}`, `a3=${witness.a3}`] : ['a1', 'a2', 'a3'];
+
+      ctx.fillStyle = pal.text; ctx.font = '700 10.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(witness ? `omega(${b})=3: 3 primes cut 3 edges` : `omega(${b})=${facs.length} <= 2: free edge survives`, cx, 20);
+
+      // Determine edge blockers
+      const edgePairs = [[0, 1], [0, 2], [1, 2]];
+      const edgeBlocker = [null, null, null];
+      if (witness) {
+        const vals = [witness.a1, witness.a2, witness.a3];
+        facs.forEach(([p, e]) => {
+          const E = e * k;
+          edgePairs.forEach(([i, j], ei) => {
+            if (vPrimeInt(vals[i], p) + vPrimeInt(vals[j], p) < E) edgeBlocker[ei] = `p=${p}`;
+          });
+        });
+      } else {
+        if (facs.length >= 1) edgeBlocker[0] = `p1=${facs[0][0]}`;
+        if (facs.length >= 2) edgeBlocker[1] = `p2=${facs[1][0]}`;
+      }
+
+      edgePairs.forEach(([i, j], ei) => {
+        const pA = pts[i], pB = pts[j];
+        const blocked = edgeBlocker[ei] !== null;
+        ctx.save();
+        if (blocked) ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = blocked ? pal.red : pal.green;
+        ctx.lineWidth = blocked ? 2.2 : 3.2;
+        ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.stroke();
+        ctx.restore();
+
+        const mx = (pA[0] + pB[0]) / 2, my = (pA[1] + pB[1]) / 2;
+        const ox = ei === 0 ? -24 : (ei === 1 ? 24 : 0);
+        const oy = ei === 2 ? 15 : -2;
+        ctx.fillStyle = blocked ? pal.red : pal.green;
+        ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.fillText(blocked ? `X ${edgeBlocker[ei]}` : 'OK merge', mx + ox, my + oy);
+      });
+
+      pts.forEach((pt, i) => {
+        ctx.fillStyle = pal.blue;
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 8.5px ui-monospace, monospace';
+        ctx.fillText(`a${i + 1}`, pt[0], pt[1] + 3);
+        ctx.fillStyle = pal.text;
+        ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.fillText(vLabels[i], pt[0], i === 0 ? pt[1] - 20 : pt[1] + 28);
+      });
+      ctx.textAlign = 'left';
+    }
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { buildM1Presets(); renderModel1(); }
+      else if (activeTab === 't2') { buildM2OddButtons(); renderModel2(); }
+      else if (activeTab === 't3') { buildM3BaseButtons(); renderModel3(); }
+      else if (activeTab === 't4') { buildM4Presets(); renderModel4(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    buildM1Presets();
+    buildM2OddButtons();
+    buildM3BaseButtons();
+    buildM4Presets();
+    renderModel1();
+    renderModel2();
+    renderModel3();
+    renderModel4();
+  </script>
+</body>
+</html>

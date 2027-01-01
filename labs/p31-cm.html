@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P31-CM Interactive Lab — Complex-Multiplication Knights on Congruent-Number Curves E_n(F_p) | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for P31-CM by Nicolás León Parra: 8-step norm-5 complex-multiplication knight graphs [±2 ± i]P on congruent-number elliptic curves E_n(F_p), ordinary 2D sqrt(N_p) expansion vs supersingular 1D strip collapse, and unified three-world knight geometry." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p31-cm.html" />
+  <meta name="citation_title" content="Complex-Multiplication Knights on Congruent-Number Curves E_n(F_p): Ordinary Square-Root Expansion versus Supersingular Strip Collapse" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/29" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Complex-Multiplication Knights on Congruent-Number Curves E_n(F_p): Ordinary Square-Root Expansion versus Supersingular Strip Collapse",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-29",
+    "url": "https://nicolas11leon.github.io/labs/p31-cm.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P31-CM" data-en="Mathematical Observatory · P31-CM">Observatorio Matemático · P31-CM</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="atlas.html">Atlas 33×33</a>
+        <a class="obs-btn" href="paper-c.html" data-es="Paper C (ℤ^d)" data-en="Paper C (ℤ^d)">Paper C (ℤ<sup>d</sup>)</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● PAPER P31-CM · 3 MODELOS EXACTOS" data-en="● PAPER P31-CM · 3 EXACT MODELS">● PAPER P31-CM · 3 MODELOS EXACTOS</span>
+        <span class="badge doi" data-es="Grafos de Cayley de Caballos CM en E_n(𝔽_p)" data-en="CM Knight Cayley Graphs on E_n(𝔽_p)">Caballos CM en E<sub>n</sub>(𝔽<sub>p</sub>)</span>
+        <span class="badge oeis">Cf. Paper C (ℤ^d) &amp; Paper B (ℤ[√2])</span>
+      </div>
+      <h1>Complex-Multiplication Knights on Congruent-Number Curves <em>E<sub>n</sub></em>(𝔽<sub><em>p</em></sub>): Ordinary 2D √<em>N<sub>p</sub></em> Expansion vs. Supersingular 1D Strip Collapse</h1>
+      <p class="lead" data-es="¿Qué pasa si sueltas un caballo de ajedrez no en un tablero plano, sino sobre una <strong>curva elíptica finita</strong> <code>E_n(𝔽_p) : y² = x³ − n²x</code> usando los 8 saltos de multiplicación compleja <code>[±2 ± i]P, [±1 ± 2i]P</code>? Cuando <code>p ≡ 1 (mod 4)</code> (<em>ordinario</em>), el grupo es un toro 2D y el caballo cruza toda la curva en apenas <code>~0.37 √N_p</code> pasos. ¡Cuando <code>p ≡ 3 (mod 4)</code> (<em>supersingular</em>), el endomorfismo <code>i</code> deja de ser racional y el grafo colapsa en una cinta 1D cuyo diámetro explota a <code>~N_p / 8</code>!" data-en="What happens when you release a chess knight not on a flat chessboard, but on a <strong>finite elliptic curve</strong> <code>E_n(𝔽_p) : y² = x³ − n²x</code> moving via the 8 complex-multiplication steps <code>[±2 ± i]P, [±1 ± 2i]P</code>? When <code>p ≡ 1 (mod 4)</code> (<em>ordinary</em>), the curve acts as a 2D Gaussian torus and the knight crosses the entire curve in only <code>~0.37 √N_p</code> jumps. When <code>p ≡ 3 (mod 4)</code> (<em>supersingular</em>), the endomorphism <code>i</code> leaves <code>𝔽_p</code> and the graph collapses into a 1D strip whose diameter explodes to <code>~N_p / 8</code>!"></p>
+
+      <div class="provenance-bar">
+        <span class="badge" data-es="Sección 4 de P31 · Grafos Elípticos CM" data-en="P31 Section 4 · Elliptic CM Graphs">P31 §4 · Caballos CM</span>
+        <a class="badge doi" href="paper-c.html" data-es="Caballos en ℤ^d (Paper C · DOI Zenodo)" data-en="ℤ^d Knights (Paper C · Zenodo DOI)">Paper C (ℤ<sup>d</sup>)</a>
+        <a class="badge" href="paper-b.html" data-es="Caballos en ℤ[√2] (Paper B)" data-en="ℤ[√2] Knights (Paper B)">Paper B (ℤ[√2])</a>
+        <a class="badge" href="p30.html" data-es="Trazas CM a_p (P30)" data-en="CM Traces a_p (P30)">P30 (Trazas CM)</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Simulador BFS Exacto en E_n(𝔽_p)" data-en="1. Exact BFS Simulator on E_n(𝔽_p)">1. Simulador BFS Exacto</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Transición de Fase: √N_p vs. N_p/8" data-en="2. Phase Transition: √N_p vs. N_p/8">2. Transición √N<sub>p</sub> vs. N<sub>p</sub>/8</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Los Tres Mundos de Caballos" data-en="3. The Three Knight Worlds">3. Tres Mundos de Caballos</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: LIVE CM KNIGHT BFS ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un caballo con brújula compleja: 8 saltos de norma 5" data-en="A knight with a complex compass: 8 norm-5 moves">8 saltos de norma 5</h2>
+          <p data-es="En un tablero 2D normal, un caballo salta <code>(±2, ±1)</code> o <code>(±1, ±2)</code>: su distancia al cuadrado es siempre <code>2² + 1² = 5</code>. En la curva elíptica <code>E_n(𝔽_p)</code> con <code>p ≡ 1 (mod 4)</code>, existe una raíz cuadrada de <code>−1</code> módulo <code>p</code>, llamada <code>i</code>, que rota cualquier punto <code>P = (x, y)</code> a <code>[i]P = (−x, iy)</code>. ¡Así nacen exactamente los <strong>8 saltos de caballo elíptico</strong> <code>[±2 ± i]P</code> y <code>[±1 ± 2i]P</code>!" data-en="On a standard 2D board, a knight jumps <code>(±2, ±1)</code> or <code>(±1, ±2)</code> — squared length <code>2² + 1² = 5</code>. On <code>E_n(𝔽_p)</code> with <code>p ≡ 1 (mod 4)</code>, there is a square root <code>i</code> of <code>−1</code> mod <code>p</code> that rotates any point <code>P = (x, y)</code> to <code>[i]P = (−x, iy)</code>. That immediately produces the <strong>8 elliptic knight moves</strong> <code>[±2 ± i]P</code> and <code>[±1 ± 2i]P</code>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Diferencia: Onda Triangular vs. Tubo Plano" data-en="⚖️ Difference: Triangular Wave vs. Flat Tube">⚖️ Onda 2D vs. Cinta 1D</div>
+          <h2 data-es="Mismo grafo de grado 8, dos geometrías totalmente opuestas" data-en="Same degree-8 Cayley graph, two opposite geometries">Grado 8, dos universos</h2>
+          <p data-es="Cuando <code>p ≡ 1 (mod 4)</code>, las capas del BFS crecen como un diamante 2D (<code>1, 8, 24, 48, 72…</code>) y llenan una curva de <code>1,040</code> puntos en solo <strong>12 saltos</strong>! Cuando <code>p ≡ 3 (mod 4)</code>, el grupo de puntos <code>E_n(𝔽_p) ≅ ℤ/2ℤ × ℤ/((p+1)/2)ℤ</code> es casi cíclico: la onda se aplasta en un cilindro 1D constante de <code>8</code> puntos por capa y tarda <strong>129 saltos</strong> en recorrer <code>1,020</code> puntos — ¡más de 10 veces más lento!" data-en="When <code>p ≡ 1 (mod 4)</code>, BFS shells swell like a 2D diamond (<code>1, 8, 24, 48, 72…</code>), covering a <code>1,040</code>-point curve in just <strong>12 hops</strong>! When <code>p ≡ 3 (mod 4)</code>, the group <code>E_n(𝔽_p) ≅ ℤ/2ℤ × ℤ/((p+1)/2)ℤ</code> is almost cyclic: the wavefront flattens into a 1D tube of <code>8</code> points per shell and needs <strong>129 hops</strong> to cross <code>1,020</code> points — over 10× slower!"></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema CM de Expansión (P31 §4)" data-en="📐 CM Expansion Theorem (P31 §4)">📐 Teorema de Expansión</div>
+          <h2 data-es="Diámetro exacto de Cay(H, S_CM)" data-en="Exact diameter of Cay(H, S_CM)">Diámetro de Cay(H, S<sub>CM</sub>)</h2>
+          <div class="math-formula">
+            p ≡ 1 (mod 4) [Ordinary]: &nbsp; diam ≈ c · √|H|, &nbsp; c ∈ [0.349, 0.383]<br/>
+            p ≡ 3 (mod 4) [Supersingular]: &nbsp; diam = ⌈(p + 1) / 8⌉ ≈ N<sub>p</sub> / 8
+          </div>
+          <p data-es="Testigos exactos de P31: <code>(5, 1009) → N_p=1040, diam=12, c=0.372</code>; <code>(7, 1009) → idx 2, diam=8, c=0.351</code>; <code>(1, 1019) → N_p=1020, diam=129</code>." data-en="Exact P31 witnesses: <code>(5, 1009) → N_p=1040, diam=12, c=0.372</code>; <code>(7, 1009) → idx 2, diam=8, c=0.351</code>; <code>(1, 1019) → N_p=1020, diam=129</code>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Motor BFS Exacto en Vivo sobre E_n(𝔽_p)" data-en="Model 1 · Live Exact BFS Engine on E_n(𝔽_p)">Modelo 1 · Motor BFS en Vivo</h3>
+            <p data-es="Elige uno de los testigos verificados de P31 o introduce cualquier par (n, p) con p primo ≤ 2000. Enumeramos todos los puntos de E_n(𝔽_p) y corremos el BFS exacto de 8 saltos CM." data-en="Pick a verified P31 witness or enter any pair (n, p) with prime p ≤ 2000. We enumerate every point of E_n(𝔽_p) and execute the exact 8-step CM BFS live."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m1-presets">
+          <button class="obs-btn mono active" data-n="5" data-p="1009">Ord: E_5(𝔽_1009) diam=12 ★</button>
+          <button class="obs-btn mono" data-n="7" data-p="1009">Ord: E_7(𝔽_1009) idx=2, diam=8</button>
+          <button class="obs-btn mono" data-n="34" data-p="1009">Ord: E_34(𝔽_1009) diam=12</button>
+          <button class="obs-btn mono" data-n="5" data-p="397">Ord: E_5(𝔽_397)</button>
+          <button class="obs-btn mono" data-n="1" data-p="1019">Sup: E_1(𝔽_1019) diam=129 ★</button>
+          <button class="obs-btn mono" data-n="1" data-p="307">Sup: E_1(𝔽_307) 1D strip</button>
+          <button class="obs-btn mono" data-n="6" data-p="503">Sup: E_6(𝔽_503) 1D strip</button>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.7rem 0;">
+          <input id="m1-n" class="obs-input mono" style="max-width:110px;" type="number" value="5" min="1" max="500" aria-label="Curve parameter n" />
+          <input id="m1-p" class="obs-input mono" style="max-width:130px;" type="number" value="1009" min="7" max="2029" aria-label="Prime p" />
+          <button id="m1-run" class="obs-btn primary" data-es="Correr BFS CM" data-en="Run CM BFS">Correr BFS CM</button>
+        </div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="m1-shells" height="310"></canvas>
+          </div>
+          <div class="step-item" id="m1-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: PHASE TRANSITION ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Dos carreteras cósmicas que se separan para siempre" data-en="Two cosmic highways diverging forever">Pendiente 1/2 vs. pendiente 1</h2>
+          <p data-es="En un gráfico doble-logarítmico del tamaño del grupo <code>N_p</code> contra el diámetro del caballo, todos los primos del universo se parten limpiamente en <strong>dos rectas paralelas de distinta pendiente</strong>: los primos <code>p ≡ 1 (mod 4)</code> corren por la autopista rápida de raíz cuadrada (pendiente <code>1/2</code>), mientras los primos <code>p ≡ 3 (mod 4)</code> suben por la rampa lineal (pendiente <code>1</code>). ¡Al llegar a <code>p = 4007</code>, un caballo ordinario cruza en <code>23</code> pasos y el supersingular necesita <code>502</code>!" data-en="On a log-log plot of group size <code>N_p</code> versus knight diameter, all primes in the universe split cleanly into <strong>two crisp lines of different slope</strong>: <code>p ≡ 1 (mod 4)</code> primes cruise along the square-root highway (slope <code>1/2</code>), while <code>p ≡ 3 (mod 4)</code> primes climb the linear ramp (slope <code>1</code>). By <code>p = 4007</code>, an ordinary knight crosses in <code>23</code> hops whereas the supersingular one needs <code>502</code>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Por Qué Ocurre el Colapso" data-en="⚖️ Why the Collapse Happens">⚖️ Endomorfismos 𝔽<sub>p</sub></div>
+          <h2 data-es="End_𝔽p(E_n) = ℤ[i] vs. orden cuadrático no dividido" data-en="End_𝔽p(E_n) = ℤ[i] vs. non-split quadratic order">Anillo de endomorfismos</h2>
+          <p data-es="Cuando <code>p ≡ 1 (mod 4)</code>, el primo <code>p</code> se parte en <code>ℤ[i]</code> como <code>p = π π̄</code>, haciendo que <code>E_n(𝔽_p)</code> sea un cociente bidimensional del retículo gaussiano <code>ℤ[i] / (π − 1)ℤ[i]</code>: ahí el caballo camina libremente en 2D. Cuando <code>p ≡ 3 (mod 4)</code>, <code>p</code> es inerte en <code>ℤ[i]</code> y el mapa <code>[i]</code> no está definido sobre <code>𝔽_p</code>; solo queda una dirección larga de orden <code>(p+1)/2</code> y un bit de paridad <code>ℤ/2ℤ</code>." data-en="When <code>p ≡ 1 (mod 4)</code>, <code>p</code> splits in <code>ℤ[i]</code> as <code>p = π π̄</code>, making <code>E_n(𝔽_p)</code> a genuine 2D quotient of the Gaussian lattice <code>ℤ[i] / (π − 1)ℤ[i]</code> where the knight roams in 2D. When <code>p ≡ 3 (mod 4)</code>, <code>p</code> is inert in <code>ℤ[i]</code> and <code>[i]</code> is not <code>𝔽_p</code>-rational; only one long cyclic direction of order <code>(p+1)/2</code> plus a parity bit <code>ℤ/2ℤ</code> survives."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Tabla Certificada P31 §4" data-en="📐 Certified Table P31 §4">📐 Tabla Certificada</div>
+          <h2 data-es="Leyes asintóticas y testigos hasta p = 4007" data-en="Asymptotic laws &amp; witnesses up to p = 4007">Testigos hasta p = 4007</h2>
+          <div class="math-formula">
+            (5, 4001) [ord]: N<sub>p</sub> = 3904, diam = 23, c = 0.368<br/>
+            (6, 4001) [ord, idx 5]: |H| = 800, diam = 10, c = 0.349<br/>
+            (1, 4007) [sup]: N<sub>p</sub> = 4008, diam = 502 ≈ N<sub>p</sub> / 8
+          </div>
+          <p data-es="La constante <code>c = diam / √|H|</code> oscila estrechamente alrededor del radio del octágono del caballo normalizado por área <code>1/√14 ≈ 0.267</code>–<code>0.38</code>." data-en="The constant <code>c = diam / √|H|</code> stays tightly clustered near the area-normalized knight octagon radius <code>≈ 0.35–0.38</code>."></p>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Diagrama Log–Log de la Transición de Fase (Ordinario vs. Supersingular)" data-en="Model 2 · Log–Log Phase Transition Diagram (Ordinary vs. Supersingular)">Modelo 2 · Transición de Fase Log–Log</h3>
+            <p data-es="Combina los testigos certificados de P31 (hasta p = 4007) con un barrido en vivo sobre primos intermedios para verificar ambas pendientes en tiempo real." data-en="Combines P31's certified witnesses (up to p = 4007) with a live sweep across intermediate primes to verify both scaling slopes in real time."></p>
+          </div>
+          <button id="m2-sweep" class="obs-btn primary" data-es="Añadir 10 primos en vivo" data-en="Add 10 live primes">Añadir 10 primos en vivo</button>
+        </div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="m2-canvas" height="330"></canvas>
+          </div>
+          <div style="overflow-x:auto;max-height:332px;overflow-y:auto;">
+            <table class="obs-table mono" id="m2-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: THREE KNIGHT WORLDS ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Una misma pieza de ajedrez unificando tres ramas de la matemática" data-en="One chess piece unifying three branches of mathematics">Un caballo, tres universos</h2>
+          <p data-es="Todo empezó preguntando «¿a cuántas casillas llega un caballo en <code>n</code> saltos?». Al seguir ese hilo sin miedo, el mismo salto <code>(2, 1)</code> abrió tres mundos distintos: <strong>geometría combinatoria en ℤ^d</strong> (Paper C), <strong>teoría algebraica de números en ℤ[√2]</strong> (Paper B), y <strong>geometría aritmética sobre curvas elípticas finitas E_n(𝔽_p)</strong> (P31-CM)." data-en="It all began with 'how many squares can a knight reach in <code>n</code> moves?'. Following that single thread opened three distinct worlds: <strong>combinatorial lattice geometry in ℤ^d</strong> (Paper C), <strong>algebraic number theory in ℤ[√2]</strong> (Paper B), and <strong>arithmetic geometry on finite elliptic curves E_n(𝔽_p)</strong> (P31-CM)."></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Comparativa Estructural" data-en="⚖️ Structural Comparison">⚖️ Tabla Comparativa</div>
+          <h2 data-es="Geometría plana infinita vs. normas reales vs. toros finitos" data-en="Infinite Euclidean lattice vs. real norms vs. finite tori">Tres leyes, un hilo conductor</h2>
+          <ul>
+            <li data-es="<strong>ℤ^d (Paper C):</strong> <code>2d(d−1)</code> saltos, polinomialidad exacta desde <code>n_0(d) = d</code>, pico de volumen único en <code>d = 6</code> (<code>V_6 = 964/15</code>)." data-en="<strong>ℤ^d (Paper C):</strong> <code>2d(d−1)</code> moves, exact polynomiality from <code>n_0(d) = d</code>, unique volume peak at <code>d = 6</code> (<code>V_6 = 964/15</code>)."></li>
+            <li data-es="<strong>ℤ[√2] (Paper B):</strong> Caballos coprimos <code>Q(a,b) = b² + 2ab − a²</code>, ley exacta <code>2^(ω(n)−1)</code> y puente a los ceros de Möbius <code>g_b(pq) = 0</code>." data-en="<strong>ℤ[√2] (Paper B):</strong> Coprime knights <code>Q(a,b) = b² + 2ab − a²</code>, exact <code>2^(ω(n)−1)</code> law and bridge to Möbius zeros <code>g_b(pq) = 0</code>."></li>
+            <li data-es="<strong>E_n(𝔽_p) (P31-CM):</strong> 8 saltos CM <code>[±2 ± i]P</code>, transición aguda 2D <code>√N_p</code> vs. 1D <code>N_p/8</code> dictada por <code>p mod 4</code>." data-en="<strong>E_n(𝔽_p) (P31-CM):</strong> 8 CM moves <code>[±2 ± i]P</code>, sharp 2D <code>√N_p</code> vs. 1D <code>N_p/8</code> transition dictated by <code>p mod 4</code>."></li>
+          </ul>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Mapa Unificado de Resultados" data-en="📐 Unified Results Map">📐 Mapa Unificado</div>
+          <h2 data-es="Conexiones directas en el Observatorio" data-en="Direct Observatory connections">Salta entre los tres mundos</h2>
+          <p data-es="Cada uno de los tres mundos tiene su propio laboratorio interactivo completo con pruebas exactas y certificación reproducible:" data-en="Each of the three worlds has its own complete interactive laboratory with exact computations and reproducible certification:"></p>
+          <div class="pill-row">
+            <a class="obs-btn primary" href="paper-c.html" data-es="Ir a Paper C (ℤ^d · DOI)" data-en="Open Paper C (ℤ^d · DOI)">Ir a Paper C</a>
+            <a class="obs-btn" href="paper-b.html" data-es="Ir a Paper B (ℤ[√2])" data-en="Open Paper B (ℤ[√2])">Ir a Paper B</a>
+            <a class="obs-btn" href="p30.html" data-es="Ir a P30 (Curvas E_n)" data-en="Open P30 (Curves E_n)">Ir a P30</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Visualizador Comparativo de los Tres Mundos de Caballos" data-en="Model 3 · Comparative Visualizer of the Three Knight Worlds">Modelo 3 · Los Tres Mundos de Caballos</h3>
+            <p data-es="Compara la bola de radio r en ℤ^3 (cúbica), las normas ℤ[√2] (multiplicidad 2^(ω−1)) y el toro finito E_5(𝔽_1009) vs. la cinta supersingular E_1(𝔽_1019)." data-en="Compare the radius-r ball in ℤ^3 (cubic), ℤ[√2] norms (2^(ω−1) multiplicity), and the finite torus E_5(𝔽_1009) vs. supersingular strip E_1(𝔽_1019)."></p>
+          </div>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="m3-canvas" height="290"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div><strong>Nicolás León Parra</strong> · <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a></div>
+      <div><a href="index.html" data-es="Volver al Hub del Observatorio (33 Papers)" data-en="Back to Observatory Hub (33 Papers)">Volver al Hub (33 Papers)</a> · <a href="atlas.html">Atlas 33×33</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, setupHiDPICanvas, getCanvasPalette } from './core/lab-shell.js';
+    import { cmKnightGraph, isPrimeInt } from './core/wave4-engine.js';
+
+    const state = {
+      lang: 'es',
+      n: 5,
+      p: 1009,
+      lastRes: null,
+      sweepPoints: [
+        { n: 5, p: 1009, Np: 1040, reached: 1040, diam: 12, ordinary: true, src: 'P31' },
+        { n: 7, p: 1009, Np: 1040, reached: 520, diam: 8, ordinary: true, src: 'P31' },
+        { n: 34, p: 1009, Np: 980, reached: 980, diam: 12, ordinary: true, src: 'P31' },
+        { n: 5, p: 4001, Np: 3904, reached: 3904, diam: 23, ordinary: true, src: 'P31' },
+        { n: 6, p: 4001, Np: 4000, reached: 800, diam: 10, ordinary: true, src: 'P31' },
+        { n: 1, p: 1019, Np: 1020, reached: 1020, diam: 129, ordinary: false, src: 'P31' },
+        { n: 1, p: 4007, Np: 4008, reached: 4008, diam: 502, ordinary: false, src: 'P31' }
+      ],
+      liveAdded: false
+    };
+
+    const t = (es, en) => (state.lang === 'es' ? es : en);
+
+    function runM1() {
+      const n = Math.max(1, parseInt(document.getElementById('m1-n').value, 10) || 5);
+      let p = Math.max(7, Math.min(2029, parseInt(document.getElementById('m1-p').value, 10) || 1009));
+      while (!isPrimeInt(p) || n % p === 0) p++;
+      document.getElementById('m1-p').value = String(p);
+      state.n = n;
+      state.p = p;
+      const res = cmKnightGraph(n, p);
+      state.lastRes = res;
+
+      const regime = res.ordinary
+        ? t('Ordinario (p ≡ 1 mod 4 · Toro 2D)', 'Ordinary (p ≡ 1 mod 4 · 2D Torus)')
+        : t('Supersingular (p ≡ 3 mod 4 · Cinta 1D)', 'Supersingular (p ≡ 3 mod 4 · 1D Strip)');
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Régimen CM', 'CM Regime')}</div><div class="kpi-value" style="font-size:0.86rem;color:${res.ordinary ? 'var(--accent)' : 'var(--creative-text)'};">${regime}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Orden N_p & Traza a_p', 'Order N_p & Trace a_p')}</div><div class="kpi-value mono">N_p = ${res.Np} (a_p = ${res.ap})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Órbita alcanzada |H| (índice)', 'Reached orbit |H| (index)')}</div><div class="kpi-value mono">${res.reached} (idx ${res.index.toFixed(0)})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Diámetro exacto & razón c', 'Exact diameter & ratio c')}</div><div class="kpi-value mono">diam = ${res.diam} (c = ${res.ratio.toFixed(3)})</div></div>
+      `;
+
+      const topLayers = res.layers.slice(0, 14).map((v, i) => `r=${i}:${v}`).join(' · ');
+      document.getElementById('m1-summary').innerHTML = res.ordinary
+        ? t(`<strong>Expansión bidimensional confirmada:</strong> en <code>E_${n}(𝔽_${p})</code>, el anillo de endomorfismos <code>ℤ[i]</code> actúa racionalmente. Las capas del BFS crecen como un diamante 2D (<code>${topLayers}${res.layers.length > 14 ? '…' : ''}</code>), alcanzando <code>${res.reached}</code> puntos en apenas <strong>${res.diam}</strong> saltos (razón <code>diam / √|H| = ${res.ratio.toFixed(3)}</code>).`,
+            `<strong>2D expansion confirmed:</strong> on <code>E_${n}(𝔽_${p})</code>, the endomorphism ring <code>ℤ[i]</code> acts rationally. BFS shells swell like a 2D diamond (<code>${topLayers}${res.layers.length > 14 ? '…' : ''}</code>), covering <code>${res.reached}</code> points in just <strong>${res.diam}</strong> jumps (ratio <code>diam / √|H| = ${res.ratio.toFixed(3)}</code>).`)
+        : t(`<strong>Colapso unidimensional confirmado:</strong> al ser <code>p = ${p} ≡ 3 (mod 4)</code>, la curva es supersingular (<code>a_p = 0, N_p = ${res.Np}</code>). Las capas se estancan en una meseta plana de <code>8</code> puntos por salto (<code>${topLayers}…</code>), forzando un diámetro masivo de <strong>${res.diam}</strong> ≈ <code>N_p / 8 = ${(res.Np / 8).toFixed(1)}</code>!`,
+            `<strong>1D strip collapse confirmed:</strong> because <code>p = ${p} ≡ 3 (mod 4)</code>, the curve is supersingular (<code>a_p = 0, N_p = ${res.Np}</code>). BFS shells flatten into a constant plateau of <code>8</code> points per hop (<code>${topLayers}…</code>), forcing a massive diameter of <strong>${res.diam}</strong> ≈ <code>N_p / 8 = ${(res.Np / 8).toFixed(1)}</code>!`);
+
+      drawM1Shells(res);
+    }
+
+    function drawM1Shells(res) {
+      if (!res) return;
+      const canvas = document.getElementById('m1-shells');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 48, r: 22, t: 32, b: 36 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const layers = res.layers;
+      const maxVal = Math.max(10, ...layers);
+      const nBars = layers.length;
+
+      ctx.strokeStyle = pal.grid;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ph * i) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = pal.muted;
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(Math.round((maxVal * (4 - i)) / 4)), pad.l - 6, y + 4);
+      }
+
+      const col = res.ordinary ? pal.blue : pal.amber;
+      const stepX = pw / Math.max(1, nBars);
+      const bw = Math.max(1.5, stepX * 0.78);
+      for (let r = 0; r < nBars; r++) {
+        const bh = (layers[r] / maxVal) * ph;
+        const x = pad.l + r * stepX;
+        const y = pad.t + ph - bh;
+        ctx.fillStyle = col;
+        ctx.fillRect(x, y, bw, bh);
+        if (nBars <= 28 || r % Math.ceil(nBars / 12) === 0 || r === nBars - 1) {
+          ctx.fillStyle = pal.muted;
+          ctx.font = '10px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(r), x + bw / 2, h - 14);
+        }
+      }
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(t(`Perfil de capas BFS |S(r)| en E_${res.n}(F_${res.p}) · diam = ${res.diam}`, `BFS shell profile |S(r)| on E_${res.n}(F_${res.p}) · diam = ${res.diam}`), pad.l, 18);
+    }
+
+    function renderM2() {
+      const pts = state.sweepPoints;
+      const canvas = document.getElementById('m2-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 330);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const pad = { l: 54, r: 22, t: 32, b: 38 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const xMin = Math.log10(40), xMax = Math.log10(5500);
+      const yMin = Math.log10(3), yMax = Math.log10(700);
+      const toX = v => pad.l + ((Math.log10(v) - xMin) / (xMax - xMin)) * pw;
+      const toY = v => pad.t + ph - ((Math.log10(v) - yMin) / (yMax - yMin)) * ph;
+
+      // Grid lines
+      ctx.strokeStyle = pal.grid;
+      for (const xv of [50, 100, 500, 1000, 4000]) {
+        const x = toX(xv);
+        ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(String(xv), x, h - 14);
+      }
+      for (const yv of [5, 10, 50, 100, 500]) {
+        const y = toY(yv);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'right';
+        ctx.fillText(String(yv), pad.l - 6, y + 4);
+      }
+
+      // Reference line 1: 0.37 * sqrt(N)
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(toX(50), toY(0.37 * Math.sqrt(50)));
+      ctx.lineTo(toX(4800), toY(0.37 * Math.sqrt(4800)));
+      ctx.stroke();
+
+      // Reference line 2: N / 8
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(toX(50), toY(50 / 8));
+      ctx.lineTo(toX(4800), toY(4800 / 8));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Plot points
+      for (const pt of pts) {
+        const px = toX(pt.reached), py = toY(pt.diam);
+        ctx.fillStyle = pt.ordinary ? pal.blue : pal.amber;
+        ctx.beginPath(); ctx.arc(px, py, pt.src === 'P31' ? 5.5 : 4, 0, Math.PI * 2); ctx.fill();
+        if (pt.src === 'P31') {
+          ctx.strokeStyle = pal.bg; ctx.lineWidth = 1.4; ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = pal.blue; ctx.font = '700 11px ui-monospace, monospace'; ctx.textAlign = 'right';
+      ctx.fillText('0.37 * sqrt(|H|) [Ordinary 2D]', w - pad.r - 4, toY(0.37 * Math.sqrt(3500)) + 16);
+      ctx.fillStyle = pal.amber;
+      ctx.fillText('|H| / 8 [Supersingular 1D]', w - pad.r - 4, toY(3500 / 8) - 8);
+
+      ctx.fillStyle = pal.text; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(t('Diámetro vs. |H| (escala log–log): separación exacta de pendientes 1/2 y 1', 'Diameter vs. |H| (log–log scale): crisp separation of slopes 1/2 and 1'), pad.l, 18);
+
+      let rows = `<thead><tr><th>(n, p)</th><th>${t('Tipo', 'Type')}</th><th>|H|</th><th>diam</th><th>c</th></tr></thead><tbody>`;
+      for (const pt of pts) {
+        const tag = pt.ordinary ? 'Ord' : 'Sup';
+        rows += `<tr><td>(${pt.n}, ${pt.p})</td><td>${tag}</td><td>${pt.reached}</td><td>${pt.diam}</td><td>${(pt.diam / Math.sqrt(pt.reached)).toFixed(3)}</td></tr>`;
+      }
+      rows += '</tbody>';
+      document.getElementById('m2-table').innerHTML = rows;
+    }
+
+    function renderM3() {
+      const canvas = document.getElementById('m3-canvas');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 290);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const cols = 3;
+      const cw = (w - 48) / cols;
+      const panels = [
+        {
+          title: t('1. Retículo ℤ^d (Paper C)', '1. Lattice ℤ^d (Paper C)'),
+          sub: t('Polinomialidad n ≥ d · Pico V_6 = 964/15', 'Polynomiality n ≥ d · Peak V_6 = 964/15'),
+          color: pal.blue,
+          vals: [4, 14, 32, 51.33, 63.47, 64.27, 55.37],
+          labels: ['d=1', '2', '3', '4', '5', '6*', '7']
+        },
+        {
+          title: t('2. Anillo ℤ[√2] (Paper B)', '2. Ring ℤ[√2] (Paper B)'),
+          sub: t('Multiplicidad exacta κ(n) = 2^(ω−1)', 'Exact multiplicity κ(n) = 2^(ω−1)'),
+          color: pal.purple,
+          vals: [1, 2, 4, 8],
+          labels: ['ω=1', 'ω=2', 'ω=3', 'ω=4']
+        },
+        {
+          title: t('3. Curva E_n(𝔽_p) (P31-CM)', '3. Curve E_n(𝔽_p) (P31-CM)'),
+          sub: t('Diámetro: Ord (12, 23) vs. Sup (129, 502)', 'Diameter: Ord (12, 23) vs. Sup (129, 502)'),
+          color: pal.green,
+          vals: [12, 23, 129, 502],
+          labels: ['Ord 1k', 'Ord 4k', 'Sup 1k', 'Sup 4k']
+        }
+      ];
+
+      panels.forEach((p, idx) => {
+        const x0 = 16 + idx * (cw + 8);
+        ctx.fillStyle = pal.dark ? 'rgba(30,41,59,0.5)' : 'rgba(241,245,249,0.75)';
+        ctx.fillRect(x0, 14, cw, h - 28);
+        ctx.strokeStyle = pal.grid;
+        ctx.strokeRect(x0, 14, cw, h - 28);
+
+        ctx.fillStyle = pal.text;
+        ctx.font = '700 12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(p.title, x0 + 12, 36);
+        ctx.fillStyle = pal.muted;
+        ctx.font = '10.5px ui-monospace, monospace';
+        ctx.fillText(p.sub, x0 + 12, 54);
+
+        const maxV = Math.max(...p.vals);
+        const bw = (cw - 32) / p.vals.length - 6;
+        p.vals.forEach((v, j) => {
+          const bh = Math.max(8, (v / maxV) * (h - 125));
+          const bx = x0 + 16 + j * (bw + 6);
+          const by = h - 42 - bh;
+          ctx.fillStyle = (idx === 2 && j >= 2) ? pal.amber : p.color;
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.fillStyle = pal.muted;
+          ctx.font = '9.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.labels[j], bx + bw / 2, h - 26);
+        });
+      });
+    }
+
+    function renderAll() {
+      if (state.lastRes) drawM1Shells(state.lastRes); else runM1();
+      renderM2();
+      renderM3();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        requestAnimationFrame(renderAll);
+      });
+    });
+
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m1-presets button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('m1-n').value = btn.dataset.n;
+        document.getElementById('m1-p').value = btn.dataset.p;
+        runM1();
+      });
+    });
+    document.getElementById('m1-run').addEventListener('click', runM1);
+
+    document.getElementById('m2-sweep').addEventListener('click', () => {
+      if (state.liveAdded) return;
+      state.liveAdded = true;
+      const samplePrimes = [73, 109, 157, 229, 397, 79, 131, 199, 307, 503];
+      for (const p of samplePrimes) {
+        const r = cmKnightGraph(p % 4 === 1 ? 5 : 1, p);
+        state.sweepPoints.push({ n: r.n, p: r.p, Np: r.Np, reached: r.reached, diam: r.diam, ordinary: r.ordinary, src: 'Live' });
+      }
+      state.sweepPoints.sort((a, b) => a.reached - b.reached);
+      document.getElementById('m2-sweep').disabled = true;
+      renderM2();
+    });
+
+    window.addEventListener('resize', () => requestAnimationFrame(renderAll));
+
+    const shell = initShell({
+      onLangChange: lang => { state.lang = lang; renderAll(); },
+      onThemeChange: () => renderAll()
+    });
+    state.lang = shell.getLang();
+    runM1();
+    renderM2();
+    renderM3();
+  </script>
+</body>
+</html>

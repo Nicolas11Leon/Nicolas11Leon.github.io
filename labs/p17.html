@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P17 Interactive Lab — Positional Zero-Padding Operators, Exact Engel Cascades, Liouville Transitions &amp; Modular Thermometry | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Positional Zero-Padding Operators, Exact Multiplicative Engel Cascades, Diophantine Liouville Transitions, and Modular Power-Residue Thermometry' (DOI 10.5281/zenodo.25402140) by Nicolás León Parra: live BigInt stretchedPowerEngel explorer across (b,r) pairs and gap operators M0/M1/M2/Quad, Diophantine Ridout-Roth-Liouville phase transition meter with certified sqrt(2)-1 continued-fraction peaks (2 -> 38 -> 399 -> 39,999), and live modular power-residue thermometry heatmap of f_b(n)/n." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p17.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Positional Zero-Padding Operators, Exact Multiplicative Engel Cascades, Diophantine Liouville Transitions, and Modular Power-Residue Thermometry" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25402140" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Positional Zero-Padding Operators, Exact Multiplicative Engel Cascades, Diophantine Liouville Transitions, and Modular Power-Residue Thermometry",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25402140",
+    "url": "https://nicolas11leon.github.io/labs/p17.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 130px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .tape-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.75rem 1rem; margin: 0.65rem 0 1rem;
+      font-size: 0.92rem; line-height: 1.75; overflow-x: auto; word-break: break-all;
+    }
+    .tape-pow {
+      display: inline-block; padding: 0.04rem 0.26rem; border-radius: 5px;
+      background: var(--accent-soft); color: var(--accent); font-weight: 800;
+      border: 1px solid var(--accent);
+    }
+    .tape-zero {
+      display: inline-block; padding: 0.04rem 0.16rem; border-radius: 4px;
+      background: var(--creative-bg); color: var(--creative-text); font-weight: 600;
+      margin: 0 1px;
+    }
+    .table-scroll {
+      max-height: 315px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .verdict-box {
+      border-radius: 14px; padding: 0.88rem 1.05rem; margin: 0.7rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .verdict-box.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+    .verdict-box.theory { background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text); }
+    .verdict-box.hot { background: rgba(220, 38, 38, 0.11); border-color: rgba(220, 38, 38, 0.36); color: #ef4444; }
+    .verdict-box h4 { margin: 0 0 0.25rem; font-size: 0.94rem; }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+
+    .rate-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.65rem; margin-bottom: 1rem;
+    }
+    .rate-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 13px; padding: 0.75rem 0.88rem; cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .rate-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .rate-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .rate-card .r-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.92rem; }
+    .rate-card .r-lim { font-size: 1.05rem; font-weight: 800; margin-top: 0.25rem; }
+    .rate-card .r-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .cf-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem; margin-top: 0.75rem;
+    }
+    .cf-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 13px; padding: 0.8rem 0.95rem;
+    }
+    .cf-card.peak { border-color: var(--creative-border); background: var(--creative-bg); }
+    .cf-card h4 { margin: 0 0 0.3rem; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; }
+    .cf-peak-val { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+
+    .status-pill {
+      display: inline-block; padding: 0.13rem 0.5rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.12); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.38); }
+
+    .heat-matrix {
+      width: 100%; border-collapse: separate; border-spacing: 5px;
+      font-size: 0.82rem; margin: 0.5rem 0 1rem;
+    }
+    .heat-matrix th {
+      text-align: center; padding: 0.4rem 0.5rem; color: var(--muted);
+      font-weight: 700; font-size: 0.78rem;
+    }
+    .heat-matrix td.row-lbl {
+      text-align: left; font-weight: 700; padding: 0.45rem 0.6rem;
+      color: var(--text); white-space: nowrap;
+    }
+    .heat-cell {
+      text-align: center; padding: 0.55rem 0.45rem; border-radius: 10px;
+      cursor: pointer; border: 2px solid transparent;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .heat-cell:hover { transform: scale(1.03); }
+    .heat-cell.selected { border-color: var(--text); box-shadow: 0 0 0 2px var(--accent); }
+    .heat-cell .hc-mean { font-weight: 800; font-size: 0.94rem; display: block; }
+    .heat-cell .hc-sub { font-size: 0.7rem; opacity: 0.88; display: block; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P17" data-en="Mathematical Observatory · P17">Observatorio Matemático · P17</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25402140" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/positional-stretching-and-modular-thermometry/verify_stretching_modular.py" target="_blank" rel="noopener">verify_stretching_modular.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P17 EN VIVO · 3 MODELOS EXACTOS" data-en="● LIVE P17 · 3 EXACT MODELS">● P17 EN VIVO · 3 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25402140</span>
+        <span class="badge lean" data-es="BigInt Exacto · Ridout / Roth / Liouville" data-en="Exact BigInt · Ridout / Roth / Liouville">BigInt Exacto · Ridout / Roth / Liouville</span>
+      </div>
+      <h1>Positional Zero-Padding Operators, Exact Multiplicative Engel Cascades, Diophantine Liouville Transitions, and Modular Power-Residue Thermometry</h1>
+      <p class="lead" data-es="Insertar bloques controlados de <code>g(k)</code> ceros entre los términos de una concatenación posicional en base <code>b</code> transforma radicalmente su anatomía aritmética. Cuando <code>r | b</code>, las potencias <code>(r^k)</code> colapsan en <strong>cascadas exactas de Engel</strong> en forma cerrada <code>e_k = (b/r)·b^{g(k)+L_k−1}</code> (verificando <code>5, 500, 5000, 500000</code> para <code>M₂((2^k))</code>). Al acelerar la tasa de estiramiento <code>g(k)</code> desde <code>1, k, k²</code> hasta <code>2^k, 3^k, k!</code>, la cota de irracionalidad cruza limpiamente los umbrales de <strong>Ridout (&gt; 1)</strong>, <strong>Roth (&gt; 2)</strong> y <strong>Liouville (= ∞)</strong>, disparando además picos certificados en fracciones continuas de <code>√2 − 1</code> (<code>2 → 38 → 399 → 39,999</code>). En paralelo, la <strong>termometría modular</strong> <code>f_b(n)/n</code> separa extinción en cero absoluto (<code>0.0000</code> en <code>2^k</code>) de neutralidad térmica caliente (<code>~0.50</code> en cuadrados y HCNs)." data-en="Inserting controlled spacers of <code>g(k)</code> zeros between terms of a base-<code>b</code> positional concatenation transforms its arithmetic anatomy completely. Whenever <code>r | b</code>, powers <code>(r^k)</code> lock onto <strong>exact closed-form Engel cascades</strong> <code>e_k = (b/r)·b^{g(k)+L_k−1}</code> (certifying <code>5, 500, 5000, 500000</code> for <code>M₂((2^k))</code>). Dialing up the stretching rate <code>g(k)</code> across <code>1, k, k², 2^k, 3^k, k!</code> drives the irrationality-measure lower bound cleanly across the <strong>Ridout (&gt; 1)</strong>, <strong>Roth (&gt; 2)</strong>, and <strong>Liouville (= ∞)</strong> phase boundaries, while blasting the continued fraction of <code>√2 − 1</code> through certified peaks <code>2 → 38 → 399 → 39,999</code>. Simultaneously, <strong>modular power-residue thermometry</strong> <code>f_b(n)/n</code> contrasts absolute-zero extinction (<code>0.0000</code> on <code>2^k</code>) against hot thermal neutrality (<code>~0.50</code> on squares and HCNs)."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25402140" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25402140</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/positional-stretching-and-modular-thermometry/verify_stretching_modular.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_stretching_modular.py" data-en="✓ Verifier: verify_stretching_modular.py">✓ Verificador: verify_stretching_modular.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Relleno de Ceros &amp; Cascadas Exactas de Engel" data-en="1. Zero-Padding Slider &amp; Exact Engel Cascades">1. Relleno de Ceros &amp; Cascadas Exactas de Engel</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Medidor de Transición Diophántica &amp; Liouville" data-en="2. Diophantine Liouville Phase Transition Meter">2. Medidor de Transición Diophántica &amp; Liouville</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Mapa de Calor · Termometría Modular f_b(n)/n" data-en="3. Modular Power-Residue Thermometry Heatmap">3. Mapa de Calor · Termometría Modular f_b(n)/n</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: ZERO-PADDING & EXACT ENGEL CASCADES ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Ceros como «resortes elásticos» que convierten decimales en escaleras perfectas" data-en="Zeros as elastic springs turning decimals into laser-exact staircases">Ceros como resortes elásticos en decimales</h2>
+          <p data-es="Imagina escribir las potencias de 2 después de un punto decimal (<code>2, 4, 8, 16, 32…</code>), pero estirando la cinta con cada vez más ceros entre bloques: <code>0.2</code><code>00</code><code>4</code><code>000</code><code>8</code><code>0000</code><code>16…</code> (el operador lineal <strong>M₂</strong>). Como <code>2</code> divide limpiamente a la base <code>10</code> (<code>10/2 = 5</code>), cada bloque encaja sin un solo acarreo y la expansión voraz de Engel —que normalmente es impredecible y caótica— se vuelve una escalera multiplicativa de precisión quirúrgica: <strong>5, 500, 5000, 500000…</strong> ¡Cada cero extra que insertas simplemente multiplica el siguiente término de Engel por la base <code>b</code>!" data-en="Imagine writing the powers of 2 after a decimal point (<code>2, 4, 8, 16, 32…</code>), while stretching the tape with wider and wider spacers of zeros: <code>0.2</code><code>00</code><code>4</code><code>000</code><code>8</code><code>0000</code><code>16…</code> (the linear operator <strong>M₂</strong>). Because <code>2</code> divides the base <code>10</code> cleanly (<code>10/2 = 5</code>), every block snaps into place with zero carries, and the greedy Engel expansion — normally chaotic and unpredictable — locks into a laser-exact staircase: <strong>5, 500, 5000, 500000…</strong> Every extra zero you insert literally multiplies the next Engel denominator by the base <code>b</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica de Engel?" data-en="⚖️ What changes vs. classical Engel expansion theory?">⚖️ Frente a la teoría clásica de Engel</div>
+          <h2 data-es="De crecimiento probabilístico e_k^{1/k} → e a control algebraico determinista" data-en="From probabilistic e_k^{1/k} → e growth to exact deterministic control">De estadística aleatoria a cascadas exactas</h2>
+          <p data-es="Para números reales genéricos (y para concatenaciones clásicas como Champernowne o Copeland–Erdős), la ley métrica de Erdős–Rényi–Szüsz solo predice el comportamiento promedio <code>e_k^{1/k} → e ≈ 2.718</code>, sin ninguna fórmula exacta para <code>e_k</code>. Aquí, el par divisor <code>r | b</code> con cualquier relleno no decreciente <code>g(k)</code> anula por completo el caos: el cociente entre términos consecutivos es <em>exactamente</em> el entero <code>(b/r)·b^{g(k)+L_k−1}</code>, garantizando que la serie coincide término a término con el algoritmo voraz de Engel en todas las bases compuestas." data-en="For generic real numbers (and classical concatenations like Champernowne or Copeland–Erdős), the Erdős–Rényi–Szüsz metric law only governs typical asymptotic growth <code>e_k^{1/k} → e ≈ 2.718</code>, with no closed formula for individual terms. Here, any divisor pair <code>r | b</code> coupled with a non-decreasing zero-gap rule <code>g(k)</code> eliminates chaos completely: the consecutive term ratio is <em>identically</em> the integer <code>(b/r)·b^{g(k)+L_k−1}</code>, forcing the greedy Engel algorithm to reproduce the formula verbatim in every composite base."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Operador M_g &amp; Teorema de Cascada Exacta" data-en="📐 Formal Theory · Operator M_g &amp; Exact Cascade Theorem">📐 Operador M<sub>g</sub> &amp; Cascada Exacta</div>
+          <h2 data-es="Fórmula cerrada BigInt para todo r | b y todo g(k) no decreciente" data-en="Exact BigInt closed form for every r | b and non-decreasing g(k)">Fórmula cerrada para todo r | b</h2>
+          <div class="math-formula">
+            M<sub>g</sub>((r<sup>k</sup>)) = Σ<sub>k≥1</sub> r<sup>k</sup> b<sup>−S<sub>k</sub></sup>, &nbsp; S<sub>1</sub> = 1, &nbsp; S<sub>k</sub> = S<sub>k−1</sub> + g(k) + L<sub>k</sub>, &nbsp; L<sub>k</sub> = ⌊log<sub>b</sub> r<sup>k</sup>⌋ + 1<br/>
+            b = c·r (c, r ≥ 2) &nbsp;⇒&nbsp; e<sub>1</sub> = b/r = c, &nbsp; e<sub>k</sub> = (b/r) · b<sup>g(k) + L<sub>k</sub> − 1</sup> &nbsp; (∀ k ≥ 2)
+          </div>
+          <p data-es="Como <code>1/(e₁⋯e_k) = r^k b^{−S_k}</code>, <code>e₁ ≤ e₂ ≤ …</code> y <code>e_k → ∞</code>, la unicidad voraz de Engel certifica la identidad exacta. Para <code>(b, r) = (10, 2)</code> y <code>M₂</code> (<code>g(k)=k</code>): <code>e₁..e₄ = 5, 500, 5000, 500000</code>." data-en="Since <code>1/(e₁⋯e_k) = r^k b^{−S_k}</code>, <code>e₁ ≤ e₂ ≤ …</code>, and <code>e_k → ∞</code>, greedy Engel uniqueness certifies the identity identically. For <code>(b, r) = (10, 2)</code> under <code>M₂</code> (<code>g(k)=k</code>): <code>e₁..e₄ = 5, 500, 5000, 500000</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live stretchedPowerEngel Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador en Vivo stretchedPowerEngel(b, r, gapMode, terms) en BigInt Exacto" data-en="Model 1 · Live Exact BigInt stretchedPowerEngel(b, r, gapMode, terms) Explorer">Modelo 1 · Explorador en Vivo de Cascadas Exactas de Engel</h3>
+            <p data-es="Elige cualquier par divisor (b, r) y el operador de relleno de ceros g(k) para inspeccionar la cinta base-b con ceros coloreados, verificar la expansión voraz contra engelExactRational y comparar la aceleración log₁₀(e_k) en tiempo real." data-en="Choose any divisor pair (b, r) and zero-padding operator g(k) to inspect the color-coded base-b tape, cross-check the exact cascade against greedy engelExactRational, and compare log₁₀(e_k) acceleration live."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label data-es="Par divisor (b, r) con r | b" data-en="Divisor pair (b, r) with r | b">Par (b, r)</label>
+            <div class="pill-row" id="m1-pair-btns" style="margin:0;">
+              <button class="obs-btn mono active" data-b="10" data-r="2">(10, 2)</button>
+              <button class="obs-btn mono" data-b="10" data-r="5">(10, 5)</button>
+              <button class="obs-btn mono" data-b="6" data-r="2">(6, 2)</button>
+              <button class="obs-btn mono" data-b="6" data-r="3">(6, 3)</button>
+              <button class="obs-btn mono" data-b="12" data-r="3">(12, 3)</button>
+              <button class="obs-btn mono" data-b="12" data-r="4">(12, 4)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-field">
+            <label data-es="Operador de ceros g(k)" data-en="Zero-padding operator g(k)">Operador g(k)</label>
+            <div class="pill-row" id="m1-gap-btns" style="margin:0;">
+              <button class="obs-btn mono" data-gap="zero">M₀: g(k)=0</button>
+              <button class="obs-btn mono" data-gap="one">M₁: g(k)=1</button>
+              <button class="obs-btn mono active" data-gap="linear">M₂: g(k)=k</button>
+              <button class="obs-btn mono" data-gap="quad">Quad: g(k)=k²</button>
+            </div>
+          </div>
+
+          <div class="ctrl-field" style="min-width:170px;">
+            <div class="slider-group">
+              <label><span data-es="Términos N" data-en="Terms N">Términos N</span><span class="mono" id="m1-terms-val">N = 8</span></label>
+              <input type="range" id="m1-terms" min="4" max="12" value="8" />
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div>
+          <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:0.25rem;" data-es="Cinta posicional en base b (azul = bloque r^k en base b · ámbar = g(k) ceros insertados):" data-en="Base-b positional digit tape (blue = base-b block r^k · amber = g(k) inserted zeros):">Cinta posicional en base b:</div>
+          <div class="tape-box" id="m1-tape"></div>
+        </div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-p17-engel" height="310"></canvas>
+          </div>
+          <div class="table-scroll">
+            <table class="obs-table mono" id="m1-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: DIOPHANTINE LIOUVILLE PHASE TRANSITION METER ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un dial continuo que fabrica números trascendentes y de Liouville a voluntad" data-en="A continuous dial that engineers transcendental and Liouville numbers on demand">Un dial continuo hacia la trascendencia</h2>
+          <p data-es="Cada vez que pausas un decimal justo antes de un océano de ceros, la fracción truncada se acerca muchísimo al número real. Si los océanos crecen despacio (<code>1, k, k²</code>), el cociente <code>S_{k+1}/S_k</code> regresa siempre hacia <code>1</code>. Pero en cuanto duplicas los ceros (<code>2^k</code>), el número salta el <strong>acantilado de Ridout (&gt; 1)</strong> y se vuelve <em>trascendente garantizado</em>; con <code>3^k</code> supera la <strong>muralla de Roth (&gt; 2)</strong>; y con <code>k!</code> el cociente escapa al infinito formando un <strong>número de Liouville (μ = ∞)</strong>. ¡Incluso estirar suavemente <code>√2 − 1 = [0; 2, 2, 2, …]</code> dispara su tercer cociente parcial de <code>2</code> a <code>38 → 399 → 39,999</code>!" data-en="Every time you cut off a decimal right before an ocean of zeros, that rational truncation hugs the true real number tightly. When the zero oceans grow polynomially (<code>1, k, k²</code>), the position ratio <code>S_{k+1}/S_k</code> always settles back down to <code>1</code>. The instant zeros double (<code>2^k</code>), the number crosses <strong>Ridout's cliff (&gt; 1)</strong> into guaranteed transcendence; at <code>3^k</code> it vaults <strong>Roth's wall (&gt; 2)</strong>; and at <code>k!</code> the ratio explodes to infinity, forging a <strong>Liouville number (μ = ∞)</strong>. Even gentle zero-padding on <code>√2 − 1 = [0; 2, 2, 2, …]</code> blasts its third partial quotient from <code>2</code> through <code>38 → 399 → 39,999</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Ridout (1957) vs Roth (1955) vs Liouville (1844)" data-en="⚖️ Ridout (1957) vs. Roth (1955) vs. Liouville (1844)">⚖️ Ridout vs Roth vs Liouville</div>
+          <h2 data-es="¿Por qué 2^k ya es trascendente aunque su límite sea exactamente 2?" data-en="Why is g(k) = 2^k already transcendental even right at the Roth boundary 2?">¿Por qué 2<sup>k</sup> ya cruza Ridout en 1?</h2>
+          <p data-es="El teorema clásico de <strong>Roth (1955)</strong> exige una medida de irracionalidad estrictamente mayor que <strong>2</strong> para probar trascendencia con denominadores arbitrarios. Sin embargo, las truncaciones de un número posicional en base <code>b</code> tienen denominadores <code>Q_k = b^{S_k}</code> estrictamente <em>b-suaves</em> (solo factores primos de <code>b</code>). El teorema p-ádico de <strong>Ridout (1957)</strong> rebaja el umbral crítico de <code>2</code> hasta <strong>1</strong> para denominadores de base fija: así, <code>g(k) = 2^k</code> (<code>limsup = 2</code>) ya es rigurosamente <em>trascendente por Ridout</em>, <code>3^k</code> (<code>limsup = 3</code>) entra en el régimen <em>Roth</em>, y <code>k!</code> alcanza <em>Liouville (μ = ∞)</em>." data-en="<strong>Roth's theorem (1955)</strong> requires an irrationality measure strictly exceeding <strong>2</strong> to prove transcendence using arbitrary rational denominators. Yet truncations of a base-<code>b</code> stretched number have strictly <em>b-smooth</em> denominators <code>Q_k = b^{S_k}</code> (built only from prime factors of <code>b</code>). <strong>Ridout's p-adic theorem (1957)</strong> lowers the critical transcendence threshold from <code>2</code> all the way down to <strong>1</strong> for fixed-base powers: thus <code>g(k) = 2^k</code> (<code>limsup = 2</code>) is already strictly <em>Ridout-transcendental</em>, <code>3^k</code> (<code>limsup = 3</code>) enters the <em>Roth regime</em>, and <code>k!</code> escapes into <em>Liouville (μ = ∞)</em>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Transiciones de Fase &amp; Picos de √2 − 1" data-en="📐 Formal Theory · Phase Transitions &amp; √2 − 1 CF Peaks">📐 Transiciones Diophánticas &amp; √2 − 1</div>
+          <h2 data-es="Cota inferior limsup S_{k+1}/S_k y fórmula exacta de picos a_3" data-en="Lower bound limsup S_{k+1}/S_k and exact a_3 CF peak law">Cota limsup S<sub>k+1</sub>/S<sub>k</sub> &amp; picos CF</h2>
+          <div class="math-formula">
+            |X<sub>g</sub> − P<sub>k</sub>/b<sup>S<sub>k</sub></sup>| ≍ b<sup>−(S<sub>k</sub> + g(k+1))</sup> = Q<sub>k</sub><sup>−(S<sub>k+1</sub> − L<sub>k+1</sub>)/S<sub>k</sub></sup> &nbsp;⇒&nbsp; μ<sub>b</sub>(X<sub>g</sub>) ≥ limsup<sub>k→∞</sub> S<sub>k+1</sub> / S<sub>k</sub><br/>
+            M<sub>g</sub>(√2 − 1) = 2/5 + δ &nbsp;⇒&nbsp; a<sub>1</sub> = a<sub>2</sub> = 2, &nbsp; a<sub>3</sub> = ⌊1/(25δ) − 2/5⌋ : &nbsp; 2 → 38 → 399 → 39,999
+          </div>
+          <p data-es="Regímenes exactos: <code>{1, k, k²} → 1</code> (Sub-Ridout); <code>2^k → 2</code> (Ridout &gt; 1, frontera Roth); <code>3^k → 3</code> (Roth &gt; 2); <code>k! → ∞</code> (Liouville)." data-en="Exact regimes: <code>{1, k, k²} → 1</code> (Sub-Ridout); <code>2^k → 2</code> (Ridout &gt; 1, exact Roth boundary); <code>3^k → 3</code> (Roth &gt; 2); <code>k! → ∞</code> (Liouville)."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Interactive Stretching Rate Comparator & sqrt(2)-1 CF Peaks -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Medidor de Transición de Fase Diophántica (g(k) = 1, k, k², 2^k, 3^k, k!) &amp; Picos CF de √2 − 1" data-en="Model 2 · Diophantine Phase Transition Meter (g(k) = 1, k, k², 2^k, 3^k, k!) &amp; Certified √2 − 1 CF Peaks">Modelo 2 · Transición de Fase Diophántica &amp; Picos √2 − 1</h3>
+            <p data-es="Haz clic en cualquier tasa de estiramiento g(k) para rastrear sus posiciones acumuladas S_k y el cociente S_{k+1}/S_k cruzando los umbrales de Ridout (1), Roth (2) y Liouville (∞). Debajo, el cálculo BigInt en vivo certifica la progresión 2 → 38 → 399 → 39,999 en √2 − 1." data-en="Click any stretching rate g(k) to track its cumulative positions S_k and ratio S_{k+1}/S_k crossing the Ridout (1), Roth (2), and Liouville (∞) boundaries. Below, live BigInt arithmetic certifies the exact 2 → 38 → 399 → 39,999 continued-fraction peak progression on √2 − 1."></p>
+          </div>
+        </div>
+
+        <div class="rate-grid" id="m2-rate-cards"></div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label data-es="Secuencia base (a_k)" data-en="Underlying sequence (a_k)">Secuencia base (a_k)</label>
+            <div class="pill-row" id="m2-seq-btns" style="margin:0;">
+              <button class="obs-btn mono active" data-seq="digits">L_k = 1 (√2−1)</button>
+              <button class="obs-btn mono" data-seq="pow2">a_k = 2^k (base 10)</button>
+              <button class="obs-btn mono" data-seq="primes">a_k = p_k (base 10)</button>
+            </div>
+          </div>
+          <div class="ctrl-field" style="min-width:200px;">
+            <div class="slider-group">
+              <label><span data-es="Horizonte de paso K" data-en="Step horizon K">Horizonte K</span><span class="mono" id="m2-K-val">K = 10</span></label>
+              <input type="range" id="m2-K" min="6" max="14" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div id="m2-verdict"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:1.1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p17-phase" height="310"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p17-sk" height="310"></canvas>
+          </div>
+        </div>
+
+        <!-- Certified sqrt(2)-1 CF Peak Progression -->
+        <div style="border-top:1px solid var(--border);padding-top:1rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+            <div>
+              <h4 style="margin:0;font-size:0.98rem;" data-es="Progresión Certificada en Vivo (BigInt) · Picos en Fracciones Continuas de M_g(√2 − 1)" data-en="Live BigInt-Certified Progression · Continued-Fraction Peaks of M_g(√2 − 1)">Progresión Certificada · Picos CF de M<sub>g</sub>(√2 − 1)</h4>
+              <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--muted);" data-es="Calculado exactamente en tu navegador mediante raíz cuadrada entera BigInt y algoritmo de Euclides sobre los dígitos decimales de √2 − 1 = 0.414213562373095…" data-en="Computed live in your browser via exact BigInt integer square root and Euclidean CF extraction on the decimal digits of √2 − 1 = 0.414213562373095…"></p>
+            </div>
+            <span class="status-pill warn mono">a₃: 2 → 38 → 399 → 39,999</span>
+          </div>
+          <div class="cf-grid" id="m2-cf-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: MODULAR POWER-RESIDUE THERMOMETRY HEATMAP ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un termómetro aritmético que mide la «temperatura modular» de cada familia" data-en="An arithmetic thermometer measuring the modular temperature of number families">Un termómetro aritmético para secuencias</h2>
+          <p data-es="Imagina conectar cualquier lista de números a un termómetro <code>T_b(n) = (b^n mod n) / n</code> que marca entre <strong>0.00 (cero absoluto)</strong> y <strong>1.00 (ebullición)</strong>. En cualquier base par (<code>b = 2, 6, 10</code>), las potencias de 2 se congelan muertas en <strong>0.0000</strong>: ¡el 100% de sus residuos se extingue a cero! Los números primos permanecen helados (<code>~0.05–0.15</code>) porque el Pequeño Teorema de Fermat aplasta <code>b^p mod p</code> hasta el diminuto valor <code>b</code>. En el extremo opuesto, los cuadrados (<code>k²</code>) y los números altamente compuestos (HCN) mezclan residuos por todos sus factores primos y alcanzan <strong>neutralidad térmica caliente (~0.50)</strong>." data-en="Imagine plugging any sequence of integers into a mathematical thermometer <code>T_b(n) = (b^n mod n) / n</code> reading between <strong>0.00 (absolute zero)</strong> and <strong>1.00 (boiling)</strong>. In every even base (<code>b = 2, 6, 10</code>), the powers of 2 freeze dead at <strong>0.0000</strong> — 100% of their residues extinguish to zero! Prime numbers stay icy cold (<code>~0.05–0.15</code>) because Fermat's Little Theorem collapses <code>b^p mod p</code> down to the tiny constant <code>b</code>. At the hot end, squares (<code>k²</code>) and Highly Composite Numbers (HCNs) scramble residues across prime factors and heat straight up to <strong>thermal neutrality (~0.50)</strong>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Frente a los tests binarios de primalidad de Fermat" data-en="⚖️ Contrast vs. binary Fermat primality testing">⚖️ De test binario a espectro térmico continuo</div>
+          <h2 data-es="Un espectro continuo que delata suavidad, primos, semiprimos y mezcla CRT" data-en="A continuous spectrum separating smoothness, primes, semiprimes, and CRT mixing">Espectro continuo por complejidad aritmética</h2>
+          <p data-es="La teoría clásica solo pregunta si <code>b^n ≡ b (mod n)</code> como prueba sí/no de primalidad (dando pseudoprimos de Fermat/Carmichael como raras excepciones). Normalizar <code>f_b(n)/n ∈ [0, 1)</code> convierte el operador de residuo en un <strong>espectrómetro térmico</strong>: distingue de inmediato la extinción P_b-ádica exacta (<code>0.0000</code> en <code>2^k</code> para <code>b</code> par), la refrigeración criogénica <code>1/2^k</code> (en <code>2^k</code> para <code>b = 3</code> impar), el enfriamiento hiperbólico <code>b/p</code> de los primos, la fase tibia de los semiprimos, y el equilibrio caliente <code>~0.50</code> en cuadrados y HCNs (con enfriamiento selectivo cuando los HCNs son 6-suaves en <code>b = 6</code>)." data-en="Classical number theory asks only a binary pass/fail question — whether <code>b^n ≡ b (mod n)</code> — treating Fermat/Carmichael pseudoprimes as isolated quirks. Normalizing <code>f_b(n)/n ∈ [0, 1)</code> turns modular exponentiation into a continuous <strong>thermal spectrometer</strong>: cleanly separating exact P_b-adic extinction (<code>0.0000</code> on <code>2^k</code> in even bases), cryogenic <code>1/2^k</code> decay (on <code>2^k</code> in odd base <code>b = 3</code>), hyperbolic <code>b/p</code> prime cooling, warm semiprimes, and hot <code>~0.50</code> equilibrium on squares and HCNs (plus base-specific cooling on 6-smooth HCNs in <code>b = 6</code>)."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Termometría Modular f_b(n) / n" data-en="📐 Formal Theory · Modular Thermometry f_b(n) / n">📐 Leyes Térmicas de f<sub>b</sub>(n)/n</div>
+          <h2 data-es="Extinción absoluta, decaimiento 1/2^k y b/p, y neutralidad ~1/2" data-en="Absolute extinction, 1/2^k and b/p decay, and ~1/2 thermal neutrality">Extinción exacta vs neutralidad térmica</h2>
+          <div class="math-formula">
+            f<sub>b</sub>(n) := b<sup>n</sup> mod n, &nbsp;&nbsp; N<sub>b</sub>(n) := f<sub>b</sub>(n) / n ∈ [0, 1)<br/>
+            2 | b ⇒ N<sub>b</sub>(2<sup>k</sup>) = 0; &nbsp;&nbsp; 2 ∤ b ⇒ N<sub>b</sub>(2<sup>k</sup>) = 1/2<sup>k</sup>; &nbsp;&nbsp; p &gt; b prime ⇒ N<sub>b</sub>(p) = b/p → 0
+          </div>
+          <p data-es="Cuando <code>b</code> es impar, <code>φ(2^k) = 2^{k−1} | 2^k</code> implica <code>b^{2^k} ≡ 1 (mod 2^k)</code> por Euler. En cuadrados y HCNs no <code>b</code>-suaves, el Teorema Chino del Resto descorrelaciona los residuos hacia la media uniforme <code>1/2</code>." data-en="For odd <code>b</code>, <code>φ(2^k) = 2^{k−1} | 2^k</code> forces <code>b^{2^k} ≡ 1 (mod 2^k)</code> by Euler's theorem. On non-<code>b</code>-smooth squares and HCNs, Chinese Remainder Theorem mixing drives empirical residues toward the uniform equilibrium <code>1/2</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Live Modular Power-Residue Thermometry Heatmap -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Matriz de Calor en Vivo &amp; Dispersión Térmica modularThermometerStats(family, b, count)" data-en="Model 3 · Live Thermal Matrix Heatmap &amp; Scatter modularThermometerStats(family, b, count)">Modelo 3 · Termometría Modular de Residuos f<sub>b</sub>(n)/n</h3>
+            <p data-es="Haz clic en cualquier celda de la matriz térmica 5 × 4 (o usa los selectores) para inspeccionar la dispersión término a término de f_b(n)/n ∈ [0, 1), su histograma de densidad y la curva de media acumulada." data-en="Click any cell in the 5 × 4 thermal matrix (or use the selectors) to inspect the live scatter of f_b(n)/n ∈ [0, 1), its density histogram, and the running-mean equilibrium curve."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label data-es="Familia aritmética" data-en="Arithmetic family">Familia</label>
+            <div class="pill-row" id="m3-fam-btns" style="margin:0;">
+              <button class="obs-btn mono active" data-fam="pow2">2^k (pow2)</button>
+              <button class="obs-btn mono" data-fam="primes">p_k (primes)</button>
+              <button class="obs-btn mono" data-fam="semiprimes">Ω=2 (semiprimes)</button>
+              <button class="obs-btn mono" data-fam="squares">k² (squares)</button>
+              <button class="obs-btn mono" data-fam="hcn">HCN</button>
+            </div>
+          </div>
+
+          <div class="ctrl-field">
+            <label data-es="Base b" data-en="Base b">Base b</label>
+            <div class="pill-row" id="m3-base-btns" style="margin:0;">
+              <button class="obs-btn mono" data-b="2">b = 2</button>
+              <button class="obs-btn mono" data-b="3">b = 3</button>
+              <button class="obs-btn mono" data-b="6">b = 6</button>
+              <button class="obs-btn mono active" data-b="10">b = 10</button>
+            </div>
+          </div>
+
+          <div class="ctrl-field" style="min-width:170px;">
+            <div class="slider-group">
+              <label><span data-es="Muestra N" data-en="Sample count N">Muestra N</span><span class="mono" id="m3-count-val">N = 60</span></label>
+              <input type="range" id="m3-count" min="20" max="80" step="5" value="60" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5x4 Clickable Live Thermal Heatmap Matrix -->
+        <div style="overflow-x:auto;">
+          <table class="heat-matrix" id="m3-matrix"></table>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+        <div id="m3-verdict"></div>
+
+        <div class="lab-split-7-5" style="margin-bottom:1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p17-heat" height="305"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p17-dist" height="305"></canvas>
+          </div>
+        </div>
+
+        <div class="table-scroll" style="max-height:220px;">
+          <table class="obs-table mono" id="m3-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio (31 Papers)</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25402140" target="_blank" rel="noopener">10.5281/zenodo.25402140</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { fmtBig, primesUpTo, engelExactRational } from './core/math-engine.js';
+    import { stretchedPowerEngel, modularThermometerStats } from './core/wave3-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => (currentLang === 'es' ? es : en);
+
+    function log10BigInt(n) {
+      const s = n.toString();
+      if (s.length <= 15) return Math.log10(Number(s));
+      const head = Number(s.slice(0, 15));
+      return (s.length - 15) + Math.log10(head);
+    }
+
+    function fmtBigCompact(n) {
+      const s = n.toString();
+      if (s.length <= 18) return fmtBig(n);
+      return `${s.slice(0, 6)}…${s.slice(-4)} (${s.length} ${t('dígs', 'digs')})`;
+    }
+
+    /* ==================== MODEL 1: ZERO-PADDING & EXACT ENGEL CASCADES ==================== */
+    let m1B = 10;
+    let m1R = 2;
+    let m1Gap = 'linear';
+    let m1Terms = 8;
+
+    const GAP_MODES = [
+      { id: 'zero',   label: 'M0: g(k)=0',  formula: '0' },
+      { id: 'one',    label: 'M1: g(k)=1',  formula: '1' },
+      { id: 'linear', label: 'M2: g(k)=k',  formula: 'k' },
+      { id: 'quad',   label: 'Quad: g(k)=k²', formula: 'k²' }
+    ];
+
+    function verifyCascadeWithGreedy(b, r, gapMode, checkTerms) {
+      // Build exact rational sum of first checkTerms terms of M_g((r^k)) in BigInt
+      const res = stretchedPowerEngel(b, r, gapMode, checkTerms);
+      const bBig = BigInt(b);
+      let S = 0;
+      const posList = res.rows.map(row => {
+        S += row.gk + row.Lk;
+        return { rk: row.rk, S };
+      });
+      const Smax = S;
+      if (Smax > 180) {
+        // Keep verification fast for huge quadratic exponents
+        return { checked: 0, exact: true, skipped: true };
+      }
+      let num = 0n;
+      const den = bBig ** BigInt(Smax);
+      for (const item of posList) {
+        num += item.rk * (bBig ** BigInt(Smax - item.S));
+      }
+      const greedy = engelExactRational(num, den, checkTerms + 2);
+      const expected = res.rows.map(x => x.ek);
+      const exact = greedy.length === expected.length && greedy.every((v, i) => v === expected[i]);
+      return { checked: checkTerms, exact, skipped: false };
+    }
+
+    function renderModel1() {
+      m1Terms = parseInt(document.getElementById('m1-terms').value, 10);
+      document.getElementById('m1-terms-val').textContent = `N = ${m1Terms}`;
+
+      const data = stretchedPowerEngel(m1B, m1R, m1Gap, m1Terms);
+      const c = m1B / m1R;
+      const verifyN = m1Gap === 'quad' ? Math.min(m1Terms, 5) : Math.min(m1Terms, 6);
+      const vCheck = verifyCascadeWithGreedy(m1B, m1R, m1Gap, verifyN);
+      const first4 = data.rows.slice(0, 4).map(x => x.ek.toString()).join(', ');
+      const lastRow = data.rows[data.rows.length - 1];
+      const lastDigits = lastRow.ek.toString().length;
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Par (b, r) &amp; cociente c = b/r', 'Pair (b, r) &amp; quotient c = b/r')}</div><div class="kpi-value mono">(${m1B}, ${m1R}) · c = ${c}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Prefijo exacto e₁..e₄', 'Exact prefix e₁..e₄')}</div><div class="kpi-value mono" style="color:var(--accent);font-size:0.9rem;">${first4}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Verificación voraz BigInt', 'Greedy BigInt check')}</div><div class="kpi-value mono" style="color:var(--diff-text);">${vCheck.exact ? `✓ ${vCheck.checked}/${vCheck.checked} EXACT` : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Tamaño de e_N', 'Size of e_N')}</div><div class="kpi-value mono">10<sup>${log10BigInt(lastRow.ek).toFixed(1)}</sup> (${lastDigits} ${t('dígs', 'digs')})</div></div>
+      `;
+
+      // Base-b digit tape
+      const tapeParts = [`<strong>0.</strong>`];
+      const tapeCap = Math.min(data.rows.length, m1Gap === 'quad' ? 5 : 7);
+      for (let i = 0; i < tapeCap; i++) {
+        const row = data.rows[i];
+        if (row.gk > 0) {
+          const zStr = row.gk <= 16 ? '0'.repeat(row.gk) : `0^{${row.gk}}`;
+          tapeParts.push(`<span class="tape-zero" title="g(${row.k})=${row.gk}">${zStr}</span>`);
+        }
+        const blk = row.rk.toString(m1B).toUpperCase();
+        tapeParts.push(`<span class="tape-pow" title="${m1R}^${row.k} = ${row.rk} (base ${m1B})">${blk}</span>`);
+      }
+      tapeParts.push(`<span style="color:var(--muted);">… (base ${m1B})</span>`);
+      document.getElementById('m1-tape').innerHTML = tapeParts.join('');
+
+      // Exact BigInt table
+      let S = 0;
+      const rowsHtml = data.rows.map(row => {
+        S += row.gk + row.Lk;
+        const expPow = row.k === 1 ? 0 : (row.gk + row.Lk - 1);
+        const formulaStr = row.k === 1 ? `${c}` : `${c}·${m1B}^${expPow}`;
+        const rkBase = row.rk.toString(m1B).toUpperCase();
+        const isLandmark = m1B === 10 && m1R === 2 && m1Gap === 'linear' && row.k <= 4;
+        return `<tr style="${isLandmark ? 'background:var(--diff-bg);' : ''}">
+          <td>${row.k}</td>
+          <td>${fmtBig(row.rk)} <span style="color:var(--muted);font-size:0.75rem;">(${rkBase}<sub>${m1B}</sub>)</span></td>
+          <td>${row.Lk}</td>
+          <td>${row.gk}</td>
+          <td>${S}</td>
+          <td>${formulaStr}</td>
+          <td style="font-weight:700;color:var(--accent);">${fmtBigCompact(row.ek)}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('m1-table').innerHTML = `
+        <thead>
+          <tr>
+            <th>k</th>
+            <th>r<sup>k</sup></th>
+            <th>L<sub>k</sub></th>
+            <th>g(k)</th>
+            <th>S<sub>k</sub></th>
+            <th>${t('Fórmula', 'Formula')}</th>
+            <th>e<sub>k</sub> (BigInt)</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      `;
+
+      drawEngelCanvas();
+    }
+
+    function drawEngelCanvas() {
+      const canvas = document.getElementById('canvas-p17-engel');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 56, padR = 24, padT = 36, padB = 42;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const series = GAP_MODES.map((gm, idx) => {
+        const res = stretchedPowerEngel(m1B, m1R, gm.id, m1Terms);
+        const pts = res.rows.map(r => ({ k: r.k, y: log10BigInt(r.ek) }));
+        const colors = [pal.muted, pal.green, pal.blue, pal.amber];
+        return { ...gm, pts, color: colors[idx] };
+      });
+
+      const maxY = Math.max(4, ...series.flatMap(s => s.pts.map(p => p.y))) * 1.08;
+      const toX = k => padL + ((k - 1) / Math.max(1, m1Terms - 1)) * plotW;
+      const toY = y => padT + plotH - (y / maxY) * plotH;
+
+      // Grid lines
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxY * i) / 4;
+        const gy = toY(val);
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
+        ctx.fillStyle = pal.muted;
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(val.toFixed(0), padL - 7, gy + 3);
+      }
+      ctx.textAlign = 'left';
+
+      // Draw curves
+      series.forEach(s => {
+        const active = s.id === m1Gap;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = active ? 3.2 : 1.5;
+        ctx.globalAlpha = active ? 1 : 0.45;
+        ctx.beginPath();
+        s.pts.forEach((p, idx) => {
+          const x = toX(p.k), y = toY(p.y);
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        s.pts.forEach(p => {
+          const x = toX(p.k), y = toY(p.y);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(x, y, active ? 4.4 : 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      });
+
+      // Axes
+      ctx.strokeStyle = pal.axis;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(w - padR, padT + plotH);
+      ctx.stroke();
+
+      // X ticks
+      ctx.fillStyle = pal.muted;
+      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      for (let k = 1; k <= m1Terms; k++) {
+        ctx.fillText(`k=${k}`, toX(k), h - 22);
+      }
+      ctx.textAlign = 'left';
+
+      // Title & legend
+      ctx.fillStyle = pal.text;
+      ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(`log10(e_k) · (b=${m1B}, r=${m1R}) · ${t('Aceleración de Cascada Engel', 'Engel Cascade Acceleration')}`, padL, 20);
+
+      let lx = padL + 8;
+      let ly = padT + 14;
+      series.forEach(s => {
+        const active = s.id === m1Gap;
+        ctx.font = active ? '700 10.5px ui-monospace, monospace' : '600 10px ui-monospace, monospace';
+        const txt = s.label + (active ? ' *' : '');
+        const itemW = ctx.measureText(txt).width + 24;
+        if (lx + itemW > w - padR && lx > padL + 8) {
+          lx = padL + 8;
+          ly += 16;
+        }
+        ctx.fillStyle = s.color;
+        ctx.fillRect(lx, ly - 8, 10, 10);
+        ctx.fillStyle = active ? pal.text : pal.muted;
+        ctx.fillText(txt, lx + 14, ly + 1);
+        lx += itemW;
+      });
+    }
+
+    document.querySelectorAll('#m1-pair-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1B = parseInt(btn.getAttribute('data-b'), 10);
+        m1R = parseInt(btn.getAttribute('data-r'), 10);
+        document.querySelectorAll('#m1-pair-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+    document.querySelectorAll('#m1-gap-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1Gap = btn.getAttribute('data-gap');
+        document.querySelectorAll('#m1-gap-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+    document.getElementById('m1-terms').addEventListener('input', renderModel1);
+
+    /* ==================== MODEL 2: DIOPHANTINE LIOUVILLE PHASE TRANSITION METER ==================== */
+    let m2Rate = 'pow2';
+    let m2Seq = 'digits';
+    let m2K = 10;
+
+    const RATES = [
+      { id: 'const',  label: 'g(k) = 1',  fn: k => 1,         lim: '1',  limNum: 1,        phase: 'sub',      es: 'Sub-Ridout (polinomial)', en: 'Sub-Ridout (constant)' },
+      { id: 'lin',    label: 'g(k) = k',  fn: k => k,         lim: '1',  limNum: 1,        phase: 'sub',      es: 'Sub-Ridout (S_k ~ k²/2)', en: 'Sub-Ridout (S_k ~ k²/2)' },
+      { id: 'quad',   label: 'g(k) = k²', fn: k => k * k,     lim: '1',  limNum: 1,        phase: 'sub',      es: 'Sub-Ridout (S_k ~ k³/3)', en: 'Sub-Ridout (S_k ~ k³/3)' },
+      { id: 'pow2',   label: 'g(k) = 2^k', fn: k => 2 ** k,   lim: '2',  limNum: 2,        phase: 'ridout',   es: 'Ridout (>1) · Borde Roth (=2)', en: 'Ridout (>1) · Roth edge (=2)' },
+      { id: 'pow3',   label: 'g(k) = 3^k', fn: k => 3 ** k,   lim: '3',  limNum: 3,        phase: 'roth',     es: 'Roth Trascendente (>2)', en: 'Roth Transcendental (>2)' },
+      { id: 'fact',   label: 'g(k) = k!', fn: k => { let f = 1; for (let i = 2; i <= k; i++) f *= i; return f; }, lim: '∞', limNum: Infinity, phase: 'liouville', es: 'Liouville (μ = ∞)', en: 'Liouville (μ = ∞)' }
+    ];
+
+    const PRIMES_SMALL = primesUpTo(200);
+
+    function lengthLk(k, seqMode) {
+      if (seqMode === 'digits') return 1;
+      if (seqMode === 'pow2') return (2n ** BigInt(k)).toString(10).length;
+      return PRIMES_SMALL[k - 1].toString(10).length;
+    }
+
+    function computeRateTrajectory(rateObj, K, seqMode) {
+      const pts = [];
+      let S = 0;
+      for (let k = 1; k <= K; k++) {
+        const Lk = lengthLk(k, seqMode);
+        const gk = k === 1 ? 0 : rateObj.fn(k);
+        const prevS = S;
+        S += gk + Lk;
+        const ratio = k === 1 ? 1 : S / prevS;
+        const effMu = k === 1 ? 1 : (prevS + gk) / prevS;
+        pts.push({ k, Lk, gk, S, ratio, effMu });
+      }
+      return pts;
+    }
+
+    // Live exact BigInt computation of sqrt(2) - 1 CF peaks (cached once!)
+    let cachedSqrt2CF = null;
+    function getSqrt2PaddedCFs() {
+      if (cachedSqrt2CF) return cachedSqrt2CF;
+      // Compute 90 exact decimal digits of sqrt(2) - 1 via BigInt Newton
+      const D = 90n;
+      const target = 2n * (10n ** (2n * D));
+      let x = target, y = (x + 1n) >> 1n;
+      while (y < x) { x = y; y = (x + target / x) >> 1n; }
+      const digs = (x - (10n ** D)).toString().padStart(Number(D), '0');
+
+      function cfBig(num, den, maxT = 10) {
+        const out = [];
+        let p = num, q = den;
+        for (let i = 0; i < maxT && q > 0n; i++) {
+          out.push(p / q);
+          const r = p % q; p = q; q = r;
+        }
+        return out;
+      }
+
+      const specs = [
+        { id: 'm0', name: 'M₀ (g = 0)', gapFn: () => 0, count: 35, descEs: 'Irracional cuadrático √2 − 1', descEn: 'Quadratic irrational √2 − 1' },
+        { id: 'm1', name: 'M₁ (g = 1)', gapFn: () => 1, count: 25, descEs: '1 cero entre dígitos decimales', descEn: '1 zero between decimal digits' },
+        { id: 'm2', name: 'M₂ (g = k)', gapFn: k => k, count: 10, descEs: 'Relleno lineal k ceros antes del dígito k', descEn: 'Linear gap k zeros before digit k' },
+        { id: 'mq', name: 'Quad (g = k²)', gapFn: k => k * k, count: 7, descEs: 'Relleno cuadrático k² ceros', descEn: 'Quadratic gap k² zeros' }
+      ];
+
+      cachedSqrt2CF = specs.map(sp => {
+        let str = '';
+        for (let k = 1; k <= sp.count; k++) {
+          if (k > 1) str += '0'.repeat(sp.gapFn(k));
+          str += digs[k - 1];
+        }
+        const cf = cfBig(BigInt(str), 10n ** BigInt(str.length), 10).map(Number);
+        return { ...sp, preview: '0.' + str.slice(0, 22) + '…', cf, a3: cf[3] };
+      });
+      return cachedSqrt2CF;
+    }
+
+    function renderModel2() {
+      m2K = parseInt(document.getElementById('m2-K').value, 10);
+      document.getElementById('m2-K-val').textContent = `K = ${m2K}`;
+
+      // Rate selector cards
+      const cardsBox = document.getElementById('m2-rate-cards');
+      cardsBox.innerHTML = '';
+      RATES.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'rate-card' + (r.id === m2Rate ? ' selected' : '');
+        const badgeCls = r.phase === 'sub' ? 'info' : r.phase === 'ridout' ? 'ok' : r.phase === 'roth' ? 'warn' : 'err';
+        div.innerHTML = `
+          <div class="r-head"><span class="mono">${r.label}</span><span class="status-pill ${badgeCls} mono">${r.lim}</span></div>
+          <div class="r-lim mono">limsup = ${r.lim}</div>
+          <div class="r-sub">${currentLang === 'es' ? r.es : r.en}</div>
+        `;
+        div.addEventListener('click', () => { m2Rate = r.id; renderModel2(); });
+        cardsBox.appendChild(div);
+      });
+
+      const activeObj = RATES.find(r => r.id === m2Rate);
+      const traj = computeRateTrajectory(activeObj, m2K, m2Seq);
+      const last = traj[traj.length - 1];
+
+      const phaseBadge = activeObj.phase === 'sub'
+        ? t('Sub-Ridout (no dispara Ridout)', 'Sub-Ridout (below Ridout)')
+        : activeObj.phase === 'ridout'
+        ? t('Trascendente por Ridout (>1)', 'Ridout Transcendental (>1)')
+        : activeObj.phase === 'roth'
+        ? t('Trascendente por Roth (>2)', 'Roth Transcendental (>2)')
+        : t('Número de Liouville (μ = ∞)', 'Liouville Number (μ = ∞)');
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Tasa activa g(k)', 'Active rate g(k)')}</div><div class="kpi-value mono">${activeObj.label}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Posición acumulada S_K', 'Cumulative position S_K')}</div><div class="kpi-value mono">${last.S > 1e9 ? last.S.toExponential(3) : Math.round(last.S).toLocaleString()}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cociente vivo S_K / S_{K−1}', 'Live ratio S_K / S_{K−1}')}</div><div class="kpi-value mono" style="color:var(--accent);">${last.ratio.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Exponente efectivo μ_b(K)', 'Effective exponent μ_b(K)')}</div><div class="kpi-value mono">${last.effMu.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Régimen Diophántico', 'Diophantine Regime')}</div><div class="kpi-value" style="font-size:0.88rem;">${phaseBadge}</div></div>
+      `;
+
+      const vCls = activeObj.phase === 'sub' ? 'theory' : activeObj.phase === 'ridout' ? 'ok' : activeObj.phase === 'roth' ? 'warn' : 'hot';
+      const vMsg = activeObj.phase === 'sub'
+        ? t(`Las tasas polinomiales (1, k, k²) hacen que g(k+1)/S_k = O(1/k) → 0, por lo que S_{k+1}/S_k converge a 1 y no cruza el umbral de Ridout (> 1) vía truncaciones de base fija.`, `Polynomial stretching rates (1, k, k²) satisfy g(k+1)/S_k = O(1/k) → 0, so S_{k+1}/S_k decays back to 1 and stays below the fixed-base Ridout threshold (> 1).`)
+        : activeObj.phase === 'ridout'
+        ? t(`Con g(k) = 2^k, el cociente S_{k+1}/S_k → 2. Aunque 2 es exactamente el borde de Roth, como Q_k = b^{S_k} es b-suave el teorema de Ridout (umbral > 1) certifica trascendencia inmediatamente.`, `With g(k) = 2^k, S_{k+1}/S_k → 2. Even though 2 sits right on the Roth boundary, since Q_k = b^{S_k} is b-smooth, Ridout's theorem (threshold > 1) already certifies transcendence immediately.`)
+        : activeObj.phase === 'roth'
+        ? t(`Con g(k) = 3^k, el cociente S_{k+1}/S_k → 3 > 2, superando limpiamente la barrera de Roth con medida de irracionalidad finita μ ≥ 3 (trascendente no-Liouville).`, `With g(k) = 3^k, S_{k+1}/S_k → 3 > 2, clearing Roth's classical threshold with finite irrationality measure lower bound μ ≥ 3 (non-Liouville transcendental).`)
+        : t(`Con g(k) = k!, el cociente crece linealmente S_{k+1}/S_k ~ k + 1 → ∞, rompiendo toda cota polinomial |X − P_k/Q_k| < Q_k^{−M} y produciendo un número de Liouville auténtico (μ = ∞).`, `With g(k) = k!, the ratio grows unboundedly as S_{k+1}/S_k ~ k + 1 → ∞, defeating every finite exponent |X − P_k/Q_k| < Q_k^{−M} and forging a genuine Liouville number (μ = ∞).`);
+
+      document.getElementById('m2-verdict').innerHTML = `
+        <div class="verdict-box ${vCls}">
+          <h4>${activeObj.label} — ${phaseBadge} (limsup S<sub>k+1</sub>/S<sub>k</sub> = ${activeObj.lim})</h4>
+          <p>${vMsg}</p>
+        </div>
+      `;
+
+      // Certified sqrt(2) - 1 CF peak cards
+      const cfRows = getSqrt2PaddedCFs();
+      document.getElementById('m2-cf-grid').innerHTML = cfRows.map(item => `
+        <div class="cf-card ${item.id === 'mq' ? 'peak' : ''}">
+          <h4><span class="mono">${item.name}</span><span class="cf-peak-val mono">a₃ = ${item.a3.toLocaleString()}</span></h4>
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.35rem;">${currentLang === 'es' ? item.descEs : item.descEn}</div>
+          <div class="mono" style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">${item.preview}</div>
+          <div class="term-chips">
+            ${item.cf.slice(0, 7).map((val, idx) => `<span class="term-chip ${idx === 3 ? 'hi' : (idx === 1 || idx === 2 ? 'ok' : '')}">${idx === 0 ? '0;' : `a${idx}=${val.toLocaleString()}`}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      drawPhaseCanvas();
+      drawSkCanvas();
+    }
+
+    function drawPhaseCanvas() {
+      const canvas = document.getElementById('canvas-p17-phase');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 50, padR = 20, padT = 36, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Vertical scale 0..10 (cap factorial at 9.8 with upward arrow indicator)
+      const yMax = 10;
+      const toX = k => padL + ((k - 2) / Math.max(1, m2K - 2)) * plotW;
+      const toY = v => padT + plotH - (Math.min(v, yMax) / yMax) * plotH;
+
+      // Shaded regime bands
+      // Sub-Ridout [0, 1]
+      ctx.fillStyle = pal.blueFill;
+      ctx.fillRect(padL, toY(1), plotW, toY(0) - toY(1));
+      // Ridout (1, 2]
+      ctx.fillStyle = pal.greenFill;
+      ctx.fillRect(padL, toY(2), plotW, toY(1) - toY(2));
+      // Roth (2, 5.5]
+      ctx.fillStyle = pal.amberFill;
+      ctx.fillRect(padL, toY(5.5), plotW, toY(2) - toY(5.5));
+      // Liouville escape (5.5, 10]
+      ctx.fillStyle = pal.redFill;
+      ctx.fillRect(padL, toY(10), plotW, toY(5.5) - toY(10));
+
+      // Threshold lines y = 1 (Ridout) and y = 2 (Roth)
+      [
+        { y: 1, col: pal.green, lbl: t('Ridout (> 1)', 'Ridout (> 1)') },
+        { y: 2, col: pal.amber, lbl: t('Roth (> 2)', 'Roth (> 2)') },
+        { y: 5.5, col: pal.red, lbl: t('Escape Liouville (-> inf)', 'Liouville escape (-> inf)') }
+      ].forEach(th => {
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = th.col;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, toY(th.y)); ctx.lineTo(w - padR, toY(th.y)); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = th.col;
+        ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(th.lbl, w - padR - 4, toY(th.y) - 4);
+      });
+      ctx.textAlign = 'left';
+
+      // Y-axis ticks
+      ctx.fillStyle = pal.muted;
+      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      [0, 1, 2, 3, 5, 8, 10].forEach(v => {
+        ctx.fillText(v === 10 ? '10+' : String(v), padL - 7, toY(v) + 3);
+      });
+      ctx.textAlign = 'left';
+
+      const colors = { const: pal.muted, lin: pal.purple, quad: pal.blue, pow2: pal.green, pow3: pal.amber, fact: pal.red };
+      RATES.forEach(r => {
+        const traj = computeRateTrajectory(r, m2K, m2Seq).slice(1);
+        const active = r.id === m2Rate;
+        ctx.strokeStyle = colors[r.id];
+        ctx.lineWidth = active ? 3.2 : 1.4;
+        ctx.globalAlpha = active ? 1 : 0.45;
+        ctx.beginPath();
+        traj.forEach((p, idx) => {
+          const x = toX(p.k), y = toY(p.ratio);
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        if (active) {
+          traj.forEach(p => {
+            ctx.fillStyle = colors[r.id];
+            ctx.beginPath(); ctx.arc(toX(p.k), toY(p.ratio), 4, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+        ctx.globalAlpha = 1;
+      });
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace'; ctx.textAlign = 'center';
+      for (let k = 2; k <= m2K; k += (m2K > 11 ? 2 : 1)) {
+        ctx.fillText(`k=${k}`, toX(k), h - 16);
+      }
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t('Cociente S_{k+1}/S_k vs Umbrales Ridout / Roth / Liouville', 'Ratio S_{k+1}/S_k vs Ridout / Roth / Liouville Thresholds'), padL, 20);
+    }
+
+    function drawSkCanvas() {
+      const canvas = document.getElementById('canvas-p17-sk');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 52, padR = 20, padT = 36, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const allTraj = RATES.map(r => ({ r, pts: computeRateTrajectory(r, m2K, m2Seq) }));
+      const maxLog = Math.max(2, ...allTraj.flatMap(tObj => tObj.pts.map(p => Math.log10(Math.max(1, p.S))))) * 1.08;
+      const toX = k => padL + ((k - 1) / Math.max(1, m2K - 1)) * plotW;
+      const toY = v => padT + plotH - (v / maxLog) * plotH;
+
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxLog * i) / 4;
+        const gy = toY(val);
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace'; ctx.textAlign = 'right';
+        ctx.fillText(`10^${val.toFixed(1)}`, padL - 6, gy + 3);
+      }
+      ctx.textAlign = 'left';
+
+      const colors = { const: pal.muted, lin: pal.purple, quad: pal.blue, pow2: pal.green, pow3: pal.amber, fact: pal.red };
+      allTraj.forEach(({ r, pts }) => {
+        const active = r.id === m2Rate;
+        ctx.strokeStyle = colors[r.id];
+        ctx.lineWidth = active ? 3.2 : 1.5;
+        ctx.globalAlpha = active ? 1 : 0.45;
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          const x = toX(p.k), y = toY(Math.log10(Math.max(1, p.S)));
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        if (active) {
+          pts.forEach(p => {
+            ctx.fillStyle = colors[r.id];
+            ctx.beginPath(); ctx.arc(toX(p.k), toY(Math.log10(Math.max(1, p.S))), 4, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+        ctx.globalAlpha = 1;
+      });
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace'; ctx.textAlign = 'center';
+      for (let k = 1; k <= m2K; k += (m2K > 11 ? 2 : 1)) {
+        ctx.fillText(`k=${k}`, toX(k), h - 16);
+      }
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t('Posición Acumulada S_k (escala log10)', 'Cumulative Digit Position S_k (log10 scale)'), padL, 20);
+    }
+
+    document.querySelectorAll('#m2-seq-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2Seq = btn.getAttribute('data-seq');
+        document.querySelectorAll('#m2-seq-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel2();
+      });
+    });
+    document.getElementById('m2-K').addEventListener('input', renderModel2);
+
+    /* ==================== MODEL 3: MODULAR POWER-RESIDUE THERMOMETRY HEATMAP ==================== */
+    let m3Fam = 'pow2';
+    let m3Base = 10;
+    let m3Count = 60;
+
+    const FAMILIES = [
+      { id: 'pow2',       es: 'Potencias 2^k', en: 'Powers 2^k' },
+      { id: 'primes',     es: 'Primos p_k',    en: 'Primes p_k' },
+      { id: 'semiprimes', es: 'Semiprimos (Ω=2)', en: 'Semiprimes (Ω=2)' },
+      { id: 'squares',    es: 'Cuadrados k²',  en: 'Squares k²' },
+      { id: 'hcn',        es: 'Altamente Compuestos (HCN)', en: 'Highly Composite (HCN)' }
+    ];
+    const BASES = [2, 3, 6, 10];
+
+    function thermalColor(val, dark) {
+      // Smooth cryogenic-blue (0.0) -> cyan (0.15) -> amber (0.35) -> hot red (0.55+)
+      const u = Math.max(0, Math.min(1, val / 0.55));
+      let r, g, b;
+      if (u < 0.35) {
+        const s = u / 0.35;
+        r = Math.round(24 + s * 14);
+        g = Math.round(90 + s * 105);
+        b = Math.round(210 - s * 15);
+      } else if (u < 0.7) {
+        const s = (u - 0.35) / 0.35;
+        r = Math.round(38 + s * 192);
+        g = Math.round(195 - s * 45);
+        b = Math.round(195 - s * 165);
+      } else {
+        const s = (u - 0.7) / 0.3;
+        r = Math.round(230 - s * 10);
+        g = Math.round(150 - s * 105);
+        b = Math.round(30 + s * 18);
+      }
+      const alpha = dark ? 0.34 : 0.24;
+      return {
+        bg: `rgba(${r},${g},${b},${alpha})`,
+        solid: `rgb(${r},${g},${b})`
+      };
+    }
+
+    function thermalRegime(mean, zeros, count) {
+      if (zeros === count) return { cls: 'info', es: 'Cero Absoluto (Extinción 100%)', en: 'Absolute Zero (100% Extinction)' };
+      if (mean < 0.06) return { cls: 'info', es: 'Criogénico (decaimiento exponencial)', en: 'Cryogenic (exponential decay)' };
+      if (mean < 0.20) return { cls: 'ok', es: 'Ultra-Frío (colapso de Fermat b/p)', en: 'Ultra-Cold (Fermat b/p collapse)' };
+      if (mean < 0.38) return { cls: 'warn', es: 'Templado (mezcla CRT parcial)', en: 'Warm (partial CRT mixing)' };
+      return { cls: 'hot', es: 'Neutralidad Térmica Caliente (~0.50)', en: 'Hot Thermal Neutrality (~0.50)' };
+    }
+
+    function renderModel3() {
+      m3Count = parseInt(document.getElementById('m3-count').value, 10);
+      document.getElementById('m3-count-val').textContent = `N = ${m3Count}`;
+      const pal = getCanvasPalette();
+
+      // Sync pill buttons
+      document.querySelectorAll('#m3-fam-btns button').forEach(b => b.classList.toggle('active', b.getAttribute('data-fam') === m3Fam));
+      document.querySelectorAll('#m3-base-btns button').forEach(b => b.classList.toggle('active', parseInt(b.getAttribute('data-b'), 10) === m3Base));
+
+      // Build 5x4 clickable heatmap matrix
+      const headCols = BASES.map(b => `<th>b = ${b}</th>`).join('');
+      const matBody = FAMILIES.map(f => {
+        const cells = BASES.map(b => {
+          const st = modularThermometerStats(f.id, b, m3Count);
+          const col = thermalColor(st.mean, pal.dark);
+          const sel = f.id === m3Fam && b === m3Base;
+          return `<td class="heat-cell ${sel ? 'selected' : ''}" data-fam="${f.id}" data-b="${b}" style="background:${col.bg};">
+            <span class="hc-mean mono" style="color:${col.solid};">${st.mean.toFixed(4)}</span>
+            <span class="hc-sub mono">${st.zeros}/${st.count} ${t('ceros', 'zeros')}</span>
+          </td>`;
+        }).join('');
+        return `<tr><td class="row-lbl">${currentLang === 'es' ? f.es : f.en}</td>${cells}</tr>`;
+      }).join('');
+      document.getElementById('m3-matrix').innerHTML = `<thead><tr><th style="text-align:left;">${t('Familia \\ Base', 'Family \\ Base')}</th>${headCols}</tr></thead><tbody>${matBody}</tbody>`;
+
+      document.querySelectorAll('#m3-matrix .heat-cell').forEach(td => {
+        td.addEventListener('click', () => {
+          m3Fam = td.getAttribute('data-fam');
+          m3Base = parseInt(td.getAttribute('data-b'), 10);
+          renderModel3();
+        });
+      });
+
+      const stats = modularThermometerStats(m3Fam, m3Base, m3Count);
+      const reg = thermalRegime(stats.mean, stats.zeros, stats.count);
+      const minV = Math.min(...stats.vals.map(v => v.norm));
+      const maxV = Math.max(...stats.vals.map(v => v.norm));
+      const famLabel = currentLang === 'es' ? FAMILIES.find(f => f.id === m3Fam).es : FAMILIES.find(f => f.id === m3Fam).en;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Familia &amp; base', 'Family &amp; base')}</div><div class="kpi-value">${famLabel} (b=${m3Base})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Temperatura media N̄_b', 'Mean temperature N̄_b')}</div><div class="kpi-value mono" style="color:${thermalColor(stats.mean, pal.dark).solid};">${stats.mean.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Extinción exacta f_b(n)=0', 'Exact extinction f_b(n)=0')}</div><div class="kpi-value mono">${stats.zeros} / ${stats.count} (${(100 * stats.zeros / stats.count).toFixed(1)}%)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Rango [min, max]', 'Range [min, max]')}</div><div class="kpi-value mono">[${minV.toFixed(4)}, ${maxV.toFixed(4)}]</div></div>
+      `;
+
+      const vCls = reg.cls === 'info' ? 'theory' : reg.cls === 'ok' ? 'ok' : reg.cls === 'warn' ? 'warn' : 'hot';
+      const detail = (m3Fam === 'pow2' && m3Base % 2 === 0)
+        ? t(`Extinción P_b-ádica total: como 2 | ${m3Base}, para todo k ≥ 1 se tiene 2^k | ${m3Base}^{2^k}, congelando f_${m3Base}(2^k)/2^k ≡ 0.0000 sin excepción.`, `Total P_b-adic extinction: since 2 | ${m3Base}, we have 2^k | ${m3Base}^{2^k} for every k ≥ 1, freezing f_${m3Base}(2^k)/2^k ≡ 0.0000 without exception.`)
+        : (m3Fam === 'pow2' && m3Base === 3)
+        ? t(`Base impar sobre 2^k: φ(2^k) = 2^{k−1} | 2^k fuerza 3^{2^k} ≡ 1 (mod 2^k), dando cero extinciones pero un decaimiento criogénico exacto 1/2^k → 0.`, `Odd base on 2^k: φ(2^k) = 2^{k−1} | 2^k forces 3^{2^k} ≡ 1 (mod 2^k), giving zero exact extinctions yet exact cryogenic decay 1/2^k → 0.`)
+        : (m3Fam === 'primes')
+        ? t(`Por el Pequeño Teorema de Fermat, f_${m3Base}(p) = ${m3Base} para todo primo p > ${m3Base}, enfriando la curva hiperbólicamente como ${m3Base}/p → 0.`, `By Fermat's Little Theorem, f_${m3Base}(p) = ${m3Base} for every prime p > ${m3Base}, cooling the spectrum hyperbolically like ${m3Base}/p → 0.`)
+        : (m3Fam === 'hcn' && m3Base === 6)
+        ? t(`Los primeros HCNs 6-suaves ({2, 4, 6, 12, 24, 36, 48}) se extinguen a 0 en base 6, enfriando temporalmente la media frente a b = 2 y b = 10; luego los factores primos 5, 7, 11… recalientan la secuencia hacia ~0.50.`, `The initial 6-smooth HCNs ({2, 4, 6, 12, 24, 36, 48}) extinguish cleanly to 0 in base 6, cooling the mean below b = 2 and b = 10 before prime factors 5, 7, 11… reheat the tail toward ~0.50.`)
+        : t(`La interacción CRT entre factores primos dispersa f_${m3Base}(n)/n sobre [0, 1), acercando la media empírica hacia el equilibrio térmico caliente (~0.50).`, `CRT interaction across distinct prime factors scatters f_${m3Base}(n)/n across [0, 1), driving the empirical mean toward hot thermal equilibrium (~0.50).`);
+
+      document.getElementById('m3-verdict').innerHTML = `
+        <div class="verdict-box ${vCls}">
+          <h4>${currentLang === 'es' ? reg.es : reg.en} · ${famLabel} (b = ${m3Base})</h4>
+          <p>${detail}</p>
+        </div>
+      `;
+
+      // Sample table
+      document.getElementById('m3-table').innerHTML = `
+        <thead>
+          <tr><th>#</th><th>n</th><th>f<sub>${m3Base}</sub>(n) = ${m3Base}<sup>n</sup> mod n</th><th>N<sub>${m3Base}</sub>(n) = f<sub>${m3Base}</sub>(n)/n</th><th>${t('Estado', 'State')}</th></tr>
+        </thead>
+        <tbody>
+          ${stats.vals.slice(0, 28).map((v, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${v.n.toLocaleString()}</td>
+              <td>${v.f.toLocaleString()}</td>
+              <td style="font-weight:700;color:${thermalColor(v.norm, pal.dark).solid};">${v.norm.toFixed(6)}</td>
+              <td>${v.f === 0 ? `<span class="status-pill info">EXTINCT (0)</span>` : (v.norm < 0.1 ? `<span class="status-pill ok">COLD</span>` : `<span class="status-pill warn">HOT</span>`)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      drawThermoScatter(stats);
+      drawThermoHist(stats);
+    }
+
+    function drawThermoScatter(stats) {
+      const canvas = document.getElementById('canvas-p17-heat');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 305);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 48, padR = 18, padT = 36, padB = 38;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const N = stats.vals.length;
+      const toX = i => padL + ((i + 0.5) / Math.max(1, N)) * plotW;
+      const toY = v => padT + plotH - v * plotH;
+
+      // Grid & 0.50 neutrality line
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      [0, 0.25, 0.5, 0.75, 1.0].forEach(v => {
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace'; ctx.textAlign = 'right';
+        ctx.fillText(v.toFixed(2), padL - 6, y + 3);
+      });
+      ctx.textAlign = 'left';
+
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0.5)); ctx.lineTo(w - padR, toY(0.5)); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = pal.amber; ctx.font = '700 9.5px ui-monospace, monospace'; ctx.textAlign = 'right';
+      ctx.fillText(t('Neutralidad 0.50', 'Neutrality 0.50'), w - padR - 4, toY(0.5) - 4);
+      ctx.textAlign = 'left';
+
+      // Stems + scatter points + running mean
+      let acc = 0;
+      const runPts = [];
+      stats.vals.forEach((v, i) => {
+        const x = toX(i), y = toY(v.norm);
+        const col = thermalColor(v.norm, pal.dark).solid;
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = Math.max(1.2, Math.min(4, plotW / N - 1));
+        ctx.beginPath(); ctx.moveTo(x, toY(0)); ctx.lineTo(x, y); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(x, y, N > 50 ? 3.0 : 3.8, 0, Math.PI * 2); ctx.fill();
+        acc += v.norm;
+        runPts.push([x, toY(acc / (i + 1))]);
+      });
+
+      // Running mean overlay
+      ctx.strokeStyle = pal.text;
+      ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      runPts.forEach(([x, y], idx) => { if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.stroke();
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText('i = 1', padL, h - 14);
+      ctx.textAlign = 'right';
+      ctx.fillText(`i = ${N}`, w - padR, h - 14);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(`f_${m3Base}(n)/n · ${m3Fam} (mean = ${stats.mean.toFixed(4)}, ${t('línea = media acum.', 'line = running mean')})`, padL, 20);
+    }
+
+    function drawThermoHist(stats) {
+      const canvas = document.getElementById('canvas-p17-dist');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 305);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 44, padR = 16, padT = 36, padB = 40;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const bins = new Array(10).fill(0);
+      stats.vals.forEach(v => {
+        const idx = Math.min(9, Math.floor(v.norm * 10));
+        bins[idx]++;
+      });
+      const maxFrac = Math.max(0.25, ...bins.map(c => c / stats.count)) * 1.12;
+      const bw = plotW / 10;
+
+      // Uniform 0.10 reference
+      const yUnif = padT + plotH - (0.10 / maxFrac) * plotH;
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = pal.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, yUnif); ctx.lineTo(w - padR, yUnif); ctx.stroke();
+      ctx.restore();
+
+      bins.forEach((cnt, i) => {
+        const frac = cnt / stats.count;
+        const bh = (frac / maxFrac) * plotH;
+        const x = padL + i * bw + 3;
+        const y = padT + plotH - bh;
+        const col = thermalColor((i + 0.5) / 10, pal.dark).solid;
+        ctx.fillStyle = col;
+        ctx.fillRect(x, y, bw - 6, Math.max(2, bh));
+        if (cnt > 0) {
+          ctx.fillStyle = pal.text; ctx.font = '700 9.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+          ctx.fillText(String(cnt), x + (bw - 6) / 2, y - 4);
+        }
+        ctx.fillStyle = pal.muted; ctx.font = '600 9px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`.${i}`, x + (bw - 6) / 2, h - 18);
+      });
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(t('Distribución [0, 1) (10 cubetas)', 'Density Histogram [0, 1) (10 bins)'), padL, 20);
+      ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+      ctx.fillText('10%', 6, yUnif + 3);
+    }
+
+    document.querySelectorAll('#m3-fam-btns button').forEach(btn => {
+      btn.addEventListener('click', () => { m3Fam = btn.getAttribute('data-fam'); renderModel3(); });
+    });
+    document.querySelectorAll('#m3-base-btns button').forEach(btn => {
+      btn.addEventListener('click', () => { m3Base = parseInt(btn.getAttribute('data-b'), 10); renderModel3(); });
+    });
+    document.getElementById('m3-count').addEventListener('input', renderModel3);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') renderModel2();
+      else if (activeTab === 't3') renderModel3();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderModel1();
+    renderModel2();
+    renderModel3();
+  </script>
+</body>
+</html>

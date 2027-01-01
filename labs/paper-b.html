@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper B Interactive Lab — Möbius–Teichmüller Zeros, ℤ[√2] Knights &amp; Penney Plane | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Zeros of the Möbius Transform of b^n mod n' by Nicolás León Parra: sub-base closure, twin-prime zero impossibility, hereditary zero fiber, Z[sqrt(2)] coprime knights 2^{omega-1} law, Penney complex plane (-1+i) Fermat & Gaussian-Mersenne split, and base-3/2 & matrix Fermat lifts." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/paper-b.html" />
+  <meta name="citation_title" content="Zeros of the Möbius Transform of b^n mod n: Sub-Base Closure, Quartic and 2-Adic Obstructions, p-Adic Digit Extraction, and Gaussian Towers" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/29" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Zeros of the Möbius Transform of b^n mod n: Sub-Base Closure, Quartic and 2-Adic Obstructions, p-Adic Digit Extraction, and Gaussian Towers",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-29",
+    "url": "https://nicolas11leon.github.io/labs/paper-b.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · Paper B" data-en="Mathematical Observatory · Paper B">Observatorio Matemático · Paper B</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="atlas.html">Atlas 33×33</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● FLAGSHIP PAPER B · 6 MODELOS EXACTOS" data-en="● FLAGSHIP PAPER B · 6 EXACT MODELS">● FLAGSHIP PAPER B · 6 MODELOS EXACTOS</span>
+        <span class="badge lean">Lean 4: W2.9, W3.2, W3.6, W3.7</span>
+        <span class="badge oeis">Cf. OEIS A015910, A019434, A182300, A002315</span>
+      </div>
+      <h1>Zeros of the Möbius Transform of <em>b<sup>n</sup></em> mod <em>n</em>: Sub-Base Closure, Quartic and 2-Adic Obstructions, <em>p</em>-Adic Digit Extraction, and Gaussian Towers</h1>
+      <p class="lead" data-es="¿Cuándo se anula exactamente la transformada de Möbius <code>g_b(n) = (μ * f_b)(n)</code>? Este laboratorio conecta cuatro mundos en un solo hilo exacto: la imposibilidad de ceros en <strong>primos gemelos</strong>, la ley exacta <code>2^(ω−1)</code> de los <strong>caballos coprimos en ℤ[√2]</strong>, el <strong>plano complejo de Penney (−1 + i)</strong> donde solo los primos de Fermat y Gauss–Mersenne actúan nilpotentemente, y los levantamientos de Fermat en base <code>3/2</code> y matrices <code>mod p²</code>." data-en="When does the Möbius transform <code>g_b(n) = (μ * f_b)(n)</code> vanish identically? This flagship laboratory unites four arithmetic worlds: the impossibility of regular <strong>twin-prime zeros</strong>, the exact <code>2^(ω−1)</code> law for <strong>coprime knights in ℤ[√2]</strong>, the <strong>complex Penney plane (−1 + i)</strong> splitting nilpotent primes cleanly into Fermat and Gaussian–Mersenne families, and base-<code>3/2</code> plus matrix Fermat lifts mod <code>p²</code>."></p>
+
+      <div class="provenance-bar">
+        <span class="badge doi" data-es="Flagship Consolidado (P27 + P31 §2 + P26 §7)" data-en="Consolidated Flagship (P27 + P31 §2 + P26 §7)">Flagship Consolidado</span>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4: W2.9, W3.2 (kernel), W3.6–W3.7</a>
+        <a class="badge oeis" href="https://oeis.org/A019434" target="_blank" rel="noopener">A019434 (Fermat)</a>
+        <a class="badge oeis" href="https://oeis.org/A182300" target="_blank" rel="noopener">A182300 (Gauss–Mersenne)</a>
+        <a class="badge" href="p08.html">P08</a>
+        <a class="badge" href="p19.html">P19</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Sub-Base, Gemelos &amp; Fibra Hereditaria" data-en="1. Sub-Base, Twin Primes &amp; Hereditary Fiber">1. Sub-Base &amp; Gemelos</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Caballos en ℤ[√2] (2^(ω−1)) &amp; Pell" data-en="2. ℤ[√2] Knights (2^(ω−1)) &amp; Pell">2. Caballos ℤ[√2] &amp; Pell</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Plano de Penney (−1+i) &amp; Torres Z[i]" data-en="3. Penney Plane (−1+i) &amp; Z[i] Towers">3. Plano de Penney (−1+i)</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Base 3/2 &amp; Levantamiento Matricial" data-en="4. Base 3/2 &amp; Matrix Fermat Lift">4. Base 3/2 &amp; Matrices</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: SUB-BASE, TWINS & HEREDITARY ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué dos primos gemelos mayores que la base nunca anulan g_b?" data-en="Why can twin primes larger than the base never make g_b vanish?">Imposibilidad de ceros en primos gemelos</h2>
+          <p data-es="Imagina dos engranajes pegados: uno de tamaño <code>p</code> y otro de tamaño <code>p + 2</code>. Para que <code>g_b(p(p+2)) = 0</code> con <code>b &lt; p</code>, las dos congruencias cruzadas <code>b^(p+1) ≡ 2 (mod p)</code> y <code>b^(p−1) ≡ 2 (mod p+2)</code> fuerzan simultáneamente <code>p | (b² − 2)</code> y <code>(p+2) | (2b² − 1)</code> — ¡pero eso es imposible porque <code>b &lt; p</code> hace que <code>b² − 2</code> y <code>2b² − 1</code> se bloqueen aritméticamente! (Solo funciona si rompes la regla y pones <code>b &gt; p</code>, como <code>g_49(17·19) = 0</code>)." data-en="Picture two adjacent prime gears of sizes <code>p</code> and <code>p + 2</code>. Making <code>g_b(p(p+2)) = 0</code> for <code>b &lt; p</code> forces the cross-congruences <code>b^(p+1) ≡ 2 (mod p)</code> and <code>b^(p−1) ≡ 2 (mod p+2)</code>, which trap <code>p | (b² − 2)</code> and <code>(p+2) | (2b² − 1)</code> — an algebraic deadlock! It only breaks if you violate <code>b &lt; p</code> (witness: <code>g_49(17·19) = 0</code>)."></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Cierre Sub-Base &amp; Fibra Hereditaria" data-en="⚖️ Sub-Base Closure &amp; Hereditary Fiber">⚖️ Cierre Sub-Base &amp; Fibra</div>
+          <h2 data-es="Ceros que funcionan para TODAS las bases coprimas a la vez" data-en="Universal zeros that vanish for EVERY coprime base at once">Ceros universales hereditarios</h2>
+          <p data-es="Mientras los ceros semiprimos dependen delicadamente de la base <code>b</code>, el Teorema de Fibra Hereditaria demuestra que si <code>n^* = n / rad(n) &gt; 1</code> y la función de Carmichael <code>λ(rad(n)) | n^*</code>, entonces <code>g_b(n) = 0</code> para <strong>toda base b ≥ 2 coprima con n</strong> (por ejemplo, 31 de los 65 números altamente compuestos ≤ 10⁹!)." data-en="While semiprime zeros depend sensitively on the base <code>b</code>, the Hereditary Zero Fiber Theorem proves that whenever <code>n^* = n / rad(n) &gt; 1</code> and Carmichael's <code>λ(rad(n)) | n^*</code>, we get <code>g_b(n) = 0</code> for <strong>every coprime base b ≥ 2 simultaneously</strong> (satisfied by 31 of the first 65 highly composite numbers ≤ 10⁹!)."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 1–4 · Lean 4 W3.2 (núcleo)" data-en="📐 Theorems 1–4 · Lean 4 W3.2 (kernel)">📐 Teoremas 1–4</div>
+          <h2 data-es="Criterio sub-base, primos gemelos y transferencia 2-ádica" data-en="Sub-base closure, twin primes &amp; 2-adic transfer">Cierre sub-base &amp; gemelos</h2>
+          <div class="math-formula">
+            p &lt; b &lt; q: &nbsp; g<sub>b</sub>(pq) = 0 ⇔ q | (b<sup>p</sup> − b − c<sub>p</sub>) ∧ b<sup>q−1</sup> ≡ 2 (mod p)<br/>
+            ∀ b ≥ 2, ∀ twin (p, p+2) with b &lt; p: &nbsp; g<sub>b</sub>(p(p+2)) ≠ 0
+          </div>
+          <p data-es="<code>W3.2</code> formaliza en Lean 4 el núcleo aritmético de la imposibilidad; además <code>0</code> impactos en <code>162,598</code> chequeos par-base (<code>p &lt; 20,000</code>)." data-en="<code>W3.2</code> formalizes the arithmetic impossibility kernel in Lean 4; corroborated by <code>0</code> hits across <code>162,598</code> pair-base checks (<code>p &lt; 20,000</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live g_b Verifier (Sub-Base, Twins, Hereditary) -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Verificador Exacto de Ceros Sub-Base, Primos Gemelos y Fibra Hereditaria" data-en="Model 1 · Exact Verifier for Sub-Base Zeros, Twin Primes &amp; Hereditary Fiber">Modelo 1 · Verificador Exacto g<sub>b</sub>(n)</h3>
+            <p data-es="Prueba los testigos exactos de Paper B o introduce cualquier (b, n) para calcular f_b(n), g_b(n) = (μ*f_b)(n) y el criterio hereditario λ(rad(n)) | n/rad(n)." data-en="Test Paper B's exact witnesses or enter any (b, n) to evaluate f_b(n), g_b(n) = (μ*f_b)(n), and the hereditary criterion λ(rad(n)) | n/rad(n)."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m1-presets">
+          <button class="obs-btn mono" data-b="9" data-n="581">Sub-base: b=9, n=581 (7·83)</button>
+          <button class="obs-btn mono" data-b="12" data-n="203">Sub-base: b=12, n=203 (7·29)</button>
+          <button class="obs-btn mono" data-b="12" data-n="1337">Sub-base: b=12, n=1337 (7·191)</button>
+          <button class="obs-btn mono" data-b="49" data-n="323">Gemelo sub-base: b=49, 17·19 ★</button>
+          <button class="obs-btn mono" data-b="2" data-n="323">Gemelo regular: b=2, 17·19 (≠0)</button>
+          <button class="obs-btn mono" data-b="7" data-n="36">Hereditario: b=7, n=36 (λ|6)</button>
+          <button class="obs-btn mono" data-b="11" data-n="720">Hereditario: b=11, n=720</button>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.7rem 0;">
+          <input id="m1-b" class="obs-input mono" style="max-width:120px;" type="number" value="49" min="2" max="1000" aria-label="Base b" />
+          <input id="m1-n" class="obs-input mono" style="max-width:160px;" type="number" value="323" min="2" max="200000" aria-label="Integer n" />
+          <button id="m1-run" class="obs-btn primary" data-es="Evaluar g_b(n)" data-en="Evaluate g_b(n)">Evaluar g<sub>b</sub>(n)</button>
+        </div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div class="step-item" id="m1-detail"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: Z[sqrt(2)] KNIGHTS & PELL ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¡Cada cero semiprimo de g_b es exactamente la norma de DOS caballos en ℤ[√2]!" data-en="Every semiprime zero of g_b is the norm of EXACTLY TWO knights in ℤ[√2]!">Dos caballos por cada cero semiprimo</h2>
+          <p data-es="Un «caballo coprimo» es un salto <code>(a, b)</code> con <code>1 ≤ a &lt; b</code>, <code>gcd(a, b) = 1</code> y <code>a + b</code> impar, cuya forma cuadrática <code>Q(a, b) = b² + 2ab − a²</code> es la norma en <code>ℤ[√2]</code>. Solo los números impares cuyos factores primos son <code>≡ ±1 (mod 8)</code> tienen caballos, y el número exacto de caballos es <strong><code>2^(ω(n) − 1)</code></strong>. Como todo cero semiprimo <code>pq</code> cumple <code>p, q ≡ ±1 (mod 8)</code> y tiene <code>ω = 2</code>, ¡siempre produce exactamente <strong>2 caballos</strong>!" data-en="A 'coprime knight' is a move <code>(a, b)</code> with <code>1 ≤ a &lt; b</code>, <code>gcd(a, b) = 1</code>, and <code>a + b</code> odd, whose norm form <code>Q(a, b) = b² + 2ab − a²</code> is a norm in <code>ℤ[√2]</code>. Only odd integers with all prime factors <code>≡ ±1 (mod 8)</code> have knights, and their exact count is <strong><code>2^(ω(n) − 1)</code></strong>. Since every regular semiprime zero <code>pq</code> forces <code>p, q ≡ ±1 (mod 8)</code> with <code>ω = 2</code>, it always yields <strong>exactly 2 knights</strong>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ La Escalera de Pell y Newman–Shanks–Williams" data-en="⚖️ The Pell Ladder &amp; NSW Numbers">⚖️ Escalera de Pell</div>
+          <h2 data-es="Q(P_k, P_{k+1}) = NSW_k (OEIS A002315)" data-en="Q(P_k, P_{k+1}) = NSW_k (OEIS A002315)">Escalera de Pell → NSW<sub>k</sub></h2>
+          <p data-es="Evaluar la norma de los caballos sobre números de Pell consecutivos <code>(P_k, P_{k+1})</code> genera exactamente los célebres números de Newman–Shanks–Williams (<code>1, 7, 41, 239, 1393…</code>, <code>A002315</code>), y la parte fraccionaria de su logaritmo en base <code>1 + √2</code> converge a <code>1 − log_{1+√2}(2) ≈ 0.213560</code>." data-en="Evaluating the knight norm form on consecutive Pell numbers <code>(P_k, P_{k+1})</code> reproduces the Newman–Shanks–Williams sequence (<code>1, 7, 41, 239, 1393…</code>, <code>A002315</code>), while <code>{log_{1+√2} Q(P_k, P_{k+1})}</code> converges to <code>1 − log_{1+√2}(2) ≈ 0.213560</code>."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 2^(ω−1) en ℤ[√2]" data-en="📐 2^(ω−1) Theorem in ℤ[√2]">📐 Ley 2<sup>ω−1</sup></div>
+          <h2 data-es="Dominio fundamental [1, 1+√2] y acción diédrica" data-en="Fundamental domain [1, 1+√2] &amp; dihedral action">Dominio fundamental</h2>
+          <div class="math-formula">
+            Q(a, b) = b<sup>2</sup> + 2ab − a<sup>2</sup> = (a+b)<sup>2</sup> − 2a<sup>2</sup> = N<sub>ℤ[√2]</sub>((a+b) + a√2)<br/>
+            κ(n) = 2<sup>ω(n)−1</sup> if n &gt; 1 odd and ∀ p | n, p ≡ ±1 (mod 8); &nbsp; else 0
+          </div>
+          <p data-es="Sobre <code>Q ≤ 2 × 10⁶</code>: <code>252,587</code> caballos sobre <code>149,597</code> normas distintas, con multiplicidad máxima <code>8 = 2^(4−1)</code> en <code>84,847 = 7·17·23·31</code>." data-en="Across <code>Q ≤ 2 × 10⁶</code>: <code>252,587</code> knights on <code>149,597</code> distinct norms, hitting max multiplicity <code>8 = 2^(4−1)</code> at <code>84,847 = 7·17·23·31</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Coprime Knight Solver -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Buscador Exacto de Caballos Coprimos en ℤ[√2] (Ley 2^(ω−1))" data-en="Model 2 · Exact ℤ[√2] Coprime Knight Solver (2^(ω−1) Law)">Modelo 2 · Buscador de Caballos en ℤ[√2]</h3>
+            <p data-es="Elige un cero semiprimo de g_b, el récord de 4 primos 84,847 o cualquier impar n ≤ 300,000 para resolver todos sus caballos coprimos (a, b) y verlos en la cuña fundamental." data-en="Pick a semiprime zero of g_b, the 4-prime record 84,847, or any odd integer n ≤ 300,000 to find all its coprime knights (a, b) and plot them inside the fundamental wedge."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m2-presets">
+          <button class="obs-btn mono" data-n="20737">89·233 = 20,737 (b=2 zero)</button>
+          <button class="obs-btn mono" data-n="228727">127·1801 = 228,727 (b=2 zero)</button>
+          <button class="obs-btn mono" data-n="14167">31·457 = 14,167 (b=10 zero)</button>
+          <button class="obs-btn mono" data-n="237169">487² = 237,169 (Wieferich, ω=1)</button>
+          <button class="obs-btn mono" data-n="84847">7·17·23·31 = 84,847 (8 knights!)</button>
+          <button class="obs-btn mono" data-n="15">15 = 3·5 (Control: 0 knights)</button>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.7rem 0;">
+          <input id="m2-n" class="obs-input mono" style="max-width:180px;" type="number" value="84847" min="3" max="300000" aria-label="Target norm n" />
+          <button id="m2-run" class="obs-btn primary" data-es="Resolver caballos" data-en="Solve knights">Resolver caballos</button>
+        </div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame"><canvas id="canvas-knights" height="270"></canvas></div>
+          <div id="m2-list" class="term-chips" style="align-content:flex-start;"></div>
+        </div>
+      </div>
+
+      <!-- Model 3: Pell Knight Ladder -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Escalera de Pell (P_k, P_{k+1}) → Números NSW (OEIS A002315)" data-en="Model 3 · Pell Knight Ladder (P_k, P_{k+1}) → NSW Numbers (OEIS A002315)">Modelo 3 · Escalera de Pell → NSW</h3>
+            <p data-es="Observa cómo Q(P_k, P_{k+1}) genera la sucesión NSW_k y la parte fraccionaria de log_{1+√2} Q converge al límite exacto 1 − log_{1+√2}(2) ≈ 0.213560." data-en="Watch Q(P_k, P_{k+1}) generate the NSW_k sequence while {log_{1+√2} Q} converges to the exact limit 1 − log_{1+√2}(2) ≈ 0.213560."></p>
+          </div>
+        </div>
+        <div style="overflow-x:auto;"><table class="obs-table mono" id="m3-pell-table"></table></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: PENNEY PLANE (-1+i) ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Escribir números en base compleja (−1 + i) y los primos que se apagan" data-en="Writing numbers in complex base (−1 + i) and the primes that collapse to powers of 2">La base compleja de Penney (−1 + i)</h2>
+          <p data-es="En 1965 Walter Penney descubrió que puedes escribir todo número complejo usando la base <code>β = −1 + i</code> y solo los dígitos <code>0</code> y <code>1</code>. Cuando hacemos actuar a <code>β</code> sobre la curva elíptica <code>E₁(𝔽_p)</code> para primos <code>p ≡ 1 (mod 4)</code>, preguntamos: ¿cuándo el número de puntos es una potencia pura de 2 (acción nilpotente)? ¡La respuesta divide el universo en exactamente dos familias célebres: <strong>primos de Fermat</strong> (<code>17, 257, 65537</code>) y <strong>primos de Gauss–Mersenne</strong> (<code>5, 13, 41, 113, 2113, 525313</code>)!" data-en="In 1965 Walter Penney showed every complex number can be written in base <code>β = −1 + i</code> using only digits <code>0</code> and <code>1</code>. Letting <code>β</code> act on the elliptic curve <code>E₁(𝔽_p)</code> for primes <code>p ≡ 1 (mod 4)</code>, when is the point count a pure power of 2 (nilpotent action)? The answer splits cleanly into exactly two famous families: <strong>Fermat primes</strong> (<code>17, 257, 65537</code>) and <strong>Gaussian–Mersenne primes</strong> (<code>5, 13, 41, 113, 2113, 525313</code>)!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Equivalencia Penney–Wieferich &amp; Torres sobre π | 5" data-en="⚖️ Penney–Wieferich Equivalence &amp; π | 5 Towers">⚖️ Penney–Wieferich &amp; π | 5</div>
+          <h2 data-es="β⁴ = −4 enlaza el plano complejo con p = 1093" data-en="β⁴ = −4 links the complex plane directly to p = 1093">β<sup>4</sup> = −4 → p = 1093</h2>
+          <p data-es="Gracias a la identidad elemental <code>(−1 + i)⁴ = −4</code> (verificada en Lean 4 <code>W3.6</code>), un primo escindido <code>p = ππ̄ ≡ 1 (mod 4)</code> es Penney–Wieferich <strong>si y solo si</strong> es un primo clásico de Wieferich en base 2 (¡único impacto hasta 2 millones: <code>p = 1093 = (−33)² + 2²</code>!). Y las únicas torres gaussianas constantes <code>g_β(π^k) = 0</code> ocurren cuando <code>π | 5</code> porque <code>β⁴ − 1 = −5</code>." data-en="Via the fourth-power identity <code>(−1 + i)⁴ = −4</code> (Lean 4 <code>W3.6</code>), a split prime <code>p = ππ̄ ≡ 1 (mod 4)</code> is Penney–Wieferich <strong>if and only if</strong> it is a classical base-2 Wieferich prime (sole hit ≤ 2×10⁶: <code>p = 1093 = (−33)² + 2²</code>!). And constant Gaussian unit towers <code>g_β(π^k) = 0</code> occur iff <code>π | 5</code> because <code>β⁴ − 1 = −5</code>."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas de Penney · Lean 4 W2.9, W3.6, W3.7" data-en="📐 Penney Theorems · Lean 4 W2.9, W3.6, W3.7">📐 Teoremas de Penney</div>
+          <h2 data-es="Partición exacta Fermat + Gauss–Mersenne" data-en="Exact Fermat + Gaussian–Mersenne partition">Partición Fermat + Gauss–Mersenne</h2>
+          <div class="math-formula">
+            N<sub>p</sub>(E<sub>1</sub>) = N(π − 1) = 2<sup>k</sup> (k ≥ 3) &nbsp; ⇔ &nbsp; p = 2<sup>2m</sup> + 1 (A019434) &nbsp;∨&nbsp; p = 2<sup>2m+1</sup> ± 2<sup>m+1</sup> + 1 (A182300)<br/>
+            β<sup>p−1</sup> ≡ 1 (mod π<sup>2</sup>) &nbsp; ⇔ &nbsp; 2<sup>p−1</sup> ≡ 1 (mod p<sup>2</sup>)
+          </div>
+          <p data-es="De los <code>74,416</code> primos <code>p ≡ 1 (mod 4) ≤ 2 × 10⁶</code>: exactamente <code>9</code> son Penney-nilpotentes (3 Fermat + 6 Gauss–Mersenne) y <code>1</code> es Penney–Wieferich (<code>1093</code>)." data-en="Out of all <code>74,416</code> primes <code>p ≡ 1 (mod 4) ≤ 2 × 10⁶</code>: exactly <code>9</code> are Penney-nilpotent (3 Fermat + 6 Gaussian–Mersenne) and <code>1</code> is Penney–Wieferich (<code>1093</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 4 & 5: Penney Complex Plane + Unit Towers -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelos 4 &amp; 5 · Plano Complejo de Penney (β = −1 + i) y Torres sobre π | 5" data-en="Models 4 &amp; 5 · Complex Penney Plane (β = −1 + i) &amp; Gaussian Towers over π | 5">Modelos 4 &amp; 5 · Plano de Penney &amp; Torres</h3>
+            <p data-es="Inspecciona cualquier primo escindido p ≡ 1 (mod 4): su factor gaussiano primario π = a + bi, orden N_p(E₁), clasificación Fermat vs Gauss–Mersenne, test Penney–Wieferich y la torre constante en π | 5." data-en="Inspect any split prime p ≡ 1 (mod 4): its primary Gaussian factor π = a + bi, point count N_p(E₁), Fermat vs Gaussian–Mersenne split, Penney–Wieferich test, and the constant unit tower over π | 5."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m4-p-btns">
+          <button class="obs-btn mono" data-p="5">p=5 (π|5 &amp; GM)</button>
+          <button class="obs-btn mono" data-p="13">p=13 (GM)</button>
+          <button class="obs-btn mono" data-p="17">p=17 (Fermat)</button>
+          <button class="obs-btn mono" data-p="41">p=41 (GM)</button>
+          <button class="obs-btn mono" data-p="113">p=113 (GM)</button>
+          <button class="obs-btn mono" data-p="257">p=257 (Fermat)</button>
+          <button class="obs-btn active mono" data-p="1093">p=1093 (Wieferich ★)</button>
+          <button class="obs-btn mono" data-p="2113">p=2113 (GM)</button>
+          <button class="obs-btn mono" data-p="65537">p=65537 (Fermat)</button>
+        </div>
+        <div class="kpi-grid" id="m4-kpis"></div>
+        <div class="lab-split-7-5">
+          <div class="canvas-frame"><canvas id="canvas-penney" height="290"></canvas></div>
+          <div class="step-item" id="m5-tower"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: BASE 3/2 & MATRIX LIFT ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Qué pasa si la base es la fracción 3/2 en vez de un entero?" data-en="What happens when the base is the fraction 3/2 instead of an integer?">Aritmética modular en base racional 3/2</h2>
+          <p data-es="Módulo cualquier primo <code>p ≥ 5</code>, dividir entre 2 sí existe (el inverso de 2 es <code>(p+1)/2</code>). Así podemos definir <code>f_{3/2}(p) = (3/2)^p mod p = (p + 3)/2</code> y su transformada de Möbius en <code>p²</code>: resulta ser una mezcla exacta de los dos cocientes de Fermat <code>q₃(p) − q₂(p)</code> desplazada en <code>−1</code>!" data-en="Modulo any prime <code>p ≥ 5</code>, division by 2 exists cleanly (the inverse of 2 is <code>(p+1)/2</code>). Thus <code>f_{3/2}(p) = (3/2)^p mod p = (p + 3)/2</code> and its Möbius transform at <code>p²</code> becomes an exact shifted combination of the classical Fermat quotients <code>q₃(p) − q₂(p)</code>!"></p>
+        </article>
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ El Testigo p = 23 y el Levantamiento Matricial" data-en="⚖️ The p = 23 Witness &amp; Matrix Fermat Lift">⚖️ p = 23 &amp; Matrices mod p²</div>
+          <h2 data-es="El «−1» impide que g_{3/2}(23²) sea cero aunque q₃(23) = q₂(23)" data-en="The '−1' shift keeps g_{3/2}(23²) nonzero even when q₃(23) = q₂(23)">El desplazamiento −1 en p = 23</h2>
+          <p data-es="En <code>p = 23</code> ocurre la coincidencia <code>q₃(23) ≡ q₂(23) (mod 23)</code>, pero gracias al término desplazado <code>−1</code>, <code>c₂₃ = 11</code> y <code>g_{3/2}(23²) = 23 · 11 = 253 ≠ 0</code>. En paralelo, el levantamiento de la matriz de Frobenius <code>F = [[0, −p], [1, a]]</code> mod <code>p²</code> separa de golpe primos supersingulares (<code>F^p ≡ 0 mod p²</code>) de ordinarios (<code>tr(F^p) ≡ a^p mod p²</code>)." data-en="At <code>p = 23</code>, the coincidence <code>q₃(23) ≡ q₂(23) (mod 23)</code> happens — yet the <code>−1</code> shift forces <code>c₂₃ = 11</code> and <code>g_{3/2}(23²) = 253 ≠ 0</code>! Meanwhile, lifting the Frobenius companion matrix <code>F = [[0, −p], [1, a]]</code> mod <code>p²</code> cleanly separates supersingular primes (<code>F^p ≡ 0 mod p²</code>) from ordinary primes (<code>tr(F^p) ≡ a^p mod p²</code>)."></p>
+        </article>
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Ley Base-3/2 &amp; Levantamiento F^p mod p²" data-en="📐 Base-3/2 Law &amp; Matrix Lift F^p mod p²">📐 Base 3/2 &amp; F<sup>p</sup> mod p²</div>
+          <h2 data-es="Fórmulas cerradas exactas" data-en="Exact closed formulas">Fórmulas cerradas</h2>
+          <div class="math-formula">
+            f<sub>3/2</sub>(p) = (p+3)/2, &nbsp; g<sub>3/2</sub>(p<sup>2</sup>) = p·c<sub>p</sub>, &nbsp; c<sub>p</sub> ≡ (3(q<sub>3</sub>(p) − q<sub>2</sub>(p)) − 1)·2<sup>−1</sup> (mod p)<br/>
+            F = [[0, −p], [1, a]]: &nbsp; p | a ⇒ F<sup>p</sup> ≡ 0 (mod p<sup>2</sup>); &nbsp; p ∤ a ⇒ tr(F<sup>p</sup>) ≡ a<sup>p</sup> (mod p<sup>2</sup>)
+          </div>
+          <p data-es="Verificado en todos los primos <code>p ≤ 50,000</code> (cero ceros de <code>g_{3/2}(p²)</code>) y extendido al censo de <code>E₁</code> hasta <code>2 × 10⁶</code>." data-en="Verified across all primes <code>p ≤ 50,000</code> (zero hits of <code>g_{3/2}(p²) = 0</code>) and paired with the <code>E₁</code> census up to <code>2 × 10⁶</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 6: Base-3/2 & Matrix Lift Calculator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 6 · Calculadora Exacta Base 3/2 &amp; Levantamiento de Frobenius F^p mod p²" data-en="Model 6 · Exact Base-3/2 Law &amp; Frobenius Matrix Lift F^p mod p²">Modelo 6 · Base 3/2 &amp; Levantamiento F<sup>p</sup></h3>
+            <p data-es="Selecciona un primo p ≥ 5 (incluyendo p = 23 donde q₃ = q₂) y un parámetro entero a para comprobar ambas leyes exactas en BigInt." data-en="Select a prime p ≥ 5 (including p = 23 where q₃ = q₂) and integer trace a to check both exact laws live in BigInt."></p>
+          </div>
+        </div>
+        <div class="pill-row" id="m6-presets">
+          <button class="obs-btn mono" data-p="5" data-a="2">p=5, a=2 (ord.)</button>
+          <button class="obs-btn mono" data-p="7" data-a="0">p=7, a=0 (supersing.)</button>
+          <button class="obs-btn mono" data-p="11" data-a="3">p=11, a=3</button>
+          <button class="obs-btn active mono" data-p="23" data-a="4">p=23 (q₃=q₂ witness ★)</button>
+          <button class="obs-btn mono" data-p="29" data-a="10">p=29, a=10</button>
+        </div>
+        <div class="kpi-grid" id="m6-kpis"></div>
+        <div class="step-item mono" id="m6-matrix"></div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
+      <div>Flagship Paper B · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { fmtBig, gcdBig } from './core/math-engine.js';
+    import {
+      isPrimeInt, factorizeInt, modPowBig, modInvInt, residueFb, mobiusAntiGb,
+      coprimeKnightsForNorm, pellKnightLadder, penneyPrimeAnalysis
+    } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    /* ==================== MODEL 1: g_b VERIFIER ==================== */
+    function carmichaelLam(n) {
+      let lam = 1n;
+      for (const [p, e] of factorizeInt(n)) {
+        const lp = p === 2 ? (e === 1 ? 1n : (e === 2 ? 2n : 1n << BigInt(e - 2))) : BigInt(p - 1) * (BigInt(p) ** BigInt(e - 1));
+        lam = (lam / gcdBig(lam, lp)) * lp;
+      }
+      return Number(lam);
+    }
+
+    function renderModel1() {
+      const b = Math.max(2, parseInt(document.getElementById('m1-b').value, 10) || 2);
+      const n = Math.max(2, Math.min(200000, parseInt(document.getElementById('m1-n').value, 10) || 323));
+      const fb = residueFb(b, n);
+      const gb = mobiusAntiGb(b, n);
+      const facs = factorizeInt(n);
+      const rad = facs.reduce((a, [p]) => a * p, 1);
+      const nStar = n / rad;
+      const lamRad = carmichaelLam(rad);
+      const isHered = nStar > 1 && (nStar % lamRad === 0) && gcdBig(BigInt(b), BigInt(n)) === 1n;
+      const facStr = facs.map(([p, e]) => e > 1 ? `${p}^${e}` : String(p)).join(' · ');
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Factorización', 'Factorization')}</div><div class="kpi-value mono">${n} = ${facStr}</div></div>
+        <div class="kpi"><div class="kpi-label">f<sub>${b}</sub>(${n}) = ${b}<sup>${n}</sup> mod ${n}</div><div class="kpi-value mono">${fmtBig(fb)}</div></div>
+        <div class="kpi"><div class="kpi-label">g<sub>${b}</sub>(${n}) = (μ*f<sub>${b}</sub>)(${n})</div><div class="kpi-value mono" style="color:${gb === 0n ? 'var(--diff-text)' : 'var(--creative-text)'}">${fmtBig(gb)} ${gb === 0n ? '★ ZERO' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Fibra hereditaria', 'Hereditary fiber')}</div><div class="kpi-value mono">${isHered ? '✓ λ(rad) | n*' : `n*=${nStar}, λ(rad)=${lamRad}`}</div></div>
+      `;
+
+      let note = '';
+      if (facs.length === 2 && facs[0][1] === 1 && facs[1][1] === 1) {
+        const p = facs[0][0], q = facs[1][0];
+        const isTwin = (q - p === 2);
+        const regime = b < p ? t('Regular (b < p < q)', 'Regular (b < p < q)') : (b < q ? t('Sub-base cruzado (p < b < q)', 'Straddling sub-base (p < b < q)') : t('Doble sub-base (p < q < b)', 'Double sub-base (p < q < b)'));
+        note = `<strong>${t('Régimen semiprimo', 'Semiprime regime')}:</strong> ${regime}${isTwin ? ` · <strong>${t('¡PAR DE PRIMOS GEMELOS!', 'TWIN PRIME PAIR!')}</strong>` : ''}`;
+      } else if (isHered) {
+        note = t('Cumple λ(rad(n)) | n/rad(n): por el Teorema de Fibra Hereditaria, g_b(n) = 0 para TODA base b coprima con n.', 'Satisfies λ(rad(n)) | n/rad(n): by the Hereditary Zero Fiber Theorem, g_b(n) = 0 for EVERY base b coprime to n.');
+      } else {
+        note = `rad(n) = ${rad}, n* = n/rad(n) = ${nStar}, λ(rad(n)) = ${lamRad}.`;
+      }
+      document.getElementById('m1-detail').innerHTML = note;
+    }
+
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m1-b').value = btn.getAttribute('data-b');
+        document.getElementById('m1-n').value = btn.getAttribute('data-n');
+        renderModel1();
+      });
+    });
+    document.getElementById('m1-run').addEventListener('click', renderModel1);
+
+    /* ==================== MODEL 2 & 3: Z[sqrt(2)] KNIGHTS & PELL ==================== */
+    function renderModel2() {
+      const n = Math.max(3, Math.min(300000, parseInt(document.getElementById('m2-n').value, 10) || 84847));
+      const res = coprimeKnightsForNorm(n);
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Norma n', 'Norm n')}</div><div class="kpi-value mono">${n.toLocaleString('en-US')} (ω = ${res.omega})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Filtro mod 8', 'Mod-8 filter')}</div><div class="kpi-value mono" style="color:${res.allMod8 ? 'var(--diff-text)' : 'var(--creative-text)'}">${res.allMod8 ? '✓ ∀p ≡ ±1 (8)' : '✗ Blocked'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Predicción 2^(ω−1)', 'Prediction 2^(ω−1)')}</div><div class="kpi-value mono">${res.predicted}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Caballos hallados', 'Knights found')}</div><div class="kpi-value mono" style="color:var(--accent)">${res.knights.length} (${res.knights.length === res.predicted ? '✓ EXACT' : '✗'})</div></div>
+      `;
+
+      const list = document.getElementById('m2-list');
+      list.innerHTML = res.knights.length
+        ? res.knights.map(([a, b]) => `<span class="term-chip ok">(${a}, ${b}) → ${b}²+2·${a}·${b}−${a}²=${n}</span>`).join('')
+        : `<span class="term-chip err">${t('0 caballos coprimos (bloqueado por p ≢ ±1 mod 8)', '0 coprime knights (blocked by p ≢ ±1 mod 8)')}</span>`;
+
+      if (activeTab !== 't2') return;
+      const canvas = document.getElementById('canvas-knights');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const pad = 34;
+      const maxVal = Math.max(10, ...res.knights.map(([, b]) => b)) * 1.12;
+      const toX = a => pad + (a / maxVal) * (w - pad * 2);
+      const toY = b => h - pad - (b / maxVal) * (h - pad * 2);
+
+      // Diagonal b = a and hyperbola b = -a + sqrt(2a^2 + n)
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(toX(0), toY(0)); ctx.lineTo(toX(maxVal), toY(maxVal)); ctx.stroke();
+
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const a = (i / 80) * Math.sqrt(n / 2);
+        const b = -a + Math.sqrt(2 * a * a + n);
+        if (i === 0) ctx.moveTo(toX(a), toY(b)); else ctx.lineTo(toX(a), toY(b));
+      }
+      ctx.stroke();
+
+      res.knights.forEach(([a, b]) => {
+        const px = toX(a), py = toY(b);
+        ctx.fillStyle = pal.green;
+        ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.text; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(`(${a},${b})`, px + 6, py - 4);
+      });
+      ctx.fillStyle = pal.text; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(`Q(a,b) = b² + 2ab − a² = ${n} (1 ≤ a < b)`, pad, 18);
+    }
+
+    function renderModel3() {
+      const rows = pellKnightLadder(9);
+      let html = `<thead><tr><th>k</th><th>(P<sub>k</sub>, P<sub>k+1</sub>)</th><th>Q(P<sub>k</sub>, P<sub>k+1</sub>) = NSW<sub>k</sub></th><th>{log<sub>1+√2</sub> Q}</th></tr></thead><tbody>`;
+      rows.forEach(r => {
+        html += `<tr><td>${r.k}</td><td>(${r.a}, ${r.b})</td><td>${fmtBig(r.Q)}</td><td>${r.fracLog.toFixed(6)}</td></tr>`;
+      });
+      html += '</tbody>';
+      document.getElementById('m3-pell-table').innerHTML = html;
+    }
+
+    document.querySelectorAll('#m2-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m2-n').value = btn.getAttribute('data-n');
+        renderModel2();
+      });
+    });
+    document.getElementById('m2-run').addEventListener('click', renderModel2);
+
+    /* ==================== MODEL 4 & 5: PENNEY PLANE ==================== */
+    let activePenneyP = 1093;
+    function renderModel4() {
+      const info = penneyPrimeAnalysis(activePenneyP);
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Factor primario π', 'Primary factor π')}</div><div class="kpi-value mono">${info.a} ${info.b >= 0 ? '+' : '−'} ${Math.abs(info.b)}i</div></div>
+        <div class="kpi"><div class="kpi-label">N<sub>p</sub>(E<sub>1</sub>) = N(π − 1)</div><div class="kpi-value mono">${info.NpE1.toLocaleString('en-US')}${info.isPow2 ? ` = 2^${info.pow2Exp}` : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Clasificación Penney', 'Penney class')}</div><div class="kpi-value mono" style="color:${info.isPow2 ? 'var(--diff-text)' : 'inherit'}">${info.kind}</div></div>
+        <div class="kpi"><div class="kpi-label">Penney–Wieferich</div><div class="kpi-value mono" style="color:${info.wieferich ? 'var(--creative-text)' : 'inherit'}">${info.wieferich ? '★ YES (2^(p−1)≡1 mod p²)' : 'No'}</div></div>
+      `;
+
+      document.getElementById('m5-tower').innerHTML = `
+        <strong>${t('Modelo 5 · Torres Unitarias Gaussianas sobre π | 5', 'Model 5 · Gaussian Unit Towers over π | 5')}</strong><br/><br/>
+        <span class="mono">β = −1 + i ⇒ β⁴ = −4 ⇒ β⁴ − 1 = −5 = −(2 + i)(2 − i)</span><br/><br/>
+        ${t('Por eso las únicas torres donde f_β(π^k) es una unidad constante (y g_β(π^k) = 0 para todo k ≥ 2) son los factores gaussianos de 5:', 'Hence the sole primes where f_β(π^k) locks to a constant unit (giving g_β(π^k) = 0 for all k ≥ 2) are the Gaussian factors of 5:')}<br/>
+        • <span class="mono">π = 2 + i</span> → unit <span class="mono">−i</span>, <span class="mono">g_β((2+i)^k) = 0</span><br/>
+        • <span class="mono">π = 1 + 2i</span> → unit <span class="mono">+1</span>, <span class="mono">g_β((1+2i)^k) = 0</span>
+      `;
+
+      if (activeTab !== 't3') return;
+      const canvas = document.getElementById('canvas-penney');
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 290);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2, cy = h / 2;
+      const scale = Math.min(w, h) * 0.011;
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(16, cy); ctx.lineTo(w - 16, cy); ctx.moveTo(cx, 16); ctx.lineTo(cx, h - 16); ctx.stroke();
+
+      // Plot all split primes p <= 1200 in Z[i]
+      const samplePrimes = [5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101, 109, 113, 137, 149, 157, 173, 181, 193, 197, 229, 233, 241, 257, 269, 277, 281, 293, 313, 317, 337, 349, 353, 373, 389, 397, 401, 409, 421, 433, 449, 457, 461, 509, 521, 541, 557, 569, 577, 593, 601, 613, 617, 641, 653, 661, 673, 677, 701, 709, 733, 757, 761, 769, 773, 797, 809, 821, 829, 853, 857, 877, 881, 929, 937, 941, 953, 977, 997, 1009, 1013, 1021, 1033, 1049, 1061, 1069, 1093];
+      samplePrimes.forEach(p => {
+        const pi = penneyPrimeAnalysis(p);
+        const px = cx + pi.a * scale, py = cy - pi.b * scale;
+        ctx.fillStyle = pi.wieferich ? pal.red : (pi.isPow2 ? (pi.kind.startsWith('Fermat') ? pal.amber : pal.green) : pal.grid);
+        const rad = pi.wieferich || pi.isPow2 || p === activePenneyP ? 5.2 : 2.6;
+        ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
+        if (pi.wieferich || pi.isPow2) {
+          ctx.fillStyle = pal.text; ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText(String(p), px + 6, py - 4);
+        }
+      });
+      ctx.fillStyle = pal.text; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(t('Plano Z[i]: Rojo = Wieferich 1093 | Ámbar = Fermat | Verde = Gauss–Mersenne', 'Z[i] Plane: Red = Wieferich 1093 | Amber = Fermat | Emerald = Gauss-Mersenne'), 14, 18);
+    }
+
+    document.querySelectorAll('#m4-p-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePenneyP = parseInt(btn.getAttribute('data-p'), 10);
+        document.querySelectorAll('#m4-p-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel4();
+      });
+    });
+
+    /* ==================== MODEL 6: BASE 3/2 & MATRIX LIFT ==================== */
+    let activeM6P = 23, activeM6A = 4;
+    function renderModel6() {
+      const p = activeM6P, a = activeM6A;
+      const pB = BigInt(p), p2 = pB * pB;
+      // Base 3/2: f_{3/2}(p) = (p+3)/2, q_3(p) = (3^{p-1}-1)/p mod p, q_2(p) = (2^{p-1}-1)/p mod p
+      const q3 = Number(((modPowBig(3n, pB - 1n, p2) - 1n) / pB) % pB);
+      const q2 = Number(((modPowBig(2n, pB - 1n, p2) - 1n) / pB) % pB);
+      const inv2 = (p + 1) / 2;
+      const cp = ((((3 * (q3 - q2) - 1) % p + p) % p) * inv2) % p;
+      const g32 = p * cp;
+      // Direct check: (3 * inv(2, p^2))^p mod p^2 - (p+3)/2
+      const inv2p2 = BigInt(modInvInt(2, p * p));
+      const base32p2 = (3n * inv2p2) % p2;
+      const directF2 = modPowBig(base32p2, p2, p2);
+      const directG = Number(directF2) - (p + 3) / 2;
+
+      // Matrix F = [[0, -p], [1, a]] ^ p mod p^2
+      const matMul = (A, B) => [
+        [((A[0][0]*B[0][0] + A[0][1]*B[1][0]) % p2 + p2) % p2, ((A[0][0]*B[0][1] + A[0][1]*B[1][1]) % p2 + p2) % p2],
+        [((A[1][0]*B[0][0] + A[1][1]*B[1][0]) % p2 + p2) % p2, ((A[1][0]*B[0][1] + A[1][1]*B[1][1]) % p2 + p2) % p2]
+      ];
+      let R = [[1n, 0n], [0n, 1n]];
+      let F = [[0n, (p2 - pB) % p2], [1n, BigInt(((a % (p*p)) + p*p) % (p*p))]];
+      let e = p;
+      while (e > 0) { if (e & 1) R = matMul(R, F); F = matMul(F, F); e >>= 1; }
+      const trFp = (R[0][0] + R[1][1]) % p2;
+      const aPow = modPowBig(BigInt(a), pB, p2);
+      const isSupersing = (a % p === 0);
+
+      document.getElementById('m6-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">q<sub>3</sub>(${p}), q<sub>2</sub>(${p}) mod ${p}</div><div class="kpi-value mono">${q3}, ${q2} ${q3 === q2 ? '(★ EQUAL!)' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">g<sub>3/2</sub>(${p}²) = p·c<sub>p</sub></div><div class="kpi-value mono" style="color:var(--accent)">${g32} (${g32 === directG ? '✓ EXACT' : '✗'})</div></div>
+        <div class="kpi"><div class="kpi-label">tr(F<sup>${p}</sup>) mod ${p}²</div><div class="kpi-value mono">${trFp} (a^p = ${aPow})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Régimen F^p', 'F^p regime')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${isSupersing ? 'F^p ≡ 0 (supersing.)' : 'tr(F^p) ≡ a^p ✓'}</div></div>
+      `;
+      document.getElementById('m6-matrix').innerHTML = `F^${p} mod ${p}² = [[ ${R[0][0]}, ${R[0][1]} ], [ ${R[1][0]}, ${R[1][1]} ]]`;
+    }
+
+    document.querySelectorAll('#m6-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeM6P = parseInt(btn.getAttribute('data-p'), 10);
+        activeM6A = parseInt(btn.getAttribute('data-a'), 10);
+        document.querySelectorAll('#m6-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel6();
+      });
+    });
+
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') { renderModel2(); renderModel3(); }
+      else if (activeTab === 't3') renderModel4();
+      else if (activeTab === 't4') renderModel6();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+    const shell = initShell({ onThemeChange: redrawActiveTab, onLangChange: (l) => { currentLang = l; redrawActiveTab(); } });
+    currentLang = shell.getLang();
+    renderModel1(); renderModel2(); renderModel3(); renderModel4(); renderModel6();
+  </script>
+</body>
+</html>

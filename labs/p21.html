@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P21 Interactive Lab — Power-Tower Liouville Sums, Determinant-b Möbius Scaling &amp; Metallic Zero-Run Amplification | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Diophantine Rigidity of Super-Exponential Power-Tower Sums, Exact Determinant-b Möbius Scaling in Padded Continued Fractions, and Zero-Run Amplification on Metallic Numbers' (DOI 10.5281/zenodo.25512596) by Nicolás León Parra: live BigInt power-tower explorer across Factorials, Primorials, τ₂-records, and HCNs (7 doublings &amp; 4 exact Mersenne peaks up to 2^5040 - 1), exact determinant-b Möbius CF scaling calculator (10x factor &amp; 2/5 adversarial witness), and metallic zero-run BigInt amplifier (σ_1..σ_12)." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p21.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Diophantine Rigidity of Super-Exponential Power-Tower Sums, Exact Determinant-b Möbius Scaling in Padded Continued Fractions, and Zero-Run Amplification on Metallic Numbers" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25512596" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Diophantine Rigidity of Super-Exponential Power-Tower Sums, Exact Determinant-b Möbius Scaling in Padded Continued Fractions, and Zero-Run Amplification on Metallic Numbers",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25512596",
+    "url": "https://nicolas11leon.github.io/labs/p21.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 110px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 320px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .highlight-row { background: var(--creative-bg); font-weight: 700; }
+    .ok-row { background: var(--diff-bg); font-weight: 600; }
+    .verdict-box {
+      border-radius: 14px; padding: 0.9rem 1.1rem; margin: 0.75rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .verdict-box.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+    .verdict-box.theory { background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text); }
+    .verdict-box h4 { margin: 0 0 0.28rem; font-size: 0.95rem; }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.12); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.38); }
+    .peak-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.7rem; margin: 0.75rem 0 1rem;
+    }
+    .peak-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.8rem 0.95rem;
+    }
+    .peak-card.gold { background: var(--creative-bg); border-color: var(--creative-border); }
+    .peak-card .pk-idx { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .peak-card .pk-form { font-size: 1.08rem; font-weight: 800; margin: 0.15rem 0; color: var(--text); }
+    .peak-card .pk-meta { font-size: 0.78rem; color: var(--muted); word-break: break-all; }
+    .matrix-box {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.65rem 1rem; font-size: 0.88rem; flex-wrap: wrap;
+    }
+    .digit-tape {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.75rem 0.95rem; font-size: 0.86rem;
+      line-height: 1.75; word-break: break-all; margin: 0.55rem 0 0.85rem;
+    }
+    .zrun {
+      background: var(--creative-bg); color: var(--creative-text);
+      border: 1px solid var(--creative-border); border-radius: 5px;
+      padding: 0 3px; font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P21" data-en="Mathematical Observatory · P21">Observatorio Matemático · P21</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25512596" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/power-towers-mobius-scaling/verify_paper21.py" target="_blank" rel="noopener">verify_paper21.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P21 EN VIVO · 3 MODELOS EXACTOS BIGINT" data-en="● LIVE P21 · 3 EXACT BIGINT MODELS">● P21 EN VIVO · 3 MODELOS EXACTOS BIGINT</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25512596</span>
+        <span class="badge oeis">Cf. OEIS A085724, A002182</span>
+      </div>
+      <h1>Diophantine Rigidity of Super-Exponential Power-Tower Sums, Exact Determinant-<em>b</em> Möbius Scaling in Padded Continued Fractions, and Zero-Run Amplification on Metallic Numbers</h1>
+      <p class="lead" data-es="Mientras la serie clásica del «Sueño del Estudiante» <code>S_ℕ = Σ n⁻ⁿ</code> y su subserie prima <code>S_ℙ</code> (<a href='https://oeis.org/A085724' target='_blank' rel='noopener'>A085724</a>, <code>K = 2.6742</code>) se comportan como números típicos sin prueba de irracionalidad, restringir el soporte a <strong>primoriales, factoriales y récords τ₂</strong> desencadena trascendencia incondicional de <strong>Liouville</strong> (<code>μ = ∞</code>) con plegado palindrómico de Shallit, y los <strong>números altamente compuestos (HCN)</strong> inyectan exactamente <strong>cuatro picos de Mersenne</strong> hasta <code>a₁₆₃₆₁ = 2⁵⁰⁴⁰ − 1</code> (1,518 dígitos). Además demostramos la ley exacta de Möbius de determinante <em>b</em> (<code>g²/(b s²)</code>) y el lema de amplificación exponencial <code>b^{(r+2-m)G - 1}</code> en números metálicos <code>σ₁…σ₁₂</code>." data-en="While Bernoulli's classical Sophomore's Dream <code>S_ℕ = Σ n⁻ⁿ</code> and its prime sub-series <code>S_ℙ</code> (<a href='https://oeis.org/A085724' target='_blank' rel='noopener'>A085724</a>, <code>K = 2.6742</code>) behave like typical Khinchin reals with open irrationality status, thinning the support to <strong>primorials, factorials, and τ₂-records</strong> triggers unconditional <strong>Liouville transcendence</strong> (<code>μ = ∞</code>) with exact Shallit palindromic folding, while Ramanujan's <strong>highly composite numbers (HCNs)</strong> inject exactly <strong>four Mersenne peaks</strong> up to <code>a₁₆₃₆₁ = 2⁵⁰⁴⁰ − 1</code> (1,518 digits). Alongside this, we prove the exact determinant-<em>b</em> Möbius scaling law (<code>g²/(b s²)</code>) and the exponential zero-run amplification lemma <code>b^{(r+2-m)G - 1}</code> across metallic means <code>σ₁…σ₁₂</code>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25512596" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25512596</a>
+        <a class="badge oeis" href="https://oeis.org/A085724" target="_blank" rel="noopener">OEIS A085724 (S<sub>ℙ</sub>)</a>
+        <a class="badge oeis" href="https://oeis.org/A002182" target="_blank" rel="noopener">OEIS A002182 (HCN)</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/power-towers-mobius-scaling/verify_paper21.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_paper21.py" data-en="✓ Verifier: verify_paper21.py">✓ Verificador: verify_paper21.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Torres de Potencias de Liouville &amp; 4 Picos de Mersenne HCN" data-en="1. Power-Tower Liouville Sums &amp; Four HCN Mersenne Peaks">1. Torres de Potencias &amp; 4 Picos HCN</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Escalado de Möbius de Determinante b (M₀₁ vs M₁)" data-en="2. Exact Determinant-b Möbius Scaling (M₀₁ vs M₁)">2. Escalado de Möbius (M₀₁ vs M₁)</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Amplificación de Corridas de Ceros en Números Metálicos" data-en="3. Zero-Run Amplification on Metallic Numbers">3. Amplificación en Números Metálicos</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: POWER-TOWER LIOUVILLE SUMS & HCN MERSENNE PEAKS ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Volcanes infinitos de Liouville frente a los 4 últimos volcanes de Ramanujan" data-en="Infinite Liouville volcanoes vs. Ramanujan's final four Mersenne peaks">Volcanes infinitos vs. los 4 últimos volcanes HCN</h2>
+          <p data-es="Imagina sumar fracciones diminutas como <code>1/2² + 1/6⁶ + 1/30³⁰ + …</code>. Cada nuevo término es tan microscópicamente más pequeño que el denominador anterior que la suma queda «congelada» casi idéntica a una fracción exacta: eso dispara un cociente parcial descomunal en su fracción continua. En <strong>Factoriales</strong>, <strong>Primoriales</strong> y <strong>récords τ₂</strong> los saltos crecen sin límite y los volcanes explotan para siempre (¡números de Liouville trascendentes!). En los <strong>números altamente compuestos (HCN)</strong> de Ramanujan, la secuencia solo se duplica <strong>7 veces en toda la eternidad</strong> —terminando para siempre en <code>2520 → 5040</code>— dejando exactamente <strong>4 picos de Mersenne</strong> (<code>2⁴−1</code>, <code>2²⁴−1</code>, <code>2⁷²⁰−1</code> y <code>2⁵⁰⁴⁰−1</code>) antes de que vuelva el clima calmo de Khinchin." data-en="Imagine adding tiny fractions like <code>1/2² + 1/6⁶ + 1/30³⁰ + …</code>. Each new term is so microscopically tinier than the previous denominator that the partial sum freezes into an almost-exact rational mirror — launching a gigantic spike in its continued fraction! For <strong>Factorials</strong>, <strong>Primorials</strong>, and <strong>τ₂-records</strong>, those jumps grow forever and produce an infinite Liouville hierarchy (proving transcendence!). For Ramanujan's <strong>highly composite numbers (HCNs)</strong>, consecutive entries double <strong>only 7 times in all of ℕ</strong> — ending forever at <code>2520 → 5040</code> — injecting exactly <strong>4 Mersenne volcanoes</strong> (<code>2⁴−1</code>, <code>2²⁴−1</code>, <code>2⁷²⁰−1</code>, <code>2⁵⁰⁴⁰−1</code>) before calm Khinchin statistics return."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente al «Sueño del Estudiante» clásico?" data-en="⚖️ What changes vs. classical Sophomore's Dream?">⚖️ Frente a la teoría clásica</div>
+          <h2 data-es="De irracionalidad abierta en S_ℕ y S_ℙ a rigidez exacta sin cadenas divisibles" data-en="From open irrationality on S_ℕ &amp; S_ℙ to unconditional rigidity beyond divisibility chains">De S<sub>ℕ</sub> / S<sub>ℙ</sub> a trascendencia incondicional</h2>
+          <p data-es="Para <code>S_ℕ = ∫₀¹ x⁻ˣ dx</code> y la suma prima <code>S_ℙ</code> (<a href='https://oeis.org/A085724' target='_blank' rel='noopener'>A085724</a>), ni siquiera se sabe si son irracionales: sobre 10,016 dígitos certificados, <code>S_ℙ</code> exhibe media geométrica <code>K = 2.6742</code> (muy cerca de la constante de Khinchin <code>K₀ ≈ 2.6854</code>) y pico máximo apenas <code>7,419</code>. En contraste, los <strong>récords τ₂</strong> <em>rompen</em> las cadenas de divisibilidad (<code>180 ∤ 210</code>, <code>1260 ∤ 2310</code>) pero su estructura de doble primorial aún garantiza <code>Q_k = n_k^{n_k}</code>, dando <code>μ(S_{τ₂}) = ∞</code> y plegado palindrómico exacto de Shallit (<code>a₁₆₁₁ = 3¹²⁶⁰·420⁴²⁰ − 1</code>, 1,703 dígitos con 420 nueves finales)." data-en="For Bernoulli's <code>S_ℕ = ∫₀¹ x⁻ˣ dx</code> and the prime sum <code>S_ℙ</code> (<a href='https://oeis.org/A085724' target='_blank' rel='noopener'>A085724</a>), even irrationality remains open: across 10,016 certified digits, <code>S_ℙ</code> shows Khinchin mean <code>K = 2.6742</code> (right beside <code>K₀ ≈ 2.6854</code>) and max quotient only <code>7,419</code>. Breaking free of divisibility chains (<code>180 ∤ 210</code>, <code>1260 ∤ 2310</code>), <strong>τ₂-records</strong> STILL force prime-valuation domination <code>Q_k = n_k^{n_k}</code> at block tops — proving <code>μ(S_{τ₂}) = ∞</code> unconditionally with Shallit palindromic folding (<code>a₁₆₁₁ = 3¹²⁶⁰·420⁴²⁰ − 1</code>, 1,703 digits with 420 trailing 9s)."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoremas 2.1, 2.3 &amp; 2.4 · Corolario 2.2" data-en="📐 Theorems 2.1, 2.3 &amp; 2.4 · Corollary 2.2">📐 Teoremas 2.1, 2.3 &amp; 2.4</div>
+          <h2 data-es="Fórmula cerrada de Engel, medida μ = ∞ y ley de 4 picos HCN" data-en="Closed-form Engel law, μ = ∞ Liouville criterion &amp; 4-Mersenne-peak theorem">Engel exacto, Liouville &amp; 4 picos de Mersenne</h2>
+          <div class="math-formula">
+            a<sub>k</sub> | a<sub>k+1</sub> ⇒ e<sub>1</sub> = a<sub>1</sub><sup>a<sub>1</sub></sup>, &nbsp; e<sub>k</sub> = a<sub>k</sub><sup>a<sub>k</sub></sup> / a<sub>k−1</sub><sup>a<sub>k−1</sub></sup>, &nbsp; μ(S<sub>𝒜</sub>) ≥ lim sup (a<sub>k+1</sub> ln a<sub>k+1</sub>) / (a<sub>k</sub> ln a<sub>k</sub>)<br/>
+            S<sub>τ₂</sub>: 0 &lt; S<sub>τ₂</sub> − A<sub>k</sub>/Q<sub>k</sub> &lt; Q<sub>k</sub><sup>−p<sub>J</sub></sup> (p<sub>J(m)</sub> → ∞) ⇒ μ(S<sub>τ₂</sub>) = ∞<br/>
+            S<sub>HCN</sub>: h<sub>k</sub> ∈ {2, 12, 360, 2520} ⇒ a<sub>r+1</sub> = 2<sup>2 h<sub>k</sub></sup> − 1 &nbsp; (r + 1 ∈ {3, 25, 1799, 16361})
+          </div>
+          <p data-es="Los 7 únicos doblamientos HCN en todo ℕ se prueban elementalmente en 10 líneas descartando múltiplos fraccionarios <code>3/2</code>, <code>4/3</code>, <code>12/7</code> y <code>18/11</code>." data-en="All 7 HCN doublings in ℕ are classified unconditionally in ten elementary lines via divisor-boosting multipliers <code>3/2</code>, <code>4/3</code>, <code>12/7</code>, and <code>18/11</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Power-Tower Explorer & Four HCN Mersenne Peaks -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador Exacto de S_ℱ = Σ n⁻ⁿ, 7 Doblamientos HCN y 4 Picos de Mersenne" data-en="Model 1 · Exact Explorer of S_ℱ = Σ n⁻ⁿ, 7 HCN Doublings &amp; Four Mersenne Peaks">Modelo 1 · Explorador de Torres de Potencias S<sub>ℱ</sub></h3>
+            <p data-es="Selecciona cualquier familia aritmética para calcular en vivo (con aritmética exacta BigInt) sus términos iniciales de Engel y fracción continua, comparar los 10 regímenes certificados de la Tabla 1 e inspeccionar los 7 doblamientos y 4 picos exactos de Mersenne en S_HCN." data-en="Select any arithmetic family to compute live BigInt Engel &amp; continued-fraction prefixes, compare all certified power-tower regimes from Table 1, and inspect all 7 HCN doublings plus the 4 exact Mersenne peaks of S_HCN."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m1-family-btns"></div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="verdict-box theory" id="m1-detail"></div>
+
+        <div class="lab-split-7-5" style="margin-bottom:1.1rem;">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p21-m1" height="320"></canvas>
+            </div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:0.45rem;" data-es="Escala logarítmica log₁₀(a_k): compara la franja plana de Khinchin en S_ℙ (máx. 7,419 ≈ 10^{3.87}) frente a las torres de Liouville (Factoriales 184d, Primoriales 400d, τ₂-récords 1,703d) y los 4 volcanes aislados de Mersenne en S_HCN (hasta 1,518d)." data-en="Logarithmic scale log₁₀(a_k): contrasts the flat Khinchin floor of S_ℙ (max 7,419 ≈ 10^{3.87}) against explosive Liouville towers (Factorials 184d, Primorials 400d, τ₂-records 1,703d) and the 4 isolated Mersenne spikes of S_HCN (up to 1,518d)."></div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Cálculo BigInt en vivo en el navegador (prefijo certificado)" data-en="Live In-Browser BigInt Computation (Certified Prefix)">Cálculo BigInt en vivo</h4>
+            <div id="m1-live-box"></div>
+          </div>
+        </div>
+
+        <!-- Dedicated HCN 7 Doublings & 4 Mersenne Peaks Section -->
+        <h4 style="margin:0.8rem 0 0.45rem;" data-es="Clasificación Completa del Teorema 2.4 · Los 4 Picos Exactos de Mersenne en S_HCN" data-en="Theorem 2.4 Complete Classification · The Four Exact Mersenne Peaks in S_HCN">Los 4 Picos Exactos de Mersenne en S<sub>HCN</sub></h4>
+        <div class="peak-grid" id="m1-mersenne-cards"></div>
+
+        <div class="lab-grid-2">
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Auditoría de los 7 Únicos Doblamientos HCN en Todo ℕ (h_{k+1} ≥ 2 h_k)" data-en="Audit of All 7 Unique HCN Doublings in All of ℕ (h_{k+1} ≥ 2 h_k)">Los 7 Únicos Doblamientos HCN</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-doublings-table"></table>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Panorama Certificado (Tabla 1 · ceexp v4.0.0)" data-en="Certified Landscape (Table 1 · ceexp v4.0.0)">Tabla 1 · Panorama Certificado</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-table1"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: DETERMINANT-b MOBIUS SCALING ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Insertar un solo cero actúa como una lupa óptica exacta de 10×" data-en="Inserting a single extra zero acts like an exact 10× optical lens">Un cero extra = lupa exacta de factor 10×</h2>
+          <p data-es="Compara las dos concatenaciones de los naturales con separador cero: <code>M₁ = 0.1020304…</code> y <code>M₀₁ = 0.10020304…</code>. Solo difieren en <strong>un cero extra</strong> tras el primer término <code>1</code>. Pero ese único cero desplaza toda la cola infinita un dígito a la derecha, así que multiplicar <code>M₀₁</code> por <code>10</code> y restar <code>9/10</code> reconstruye <code>M₁</code> al 100%. Sobre las fracciones continuas, esa transformación de Möbius funciona como un telescopio aritmético: el pico de <strong>249 dígitos</strong> de <code>M₀₁</code> en <code>a₁₈</code> baja limpiamente a <code>⌊a₁₈/10⌋</code>, un pico de <strong>248 dígitos</strong> en <code>a₂₂</code> de <code>M₁</code>." data-en="Compare the two zero-separated concatenations of the positive integers: <code>M₁ = 0.1020304…</code> and <code>M₀₁ = 0.10020304…</code>. They differ by just <strong>one extra zero</strong> after the first term <code>1</code>. That single zero shifts the entire infinite tail one digit right, so multiplying <code>M₀₁</code> by <code>10</code> and subtracting <code>9/10</code> recovers <code>M₁</code> with zero error! On continued fractions, this determinant-10 Möbius map acts like a precision lens: the <strong>249-digit</strong> peak of <code>M₀₁</code> at <code>a₁₈</code> scales cleanly down to <code>⌊a₁₈/10⌋</code>, a <strong>248-digit</strong> peak at <code>a₂₂</code> in <code>M₁</code>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué aporta frente a los transductores clásicos de Raney (1973)?" data-en="⚖️ What sharpens classical Raney transducers (1973)?">⚖️ Frente a Raney (1973)</div>
+          <h2 data-es="Razón exacta g²/(b s²) y el testigo adversarial 2/5 en base 10" data-en="Exact scaling ratio g²/(b s²) and the sharp adversarial 2/5 witness in base 10">Razón exacta g²/(b s²) y testigo 2/5</h2>
+          <p data-es="La teoría clásica de autómatas de Raney garantiza que una transformación de Möbius de determinante <em>b</em> preserva la estructura global de la fracción continua, pero no da de inmediato la razón exacta de escalado pico a pico. El Teorema 3.1 demuestra que todo cociente parcial gigante <code>a_{m+1}(α)</code> se escala exactamente por <strong>g² / (b s²)</strong>, donde <code>g = gcd(b s p − r q, s q) | b s²</code>. Cuando <code>g ∈ {s, b s}</code> aparecen los factores <code>1/b</code> o <code>b</code> (como en las 7 familias verificadas hasta picos de 4,780 dígitos en <code>4m²</code> y <code>4m² + 1</code>); pero en bases compuestas también surgen fracciones intermedias exactas: para <code>b = 10, s = 1, g = 2</code>, el testigo <code>β = 10α − 4</code> en <code>p/q = 1/2</code> escala exactamente por <strong>2/5</strong>!" data-en="Classical Raney transducer theory shows how determinant-<em>b</em> Möbius maps process continued fractions via finite-state machines, but leaves individual peak scaling implicit. Theorem 3.1 proves the exact peak-to-peak scaling law <strong>g² / (b s²)</strong> where <code>g = gcd(b s p − r q, s q) | b s²</code>. Whenever <code>g ∈ {s, b s}</code>, peaks scale strictly by <code>1/b</code> or <code>b</code> (verified across all 7 families up to 4,780-digit matched peaks on <code>4m²</code> and <code>4m² + 1</code>); yet in composite bases genuine intermediate fractions occur sharply — proved by the adversarial <code>b = 10, s = 1, g = 2</code> witness <code>β = 10α − 4</code> at <code>p/q = 1/2</code>, scaling by exact ratio <strong>2/5</strong>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teorema 3.1 · Ley Exacta de Möbius de Determinante b" data-en="📐 Theorem 3.1 · Exact Determinant-b Möbius Scaling Law">📐 Teorema 3.1 · Ley de Möbius</div>
+          <h2 data-es="Identidad afín exacta y criterio de Legendre" data-en="Exact affine identity and Legendre convergent criterion">Identidad afín y razón g²/(b s²)</h2>
+          <div class="math-formula">
+            b M<sub>01</sub>(𝒜) − M<sub>1</sub>(𝒜) = (b − 1) x<sub>1</sub> b<sup>−d<sub>1</sub></sup>, &nbsp;&nbsp; β = b α − r/s &nbsp; (gcd(r, s) = 1)<br/>
+            g := gcd(b s p − r q, s q) | b s<sup>2</sup>, &nbsp;&nbsp; p̃/q̃ = ((b s p − r q)/g) / ((s q)/g)<br/>
+            a<sub>m+1</sub>(α) &gt; 2 b s<sup>2</sup> / g<sup>2</sup> &nbsp;⇒&nbsp; a<sub>m'+1</sub>(β) / a<sub>m+1</sub>(α) = g<sup>2</sup> / (b s<sup>2</sup>) + O(1 / a<sub>m+1</sub>(α))
+          </div>
+          <p data-es="La divisibilidad <code>g | b s²</code> se deduce de <code>b s² p = s(b s p − r q) + r(s q)</code> junto con <code>gcd(g, p) = 1</code>, y el criterio de Legendre certifica que <code>p̃/q̃</code> es convergente real de <code>β</code>." data-en="Divisibility <code>g | b s²</code> follows directly from <code>b s² p = s(b s p − r q) + r(s q)</code> with <code>gcd(g, p) = 1</code>, and Legendre's criterion guarantees that <code>p̃/q̃</code> is an exact convergent of <code>β</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Determinant-b Mobius Matrix & CF Scaling Calculator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Calculadora Exacta de Matriz de Möbius (det = b) y Escalado de Fracciones Continuas" data-en="Model 2 · Live Determinant-b Möbius Matrix &amp; Continued-Fraction Scaling Calculator">Modelo 2 · Calculadora de Escalado de Möbius</h3>
+            <p data-es="Elige un caso clásico (como M₀₁ vs M₁ en ℕ con pico 249d → 248d, o el testigo adversarial g = 2 → 2/5) o introduce tu propia base b, desplazamiento r/s, convergente p/q y pico A = a_{m+1}(α). El motor verifica en vivo el intervalo racional exacto de β = bα − r/s en BigInt." data-en="Pick a benchmark preset (such as M₀₁ vs M₁ on ℕ with its 249d → 248d peak, or the adversarial g = 2 → 2/5 witness) or enter any base b, shift r/s, convergent p/q, and giant quotient A = a_{m+1}(α). The engine runs live BigInt interval-certified CF scaling on β = bα − r/s."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-presets"></div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field" style="max-width:110px;">
+            <label data-es="Base b (2..16)" data-en="Base b (2..16)">Base b</label>
+            <input id="m2-b" class="obs-input mono" type="number" min="2" max="16" value="10" />
+          </div>
+          <div class="ctrl-field" style="max-width:120px;">
+            <label data-es="Numerador r (de r/s)" data-en="Shift num r">Numerador r</label>
+            <input id="m2-r" class="obs-input mono" type="number" value="4" />
+          </div>
+          <div class="ctrl-field" style="max-width:110px;">
+            <label data-es="Denominador s ≥ 1" data-en="Shift den s ≥ 1">Denominador s</label>
+            <input id="m2-s" class="obs-input mono" type="number" min="1" value="1" />
+          </div>
+          <div class="ctrl-field" style="max-width:130px;">
+            <label data-es="Convergente p" data-en="Convergent p">Convergente p</label>
+            <input id="m2-p" class="obs-input mono" type="number" value="1" />
+          </div>
+          <div class="ctrl-field" style="max-width:130px;">
+            <label data-es="Convergente q ≥ 1" data-en="Convergent q ≥ 1">Convergente q</label>
+            <input id="m2-q" class="obs-input mono" type="number" min="1" value="2" />
+          </div>
+          <div class="ctrl-field" style="max-width:150px;">
+            <label data-es="Pico A = a_{m+1}(α)" data-en="Peak A = a_{m+1}(α)">Pico A</label>
+            <input id="m2-A" class="obs-input mono" type="number" min="20" max="10000000" value="10000" />
+          </div>
+          <button id="m2-run" class="obs-btn primary" data-es="Calcular &amp; Certificar" data-en="Compute &amp; Certify">Calcular &amp; Certificar</button>
+        </div>
+
+        <div id="m2-matrix-wrap" style="margin-bottom:0.85rem;"></div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div class="verdict-box" id="m2-verdict"></div>
+
+        <div class="lab-split-7-5" style="margin-bottom:1.1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p21-m2" height="300"></canvas>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Verificación exacta de 7 familias en base 10: 10 M₀₁ − M₁ = 9 x₁ / 10^{d₁}" data-en="Exact Base-10 Verification Across 7 Families: 10 M₀₁ − M₁ = 9 x₁ / 10^{d₁}">7 Familias Verificadas (det = 10)</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m2-families-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: METALLIC ZERO-RUN AMPLIFICATION ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Cómo un par de ceros inocentes despierta gigantes en el número áureo y sus primos" data-en="How a harmless run of zeros awakens exponential giants inside metallic means">Ceros que despiertan gigantes metálicos</h2>
+          <p data-es="Los números metálicos <code>σ_k = (k + √(k² + 4))/2</code> (como la razón áurea <code>σ₁ = φ</code> o el bronce <code>σ₃</code>) son los números más «tercos» de las matemáticas: su fracción continua es <code>[k; k, k, k, …]</code>, completamente plana para siempre. Pero aplica el operador de relleno <code>M_g</code> que inserta <code>g</code> ceros entre cada dígito decimal: si la expansión decimal contenía una corrida accidental de <code>r</code> ceros tras el dígito <code>m</code>, ese hueco se estira hasta un abismo de <code>(r + 1)(g + 1)</code> posiciones. Cuando <code>r + 2 &gt; m</code>, cada cero adicional que insertas multiplica el pico de la fracción continua por <code>10^{r+2-m}</code>: ¡en <code>σ₃</code> salta por <strong>×100</strong> cada paso (<code>49,825 → 4,998,250 → 499,982,500</code>)!" data-en="Metallic means <code>σ_k = (k + √(k² + 4))/2</code> (like the golden ratio <code>σ₁ = φ</code> or bronze mean <code>σ₃</code>) are the most stubborn numbers in mathematics: their continued fraction stays flat at <code>[k; k, k, k, …]</code> forever. Now apply fixed-gap zero-padding <code>M_g</code>, inserting <code>g</code> zeros between every decimal digit: any accidental run of <code>r</code> zeros after digit <code>m</code> stretches into a canyon of width <code>(r + 1)(g + 1)</code>! Whenever <code>r + 2 &gt; m</code>, every increment <code>g → g + 1</code> multiplies the resonant continued-fraction peak by <code>10^{r+2-m}</code> — launching <code>σ₃</code> by <strong>×100</strong> per step (<code>49,825 → 4,998,250 → 499,982,500</code>)!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ De «mal aproximables» a torres exponenciales" data-en="⚖️ From badly approximable to geometric peak towers">⚖️ De plano a exponencial</div>
+          <h2 data-es="Relleno fijo M_g frente al relleno lineal M_{g(k)=k} y la corrección de cola en σ₁₀" data-en="Fixed-gap padding M_g vs. linear padding and the σ₁₀ tail shift">Relleno fijo M<sub>g</sub> y la corrección δ<sub>g</sub> en σ<sub>10</sub></h2>
+          <p data-es="Sin relleno (<code>g = 0</code>), todo número metálico es mal aproximable (<code>max a_n = k</code>, media de Khinchin <code>K = k</code>). Bajo relleno fijo <code>M_g</code>, la parte <em>b</em>-suave <code>c_m = ∏_{p|b} p^{v_p(d_m)}</code> del dígito ancla <code>d_m</code> se estabiliza exactamente al crecer <code>g</code>, fijando la constante líder <code>c_m² / d_{m+r+1}</code>. Y cuando la corrida de ceros está al principio (<code>m = 0</code>, como en <code>σ₁₀ − 10 = 0.0990195…</code>), el primer cociente parcial obedece <code>a₁(M_g) = ⌊10^{2+g}/(9 + δ_g)⌋ = 10, 110, 1110, 11110, 111110</code> — donde la cola <code>δ_g &gt; 0</code> corrige <code>⌊100/9⌋ = 11</code> a <code>10</code> en <code>g = 0</code>!" data-en="Unpadded (<code>g = 0</code>), every metallic mean is badly approximable (<code>max a_n = k</code>, Khinchin mean <code>K = k</code>). Under fixed-gap padding <code>M_g</code>, the <em>b</em>-smooth part <code>c_m = ∏_{p|b} p^{v_p(d_m)}</code> of anchor digit <code>d_m</code> locks identically for large <code>g</code>, fixing the exact leading constant <code>c_m² / d_{m+r+1}</code>. And for a leading zero run (<code>m = 0</code>, as in <code>σ₁₀ − 10 = 0.0990195…</code>), the first partial quotient obeys <code>a₁(M_g) = ⌊10^{2+g}/(9 + δ_g)⌋ = 10, 110, 1110, 11110, 111110</code> — with the tail <code>δ_g &gt; 0</code> shifting <code>g = 0</code> cleanly from <code>⌊100/9⌋ = 11</code> down to <code>10</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Lema 4.1 · Lema de Amplificación de Corridas de Ceros" data-en="📐 Lemma 4.1 · Zero-Run Amplification Lemma">📐 Lema 4.1 · Amplificación</div>
+          <h2 data-es="Ley asintótica exacta b^{(r+2-m)G - 1} (G = g + 1)" data-en="Exact asymptotic scaling law b^{(r+2-m)G - 1} (G = g + 1)">Ley exacta b<sup>(r+2−m)G − 1</sup></h2>
+          <div class="math-formula">
+            M<sub>g</sub>(x) := Σ<sub>n≥1</sub> d<sub>n</sub> b<sup>−1 − G(n−1)</sup> &nbsp; (G := g + 1), &nbsp;&nbsp; c<sub>m</sub> := ∏<sub>p|b</sub> p<sup>v<sub>p</sub>(d<sub>m</sub>)</sup><br/>
+            m ≥ 1, r + 2 &gt; m ⇒ a<sub>n(g)</sub>(M<sub>g</sub>(x)) = (c<sub>m</sub><sup>2</sup> / d<sub>m+r+1</sub>) · b<sup>(r+2−m)G − 1</sup> (1 + O(b<sup>−G</sup>))<br/>
+            m = 0 (leading zeros) ⇒ a<sub>1</sub>(M<sub>g</sub>(x)) = ⌊ b<sup>1 + r G</sup> / (d<sub>r+1</sub> + δ<sub>g</sub>) ⌋ = Θ(b<sup>r G</sup>)
+          </div>
+          <p data-es="Casos clave en base 10: <code>σ₃</code> (<code>m=1, r=1 → ×100</code>), <code>σ₇</code> (<code>m=2, r=2 → ×100</code>), <code>σ₉</code> (<code>m=1, r=1 → ×100</code>), <code>σ₁₀</code> (<code>m=0, r=1 → ×10</code>)." data-en="Key base-10 resonances: <code>σ₃</code> (<code>m=1, r=1 → ×100</code>), <code>σ₇</code> (<code>m=2, r=2 → ×100</code>), <code>σ₉</code> (<code>m=1, r=1 → ×100</code>), <code>σ₁₀</code> (<code>m=0, r=1 → ×10</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Metallic Zero-Run Amplifier -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Amplificador Exacto BigInt de Números Metálicos σ_k (k = 1..12, g = 0..4)" data-en="Model 3 · Live BigInt Zero-Run Amplifier on Metallic Means σ_k (k = 1..12, g = 0..4)">Modelo 3 · Amplificador Metálico BigInt</h3>
+            <p data-es="Selecciona cualquier número metálico σ_k y mueve el deslizador de ceros g = 0..4. Calculamos en vivo la expansión decimal exacta con raíz entera BigInt, detectamos automáticamente las corridas resonantes (r + 2 &gt; m), certificamos su fracción continua por intervalos BigInt y graficamos la ley exponencial b^{(r+2-m)G - 1}." data-en="Select any metallic mean σ_k and slide the zero-gap g = 0..4. We compute exact decimal digits via BigInt isqrt, detect resonant zero runs (r + 2 &gt; m) automatically, certify the padded continued fraction via BigInt intervals, and plot the exponential law b^{(r+2-m)G - 1}."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-k-btns"></div>
+
+        <div class="slider-group" style="max-width:440px;margin:0.75rem 0 1rem;">
+          <label><span data-es="Ceros insertados entre dígitos g (paso G = g + 1)" data-en="Inserted zeros between digits g (stride G = g + 1)">Ceros insertados g</span><span class="mono" id="m3-g-val">g = 3 (G = 4)</span></label>
+          <input type="range" id="m3-g" min="0" max="4" value="3" />
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div style="font-size:0.8rem;font-weight:700;color:var(--muted);" data-es="Dígitos decimales exactos de σ_k − k (corridas de ceros resaltadas) y prefijo con relleno M_g:" data-en="Exact decimal digits of σ_k − k (zero runs highlighted) and padded prefix M_g:">Dígitos exactos y relleno M<sub>g</sub>:</div>
+        <div class="digit-tape" id="m3-digits"></div>
+
+        <div style="font-size:0.8rem;font-weight:700;color:var(--muted);" data-es="Fracción continua certificada en BigInt de M_g(σ_k − k) (pico resonante resaltado):" data-en="BigInt interval-certified continued fraction of M_g(σ_k − k) (resonant peak highlighted):">Fracción continua certificada:</div>
+        <div class="term-chips" id="m3-cf-chips"></div>
+
+        <div class="lab-grid-2" style="margin-top:0.9rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p21-m3" height="295"></canvas>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Torre de amplificación exacta g = 0..4 vs. Lema 4.1" data-en="Exact Amplification Tower g = 0..4 vs. Lemma 4.1">Torre exacta g = 0..4</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m3-tower-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verification Map & Referee Q&A -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Mapa de Reproducibilidad (verify_paper21.py) &amp; Preguntas Clave de Referato" data-en="Reproducibility Audit Map (verify_paper21.py) &amp; Key Referee Questions">Mapa de Reproducibilidad &amp; Preguntas de Referato</h3>
+            <p data-es="Los 5 resultados incondicionales de P21 están certificados de forma determinista con aritmética exacta de intervalos enteros en ceexp v4.0.0 (&lt; 0.5 s en stdlib, gmpy2 y Rust)." data-en="All 5 unconditional theorems of P21 are deterministically certified with exact integer interval arithmetic in ceexp v4.0.0 (&lt; 0.5 s across stdlib, gmpy2, and Rust backends)."></p>
+          </div>
+        </div>
+        <div class="qa-grid">
+          <div class="qa-card">
+            <h4 data-es="¿Por qué S_{τ₂} es de Liouville si los récords τ₂ NO forman cadena divisible?" data-en="Why is S_{τ₂} Liouville even though τ₂-records are NOT a divisibility chain?">¿Por qué S<sub>τ₂</sub> es de Liouville?</h4>
+            <p data-es="Aunque 180 ∤ 210 y 1260 ∤ 2310, al tope de cada bloque m ≥ 11 el penúltimo término n_k = p_{J-1}#·p_m# es libre de cubos y domina estrictamente la valuación p-ádica de todos los términos previos (v_p(n_i^{n_i}) ≤ (2/3)n_k &lt; v_p(n_k^{n_k})). Eso fuerza Q_k = n_k^{n_k} exacto y un salto de factor p_J → ∞." data-en="Even though 180 ∤ 210 and 1260 ∤ 2310, at the top of every block m ≥ 11 the penultimate record n_k = p_{J-1}#·p_m# is cubefree and strictly dominates every preceding term's p-adic valuation (v_p(n_i^{n_i}) ≤ (2/3)n_k &lt; v_p(n_k^{n_k})). This forces exact denominator Q_k = n_k^{n_k} and an unbounded jump factor p_J → ∞."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué 6 → 12 y 60 → 120 NO generan picos de Mersenne en S_HCN?" data-en="Why do 6 → 12 and 60 → 120 NOT inject Mersenne peaks into S_HCN?">¿Por qué fallan 6 → 12 y 60 → 120?</h4>
+            <p data-es="Porque fallan la dominación de valuación prima: antes de 6 está 4 con v₂(4⁴) = 8 &gt; 6 = v₂(6⁶), y antes de 60 están 48 y 36 con v₂(48⁴⁸) = 192 &gt; 120 y v₃(36³⁶) = 72 &gt; 60. En cambio, 2, 12, 360 y 2520 dominan estrictamente todas las valuaciones previas." data-en="Because they fail prime-valuation domination: before 6 sits 4 with v₂(4⁴) = 8 &gt; 6 = v₂(6⁶), and before 60 sit 48 and 36 with v₂(48⁴⁸) = 192 &gt; 120 and v₃(36³⁶) = 72 &gt; 60. By contrast, 2, 12, 360, and 2520 strictly dominate every preceding prime valuation."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Puede fallar el factor ×10 / ÷10 en b M₀₁ − M₁?" data-en="Can the ×10 / ÷10 factor ever break under determinant-10 Möbius maps?">¿Puede romper el factor 10×?</h4>
+            <p data-es="Sí: la ley universal es g²/(b s²) con g | b s². Si g = s da 1/b y si g = b s da b; pero para b = 10, s = 1 y g = 2 (por ejemplo β = 10α − 4 en p/q = 1/2), el pico escala por la fracción intermedia 4/10 = 2/5, confirmada en el Modelo 2." data-en="Yes: the universal ratio is g²/(b s²) with g | b s². While g = s gives 1/b and g = b s gives b, composite bases admit intermediate divisors: for b = 10, s = 1, g = 2 (e.g. β = 10α − 4 at p/q = 1/2), peaks scale sharply by 4/10 = 2/5, verified live in Model 2."></p>
+          </div>
+          <div class="qa-card">
+            <h4 data-es="¿Por qué σ₁ = φ no explota como σ₃ o σ₇ en los primeros dígitos?" data-en="Why doesn't σ₁ = φ explode like σ₃ or σ₇ in its leading digits?">¿Qué ocurre con σ₁ = φ?</h4>
+            <p data-es="Porque φ − 1 = 0.6180339887… tiene su primer cero en posición m + 1 = 4 (m = 3, r = 1), donde r + 2 − m = 0 (no satisface r + 2 &gt; m!). Por eso el Lema 4.1 exige estrictamente r + 2 &gt; m para disparar una torre geométrica; en σ₁ el crecimiento requiere corridas más largas o más tempranas." data-en="Because φ − 1 = 0.6180339887… has its first zero at position m + 1 = 4 (m = 3, r = 1), giving r + 2 − m = 0 (failing r + 2 &gt; m!). Lemma 4.1 sharply requires r + 2 &gt; m for a convergent resonance tower; metallic means with early zeros (σ₃, σ₇, σ₉, σ₁₀) ignite immediately."></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25512596" target="_blank" rel="noopener">10.5281/zenodo.25512596</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig, primesUpTo } from './core/math-engine.js';
+    import {
+      HCN_LIST,
+      HCN_SEVEN_DOUBLINGS,
+      HCN_FOUR_MERSENNE_PEAKS,
+      zeroRunMetallicGain
+    } from './core/wave3-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    /* ==================== SHARED EXACT BIGINT HELPERS ==================== */
+    function bigIsqrt(n) {
+      if (n < 2n) return n;
+      let x = 1n << BigInt((n.toString(2).length + 1) >> 1);
+      while (true) {
+        const y = (x + n / x) >> 1n;
+        if (y >= x) return x;
+        x = y;
+      }
+    }
+
+    function certifiedCFInterval(loNum, loDen, hiNum, hiDen, maxTerms = 55) {
+      let lN = loNum, lD = loDen, hN = hiNum, hD = hiDen;
+      const out = [];
+      for (let i = 0; i < maxTerms; i++) {
+        if (lD <= 0n || hD <= 0n) break;
+        const ql = lN / lD;
+        const qh = hN / hD;
+        if (ql !== qh) break;
+        out.push(ql);
+        const rl = lN - ql * lD;
+        const rh = hN - qh * hD;
+        if (rl === 0n || rh === 0n) break;
+        const nlN = hD, nlD = rh, nhN = lD, nhD = rl;
+        lN = nlN; lD = nlD; hN = nhN; hD = nhD;
+      }
+      return out;
+    }
+
+    function powerTowerExactCF(terms, nDigs, maxCF = 40) {
+      const scale = 10n ** BigInt(nDigs + 16);
+      let lo = 0n, hi = 0n;
+      for (const n of terms) {
+        const nB = BigInt(n);
+        if (n > 1 && n * Math.log10(n) > nDigs + 20) {
+          hi += 2n;
+          break;
+        }
+        const denom = nB ** nB;
+        const q = scale / denom;
+        lo += q;
+        hi += q + 1n;
+      }
+      const sl = lo.toString().padStart(nDigs + 16, '0');
+      const sh = hi.toString().padStart(nDigs + 16, '0');
+      let k = 0;
+      while (k < nDigs && sl[k] === sh[k]) k++;
+      const digs = sl.slice(0, k);
+      const cf = certifiedCFInterval(lo, scale, hi, scale, maxCF);
+      return { digs, cf };
+    }
+
+    function vPrime(n, p) {
+      let c = 0, x = n;
+      while (x > 0 && x % p === 0) { x /= p; c++; }
+      return c;
+    }
+
+    function primeFactorsOf(n) {
+      const out = [];
+      let x = n;
+      for (let d = 2; d * d <= x; d += (d === 2 ? 1 : 2)) {
+        if (x % d === 0) {
+          out.push(d);
+          while (x % d === 0) x /= d;
+        }
+      }
+      if (x > 1) out.push(x);
+      return out;
+    }
+
+    /* ==================== MODEL 1: POWER-TOWER EXPLORER & HCN MERSENNE PEAKS ==================== */
+    const FAMILIES = [
+      {
+        id: 'hcn',
+        labelEs: 'HCN (4 Picos Mersenne)',
+        labelEn: 'HCN (4 Mersenne Peaks)',
+        short: 'S_HCN',
+        termsLive: [2, 4, 6, 12, 24, 36, 48, 60],
+        digitsLive: 90,
+        chain: false,
+        certDigits: '22,000',
+        cfCount: '18,156',
+        khinchin: '— (4 spikes → Khinchin)',
+        maxPeakLabel: '2^5040 − 1 (1,518d @ a_16361)',
+        maxLog10: 1517.19,
+        regimeEs: '4 picos exactos de Mersenne (Teorema 2.4), luego retorno a Khinchin',
+        regimeEn: '4 exact Mersenne peaks (Theorem 2.4), then Khinchin recovery',
+        descEs: 'Solo existen <strong>7 doblamientos</strong> h_{k+1} ≥ 2 h_k en todo ℕ. Los 4 doblamientos con dominación de valuación prima (2→4, 12→24, 360→720, 2520→5040) inyectan los picos exactos a₃ = 2⁴−1, a₂₅ = 2²⁴−1, a₁₇₉₉ = 2⁷²⁰−1 y a₁₆₃₆₁ = 2⁵⁰⁴⁰−1.',
+        descEn: 'Only <strong>7 doublings</strong> h_{k+1} ≥ 2 h_k exist in all of ℕ. The 4 valuation-dominating doublings (2→4, 12→24, 360→720, 2520→5040) inject exact Mersenne quotients a₃ = 2⁴−1, a₂₅ = 2²⁴−1, a₁₇₉₉ = 2⁷²⁰−1, and a₁₆₃₆₁ = 2⁵⁰⁴⁰−1.',
+        peaks: [
+          { idx: 'a₃', formula: '2⁴ − 1 = 15', log10: 1.18, digits: 2 },
+          { idx: 'a₂₅', formula: '2²⁴ − 1 = 16,777,215', log10: 7.22, digits: 8 },
+          { idx: 'a₁₇₉₉', formula: '2⁷²⁰ − 1', log10: 216.74, digits: 217 },
+          { idx: 'a₁₆₃₆₁', formula: '2⁵⁰⁴⁰ − 1', log10: 1517.19, digits: 1518 }
+        ]
+      },
+      {
+        id: 'tau2',
+        labelEs: 'Récords τ₂ (Liouville μ=∞)',
+        labelEn: 'τ₂-Records (Liouville μ=∞)',
+        short: 'S_τ2',
+        termsLive: [4, 12, 30, 60, 180],
+        digitsLive: 110,
+        chain: false,
+        certDigits: '22,000',
+        cfCount: '14,996',
+        khinchin: '∞ (Liouville)',
+        maxPeakLabel: '3^1260 · 420^420 − 1 (1,703d @ a_1611)',
+        maxLog10: 1702.6,
+        regimeEs: 'Trascendente de Liouville incondicional (Teorema 2.3) + plegado de Shallit',
+        regimeEn: 'Unconditional Liouville transcendental (Theorem 2.3) + Shallit folding',
+        descEs: 'Aunque los récords τ₂ <code>(4, 12, 30, 60, 180, 210, 420, 1260, 2310, 4620…)</code> NO forman cadena divisible (<code>180 ∤ 210</code>), el tope de cada bloque m ≥ 11 satisface <code>Q_k = n_k^{n_k}</code> y <code>0 &lt; S_{τ₂} − A_k/Q_k &lt; Q_k^{-p_J}</code> con <code>p_J → ∞</code>. Exhibe plegado exacto de Shallit: <code>a₃ = a₅₀ = a₃₁₇₁ = 3¹²·2⁸ − 1 = 136,048,895</code> y <code>a₁₆₁₁ = 3¹²⁶⁰·420⁴²⁰ − 1</code> (1,703 dígitos, 420 nueves finales).',
+        descEn: 'Even though τ₂-records <code>(4, 12, 30, 60, 180, 210, 420, 1260, 2310, 4620…)</code> are NOT a divisibility chain (<code>180 ∤ 210</code>), every block top m ≥ 11 enforces <code>Q_k = n_k^{n_k}</code> and <code>0 &lt; S_{τ₂} − A_k/Q_k &lt; Q_k^{-p_J}</code> with <code>p_J → ∞</code>. Exhibits exact Shallit folding: <code>a₃ = a₅₀ = a₃₁₇₁ = 3¹²·2⁸ − 1 = 136,048,895</code> and <code>a₁₆₁₁ = 3¹²⁶⁰·420⁴²⁰ − 1</code> (1,703 digits, 420 trailing 9s).',
+        peaks: [
+          { idx: 'a₃ = a₅₀ = a₃₁₇₁', formula: '3¹²·2⁸ − 1 = 136,048,895', log10: 8.13, digits: 9 },
+          { idx: 'a₂₇ = a₃₁₉₄', formula: '2⁶⁰ − 1', log10: 18.06, digits: 19 },
+          { idx: 'a₅₃ = a₃₁₆₈', formula: '60 → 180 Shallit mirror', log10: 192.5, digits: 193 },
+          { idx: 'a₁₁₀₈₉', formula: '⌊2⁴⁶²⁰ / 6⁴²⁰⌋ − 1', log10: 1063.8, digits: 1064 },
+          { idx: 'a₁₆₁₁', formula: '3¹²⁶⁰·420⁴²⁰ − 1 (420 nines)', log10: 1702.6, digits: 1703 }
+        ]
+      },
+      {
+        id: 'primorials',
+        labelEs: 'Primoriales (Liouville μ=∞)',
+        labelEn: 'Primorials (Liouville μ=∞)',
+        short: 'S_Prim',
+        termsLive: [2, 6, 30, 210],
+        digitsLive: 90,
+        chain: true,
+        certDigits: '2,518',
+        cfCount: '22',
+        khinchin: '1.43 × 10²³ (→ ∞)',
+        maxPeakLabel: '7^210 · 30^150 − 1 (400d @ a_11)',
+        maxLog10: 399.5,
+        regimeEs: 'Cadena divisible exacta (Teorema 2.1): Engel cerrado y μ = ∞',
+        regimeEn: 'Exact divisibility chain (Theorem 2.1): closed-form Engel & μ = ∞',
+        descEs: 'Como <code>p_k# | p_{k+1}#</code> y <code>p_{k+1} → ∞</code>, la expansión de Engel es exacta: <code>e₁ = 2² = 4</code>, <code>e₂ = 6⁶/2² = 11,664</code>, <code>e₃ = 30³⁰/6⁶</code>. Los picos de fracción continua acaban en muros largos de nueves: <code>a₅ = a₁₈ = 5³⁰·6¹⁸ − 1</code> (35d, 18 nueves) y <code>a₁₁ = 7²¹⁰·30¹⁵⁰ − 1</code> (400d, 150 nueves finales).',
+        descEn: 'Since <code>p_k# | p_{k+1}#</code> and <code>p_{k+1} → ∞</code>, the Engel expansion is exact: <code>e₁ = 2² = 4</code>, <code>e₂ = 6⁶/2² = 11,664</code>, <code>e₃ = 30³⁰/6⁶</code>. CF peaks end in long walls of trailing 9s: <code>a₅ = a₁₈ = 5³⁰·6¹⁸ − 1</code> (35d, 18 trailing 9s) and <code>a₁₁ = 7²¹⁰·30¹⁵⁰ − 1</code> (400d, 150 trailing 9s).',
+        peaks: [
+          { idx: 'a₅ = a₁₈', formula: '5³⁰·6¹⁸ − 1 (18 nines)', log10: 34.98, digits: 35 },
+          { idx: 'a₁₁', formula: '7²¹⁰·30¹⁵⁰ − 1 (150 nines)', log10: 399.5, digits: 400 }
+        ]
+      },
+      {
+        id: 'factorials',
+        labelEs: 'Factoriales (Liouville μ=∞)',
+        labelEn: 'Factorials (Liouville μ=∞)',
+        short: 'S_Fact',
+        termsLive: [2, 6, 24, 120],
+        digitsLive: 90,
+        chain: true,
+        certDigits: '2,519',
+        cfCount: '23',
+        khinchin: '1.99 × 10¹¹ (→ ∞)',
+        maxPeakLabel: '184d peak (20 trailing 9s @ a_11)',
+        maxLog10: 183.7,
+        regimeEs: 'Cadena divisible exacta (Corolario 2.2): Engel cerrado y μ = ∞',
+        regimeEn: 'Exact divisibility chain (Corollary 2.2): closed-form Engel & μ = ∞',
+        descEs: 'Quitando <code>1⁻¹ = 1</code>, los factoriales <code>a_k = (k+1)! = 2, 6, 24, 120, 720…</code> cumplen <code>a_k | a_{k+1}</code> con razón <code>k + 2 → ∞</code>. Su expansión de Engel es exactamente <code>e_k = a_k^{a_k} / a_{k-1}^{a_{k-1}}</code>, y su pico <code>a₁₁</code> alcanza 184 dígitos con 20 nueves finales.',
+        descEn: 'Removing <code>1⁻¹ = 1</code>, the factorials <code>a_k = (k+1)! = 2, 6, 24, 120, 720…</code> satisfy <code>a_k | a_{k+1}</code> with ratio <code>k + 2 → ∞</code>. Its Engel expansion is identically <code>e_k = a_k^{a_k} / a_{k-1}^{a_{k-1}}</code>, with peak <code>a₁₁</code> reaching 184 digits (20 trailing 9s).',
+        peaks: [
+          { idx: 'a₅ = a₁₈', formula: '24²⁴ / 6¹² − 1', log10: 23.79, digits: 24 },
+          { idx: 'a₁₁', formula: '120¹²⁰ / 24⁴⁸ − 1 (20 nines)', log10: 183.7, digits: 184 }
+        ]
+      },
+      {
+        id: 'primes',
+        labelEs: 'Primos S_ℙ (Base Khinchin)',
+        labelEn: 'Primes S_ℙ (Khinchin Baseline)',
+        short: 'S_P',
+        termsLive: primesUpTo(45),
+        digitsLive: 60,
+        chain: false,
+        certDigits: '10,016',
+        cfCount: '9,741',
+        khinchin: '2.6742 (Khinchin-like)',
+        maxPeakLabel: '7,419 (4d @ a_1036)',
+        maxLog10: 3.87,
+        regimeEs: 'Base clásica de contraste (OEIS A085724): estadística típica de Khinchin',
+        regimeEn: 'Classical contrast baseline (OEIS A085724): typical Khinchin statistics',
+        descEs: 'A diferencia de las 4 familias multiplicativas anteriores, los primos son coprimos entre sí (sin cancelación de denominadores). En 10,016 dígitos certificados, <code>S_ℙ = 0.2873582513…</code> tiene media geométrica <code>K = 2.6742</code> y ningún cociente parcial supera <code>7,419</code>.',
+        descEn: 'Unlike the four multiplicative families above, primes are pairwise coprime (zero denominator cancellation). Over 10,016 certified digits, <code>S_ℙ = 0.2873582513…</code> holds geometric mean <code>K = 2.6742</code> with no partial quotient exceeding <code>7,419</code>.',
+        peaks: [
+          { idx: 'a₁₀₃₆', formula: '7,419 (max in 10,016d)', log10: 3.87, digits: 4 }
+        ]
+      }
+    ];
+
+    const TABLE1_ROWS = [
+      { fam: 'ℕ (Sophomore)', dig: '5,000', cf: '4,970', K: '2.5954', max: '4d', regime: 'Khinchin-like', log10: 3.6, hi: false },
+      { fam: 'Primes (A085724)', dig: '10,016', cf: '9,741', K: '2.6742', max: '7,419 (a₁₀₃₆)', regime: 'Khinchin-like', log10: 3.87, hi: false },
+      { fam: 'Semiprimes', dig: '5,000', cf: '4,860', K: '2.6751', max: '4d', regime: 'Khinchin-like', log10: 3.5, hi: false },
+      { fam: 'Odds', dig: '2,516', cf: '2,385', K: '2.7857', max: '4,378 (a₈₆₄)', regime: 'Khinchin-like', log10: 3.64, hi: false },
+      { fam: 'Evens', dig: '2,517', cf: '2,453', K: '2.6661', max: '2,186 (a₇₁₃)', regime: 'Khinchin-like', log10: 3.34, hi: false },
+      { fam: 'Squares', dig: '2,517', cf: '2,530', K: '2.5585', max: '8,857 (a₇)', regime: 'Khinchin-like', log10: 3.95, hi: false },
+      { fam: 'Factorials', dig: '2,519', cf: '23', K: '1.99×10¹¹', max: '184d (a₁₁)', regime: 'Liouville (μ=∞)', log10: 183.7, hi: true },
+      { fam: 'Primorials', dig: '2,518', cf: '22', K: '1.43×10²³', max: '400d (a₁₁)', regime: 'Liouville (μ=∞)', log10: 399.5, hi: true },
+      { fam: 'HCN (A002182)', dig: '22,000', cf: '18,156', K: '—', max: '1,518d (a₁₆₃₆₁)', regime: '4 Mersenne peaks', log10: 1517.19, hi: true },
+      { fam: 'τ₂-records', dig: '22,000', cf: '14,996', K: '—', max: '1,703d (a₁₆₁₁)', regime: 'Liouville (μ=∞)', log10: 1702.6, hi: true }
+    ];
+
+    const liveCacheM1 = new Map();
+    let activeFamId = 'hcn';
+
+    function getLiveM1(fam) {
+      if (liveCacheM1.has(fam.id)) return liveCacheM1.get(fam.id);
+      const res = powerTowerExactCF(fam.termsLive, fam.digitsLive, 30);
+      let engelTerms = null;
+      if (fam.chain) {
+        engelTerms = [];
+        for (let i = 0; i < Math.min(3, fam.termsLive.length); i++) {
+          const a = BigInt(fam.termsLive[i]);
+          const cur = a ** a;
+          if (i === 0) engelTerms.push({ k: 1, val: cur, expr: `${a}^${a}` });
+          else {
+            const prev = BigInt(fam.termsLive[i - 1]);
+            engelTerms.push({ k: i + 1, val: cur / (prev ** prev), expr: `${a}^${a} / ${prev}^${prev}` });
+          }
+        }
+      }
+      const out = { ...res, engelTerms };
+      liveCacheM1.set(fam.id, out);
+      return out;
+    }
+
+    function auditHcnDoublings() {
+      const peakByHk = new Map(HCN_FOUR_MERSENNE_PEAKS.map(p => [p.hk, p]));
+      return HCN_SEVEN_DOUBLINGS.map(([h1, h2]) => {
+        if (h1 === 1) {
+          return { h1, h2, dominates: false, reasonEs: 'Término entero 1⁻¹ = 1 (excluido de S_HCN ∈ (0,1))', reasonEn: 'Integer term 1⁻¹ = 1 (excluded from S_HCN ∈ (0,1))', peak: null };
+        }
+        const ps = primeFactorsOf(h1);
+        let blocker = null;
+        for (const prev of HCN_LIST) {
+          if (prev < 2 || prev >= h1) continue;
+          for (const p of ps) {
+            const vPrev = prev * vPrime(prev, p);
+            const vCur = h1 * vPrime(h1, p);
+            if (vPrev >= vCur) {
+              blocker = { prev, p, vPrev, vCur };
+              break;
+            }
+          }
+          if (blocker) break;
+        }
+        const peak = peakByHk.get(h1) || null;
+        return {
+          h1, h2,
+          dominates: !blocker,
+          reasonEs: blocker ? `Falla v_${blocker.p}(${blocker.prev}^${blocker.prev}) = ${blocker.vPrev} ≥ ${blocker.vCur}` : `Domina ∀ p|${h1} → Q_k = ${h1}^${h1}`,
+          reasonEn: blocker ? `Fails v_${blocker.p}(${blocker.prev}^${blocker.prev}) = ${blocker.vPrev} ≥ ${blocker.vCur}` : `Dominates ∀ p|${h1} → Q_k = ${h1}^${h1}`,
+          peak
+        };
+      });
+    }
+
+    function buildFamButtons() {
+      const box = document.getElementById('m1-family-btns');
+      box.innerHTML = '';
+      FAMILIES.forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn' + (f.id === activeFamId ? ' active' : '');
+        btn.textContent = currentLang === 'es' ? f.labelEs : f.labelEn;
+        btn.addEventListener('click', () => {
+          activeFamId = f.id;
+          buildFamButtons();
+          renderModel1();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderModel1() {
+      const fam = FAMILIES.find(f => f.id === activeFamId);
+      const live = getLiveM1(fam);
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Familia activa', 'Active family')}</div><div class="kpi-value mono">${fam.short}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Dígitos certificados (ceexp)', 'Certified digits (ceexp)')}</div><div class="kpi-value mono">${fam.certDigits} (${fam.cfCount} CF)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Media de Khinchin K', 'Khinchin mean K')}</div><div class="kpi-value mono">${fam.khinchin}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Pico máximo certificado', 'Max certified peak')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${fam.maxPeakLabel}</div></div>
+      `;
+
+      document.getElementById('m1-detail').innerHTML = `
+        <h4>${currentLang === 'es' ? fam.regimeEs : fam.regimeEn}</h4>
+        <p>${currentLang === 'es' ? fam.descEs : fam.descEn}</p>
+      `;
+
+      // Live BigInt prefix box
+      const cfHtml = live.cf.map((val, idx) => {
+        const isBig = idx >= 1 && val >= 15n;
+        const s = val.toString();
+        const disp = s.length > 18 ? `${s.slice(0, 8)}…${s.slice(-6)} (${s.length}d)` : fmtBig(val);
+        return `<span class="term-chip${isBig ? ' hi' : ''}">a<sub>${idx}</sub>=${disp}</span>`;
+      }).join('');
+
+      let engelHtml = '';
+      if (live.engelTerms) {
+        engelHtml = `<div class="step-item" style="margin-bottom:0.55rem;border-color:var(--diff-border);background:var(--diff-bg);">
+          <strong>${t('Expansión de Engel exacta (Teorema 2.1, BigInt)', 'Exact Engel Expansion (Theorem 2.1, BigInt)')}:</strong><br/>
+          ${live.engelTerms.map(e => {
+            const s = e.val.toString();
+            const d = s.length > 26 ? `${s.slice(0, 12)}…${s.slice(-8)} (${s.length}d)` : fmtBig(e.val);
+            return `<div class="mono" style="margin-top:0.2rem;">e<sub>${e.k}</sub> = ${e.expr} = <strong>${d}</strong></div>`;
+          }).join('')}
+        </div>`;
+      }
+
+      document.getElementById('m1-live-box').innerHTML = `
+        <div class="step-item" style="margin-bottom:0.55rem;">
+          <strong>${t('Prefijo decimal exacto (BigInt)', 'Exact decimal prefix (BigInt)')}:</strong><br/>
+          <span class="mono" style="word-break:break-all;">0.${live.digs.slice(0, 44)}…</span>
+        </div>
+        ${engelHtml}
+        <div class="step-item" style="margin-bottom:0.55rem;">
+          <strong>${t('Fracción continua certificada en vivo (BigInt)', 'Live BigInt Certified CF Prefix')}:</strong>
+          <div class="term-chips">${cfHtml}</div>
+        </div>
+        <div class="step-item">
+          <strong>${t('Picos destacados del paper', 'Highlighted Paper Peaks')}:</strong>
+          <ul style="margin:0.35rem 0 0;padding-left:1.15rem;">
+            ${fam.peaks.map(pk => `<li class="mono"><strong>${pk.idx}</strong> = ${pk.formula} (${pk.digits}d)</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      // Four Mersenne Peaks cards
+      document.getElementById('m1-mersenne-cards').innerHTML = HCN_FOUR_MERSENNE_PEAKS.map((pk, idx) => `
+        <div class="peak-card${idx >= 2 ? ' gold' : ''}">
+          <div class="pk-idx mono">HCN #${idx + 1} · ${pk.hk} → ${pk.hk * 2} · a<sub>${pk.index}</sub></div>
+          <div class="pk-form mono">${pk.formula}</div>
+          <div class="pk-meta mono">${pk.digits.toLocaleString('en-US')} ${t('dígitos', 'digits')} · ${pk.value}</div>
+        </div>
+      `).join('');
+
+      // 7 Doublings Table
+      const audits = auditHcnDoublings();
+      document.getElementById('m1-doublings-table').innerHTML = `
+        <thead><tr>
+          <th>#</th>
+          <th>(h<sub>k</sub>, h<sub>k+1</sub>)</th>
+          <th>${t('Dominación p-ádica', 'p-adic domination')}</th>
+          <th>${t('Pico Mersenne', 'Mersenne peak')}</th>
+        </tr></thead>
+        <tbody>
+          ${audits.map((a, i) => `
+            <tr class="${a.dominates ? 'ok-row' : ''}">
+              <td>${i + 1}</td>
+              <td>(${a.h1}, ${a.h2})</td>
+              <td>${currentLang === 'es' ? a.reasonEs : a.reasonEn}</td>
+              <td>${a.peak ? `<span class="status-pill ok">a<sub>${a.peak.index}</sub> = ${a.peak.formula}</span>` : '—'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      // Table 1 Certified Landscape
+      document.getElementById('m1-table1').innerHTML = `
+        <thead><tr>
+          <th>${t('Familia', 'Family')}</th>
+          <th>${t('Dígitos', 'Digits')}</th>
+          <th>K</th>
+          <th>max a<sub>k</sub></th>
+          <th>${t('Régimen', 'Regime')}</th>
+        </tr></thead>
+        <tbody>
+          ${TABLE1_ROWS.map(r => `
+            <tr class="${r.hi ? 'highlight-row' : ''}">
+              <td>${r.fam}</td>
+              <td>${r.dig}</td>
+              <td>${r.K}</td>
+              <td>${r.max}</td>
+              <td>${r.regime}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      drawModel1Canvas();
+    }
+
+    function drawModel1Canvas() {
+      const canvas = document.getElementById('canvas-p21-m1');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 320);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const bars = [
+        { label: 'S_N', val: 3.6, col: pal.muted, tag: '4d', fam: '' },
+        { label: 'S_P', val: 3.87, col: pal.blue, tag: '7,419', fam: 'primes' },
+        { label: 'S_Sq', val: 3.95, col: pal.muted, tag: '8,857', fam: '' },
+        { label: 'Fact', val: 183.7, col: pal.purple, tag: '184d', fam: 'factorials' },
+        { label: 'Prim', val: 399.5, col: pal.purple, tag: '400d', fam: 'primorials' },
+        { label: 'HCN(360)', val: 216.74, col: pal.green, tag: '217d', fam: 'hcn' },
+        { label: 'HCN(2520)', val: 1517.19, col: pal.green, tag: '1,518d', fam: 'hcn' },
+        { label: 'tau2(11089)', val: 1063.8, col: pal.amber, tag: '1,064d', fam: 'tau2' },
+        { label: 'tau2(1611)', val: 1702.6, col: pal.red, tag: '1,703d', fam: 'tau2' }
+      ];
+
+      const padL = 54, padR = 16, padT = 38, padB = 46;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      // Use sqrt-compressed scale of log10(a_k) so both 4d Khinchin and 1,703d Liouville peaks are legible!
+      const maxS = Math.sqrt(1800);
+      const toY = v => padT + plotH * (1 - Math.sqrt(Math.max(0, v)) / maxS);
+
+      // Horizontal reference ticks (in digits = log10(a_k))
+      const ticks = [4, 50, 200, 400, 1000, 1500, 1700];
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      ticks.forEach(tv => {
+        const y = toY(tv);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(`${tv}d`, 10, y + 3);
+      });
+
+      // Khinchin ceiling line around 4d
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.blue; ctx.lineWidth = 1.3;
+      const yK = toY(4);
+      ctx.beginPath(); ctx.moveTo(padL, yK); ctx.lineTo(w - padR, yK); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = pal.blue; ctx.font = '700 9.5px ui-monospace, monospace';
+      ctx.fillText(t('Techo Khinchin (~4d)', 'Khinchin floor (~4d)'), padL + 6, yK - 5);
+
+      const step = plotW / bars.length;
+      const bw = Math.max(16, Math.min(46, step - 10));
+      bars.forEach((b, idx) => {
+        const x = padL + idx * step + (step - bw) / 2;
+        const y = toY(b.val);
+        const bh = Math.max(4, padT + plotH - y);
+        const isSel = b.fam && b.fam === activeFamId;
+        ctx.fillStyle = b.col;
+        ctx.globalAlpha = isSel ? 1.0 : 0.78;
+        ctx.fillRect(x, y, bw, bh);
+        ctx.globalAlpha = 1.0;
+        if (isSel) {
+          ctx.strokeStyle = pal.text; ctx.lineWidth = 2;
+          ctx.strokeRect(x - 1, y - 1, bw + 2, bh + 2);
+        }
+        ctx.fillStyle = pal.text; ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.tag, x + bw / 2, y - 5);
+        ctx.fillStyle = isSel ? pal.text : pal.muted;
+        ctx.font = isSel ? '700 9.5px ui-monospace, monospace' : '600 9px ui-monospace, monospace';
+        ctx.fillText(b.label, x + bw / 2, h - 18);
+      });
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t('Picos log10(a_k) por familia (escala raiz de digitos)', 'CF Peak Magnitude log10(a_k) by Family (sqrt-digit scale)'), padL, 20);
+    }
+
+    /* ==================== MODEL 2: EXACT DETERMINANT-b MOBIUS SCALING ==================== */
+    const M2_PRESETS = [
+      {
+        id: 'adv25',
+        labelEs: 'Testigo adversarial 2/5 (b=10, g=2, s=1)',
+        labelEn: 'Adversarial 2/5 Witness (b=10, g=2, s=1)',
+        b: 10, r: 4, s: 1, p: 1, q: 2, A: 10000,
+        noteEs: 'Testigo exacto de verify_paper21.py: β = 10α − 4 en p/q = 1/2 produce g = gcd(10·1 − 4·2, 2) = 2, dando razón g²/(b s²) = 4/10 = 2/5 y cociente exacto (2A)/5 − 1!',
+        noteEn: 'Exact witness from verify_paper21.py: β = 10α − 4 at p/q = 1/2 gives g = gcd(10·1 − 4·2, 2) = 2, yielding ratio g²/(b s²) = 4/10 = 2/5 and exact quotient (2A)/5 − 1!'
+      },
+      {
+        id: 'nat10',
+        labelEs: 'ℕ: M₀₁ vs M₁ (b=10 → ÷10, 249d → 248d)',
+        labelEn: 'ℕ: M₀₁ vs M₁ (b=10 → ÷10, 249d → 248d)',
+        b: 10, r: 9, s: 10, p: 101, q: 990, A: 100000,
+        noteEs: 'Para ℕ (x₁ = 1, d₁ = 1): 10 M₀₁ − M₁ = 9/10. Cuando g = s = 10 (p. ej. q = 990, p = 101), la razón exacta es g²/(10 s²) = 1/10 — bajando el pico de 249 dígitos de M₀₁ al pico exacto de 248 dígitos de M₁!',
+        noteEn: 'For ℕ (x₁ = 1, d₁ = 1): 10 M₀₁ − M₁ = 9/10. Whenever g = s = 10 (e.g. q = 990, p = 101), the exact ratio is g²/(10 s²) = 1/10 — dropping M₀₁\'s 249-digit peak neatly to M₁\'s 248-digit peak!'
+      },
+      {
+        id: 'nat10up',
+        labelEs: 'ℕ inverso (g = b s = 100 → ×10)',
+        labelEn: 'ℕ Upscale (g = b s = 100 → ×10)',
+        b: 10, r: 9, s: 10, p: 101, q: 1000, A: 50000,
+        noteEs: 'Cuando 100 | (100 p − 9 q) y 100 | q (p. ej. q = 1000, p = 101), g alcanza su máximo g = b s = 100, multiplicando el pico por g²/(b s²) = 10× (50,000 → 500,000)!',
+        noteEn: 'When 100 | (100 p − 9 q) and 100 | q (e.g. q = 1000, p = 101), g attains its maximum g = b s = 100, magnifying the peak by exact factor g²/(b s²) = 10× (50,000 → 500,000)!'
+      },
+      {
+        id: 'base6',
+        labelEs: 'Base b = 6 (g = 3, s = 1 → 3/2)',
+        labelEn: 'Base b = 6 (g = 3, s = 1 → 3/2)',
+        b: 6, r: 1, s: 1, p: 1, q: 3, A: 12000,
+        noteEs: 'En base compuesta b = 6 con β = 6α − 1 en p/q = 1/3: g = gcd(6 − 3, 3) = 3, dando la razón intermedia 9/6 = 3/2.',
+        noteEn: 'In composite base b = 6 with β = 6α − 1 at p/q = 1/3: g = gcd(6 − 3, 3) = 3, yielding the intermediate rational factor 9/6 = 3/2.'
+      },
+      {
+        id: 'base2',
+        labelEs: 'Base b = 2 (g = s = 2 → ÷2)',
+        labelEn: 'Base b = 2 (g = s = 2 → ÷2)',
+        b: 2, r: 1, s: 2, p: 5, q: 6, A: 20000,
+        noteEs: 'En base prima b = 2 solo existen g ∈ {s, 2s}, produciendo exclusivamente escalados ÷2 (g = s = 2) o ×2 (g = 2s = 4) sin razones intermedias.',
+        noteEn: 'In prime base b = 2 only g ∈ {s, 2s} occur, producing exclusively ÷2 (g = s = 2) or ×2 (g = 2s = 4) scaling with no intermediate fractions.'
+      }
+    ];
+
+    let activeM2Preset = 'adv25';
+
+    function buildM2Presets() {
+      const box = document.getElementById('m2-presets');
+      box.innerHTML = '';
+      M2_PRESETS.forEach(pr => {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn' + (pr.id === activeM2Preset ? ' active' : '');
+        btn.textContent = currentLang === 'es' ? pr.labelEs : pr.labelEn;
+        btn.addEventListener('click', () => {
+          activeM2Preset = pr.id;
+          document.getElementById('m2-b').value = pr.b;
+          document.getElementById('m2-r').value = pr.r;
+          document.getElementById('m2-s').value = pr.s;
+          document.getElementById('m2-p').value = pr.p;
+          document.getElementById('m2-q').value = pr.q;
+          document.getElementById('m2-A').value = pr.A;
+          buildM2Presets();
+          renderModel2();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    // Build exact rational continued fraction of p/q to get previous convergent (p_{m-1}, q_{m-1})
+    function cfOfRational(pB, qB) {
+      let a = pB, b = qB;
+      const cf = [];
+      while (b !== 0n) {
+        let q = a / b;
+        let r = a % b;
+        if (r < 0n) { r += b; q -= 1n; }
+        cf.push(q);
+        a = b; b = r;
+      }
+      return cf;
+    }
+
+    function evalCFInterval(cfPrefix, A, thetaNum, thetaDen) {
+      // Value = [a_0; a_1, ..., a_m, A + thetaNum/thetaDen]
+      let num = BigInt(A) * thetaDen + thetaNum;
+      let den = thetaDen;
+      for (let i = cfPrefix.length - 1; i >= 0; i--) {
+        const nNum = cfPrefix[i] * num + den;
+        const nDen = num;
+        num = nNum; den = nDen;
+      }
+      const g = gcdBig(num, den);
+      return [num / g, den / g];
+    }
+
+    function verifySevenBase10Families() {
+      const ps = primesUpTo(200);
+      const seqs = [
+        { name: 'ℕ', seq: Array.from({ length: 24 }, (_, i) => i + 1), peak: '249d → 248d' },
+        { name: 'Primes', seq: ps.slice(0, 22), peak: 'exact ÷10' },
+        { name: 'Odds', seq: Array.from({ length: 24 }, (_, i) => 2 * i + 1), peak: 'exact ÷10' },
+        { name: 'Evens', seq: Array.from({ length: 24 }, (_, i) => 2 * (i + 1)), peak: 'exact ÷10' },
+        { name: 'Squares n²', seq: Array.from({ length: 22 }, (_, i) => (i + 1) ** 2), peak: 'exact ÷10' },
+        { name: '4m²', seq: Array.from({ length: 22 }, (_, i) => 4 * (i + 1) ** 2), peak: '4,780d → 4,779d' },
+        { name: '4m² + 1 (Landau)', seq: Array.from({ length: 22 }, (_, i) => 4 * (i + 1) ** 2 + 1), peak: '4,780d → 4,779d' }
+      ];
+      return seqs.map(item => {
+        const x1 = item.seq[0];
+        const d1 = String(x1).length;
+        const sM1 = item.seq.map(String).join('0');
+        const sM01 = String(x1) + '00' + item.seq.slice(1).map(String).join('0');
+        const L = Math.min(sM1.length, sM01.length);
+        // Check exact 10 * vM01 - vM1 = (9 * x1) / 10^d1
+        const vM01 = BigInt(sM01.slice(0, L));
+        const vM1 = BigInt(sM1.slice(0, L - 1));
+        // 10 * vM01 / 10^L - vM1 / 10^(L-1) = (vM01 - vM1) / 10^(L-1)
+        const diffNum = vM01 - vM1;
+        const expectNum = BigInt(9 * x1) * (10n ** BigInt(L - 1 - d1));
+        const exact = diffNum === expectNum;
+        const g = gcdBig(BigInt(9 * x1), 10n ** BigInt(d1));
+        return {
+          name: item.name, x1, d1,
+          rhs: `${BigInt(9 * x1) / g}/${(10n ** BigInt(d1)) / g}`,
+          peak: item.peak,
+          exact
+        };
+      });
+    }
+
+    function renderModel2() {
+      const b = Math.max(2, Math.min(16, parseInt(document.getElementById('m2-b').value, 10) || 10));
+      let rIn = parseInt(document.getElementById('m2-r').value, 10);
+      if (!Number.isFinite(rIn)) rIn = 0;
+      let sIn = Math.max(1, parseInt(document.getElementById('m2-s').value, 10) || 1);
+      let pIn = parseInt(document.getElementById('m2-p').value, 10);
+      if (!Number.isFinite(pIn)) pIn = 1;
+      let qIn = Math.max(1, parseInt(document.getElementById('m2-q').value, 10) || 2);
+      const A = Math.max(20, Math.min(10000000, parseInt(document.getElementById('m2-A').value, 10) || 10000));
+
+      // Reduce r/s and p/q to lowest terms
+      const grs = gcdBig(BigInt(rIn), BigInt(sIn));
+      const rB = BigInt(rIn) / grs, sB = BigInt(sIn) / grs;
+      const gpq = gcdBig(BigInt(pIn), BigInt(qIn));
+      const pB = BigInt(pIn) / gpq, qB = BigInt(qIn) / gpq;
+      const bB = BigInt(b);
+
+      const numTildeRaw = bB * sB * pB - rB * qB;
+      const denTildeRaw = sB * qB;
+      const g = gcdBig(numTildeRaw, denTildeRaw);
+      const pTilde = numTildeRaw / g;
+      const qTilde = denTildeRaw / g;
+
+      // Exact scaling ratio g^2 / (b * s^2)
+      const ratNumRaw = g * g;
+      const ratDenRaw = bB * sB * sB;
+      const grat = gcdBig(ratNumRaw, ratDenRaw);
+      const ratNum = ratNumRaw / grat;
+      const ratDen = ratDenRaw / grat;
+      const ratioFloat = Number(ratNum) / Number(ratDen);
+      const legThreshold = (2 * Number(ratDenRaw)) / Number(ratNumRaw);
+      const dividesCheck = (bB * sB * sB) % g === 0n;
+
+      // Live BigInt interval certification of beta = b*alpha - r/s!
+      const cfPQ = cfOfRational(pB, qB);
+      const tailDen = BigInt(ratioFloat > 1 ? Math.ceil(6 * ratioFloat) + 3 : 3);
+      const [a1N, a1D] = evalCFInterval(cfPQ, A, 1n, tailDen);
+      const [a2N, a2D] = evalCFInterval(cfPQ, A, 2n, tailDen);
+      // Order endpoints cleanly
+      const [loAN, loAD, hiAN, hiAD] = (a1N * a2D <= a2N * a1D) ? [a1N, a1D, a2N, a2D] : [a2N, a2D, a1N, a1D];
+      const bLoN = bB * sB * loAN - rB * loAD, bLoD = sB * loAD;
+      const bHiN = bB * sB * hiAN - rB * hiAD, bHiD = sB * hiAD;
+      const cfBeta = certifiedCFInterval(bLoN, bLoD, bHiN, bHiD, 40);
+      // Find largest partial quotient (index >= 1) in cfBeta
+      let measIdx = -1, measPeak = 0n;
+      for (let i = 1; i < cfBeta.length; i++) {
+        if (cfBeta[i] > measPeak) { measPeak = cfBeta[i]; measIdx = i; }
+      }
+      const predPeak = ratioFloat * A;
+
+      document.getElementById('m2-matrix-wrap').innerHTML = `
+        <div class="matrix-box">
+          <span><strong>M</strong> = [ ${b}, −${rB}/${sB} ; 0, 1 ], &nbsp; det(M) = <strong>${b}</strong></span>
+          <span>·</span>
+          <span>p/q = <strong>${pB}/${qB}</strong> → p̃/q̃ = <strong>${pTilde}/${qTilde}</strong></span>
+          <span>·</span>
+          <span>g = gcd(${numTildeRaw}, ${denTildeRaw}) = <strong>${g}</strong></span>
+        </div>
+      `;
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Factor divisor g | b s²', 'Divisor g | b s²')}</div><div class="kpi-value mono">g = ${fmtBig(g)} ${dividesCheck ? '✓' : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Razón exacta g²/(b s²)', 'Exact ratio g²/(b s²)')}</div><div class="kpi-value mono" style="color:var(--accent)">${fmtBig(ratNum)} / ${fmtBig(ratDen)} (${ratioFloat.toFixed(4)})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Predicción vs. BigInt medido', 'Predicted vs. BigInt measured')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${Math.round(predPeak).toLocaleString('en-US')} vs ${measPeak > 0n ? fmtBig(measPeak) : '—'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Umbral Legendre 2bs²/g²', 'Legendre bound 2bs²/g²')}</div><div class="kpi-value mono">${legThreshold.toFixed(2)} (${A > legThreshold ? '✓ PASS' : '⚠'})</div></div>
+      `;
+
+      const presetObj = M2_PRESETS.find(pr => pr.id === activeM2Preset);
+      const cfBetaDisp = cfBeta.map((v, i) => `<span class="term-chip${i === measIdx ? ' hi' : ''}">b<sub>${i}</sub>=${fmtBig(v)}</span>`).join('');
+      const isSpecial = (g === sB || g === bB * sB);
+      const vBox = document.getElementById('m2-verdict');
+      vBox.className = 'verdict-box ' + (isSpecial ? 'ok' : 'warn');
+      vBox.innerHTML = `
+        <h4>${isSpecial
+          ? t(`Escalado limpio ${g === sB ? '÷' + b : '×' + b} (g ∈ {s, bs}) · CF de β certificada en BigInt`, `Clean ${g === sB ? '÷' + b : '×' + b} Scaling (g ∈ {s, bs}) · Live BigInt CF of β`)
+          : t(`¡Razón intermedia exacta ${ratNum}/${ratDen} en base compuesta b = ${b}!`, `Exact Intermediate Ratio ${ratNum}/${ratDen} in Composite Base b = ${b}!`)}</h4>
+        <p>${presetObj ? (currentLang === 'es' ? presetObj.noteEs : presetObj.noteEn) : ''}</p>
+        <div class="term-chips" style="margin-top:0.5rem;">${cfBetaDisp || '<span class="term-chip">—</span>'}</div>
+      `;
+
+      // 7-family base-10 table
+      const famChecks = verifySevenBase10Families();
+      document.getElementById('m2-families-table').innerHTML = `
+        <thead><tr>
+          <th>${t('Familia', 'Family')}</th>
+          <th>x₁</th>
+          <th>10 M₀₁ − M₁</th>
+          <th>${t('Picos', 'Peaks')}</th>
+          <th>BigInt</th>
+        </tr></thead>
+        <tbody>
+          ${famChecks.map(fc => `
+            <tr class="${fc.name === 'ℕ' || fc.name === '4m²' ? 'ok-row' : ''}">
+              <td>${fc.name}</td>
+              <td>${fc.x1}</td>
+              <td>${fc.rhs}</td>
+              <td>${fc.peak}</td>
+              <td><span class="status-pill ok">${fc.exact ? '✓ 0 err' : '✗'}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      drawModel2Canvas(b, Number(sB), Number(g));
+    }
+
+    function drawModel2Canvas(b, s, gActive) {
+      const canvas = document.getElementById('canvas-p21-m2');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 300);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Compute all positive divisors of b * s^2 (cap display cleanly at 16 divisors around s and b*s)
+      const N = b * s * s;
+      const divs = [];
+      for (let d = 1; d * d <= N; d++) {
+        if (N % d === 0) {
+          divs.push(d);
+          if (d * d !== N) divs.push(N / d);
+        }
+      }
+      divs.sort((a, c) => a - c);
+      let show = divs;
+      if (show.length > 14) {
+        // Keep key divisors including 1, s, gActive, b*s, and evenly spaced
+        const keep = new Set([1, s, gActive, b * s, N]);
+        for (let i = 0; i < divs.length && keep.size < 14; i += Math.ceil(divs.length / 10)) keep.add(divs[i]);
+        show = [...keep].filter(x => x <= N).sort((a, c) => a - c);
+      }
+
+      const ratios = show.map(d => ({ g: d, r: (d * d) / N }));
+      const padL = 52, padR = 20, padT = 38, padB = 46;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const logMin = Math.log10(Math.min(1 / (b * s * s), 1 / b) * 0.7);
+      const logMax = Math.log10(Math.max(b * s * s, b) * 1.4);
+      const toY = r => padT + plotH * (1 - (Math.log10(r) - logMin) / (logMax - logMin));
+
+      // Reference lines y = 1/b, y = 1, y = b
+      [[1 / b, `1/${b}`, pal.blue], [1, '1', pal.muted], [b, `${b}x`, pal.green]].forEach(([val, lbl, col]) => {
+        const y = toY(val);
+        if (y >= padT && y <= padT + plotH) {
+          ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = col; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = col; ctx.font = '700 9.5px ui-monospace, monospace';
+          ctx.fillText(lbl, 8, y + 3);
+        }
+      });
+
+      const step = plotW / ratios.length;
+      const bw = Math.max(12, Math.min(34, step - 8));
+      const yBase = toY(1);
+
+      ratios.forEach((pt, idx) => {
+        const x = padL + idx * step + (step - bw) / 2;
+        const y = toY(pt.r);
+        const isAct = pt.g === gActive;
+        const isStd = pt.g === s || pt.g === b * s;
+        ctx.fillStyle = isAct ? pal.amber : (isStd ? pal.blue : pal.purple);
+        const top = Math.min(y, yBase);
+        const barH = Math.max(3, Math.abs(yBase - y));
+        ctx.fillRect(x, top, bw, barH);
+        if (isAct) {
+          ctx.strokeStyle = pal.text; ctx.lineWidth = 2;
+          ctx.strokeRect(x - 1, top - 1, bw + 2, barH + 2);
+        }
+        ctx.fillStyle = isAct ? pal.text : pal.muted;
+        ctx.font = isAct ? '700 9.5px ui-monospace, monospace' : '600 8.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`g=${pt.g}`, x + bw / 2, h - 18);
+        if (isAct || isStd) {
+          const rLbl = pt.r >= 1 ? `${pt.r.toFixed(pt.r % 1 === 0 ? 0 : 2)}x` : `${pt.r.toFixed(2)}`;
+          ctx.fillStyle = isAct ? pal.amber : pal.text;
+          ctx.fillText(rLbl, x + bw / 2, y < yBase ? y - 6 : y + 12);
+        }
+      });
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t(`Espectro de razones g^2/(b s^2) para b=${b}, s=${s} (escala log10)`, `Scaling Spectrum g^2/(b s^2) for b=${b}, s=${s} (log10 scale)`), padL, 20);
+    }
+
+    document.getElementById('m2-run').addEventListener('click', () => {
+      activeM2Preset = '';
+      buildM2Presets();
+      renderModel2();
+    });
+
+    /* ==================== MODEL 3: METALLIC ZERO-RUN AMPLIFICATION ==================== */
+    let activeK3 = 3;
+    const metallicCache = new Map();
+
+    function metallicDigitsBig(k, nDigs = 40) {
+      const scale = 10n ** BigInt(nDigs + 8);
+      const rt = bigIsqrt(BigInt(k * k + 4) * scale * scale);
+      const val = (rt - BigInt(k) * scale) / 2n;
+      return val.toString().padStart(nDigs + 8, '0').slice(0, nDigs);
+    }
+
+    function smoothPartBase10(d) {
+      let c = 1, x = d;
+      while (x % 2 === 0) { x /= 2; c *= 2; }
+      while (x % 5 === 0) { x /= 5; c *= 5; }
+      return c;
+    }
+
+    function analyzeMetallic(k) {
+      if (metallicCache.has(k)) return metallicCache.get(k);
+      const digs = metallicDigitsBig(k, 42);
+      // Detect all zero runs (m, r, dm, nextD, exponent = r + 2 - m)
+      const runs = [];
+      let i = 0;
+      while (i < digs.length) {
+        if (digs[i] === '0') {
+          const start = i;
+          while (i < digs.length && digs[i] === '0') i++;
+          const r = i - start;
+          const m = start; // count of digits before the zero run
+          const dm = m > 0 ? parseInt(digs[m - 1], 10) : 0;
+          const nextD = i < digs.length ? parseInt(digs[i], 10) : 1;
+          const exp = m === 0 ? r : (r + 2 - m);
+          const cm = m > 0 ? smoothPartBase10(dm) : 1;
+          runs.push({ m, r, dm, nextD, exp, cm, resonant: (m === 0 && r >= 1) || (m >= 1 && r + 2 > m) });
+        } else {
+          i++;
+        }
+      }
+      // Best resonant run (highest exp, then earliest m)
+      const bestRun = runs.filter(rn => rn.resonant).sort((a, b) => (b.exp - a.exp) || (a.m - b.m))[0] || runs[0] || { m: 9, r: 0, dm: 1, nextD: 1, exp: 0, cm: 1, resonant: false };
+
+      const tower = [];
+      for (let g = 0; g <= 4; g++) {
+        const padded = digs.split('').join('0'.repeat(g));
+        const P = BigInt(padded);
+        const den = 10n ** BigInt(padded.length);
+        const cf = certifiedCFInterval(P, den, P + 1n, den, 55);
+        let maxVal = 0n, maxIdx = 1;
+        for (let idx = 1; idx < cf.length; idx++) {
+          if (cf[idx] > maxVal) { maxVal = cf[idx]; maxIdx = idx; }
+        }
+        const G = g + 1;
+        let theo = k;
+        if (bestRun.resonant) {
+          if (bestRun.m === 0) {
+            theo = Math.pow(10, 1 + bestRun.r * G) / bestRun.nextD;
+          } else {
+            theo = ((bestRun.cm * bestRun.cm) / bestRun.nextD) * Math.pow(10, bestRun.exp * G - 1);
+          }
+        }
+        tower.push({ g, G, cf, a1: cf[1] ?? 0n, maxVal, maxIdx, theo });
+      }
+      const res = { k, digs, runs, bestRun, tower };
+      metallicCache.set(k, res);
+      return res;
+    }
+
+    function buildK3Buttons() {
+      const box = document.getElementById('m3-k-btns');
+      box.innerHTML = '';
+      const badges = { 1: 'φ', 3: '×100', 7: '×100', 9: '×100', 10: 'm=0 ×10' };
+      for (let k = 1; k <= 12; k++) {
+        const btn = document.createElement('button');
+        btn.className = 'obs-btn mono' + (k === activeK3 ? ' active' : '');
+        btn.textContent = badges[k] ? `σ_${k} (${badges[k]})` : `σ_${k}`;
+        btn.addEventListener('click', () => {
+          activeK3 = k;
+          buildK3Buttons();
+          renderModel3();
+        });
+        box.appendChild(btn);
+      }
+    }
+
+    function highlightZeroRuns(digs) {
+      let out = '0.';
+      let i = 0;
+      while (i < digs.length) {
+        if (digs[i] === '0') {
+          let j = i;
+          while (j < digs.length && digs[j] === '0') j++;
+          out += `<span class="zrun">${digs.slice(i, j)}</span>`;
+          i = j;
+        } else {
+          out += digs[i];
+          i++;
+        }
+      }
+      return out + '…';
+    }
+
+    function renderModel3() {
+      const g = parseInt(document.getElementById('m3-g').value, 10);
+      const G = g + 1;
+      document.getElementById('m3-g-val').textContent = `g = ${g} (G = ${G})`;
+
+      const preview = zeroRunMetallicGain(activeK3, g);
+      const data = analyzeMetallic(activeK3);
+      const row = data.tower[g];
+      const rn = data.bestRun;
+      const stepFactor = rn.resonant ? (10 ** rn.exp) : 1;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Número metálico', 'Metallic mean')}</div><div class="kpi-value mono">σ<sub>${activeK3}</sub> = [0; ${activeK3}, ${activeK3}, …] + ${activeK3}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Corrida resonante (m, r)', 'Resonant zero run (m, r)')}</div><div class="kpi-value mono">${rn.resonant ? `m=${rn.m}, r=${rn.r} → ×${stepFactor.toLocaleString('en-US')}/step` : t('Sin resonancia temprana (r+2≤m)', 'No early resonance (r+2≤m)')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Primer cociente a₁(M_g)', 'First quotient a₁(M_g)')}</div><div class="kpi-value mono">${fmtBig(row.a1)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Pico certificado BigInt (g=' + g + ')', 'BigInt certified peak (g=' + g + ')')}</div><div class="kpi-value mono" style="color:var(--creative-text)">a<sub>${row.maxIdx}</sub> = ${fmtBig(row.maxVal)}</div></div>
+      `;
+
+      document.getElementById('m3-digits').innerHTML = `
+        <div><strong>σ<sub>${activeK3}</sub> − ${activeK3}</strong> = ${highlightZeroRuns(data.digs.slice(0, 32))}</div>
+        <div style="margin-top:0.35rem;"><strong>M<sub>${g}</sub>(σ<sub>${activeK3}</sub> − ${activeK3})</strong> = ${preview.padded}…</div>
+      `;
+
+      const chips = row.cf.slice(0, 26).map((v, idx) => {
+        const isPk = idx === row.maxIdx && v > BigInt(activeK3);
+        const s = fmtBig(v);
+        return `<span class="term-chip${isPk ? ' hi' : ''}">a<sub>${idx}</sub>=${s}</span>`;
+      }).join('');
+      document.getElementById('m3-cf-chips').innerHTML = chips;
+
+      // Tower table g = 0..4
+      document.getElementById('m3-tower-table').innerHTML = `
+        <thead><tr>
+          <th>g (G)</th>
+          <th>a₁</th>
+          <th>${t('Pico BigInt', 'BigInt Peak')}</th>
+          <th>${t('Razón paso', 'Step ratio')}</th>
+          <th>${t('Lema 4.1', 'Lemma 4.1')}</th>
+        </tr></thead>
+        <tbody>
+          ${data.tower.map((tr, i) => {
+            const ratioStr = i > 0 && data.tower[i - 1].maxVal > 0n
+              ? (Number(tr.maxVal) / Number(data.tower[i - 1].maxVal)).toFixed(2) + '×'
+              : '—';
+            const theoStr = tr.theo >= 1e6 ? tr.theo.toExponential(2) : Math.round(tr.theo).toLocaleString('en-US');
+            return `<tr class="${tr.g === g ? 'highlight-row' : ''}">
+              <td>${tr.g} (${tr.G})</td>
+              <td>${fmtBig(tr.a1)}</td>
+              <td>${fmtBig(tr.maxVal)} (a<sub>${tr.maxIdx}</sub>)</td>
+              <td>${ratioStr}</td>
+              <td>${rn.resonant ? theoStr : '—'}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      `;
+
+      drawModel3Canvas(data, g);
+    }
+
+    function drawModel3Canvas(data, activeG) {
+      const canvas = document.getElementById('canvas-p21-m3');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 52, padR = 20, padT = 38, padB = 42;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const ysExact = data.tower.map(r => Math.log10(Math.max(1, Number(r.maxVal))));
+      const ysTheo = data.tower.map(r => Math.log10(Math.max(1, r.theo)));
+      const maxY = Math.max(4, ...ysExact, ...(data.bestRun.resonant ? ysTheo : [])) * 1.12;
+      const toX = g => padL + (g / 4) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      // Grid lines
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      const yStep = maxY > 8 ? 2 : 1;
+      for (let v = 0; v <= Math.ceil(maxY); v += yStep) {
+        const y = toY(v);
+        if (y < padT) continue;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(`10^${v}`, 6, y + 3);
+      }
+
+      // Theoretical dashed curve b^((r+2-m)G - 1)
+      if (data.bestRun.resonant) {
+        ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 2;
+        ctx.beginPath();
+        data.tower.forEach((r, i) => {
+          const px = toX(r.g), py = toY(ysTheo[i]);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Exact certified BigInt curve
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      data.tower.forEach((r, i) => {
+        const px = toX(r.g), py = toY(ysExact[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Points & annotations
+      data.tower.forEach((r, i) => {
+        const px = toX(r.g), py = toY(ysExact[i]);
+        const isSel = r.g === activeG;
+        ctx.fillStyle = isSel ? pal.red : pal.blue;
+        ctx.beginPath(); ctx.arc(px, py, isSel ? 6 : 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = isSel ? pal.red : pal.text;
+        ctx.font = isSel ? '700 10px ui-monospace, monospace' : '600 9px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        const valStr = r.maxVal >= 1000000n ? `10^${ysExact[i].toFixed(1)}` : fmtBig(r.maxVal);
+        ctx.fillText(valStr, px, py - 9);
+        ctx.fillStyle = pal.muted;
+        ctx.fillText(`g=${r.g}`, px, h - 14);
+      });
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      const rn = data.bestRun;
+      const titleStr = rn.resonant
+        ? `sigma_${data.k}: BigInt exact (blue) vs Lemma 4.1 10^(${rn.exp}G - 1) (amber)`
+        : `sigma_${data.k}: BigInt max a_n across g = 0..4 (no early resonance)`;
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(titleStr, padL, 20);
+    }
+
+    document.getElementById('m3-g').addEventListener('input', renderModel3);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { buildFamButtons(); renderModel1(); }
+      else if (activeTab === 't2') { buildM2Presets(); renderModel2(); }
+      else if (activeTab === 't3') { buildK3Buttons(); renderModel3(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    buildFamButtons();
+    buildM2Presets();
+    buildK3Buttons();
+    renderModel1();
+    renderModel2();
+    renderModel3();
+  </script>
+</body>
+</html>
