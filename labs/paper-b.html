@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paper B Interactive Lab — Möbius–Teichmüller Zeros, ℤ[√2] Knights &amp; Penney Plane | Nicolás León Parra</title>
-  <meta name="description" content="Interactive mathematical laboratory for 'Zeros of the Möbius Transform of b^n mod n' by Nicolás León Parra: sub-base closure, twin-prime zero impossibility, hereditary zero fiber, Z[sqrt(2)] coprime knights 2^{omega-1} law, Penney complex plane (-1+i) Fermat & Gaussian-Mersenne split, and base-3/2 & matrix Fermat lifts." />
+  <title>Paper B Interactive Lab — Semiprime Criteria &amp; Hereditary Zeros of μ * (b^n mod n) | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Semiprime Criteria and Hereditary Zeros of the Möbius Transform of b^n mod n' (DOI 10.5281/zenodo.25873505) by Nicolás León Parra: universal semiprime criterion, straddling closure, twin-prime zero impossibility, exact characterization of hereditary zero class H with unconditional X^{0.7156} bound via Lichtman, Z[sqrt(2)] coprime knights 2^{omega-1} law, Penney complex plane (-1+i), and base-3/2 & matrix Fermat lifts." />
   <link rel="canonical" href="https://nicolas11leon.github.io/labs/paper-b.html" />
-  <meta name="citation_title" content="Zeros of the Möbius Transform of b^n mod n: Sub-Base Closure, Quartic and 2-Adic Obstructions, p-Adic Digit Extraction, and Gaussian Towers" />
+  <meta name="citation_title" content="Semiprime Criteria and Hereditary Zeros of the Möbius Transform of b^n mod n" />
   <meta name="citation_author" content="León Parra, Nicolás" />
   <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
-  <meta name="citation_publication_date" content="2026/12/29" />
+  <meta name="citation_publication_date" content="2027/01/01" />
+  <meta name="citation_doi" content="10.5281/zenodo.25873505" />
+  <meta name="citation_pdf_url" content="https://nicolas11leon.github.io/papers/mobius-teichmuller-zeros.pdf" />
+  <meta name="citation_abstract_html_url" content="https://nicolas11leon.github.io/papers/mobius-teichmuller-zeros.html" />
   <meta name="citation_language" content="en" />
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "Zeros of the Möbius Transform of b^n mod n: Sub-Base Closure, Quartic and 2-Adic Obstructions, p-Adic Digit Extraction, and Gaussian Towers",
+  "headline": "Semiprime Criteria and Hereditary Zeros of the Möbius Transform of b^n mod n",
   "author": {
     "@type": "Person",
     "name": "Nicolás León Parra",
@@ -27,7 +30,8 @@
       "https://scholar.google.com/citations?user=mi3siSQAAAAJ"
     ]
   },
-  "datePublished": "2026-12-29",
+  "datePublished": "2027-01-01",
+  "sameAs": "https://doi.org/10.5281/zenodo.25873505",
   "url": "https://nicolas11leon.github.io/labs/paper-b.html",
   "isPartOf": {
     "@type": "WebSite",
@@ -47,6 +51,8 @@
       </a>
       <div class="obs-controls">
         <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="../papers/mobius-teichmuller-zeros.pdf" target="_blank" rel="noopener">PDF (20 pp.)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25873505" target="_blank" rel="noopener">Zenodo DOI</a>
         <a class="obs-btn" href="atlas.html">Atlas 33×33</a>
         <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4</a>
         <button id="btn-lang" class="obs-btn">EN / ES</button>
@@ -60,16 +66,18 @@
       <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
         <span class="badge live" data-es="FLAGSHIP PAPER B · 6 MODELOS EXACTOS" data-en="FLAGSHIP PAPER B · 6 EXACT MODELS">FLAGSHIP PAPER B · 6 MODELOS EXACTOS</span>
         <span class="badge lean">Lean 4: W2.9, W3.2, W3.6, W3.7</span>
-        <span class="badge oeis">Cf. OEIS A015910, A019434, A182300, A002315</span>
+        <span class="badge oeis">Cf. OEIS A173572, A124240, A019434, A182300</span>
       </div>
-      <h1>Zeros of the Möbius Transform of <em>b<sup>n</sup></em> mod <em>n</em>: Sub-Base Closure, Quartic and 2-Adic Obstructions, <em>p</em>-Adic Digit Extraction, and Gaussian Towers</h1>
-      <p class="lead" data-es="¿Cuándo se anula exactamente la transformada de Möbius <code>g_b(n) = (μ * f_b)(n)</code>? Este laboratorio conecta cuatro mundos en un solo hilo exacto: la imposibilidad de ceros en <strong>primos gemelos</strong>, la ley exacta <code>2^(ω−1)</code> de los <strong>caballos coprimos en ℤ[√2]</strong>, el <strong>plano complejo de Penney (−1 + i)</strong> donde solo los primos de Fermat y Gauss–Mersenne actúan nilpotentemente, y los levantamientos de Fermat en base <code>3/2</code> y matrices <code>mod p²</code>." data-en="When does the Möbius transform <code>g_b(n) = (μ * f_b)(n)</code> vanish identically? This flagship laboratory unites four arithmetic worlds: the impossibility of regular <strong>twin-prime zeros</strong>, the exact <code>2^(ω−1)</code> law for <strong>coprime knights in ℤ[√2]</strong>, the <strong>complex Penney plane (−1 + i)</strong> splitting nilpotent primes cleanly into Fermat and Gaussian–Mersenne families, and base-<code>3/2</code> plus matrix Fermat lifts mod <code>p²</code>."></p>
+      <h1>Semiprime Criteria and Hereditary Zeros of the Möbius Transform of <em>b<sup>n</sup></em> mod <em>n</em></h1>
+      <p class="lead" data-es="¿Cuándo se anula exactamente la transformada de Möbius <code>g_b(n) = (μ * f_b)(n)</code>? Este laboratorio conecta dos teoremas centrales con cuatro herramientas exactas: el <strong>criterio universal para semiprimos distintos</strong> (cierre sub-base, imposibilidad en primos gemelos y ley <code>2^(ω−1)</code> de caballos coprimos en <code>ℤ[√2]</code>), y la <strong>caracterización exacta de la clase hereditaria H</strong> en todas las bases coprimas con cota inferior incondicional <code>#(H ∩ [2, X]) ≫ X^0.7156</code> vía Lichtman, además del plano complejo de Penney <code>(−1 + i)</code> y levantamientos de Fermat." data-en="When does the Möbius transform <code>g_b(n) = (μ * f_b)(n)</code> vanish identically? This flagship laboratory unites two central theorems and four exact worlds: the <strong>universal distinct-semiprime criterion</strong> (straddling closure, twin-prime impossibility, and the <code>2^(ω−1)</code> law for coprime knights in <code>ℤ[√2]</code>), and the <strong>bidirectional characterization of the hereditary zero class H</strong> across all coprime bases with unconditional lower bound <code>#(H ∩ [2, X]) ≫ X^0.7156</code> via Lichtman, plus the complex Penney plane <code>(−1 + i)</code> and Fermat lifts."></p>
 
       <div class="provenance-bar">
-        <span class="badge doi" data-es="Flagship Consolidado (P27 + P31 §2 + P26 §7)" data-en="Consolidated Flagship (P27 + P31 §2 + P26 §7)">Flagship Consolidado</span>
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25873505" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25873505</a>
+        <a class="badge" href="../papers/mobius-teichmuller-zeros.pdf" target="_blank" rel="noopener" data-es="Descargar Paper Formal (PDF, 20 pp.)" data-en="Download Formal Paper (PDF, 20 pp.)">Descargar Paper Formal (PDF, 20 pp.)</a>
+        <a class="badge" href="../papers/mobius-teichmuller-zeros.html" data-es="Ficha Académica &amp; BibTeX" data-en="Academic Summary &amp; Citation">Ficha Académica &amp; BibTeX</a>
         <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4: W2.9, W3.2 (kernel), W3.6–W3.7</a>
-        <a class="badge oeis" href="https://oeis.org/A019434" target="_blank" rel="noopener">A019434 (Fermat)</a>
-        <a class="badge oeis" href="https://oeis.org/A182300" target="_blank" rel="noopener">A182300 (Gauss–Mersenne)</a>
+        <a class="badge oeis" href="https://oeis.org/A173572" target="_blank" rel="noopener">OEIS A173572</a>
+        <a class="badge oeis" href="https://oeis.org/A124240" target="_blank" rel="noopener">OEIS A124240</a>
         <a class="badge" href="p08.html">P08</a>
         <a class="badge" href="p19.html">P19</a>
         <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
@@ -293,8 +301,8 @@
     </section>
 
     <footer class="obs-footer">
-      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
-      <div>Flagship Paper B · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+      <div>© 2026–2027 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25873505" target="_blank" rel="noopener">10.5281/zenodo.25873505</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
     </footer>
   </main>
 

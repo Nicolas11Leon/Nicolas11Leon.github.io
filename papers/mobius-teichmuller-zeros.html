@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semiprime Criteria and Hereditary Zeros of the Möbius Transform of b^n mod n — Nicolás León Parra</title>
+  <meta name="description" content="Universal distinct-semiprime criterion for g_b(pq) = 0, straddling closure, regular obstructions and Z[sqrt(2)] two-knight representation, exact centered iff characterization of the hereditary zero class H, and unconditional lower bound #(H cap [2, X]) >> X^{0.7156} via Lichtman's theorem." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/papers/mobius-teichmuller-zeros.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Semiprime Criteria and Hereditary Zeros of the Möbius Transform of b^n mod n" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2027/01/01" />
+  <meta name="citation_online_date" content="2027/01/01" />
+  <meta name="citation_doi" content="10.5281/zenodo.25873505" />
+  <meta name="citation_pdf_url" content="https://nicolas11leon.github.io/papers/mobius-teichmuller-zeros.pdf" />
+  <meta name="citation_abstract_html_url" content="https://nicolas11leon.github.io/papers/mobius-teichmuller-zeros.html" />
+  <meta name="citation_language" content="en" />
+  <meta name="citation_keywords" content="Möbius inversion; modular exponentiation; Wieferich primes; Novák-Carmichael numbers; shifted primes; p-adic digits; Gaussian integers; Penney base; highly composite numbers" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Semiprime Criteria and Hereditary Zeros of the Möbius Transform of b^n mod n",
+  "author": {
+    "@type": "Person",
+    "name": "Nicolás León Parra",
+    "identifier": "https://orcid.org/0009-0004-0498-426X",
+    "url": "https://nicolas11leon.github.io/",
+    "sameAs": [
+      "https://orcid.org/0009-0004-0498-426X",
+      "https://www.wikidata.org/wiki/Q143495948",
+      "https://scholar.google.com/citations?user=mi3siSQAAAAJ"
+    ]
+  },
+  "datePublished": "2027-01-01",
+  "version": "3.0.0",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+  },
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.25873505",
+    "https://doi.org/10.5281/zenodo.25873504"
+  ],
+  "url": "https://nicolas11leon.github.io/papers/mobius-teichmuller-zeros.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://nicolas11leon.github.io/papers/mobius-teichmuller-zeros.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+  </script>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --border: #1f2937;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-bg: #172554;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; margin: 2.4rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+p { margin: 0.5rem 0 0.9rem; color: var(--muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.subtitle { font-size: 1.05rem; color: var(--muted); margin-bottom: 1rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.btn {
+  display: inline-block; padding: 0.38rem 0.8rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+pre {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 1rem; overflow-x: auto; font-size: 0.84rem; color: var(--text);
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">← Back to Nicolás León Parra</a></p>
+    <header>
+      <h1>Semiprime Criteria and Hereditary Zeros of the Möbius Transform of <em>b<sup>n</sup></em> mod <em>n</em></h1>
+      <div class="subtitle">
+        <strong>Nicolás León Parra</strong> (<a href="https://orcid.org/0009-0004-0498-426X">ORCID 0009-0004-0498-426X</a>) · January 1, 2027 · Deposit Version 3.0.0
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="../labs/paper-b.html">Interactive Lab (6 Live Models)</a>
+        <a class="btn" href="mobius-teichmuller-zeros.pdf">Download PDF (20 pages)</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25873505">Zenodo DOI: 10.5281/zenodo.25873505</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25873504">Concept DOI: 10.5281/zenodo.25873504</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Abstract</h2>
+      <p>
+        For an integer <em>b</em> ≥ 2 let <em>f</em><sub><em>b</em></sub>(<em>n</em>) := <em>b<sup>n</sup></em> mod <em>n</em> (<em>f</em><sub><em>b</em></sub>(1) := 0)
+        and let <em>g</em><sub><em>b</em></sub> := μ * <em>f</em><sub><em>b</em></sub> be its Möbius transform. We establish two main results organizing the zero fiber of <em>g</em><sub><em>b</em></sub>.
+      </p>
+      <p>
+        First, for any <em>b</em> ≥ 2 and distinct primes <em>p</em> &lt; <em>q</em>, writing <em>r</em> := <em>b</em> mod <em>p</em> and <em>s</em> := <em>b</em> mod <em>q</em>,
+        we prove <em>g</em><sub><em>b</em></sub>(<em>pq</em>) = 0 ⇔ <em>b<sup>q</sup></em> ≡ <em>r</em> + <em>s</em> (mod <em>p</em>) and
+        <em>b<sup>p</sup></em> ≡ <em>r</em> + <em>s</em> (mod <em>q</em>). This yields exact finite closure for straddling semiprimes (<em>p</em> &lt; <em>b</em> &lt; <em>q</em>)
+        in both branches (<em>p</em> ∤ <em>b</em> and <em>p</em> | <em>b</em>), while for regular semiprimes (<em>b</em> &lt; <em>p</em> &lt; <em>q</em>) it forces coupled congruences,
+        modular and 2-adic obstructions, exact two-knight representation in ℤ[√2], impossibility for twin primes <em>p</em>(<em>p</em> + 2),
+        and equivalence for <em>b</em> = 2 with squarefree odd semiprimes in OEIS <a href="https://oeis.org/A173572">A173572</a>
+        (7 regular examples from the exhaustive range up to 10<sup>14</sup> plus 1 targeted example above 10<sup>14</sup>, distinct from Wieferich prime squares 1093<sup>2</sup> and 3511<sup>2</sup>).
+      </p>
+      <p>
+        Second, centered term-by-term vanishing of <em>g</em><sub><em>b</em></sub>(<em>n</em>) = ∑<sub><em>d</em> | rad(<em>n</em>)</sub> μ(<em>d</em>)(<em>f</em><sub><em>b</em></sub>(<em>n</em>/<em>d</em>) − 1)
+        (<em>n</em> ≥ 2) holds across all coprime bases if and only if <em>n</em> lies in the hereditary class
+        <em>H</em> := &#123;<em>n</em> ≥ 2 : <em>n</em>/rad(<em>n</em>) &gt; 1, λ(rad(<em>n</em>)) | <em>n</em>/rad(<em>n</em>)&#125; (λ Carmichael's function).
+        We parametrize <em>H</em> bijectively via Novák–Carmichael numbers (<a href="https://oeis.org/A124240">A124240</a>), contrast highly composite numbers
+        (λ(<em>n</em>) | <em>n</em>) against asymptotic failure of τ<sub><em>r</em></sub>-records, and prove a direct shifted-prime transfer lifting the diagonal bound
+        <em>X</em><sup>0.35195 − ε</sup> unconditionally to #(<em>H</em> ∩ [2, <em>X</em>]) ≫ <em>X</em><sup>0.7156</sup> via Lichtman's theorem, leaving single-base cancellation zeros separate.
+        Exact <em>p</em>-adic digit extraction for <em>p<sup>k</sup>q</em>, base-3/2 Fermat-quotient laws, censuses to 10<sup>11</sup>–10<sup>14</sup>, and the Gaussian/Penney/<em>E</em><sub>1</sub> analogue complete the paper.
+      </p>
+    </section>
+
+    <section>
+      <h2>Reproducibility &amp; Verification</h2>
+      <p>
+        The Zenodo archive (<a href="https://doi.org/10.5281/zenodo.25873505">10.5281/zenodo.25873505</a>) ships the complete six-module Python verification suite
+        <code>verify_paperB.py</code> (including the zero-float audit verifier <code>verify_paperB_v5.py</code> parsing all 23 rows of Table 3 directly from the LaTeX source),
+        the archived SHA-256 manifest <code>base2_10e14_manifest.json</code> of the 16-partition 10<sup>14</sup> base-2 campaign with live tamper-detection tests,
+        and five standalone Rust census programs with logs. All scripts pass with exit status 0 under both <code>python3 -B</code> and <code>python3 -B -O</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>BibTeX</h2>
+      <pre>@misc{LeonParra2027PaperB,
+  author       = {Le{\'o}n Parra, Nicol{\'a}s},
+  title        = {Semiprime Criteria and Hereditary Zeros of the M{\"o}bius Transform of $b^n \bmod n$},
+  year         = {2027},
+  month        = jan,
+  publisher    = {Zenodo},
+  version      = {3.0.0},
+  doi          = {10.5281/zenodo.25873505},
+  url          = {https://doi.org/10.5281/zenodo.25873505}
+}</pre>
+    </section>
+
+    <footer>
+      <a href="../index.html">Nicolás León Parra</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X">0009-0004-0498-426X</a>
+    </footer>
+  </main>
+</body>
+</html>

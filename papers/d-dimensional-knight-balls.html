@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d — Nicolás León Parra</title>
-  <meta name="description" content="Complete characterization of word-metric balls B_d(n), exact distance formula, closed-form binomial count, period-1 growth polynomials with sharp onset n_0(d)=d, and unique volume maximum at d=6 for the d-dimensional knight in Z^d (all d >= 3)." />
+  <meta name="description" content="Complete characterization of exact sumsets nM_d, word-metric balls B_d(n), closed distance formula, period-1 growth polynomials with sharp onset n_0(d)=d, unique volume maximum at d=6, Hall-matching characterization of (a,c)-leapers, and quantitative uniqueness of (1,2)." />
   <link rel="canonical" href="https://nicolas11leon.github.io/papers/d-dimensional-knight-balls.html" />
   <!-- Google Scholar / Highwire Press Metadata -->
   <meta name="citation_title" content="Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d" />
   <meta name="citation_author" content="León Parra, Nicolás" />
   <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
-  <meta name="citation_publication_date" content="2026/12/30" />
-  <meta name="citation_online_date" content="2026/12/30" />
-  <meta name="citation_doi" content="10.5281/zenodo.25802375" />
+  <meta name="citation_publication_date" content="2027/01/01" />
+  <meta name="citation_online_date" content="2027/01/01" />
+  <meta name="citation_doi" content="10.5281/zenodo.25873621" />
   <meta name="citation_pdf_url" content="https://nicolas11leon.github.io/papers/d-dimensional-knight-balls.pdf" />
   <meta name="citation_abstract_html_url" content="https://nicolas11leon.github.io/papers/d-dimensional-knight-balls.html" />
   <meta name="citation_language" content="en" />
-  <meta name="citation_keywords" content="d-dimensional knight; word-metric balls; growth series; lattice polytopes; Benson theorem; Ehrhart enumeration" />
+  <meta name="citation_keywords" content="d-dimensional knight; word-metric balls; growth series; lattice polytopes; Benson theorem; Ehrhart enumeration; iterated sumsets" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,12 +33,16 @@
       "https://scholar.google.com/citations?user=mi3siSQAAAAJ"
     ]
   },
-  "datePublished": "2026-12-30",
+  "datePublished": "2027-01-01",
+  "version": "2.0.0",
   "publisher": {
     "@type": "Organization",
     "name": "Zenodo"
   },
-  "sameAs": "https://doi.org/10.5281/zenodo.25802375",
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.25873621",
+    "https://doi.org/10.5281/zenodo.25802374"
+  ],
   "url": "https://nicolas11leon.github.io/papers/d-dimensional-knight-balls.html",
   "encoding": {
     "@type": "MediaObject",
@@ -80,39 +84,23 @@ body {
 .container { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
 h2 { font-size: 1.25rem; margin: 2.4rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
-h3 { font-size: 1.02rem; margin: 0 0 0.3rem; }
 p { margin: 0.5rem 0 0.9rem; color: var(--muted); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .subtitle { font-size: 1.05rem; color: var(--muted); margin-bottom: 1rem; }
-.pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.4rem; }
-.pill {
-  display: inline-block; padding: 0.32rem 0.72rem; border-radius: 999px;
-  font-size: 0.86rem; font-weight: 500;
-  background: var(--surface); border: 1px solid var(--border); color: var(--text);
-}
-.pill.primary { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-.card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; padding: 1.1rem 1.2rem;
-}
-.card p { font-size: 0.92rem; margin: 0.35rem 0 0.65rem; }
-.meta { font-size: 0.83rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.pub-list { list-style: none; padding: 0; margin: 0; }
-.pub-item {
-  padding: 0.8rem 0; border-bottom: 1px solid var(--border);
-  display: flex; flex-direction: column; gap: 0.25rem;
-}
-.pub-title { font-weight: 600; color: var(--text); font-size: 0.96rem; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 .btn {
   display: inline-block; padding: 0.38rem 0.8rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
   border: 1px solid var(--border); background: var(--surface); color: var(--text);
 }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+pre {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 1rem; overflow-x: auto; font-size: 0.84rem; color: var(--text);
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
 footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
-</style>
+  </style>
 </head>
 <body>
   <main class="container">
@@ -120,12 +108,13 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
     <header>
       <h1>Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in ℤ<sup>d</sup></h1>
       <div class="subtitle">
-        <strong>Nicolás León Parra</strong> (<a href="https://orcid.org/0009-0004-0498-426X">ORCID 0009-0004-0498-426X</a>) · December 30, 2026
+        <strong>Nicolás León Parra</strong> (<a href="https://orcid.org/0009-0004-0498-426X">ORCID 0009-0004-0498-426X</a>) · January 1, 2027 · Deposit Version 2.0.0
       </div>
       <div class="btn-row">
         <a class="btn primary" href="../labs/paper-c.html">Interactive Lab (6 Live Models)</a>
-        <a class="btn" href="d-dimensional-knight-balls.pdf">Download PDF (9 pages)</a>
-        <a class="btn" href="https://doi.org/10.5281/zenodo.25802375">Zenodo DOI: 10.5281/zenodo.25802375</a>
+        <a class="btn" href="d-dimensional-knight-balls.pdf">Download PDF (15 pages)</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25873621">Zenodo DOI: 10.5281/zenodo.25873621</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25802374">Concept DOI: 10.5281/zenodo.25802374</a>
         <a class="btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Lean 4 Formalization (CI Verified)</a>
       </div>
     </header>
@@ -133,30 +122,59 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
     <section>
       <h2>Abstract</h2>
       <p>
-        Let d ≥ 3 and let M<sub>d</sub> ⊂ ℤ<sup>d</sup> be the set of 4d(d − 1) d-dimensional knight moves, consisting of all signed permutations of (2, 1, 0, …, 0).
-        We determine the word-metric balls B<sub>d</sub>(n) and exact distances dist<sub>d</sub>(0, x) in the Cayley graph of (ℤ<sup>d</sup>, M<sub>d</sub>) for every d ≥ 3.
-        Let o(x) denote the number of odd coordinates of x ∈ ℤ<sup>d</sup> and define
-        F<sub>n</sub><sup>(d)</sup> := &#123;x ∈ ℤ<sup>d</sup> : ‖x‖<sub>∞</sub> ≤ 2n, ‖x‖<sub>1</sub> ≤ 3n, o(x) ≤ n, o(x) ≡ n (mod 2)&#125;.
-        We prove that B<sub>d</sub>(n) = F<sub>n</sub><sup>(d)</sup> ⊔ F<sub>n−1</sub><sup>(d)</sup> for all n ≥ 3 (and B<sub>d</sub>(2) = F<sub>2</sub><sup>(d)</sup> ⊔ M<sub>d</sub>).
+        Let <em>d</em> ≥ 3 and let <em>M</em><sub><em>d</em></sub> ⊂ ℤ<sup><em>d</em></sup> be the set of 4<em>d</em>(<em>d</em> − 1) <em>d</em>-dimensional knight moves,
+        consisting of all signed permutations of (2, 1, 0, …, 0). We determine the exact word-metric distances dist<sub><em>d</em></sub>(0, <em>x</em>),
+        exact-length <em>n</em>-fold sumsets <em>nM</em><sub><em>d</em></sub>, closed balls <em>B</em><sub><em>d</em></sub>(<em>n</em>) = <em>n</em>(<em>M</em><sub><em>d</em></sub> ∪ &#123;0&#125;),
+        and exact Khovanskii polynomial thresholds in the Cayley graph of (ℤ<sup><em>d</em></sup>, <em>M</em><sub><em>d</em></sub>) for every <em>d</em> ≥ 3.
+        Letting <em>o</em>(<em>x</em>) denote the number of odd coordinates of <em>x</em> ∈ ℤ<sup><em>d</em></sup> and
+        <em>F</em><sub><em>n</em></sub><sup>(<em>d</em>)</sup> := &#123;<em>x</em> ∈ ℤ<sup><em>d</em></sup> : ‖<em>x</em>‖<sub>∞</sub> ≤ 2<em>n</em>, ‖<em>x</em>‖<sub>1</sub> ≤ 3<em>n</em>, <em>o</em>(<em>x</em>) ≤ <em>n</em>, <em>o</em>(<em>x</em>) ≡ <em>n</em> (mod 2)&#125;,
+        we prove <em>nM</em><sub><em>d</em></sub> = <em>F</em><sub><em>n</em></sub><sup>(<em>d</em>)</sup> for all <em>n</em> ≥ 2 and
+        <em>B</em><sub><em>d</em></sub>(<em>n</em>) = <em>nM</em><sub><em>d</em></sub> ⊔ (<em>n</em> − 1)<em>M</em><sub><em>d</em></sub> for all <em>n</em> ≥ 1.
       </p>
       <p>
-        It follows that dist<sub>d</sub>(0, ±e<sub>i</sub>) = 3 for the 2d standard basis vectors, while for every other nonzero x ∈ ℤ<sup>d</sup>,
-        dist<sub>d</sub>(0, x) equals m(x) or m(x) + 1 according to parity, where m(x) := max(⌈‖x‖<sub>∞</sub>/2⌉, ⌈‖x‖<sub>1</sub>/3⌉, o(x)).
-        Counting the parity-filtered cross-polytope minus its 2d pairwise-disjoint tips, together with the odd-coordinate defect, yields a closed-form binomial formula
-        for |B<sub>d</sub>(n)| valid for every d ≥ 3 and every n ≥ 0. For n ≥ d, the odd-coordinate constraint becomes redundant, proving eventual period 1 in Benson's rationality
-        theorem with sharp threshold n<sub>0</sub>(d) = d (exact shortfall 2<sup>d</sup> C(2d − 3, d) for d ≥ 4, and 14 for d = 3), universal (1 + x)-factored generating function
-        (1 + x) P<sub>d</sub>(x) / (1 − x)<sup>d+1</sup> of degree 2d − 1, and move-polytope volume V<sub>d</sub> = 2<sup>d</sup>(3<sup>d</sup> − d)/d! attaining its unique global maximum at d = 6 (V<sub>6</sub> = 964/15).
+        Hence dist<sub><em>d</em></sub>(0, ±<em>e</em><sub><em>i</em></sub>) = 3 for the 2<em>d</em> unit vectors, while every other nonzero <em>x</em> ∈ ℤ<sup><em>d</em></sup>
+        has distance <em>m</em>(<em>x</em>) or <em>m</em>(<em>x</em>) + 1 by parity, with <em>m</em>(<em>x</em>) := max(⌈‖<em>x</em>‖<sub>∞</sub>/2⌉, ⌈‖<em>x</em>‖<sub>1</sub>/3⌉, <em>o</em>(<em>x</em>)).
+        Counting the parity-filtered cross-polytope minus its 2<em>d</em> disjoint tips together with the odd-coordinate defect yields a closed-form binomial formula
+        for |<em>nM</em><sub><em>d</em></sub>| and |<em>B</em><sub><em>d</em></sub>(<em>n</em>)| valid for all <em>d</em> ≥ 3 and <em>n</em> ≥ 0, explicit degree-<em>d</em> growth polynomials,
+        and sharp linear onset thresholds: |<em>nM</em><sub><em>d</em></sub>| = <em>Q</em><sub><em>d</em></sub>(<em>n</em>) from <em>n</em> ≥ <em>d</em> − 1 and
+        |<em>B</em><sub><em>d</em></sub>(<em>n</em>)| = <em>Q</em><sub><em>d</em></sub>(<em>n</em>) + <em>Q</em><sub><em>d</em></sub>(<em>n</em> − 1) from <em>n</em><sub>0</sub>(<em>d</em>) = <em>d</em>,
+        both failing one step earlier by the common shortfall Δ<sub><em>d</em></sub> = 2<sup><em>d</em></sup> C(2<em>d</em> − 3, <em>d</em>) (<em>d</em> ≥ 4; Δ<sub>3</sub> = 14).
+        The ball generating function factors universally as (1 + <em>x</em>)<em>P</em><sub><em>d</em></sub>(<em>x</em>) / (1 − <em>x</em>)<sup><em>d</em>+1</sup>, where <em>P</em><sub><em>d</em></sub> ∈ ℤ[<em>x</em>]
+        has degree 2<em>d</em> − 1, leading coefficient (−1)<sup><em>d</em></sup>Δ<sub><em>d</em></sub>, and penultimate coefficient of opposite sign (−1)<sup><em>d</em>+1</sup>;
+        the leading coefficient of |<em>B</em><sub><em>d</em></sub>(<em>n</em>)| is <em>V</em><sub><em>d</em></sub> = 2<sup><em>d</em></sup>(3<sup><em>d</em></sup> − <em>d</em>)/<em>d</em>! = Vol<sub><em>d</em></sub>(conv(<em>M</em><sub><em>d</em></sub>)),
+        attaining its unique global maximum at <em>d</em> = 6 (<em>V</em><sub>6</sub> = 964/15).
+        Finally, we establish an exact Hall-matching characterization of <em>nM</em><sub><em>d</em></sub><sup>(<em>a</em>,<em>c</em>)</sup> for coprime (<em>a</em>, <em>c</em>)-leapers
+        (1 ≤ <em>a</em> &lt; <em>c</em>, <em>a</em> + <em>c</em> odd) and prove quantitative uniqueness of (1, 2): for every (<em>a</em>, <em>c</em>) ≠ (1, 2),
+        the defect from the natural norm-and-parity region is Θ<sub><em>d</em>,<em>a</em>,<em>c</em></sub>(<em>n</em><sup><em>d</em>−1</sup>) and eventually equals a polynomial of exact degree <em>d</em> − 1.
       </p>
     </section>
 
     <section>
       <h2>Verification &amp; Formalization</h2>
       <p>
-        The Zenodo archive (<a href="https://doi.org/10.5281/zenodo.25802375">10.5281/zenodo.25802375</a>) includes the standalone Python standard-library verifier <code>verify_paperC.py</code>
-        (zero external dependencies, exit status 0 under both <code>python3 -B</code> and <code>python3 -B -O</code>). In Lean 4 (v4.37.1, zero <code>sorry</code>, standard axioms only,
-        <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Nicolas11Leon/nicolian-theory-lean</a>), Wave 4 machine-checks the move invariants (<code>W4.1</code>), all 13 explicit base decompositions (<code>W4.2</code>),
-        the universal constructive inductive reduction for all d ≥ 3 and n ≥ 3 (<code>W4.3</code>), and the arithmetic/algebraic kernels of saturation, pairwise tip disjointness, the 3D polynomial identity, and the volume-ratio peak at d = 6 (<code>W4.4</code>–<code>W4.7</code>).
+        The Zenodo archive (<a href="https://doi.org/10.5281/zenodo.25873621">10.5281/zenodo.25873621</a>, superseding v1.0.0 <code>25802375</code> under Concept DOI
+        <a href="https://doi.org/10.5281/zenodo.25802374">10.5281/zenodo.25802374</a>) includes the standalone Python standard-library verifier <code>verify_paperC.py</code>
+        (zero external dependencies, parsing Tables 2, 4, and 5 directly from the LaTeX source, ungrouped full-lattice BFS across ℤ<sup>3</sup>–ℤ<sup>5</sup>,
+        Hall-criterion verification across 35,352 layer endpoints, direct layer-5 witness checks, and the (2, 4) non-coprime control; exit status 0 under both
+        <code>python3 -B</code> and <code>python3 -B -O</code>). In Lean 4 (v4.37.1, zero <code>sorry</code>, standard axioms only,
+        <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Nicolas11Leon/nicolian-theory-lean</a>), Wave 4 machine-checks the move invariants (<code>W4.1</code>),
+        all 13 explicit base decompositions (<code>W4.2</code>), the universal constructive inductive reduction for all <em>d</em> ≥ 3 and <em>n</em> ≥ 3 (<code>W4.3</code>),
+        and the arithmetic/algebraic kernels of saturation, pairwise tip disjointness, the 3D polynomial identity, and the volume-ratio peak at <em>d</em> = 6 (<code>W4.4</code>–<code>W4.7</code>).
       </p>
+    </section>
+
+    <section>
+      <h2>BibTeX</h2>
+      <pre>@misc{LeonParra2027PaperC,
+  author       = {Le{\'o}n Parra, Nicol{\'a}s},
+  title        = {Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the $d$-Dimensional Knight in $\mathbb{Z}^d$},
+  year         = {2027},
+  month        = jan,
+  publisher    = {Zenodo},
+  version      = {2.0.0},
+  doi          = {10.5281/zenodo.25873621},
+  url          = {https://doi.org/10.5281/zenodo.25873621}
+}</pre>
     </section>
 
     <footer>

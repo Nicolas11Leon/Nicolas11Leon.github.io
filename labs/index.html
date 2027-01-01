@@ -57,8 +57,8 @@
   <main class="obs-wrap">
     <section class="obs-hero">
       <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
-        <span class="badge live" data-es="33/33 PAPERS EN VIVO · 100% INTERACTIVO" data-en="33/33 PAPERS LIVE · 100% INTERACTIVE">33/33 PAPERS EN VIVO · 100% INTERACTIVO</span>
-        <span class="badge doi" data-es="26 DOIs Zenodo · WebAudio + BigInt Exacto" data-en="26 Zenodo DOIs · WebAudio + Exact BigInt">26 DOIs Zenodo · WebAudio + BigInt</span>
+        <span class="badge live" data-es="33/33 PAPERS EN VIVO · 100% INTERACTIVO" data-en="33/33 PAPERS LIVE · 100% INTERACTIVE">33/33 PAPERS EN VIVO · 100% INTERACTIVE</span>
+        <span class="badge doi" data-es="28 DOIs Zenodo · WebAudio + BigInt Exacto" data-en="28 Zenodo DOIs · WebAudio + Exact BigInt">28 DOIs Zenodo · WebAudio + BigInt</span>
         <span class="badge lean" data-es="35 Teoremas en Lean 4 CI" data-en="35 Theorems in Lean 4 CI">35 Teoremas en Lean 4 CI</span>
       </div>
       <h1 data-es="Observatorio Matemático Interactivo" data-en="Interactive Mathematical Observatory">Observatorio Matemático Interactivo</h1>
@@ -87,9 +87,9 @@
       {
         id: 'Paper C', status: 'live', area: 'combinatorics', url: 'paper-c.html', models: 6,
         title: 'Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d',
-        es: 'Bolas, distancia exacta, periodo 1 en Benson (umbral d), factorización (1+x) y volumen máximo único en dimensión 6 para el caballo en Z^d (∀ d ≥ 3).',
-        en: 'Exact balls, distance formula, period-1 Benson theorem (sharp onset d), (1+x) generating-function factorization, and unique volume maximum in dimension 6 (∀ d ≥ 3).',
-        doi: '10.5281/zenodo.25802375', pdf: '../papers/d-dimensional-knight-balls.pdf',
+        es: 'Bolas, distancia exacta, periodo 1 en Benson (umbral d), factorización (1+x), volumen máximo único en dimensión 6, criterio de Hall y unicidad cuantitativa de (1, 2) entre saltadores (a, c).',
+        en: 'Exact balls, distance formula, period-1 Benson onset d, (1+x) factorization, unique volume maximum at d = 6, Hall-matching criterion, and quantitative uniqueness of (1, 2) among (a, c)-leapers.',
+        doi: '10.5281/zenodo.25873621', pdf: '../papers/d-dimensional-knight-balls.pdf',
         lean: 'W4.1–W4.7 (7/7)', oeis: 'Cf. A018836, A018842', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
       },
       {
@@ -269,17 +269,19 @@
       },
       {
         id: 'Paper A', status: 'live', area: 'irreducibles', url: 'paper-a.html', models: 6,
-        title: 'Carry Sieves, No-Carry Polytopes, and Bounded-Precision Irreducibles (Consolidated Flagship)',
-        es: 'Cribas continuas en bases reales (3/2, φ, 1+√2, π), politopo Vol(P_k)=2^-(k-1), escalera diádica alternante y gigante CF a_9.',
-        en: 'Real-base carry sieves, no-carry polytope Vol(P_k)=2^-(k-1), alternating dyadic ladder, bilateral swap, and giant CF a_9.',
+        title: 'Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders',
+        es: 'Cribas continuas en bases reales, transición de pureza prima de escaleras diádicas en d(N) = 1 + ½ log₂(ln ln N) + O(1) (puro hasta 88,731,750), politopos Vol(P_k)=2^-(k-1) (101 cámaras) y gigante CF a_9.',
+        en: 'Real-base carry sieves, uniform dyadic-ladder prime-purity transition at d(N) = 1 + ½ log₂(ln ln N) + O(1) (prime-pure through 88,731,750), polytopes Vol(P_k)=2^-(k-1) (101 chambers), and giant CF a_9.',
+        doi: '10.5281/zenodo.25873496', pdf: '../papers/carry-sieves-bounded-precision-irreducibles.pdf',
         lean: 'W3.1, W3.5', oeis: 'Cf. A355514, A355515', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
       },
       {
         id: 'Paper B', status: 'live', area: 'modular', url: 'paper-b.html', models: 6,
-        title: 'Möbius–Teichmüller Zeros, Z[√2] Knights, and Penney-Base Gaussian Norms (Consolidated Flagship)',
-        es: 'Ausencia de ceros gemelos, caballos coprimos en Z[√2] (ley 2^(ω-1)), plano complejo de Penney (-1+i) y partición Fermat + Gauss–Mersenne.',
-        en: 'No regular twin-prime zeros, Z[√2] coprime knights (2^(ω-1) law), Penney complex plane (-1+i), and Fermat + Gaussian–Mersenne split.',
-        lean: 'W2.9, W3.2 (kernel), W3.6–W3.7', oeis: 'Cf. A019434, A182300', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
+        title: 'Semiprime Criteria and Hereditary Zeros of the Möbius Transform of b^n mod n',
+        es: 'Criterio universal para semiprimos, cierre sub-base, caballos coprimos en Z[√2] (ley 2^(ω-1)), caracterización exacta de la clase hereditaria H con cota incondicional X^0.7156 (Lichtman) y plano de Penney.',
+        en: 'Universal semiprime criterion, straddling closure, Z[√2] coprime knights (2^(ω-1) law), exact characterization of the hereditary zero class H with unconditional X^0.7156 bound (Lichtman), and Penney plane.',
+        doi: '10.5281/zenodo.25873505', pdf: '../papers/mobius-teichmuller-zeros.pdf',
+        lean: 'W2.9, W3.2 (kernel), W3.6–W3.7', oeis: 'Cf. A173572, A124240, A019434, A182300', repo: 'https://github.com/Nicolas11Leon/nicolian-theory-lean'
       },
       {
         id: 'P33', status: 'live', area: 'music', url: 'p33.html', models: 5,

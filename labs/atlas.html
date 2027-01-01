@@ -403,7 +403,7 @@
           <h2 data-es="Escala exacta del Observatorio por dominio y ola de desarrollo" data-en="Exact Observatory scale across domains and chronological waves">Escala exacta por dominio y ola</h2>
           <div class="math-formula">
             33 Observatory Labs (32 papers + ATLAS) &nbsp;·&nbsp; 126 Interactive Models &nbsp;·&nbsp; 7 Domains<br/>
-            25 Zenodo DOIs (P01–P25) + 1 (Paper C) = 26 DOIs &nbsp;·&nbsp; OEIS A403095 &nbsp;·&nbsp; 35 Lean 4 CI &nbsp;·&nbsp; ceexp v4.2.1
+            25 Zenodo DOIs (P01–P25) + 3 Flagships (A, B, C) = 28 DOIs &nbsp;·&nbsp; OEIS A403095 &nbsp;·&nbsp; 35 Lean 4 CI &nbsp;·&nbsp; ceexp v4.2.1
           </div>
           <p data-es="Haz clic sobre cualquier barra del gráfico o tarjeta de dominio inferior para abrir directamente los laboratorios pertenecientes a esa disciplina." data-en="Click any bar on the chart or any domain pill below to inspect its exact papers and jump straight into their live interactive laboratories."></p>
         </article>
@@ -587,18 +587,18 @@
         en: 'Highly composite numbers (A002182), Carmichael inverse law λ(n)|n, Fermat diagonal trap, and Mersenne peaks.' },
 
       // Wave 4 (Flagships & Extensions)
-      { id: 'Paper A', wave: 4, domain: 'irreducibles', url: 'paper-a.html', models: 6, lean: 'W3.1, W3.5', oeis: 'Cf. A355514, A355515', cx: 0.66, cy: 0.22,
-        title: 'Carry Sieves, No-Carry Polytopes, and Bounded-Precision Irreducibles (Consolidated Flagship)',
-        es: 'Cribas de acarreos en bases reales, politopo sin acarreo Vol(P_k) = 2^{-(k-1)}, escalera diádica alternante y gigante CF a_9.',
-        en: 'Real-base carry sieves, no-carry polytope Vol(P_k) = 2^{-(k-1)}, alternating dyadic ladder, and giant CF a_9.' },
-      { id: 'Paper B', wave: 4, domain: 'modular', url: 'paper-b.html', models: 6, lean: 'W2.9, W3.2, W3.6–W3.7', oeis: 'Cf. A019434, A182300', cx: 0.70, cy: 0.86,
-        title: 'Möbius–Teichmüller Zeros, Z[√2] Knights, and Penney-Base Gaussian Norms (Consolidated Flagship)',
-        es: 'Imposibilidad de ceros gemelos regulares, caballos coprimos en Z[√2] (ley 2^{ω−1}) y plano complejo de Penney (−1+i).',
-        en: 'Impossibility of regular twin-prime zeros, Z[√2] coprime knights (2^{ω−1} law), and Penney complex plane (−1+i).' },
-      { id: 'Paper C', wave: 4, domain: 'combinatorics', url: 'paper-c.html', models: 6, doi: '10.5281/zenodo.25802375', lean: 'W4.1–W4.7 (7/7)', oeis: 'Cf. A018836, A018842', cx: 0.12, cy: 0.84,
+      { id: 'Paper A', wave: 4, domain: 'irreducibles', url: 'paper-a.html', models: 6, doi: '10.5281/zenodo.25873496', lean: 'W3.1, W3.5', oeis: 'Cf. A355514, A355515', cx: 0.66, cy: 0.22,
+        title: 'Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders',
+        es: 'Cribas continuas en bases reales, transición uniforme de escaleras diádicas en d(N) = 1 + ½ log₂(ln ln N), politopos Vol(P_k) = 2^{-(k-1)} (101 cámaras) y gigante CF a_9.',
+        en: 'Real-base carry sieves, uniform dyadic-ladder prime-purity transition at d(N) = 1 + ½ log₂(ln ln N), polytopes Vol(P_k) = 2^{-(k-1)} (101 chambers), and giant CF a_9.' },
+      { id: 'Paper B', wave: 4, domain: 'modular', url: 'paper-b.html', models: 6, doi: '10.5281/zenodo.25873505', lean: 'W2.9, W3.2, W3.6–W3.7', oeis: 'Cf. A173572, A124240, A019434, A182300', cx: 0.70, cy: 0.86,
+        title: 'Semiprime Criteria and Hereditary Zeros of the Möbius Transform of b^n mod n',
+        es: 'Criterio universal para semiprimos, caballos en Z[√2] (2^{ω−1}), caracterización de la clase hereditaria H con cota X^{0.7156} (Lichtman) y plano de Penney (−1+i).',
+        en: 'Universal semiprime criterion, Z[√2] knights (2^{ω−1}), exact hereditary zero class H with unconditional X^{0.7156} bound (Lichtman), and Penney plane (−1+i).' },
+      { id: 'Paper C', wave: 4, domain: 'combinatorics', url: 'paper-c.html', models: 6, doi: '10.5281/zenodo.25873621', lean: 'W4.1–W4.7 (7/7)', oeis: 'Cf. A018836, A018842', cx: 0.12, cy: 0.84,
         title: 'Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the d-Dimensional Knight in Z^d',
-        es: 'Bolas exactas, distancia cerrada, periodo 1 en Benson desde n₀(d) = d, factor (1+x) y pico único de volumen V₆ = 964/15.',
-        en: 'Exact word-metric balls, closed distance formula, period-1 Benson onset n₀(d) = d, (1+x) factor, and unique volume peak V₆ = 964/15.' },
+        es: 'Bolas exactas, distancia cerrada, periodo 1 en Benson desde n₀(d) = d, pico V₆ = 964/15, criterio de Hall y unicidad cuantitativa de (1, 2) entre saltadores (a, c).',
+        en: 'Exact word-metric balls, closed distance formula, period-1 Benson onset n₀(d) = d, peak V₆ = 964/15, Hall-matching criterion, and quantitative uniqueness of (1, 2) among (a, c)-leapers.' },
       { id: 'P30', wave: 4, domain: 'geometry', url: 'p30.html', models: 4, lean: 'W2.10–W2.12', cx: 0.48, cy: 0.73,
         title: 'Elliptic Divisibility Cascades, Gaussian Roth Threshold, CM Frobenius Traces & Tunnell L-Values',
         es: 'Secuencias de divisibilidad elíptica (EDS), cascada gaussiana en el umbral de Roth μ = 2, Mordell Period-6 y Tunnell.',
@@ -1896,7 +1896,7 @@
       document.getElementById('m4-stack-tiles').innerHTML = `
         <div class="stack-tile"><div class="k">${t('Laboratorios', 'Observatory Labs')}</div><div class="v mono">${totalLabs}</div><div class="d">${t('32 artículos + portal ATLAS', '32 papers + ATLAS portal')}</div></div>
         <div class="stack-tile"><div class="k">${t('Modelos Interactivos', 'Interactive Models')}</div><div class="v mono">${totalModels}</div><div class="d">${t('Aritmética exacta BigInt / Canvas / Audio', 'Exact BigInt / Canvas / WebAudio')}</div></div>
-        <div class="stack-tile"><div class="k">Zenodo DOIs</div><div class="v mono">${p01to25Dois} + 1 = ${totalDois}</div><div class="d">${t('25 en P01–P25 + Paper C (25802375)', '25 across P01–P25 + Paper C (25802375)')}</div></div>
+        <div class="stack-tile"><div class="k">Zenodo DOIs</div><div class="v mono">${p01to25Dois} + ${totalDois - p01to25Dois} = ${totalDois}</div><div class="d">${t('25 en P01–P25 + Papers A, B y C (v7)', '25 across P01–P25 + Flagships A, B & C (v7)')}</div></div>
         <div class="stack-tile"><div class="k">OEIS</div><div class="v mono" style="color:var(--creative-text)">A403095</div><div class="d">${t('Expansión de Engel de Copeland–Erdős', 'Copeland–Erdős Engel expansion')}</div></div>
         <div class="stack-tile"><div class="k">Lean 4 CI</div><div class="v mono" style="color:var(--theory-text)">35 / 35</div><div class="d">${t('v4.37.1 · 0 sorry · axiomas estándar', 'v4.37.1 · 0 sorry · standard axioms')}</div></div>
         <div class="stack-tile"><div class="k">ceexp Stack</div><div class="v mono" style="color:var(--accent)">v4.2.1</div><div class="d">${t('PyPI · Rust + ASM + Python · WASM v4.3.0', 'PyPI · Rust + ASM + Python · WASM v4.3.0')}</div></div>

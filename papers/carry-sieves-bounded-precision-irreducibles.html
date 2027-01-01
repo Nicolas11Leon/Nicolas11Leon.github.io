@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders — Nicolás León Parra</title>
+  <meta name="description" content="Continuous carry sieve S_b, dual mirror sieve M_b, alternating dyadic ladder prime-purity phase transition at d(N) = 1 + (1/2) log_2(ln ln N) + O(1), polyhedral survival regions Vol(P_k) = 2^{-(k-1)}, natural density zero, and bilateral prime-power criteria for b = p^alpha q^beta." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/papers/carry-sieves-bounded-precision-irreducibles.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2027/01/01" />
+  <meta name="citation_online_date" content="2027/01/01" />
+  <meta name="citation_doi" content="10.5281/zenodo.25873496" />
+  <meta name="citation_pdf_url" content="https://nicolas11leon.github.io/papers/carry-sieves-bounded-precision-irreducibles.pdf" />
+  <meta name="citation_abstract_html_url" content="https://nicolas11leon.github.io/papers/carry-sieves-bounded-precision-irreducibles.html" />
+  <meta name="citation_language" content="en" />
+  <meta name="citation_keywords" content="carry sieve; mirror carry sieve; alternating dyadic ladder; non-integer bases; bounded-precision irreducibles; polyhedral volume; one-sided best approximation; AM-GM walls; Lucas sequences" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders",
+  "author": {
+    "@type": "Person",
+    "name": "Nicolás León Parra",
+    "identifier": "https://orcid.org/0009-0004-0498-426X",
+    "url": "https://nicolas11leon.github.io/",
+    "sameAs": [
+      "https://orcid.org/0009-0004-0498-426X",
+      "https://www.wikidata.org/wiki/Q143495948",
+      "https://scholar.google.com/citations?user=mi3siSQAAAAJ"
+    ]
+  },
+  "datePublished": "2027-01-01",
+  "version": "3.0.0",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+  },
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.25873496",
+    "https://doi.org/10.5281/zenodo.25873495"
+  ],
+  "url": "https://nicolas11leon.github.io/papers/carry-sieves-bounded-precision-irreducibles.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://nicolas11leon.github.io/papers/carry-sieves-bounded-precision-irreducibles.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+  </script>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-bg: #eff6ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --border: #1f2937;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-bg: #172554;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; margin: 2.4rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+p { margin: 0.5rem 0 0.9rem; color: var(--muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.subtitle { font-size: 1.05rem; color: var(--muted); margin-bottom: 1rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.btn {
+  display: inline-block; padding: 0.38rem 0.8rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+pre {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 1rem; overflow-x: auto; font-size: 0.84rem; color: var(--text);
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">← Back to Nicolás León Parra</a></p>
+    <header>
+      <h1>Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders</h1>
+      <div class="subtitle">
+        <strong>Nicolás León Parra</strong> (<a href="https://orcid.org/0009-0004-0498-426X">ORCID 0009-0004-0498-426X</a>) · January 1, 2027 · Deposit Version 3.0.0
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="../labs/paper-a.html">Interactive Lab (6 Live Models)</a>
+        <a class="btn" href="carry-sieves-bounded-precision-irreducibles.pdf">Download PDF (30 pages)</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25873496">Zenodo DOI: 10.5281/zenodo.25873496</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25873495">Concept DOI: 10.5281/zenodo.25873495</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Abstract</h2>
+      <p>
+        For any real base <em>b</em> &gt; 1, call a factorization <em>n</em> = <em>dq</em> (1 &lt; <em>d</em> &lt; <em>n</em>) carrying if
+        ⌊log<sub><em>b</em></sub> <em>d</em>⌋ + ⌊log<sub><em>b</em></sub> <em>q</em>⌋ &lt; ⌊log<sub><em>b</em></sub> <em>n</em>⌋.
+        The continuous carry sieve <em>S</em><sub><em>b</em></sub> and its dual mirror sieve <em>M</em><sub><em>b</em></sub> retain the integers <em>n</em> ≥ 2
+        without carrying, respectively without non-carrying, factorizations; at integer and prime bases they recover the bounded-precision irreducibles
+        <em>U</em><sub><em>k</em></sub><sup>(<em>b</em>)</sup> ∩ [2, ∞), <em>D</em><sub><em>k</em></sub><sup>(<em>p</em>)</sup> ∩ [2, ∞), and
+        <em>M</em><sub><em>k</em></sub><sup>(<em>p</em>)</sup> ∩ (<em>p</em><sup><em>k</em></sup>, <em>p</em><sup><em>k</em>+1</sup>).
+      </p>
+      <p>
+        Our main theorem determines the prime-purity phase transition of the alternating dyadic ladder
+        <em>L</em><sub><em>b</em></sub><sup>(<em>d</em>)</sup> := <em>S</em><sub><em>b</em></sub> ∩ <em>M</em><sub><em>b</em><sup>1/2</sup></sub> ∩ <em>S</em><sub><em>b</em><sup>1/4</sup></sub> ∩ ···
+        of depth <em>d</em> ≥ 3. Every composite with Ω(<em>n</em>) ≥ 3 is eliminated unconditionally, semiprime survivors collapse to a right triangle of width
+        <em>w</em> = 2<sup>1−<em>d</em></sup> around (1/3, 1/3), and for any variable depth <em>d</em> = <em>d</em>(<em>N</em>) ≥ 3 the prime purity tends to 1
+        if <em>w</em><sup>2</sup> ln ln <em>N</em> → 0, tends to 0 if <em>w</em><sup>2</sup> ln ln <em>N</em> → ∞, and stays bounded away from 0 and 1 when
+        <em>w</em><sup>2</sup> ln ln <em>N</em> ≍ 1 — locating the transition at <em>d</em>(<em>N</em>) = 1 + ½ log<sub>2</sub>(ln ln <em>N</em>) + <em>O</em>(1)
+        (while at finite depth <em>L</em><sub>3591/3125</sub><sup>(10)</sup> is prime-pure through 88,731,750, with first composite 88,731,751 = 5,039 · 17,609).
+      </p>
+      <p>
+        For single bases, squarefree survival is governed by dual polyhedral survival regions of exact volume 2<sup>−(<em>k</em>−1)</sup>
+        (with explicit boundary, root-coupled volume 1 / (2<sup><em>k</em></sup>(<em>k</em> − 1)<em>k</em>!) for all <em>k</em> ≥ 2, and exact rational <em>k</em> = 5, 6 interior layers),
+        and both <em>S</em><sub><em>b</em></sub> and <em>M</em><sub><em>b</em></sub> have natural density zero with saving
+        <em>O</em><sub><em>b</em></sub>(<em>N</em> ln ln ln <em>N</em> / ln ln <em>N</em>).
+        We also establish opposite first-kind jumps at <em>b</em><sub>0</sub> = <em>p</em><sup>1/<em>k</em></sup>, bilateral prime-power criteria for bases
+        <em>b</em> = <em>p</em><sup>α</sup><em>q</em><sup>β</sup>, coprime-power density zero, integer-base additive/multiplicative structure, and quadratic-irrational Lucas and hyperbolic extinction.
+      </p>
+    </section>
+
+    <section>
+      <h2>Reproducibility &amp; Verification</h2>
+      <p>
+        The Zenodo archive (<a href="https://doi.org/10.5281/zenodo.25873496">10.5281/zenodo.25873496</a>) bundles the six-module verification suite
+        <code>verify_paperA.py</code> (including the 100 % floating-point-free exact rational and big-integer certifier <code>verify_paperA_v5.py</code>),
+        the exported certificate table <code>chambers_k2_k6.json</code> of all 101 positive-volume ordered-simplex chambers for <em>k</em> = 2, …, 6
+        (cross-checked via independent rational barycentric triangulation of 5,307 simplices for <em>k</em> = 2, …, 5),
+        exact 60-digit verification of all 12 dyadic ladder rows parsed directly from the LaTeX source, and archived Rust benchmark logs.
+        All scripts pass with exit status 0 under both <code>python3 -B</code> and <code>python3 -B -O</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>BibTeX</h2>
+      <pre>@misc{LeonParra2027PaperA,
+  author       = {Le{\'o}n Parra, Nicol{\'a}s},
+  title        = {Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders},
+  year         = {2027},
+  month        = jan,
+  publisher    = {Zenodo},
+  version      = {3.0.0},
+  doi          = {10.5281/zenodo.25873496},
+  url          = {https://doi.org/10.5281/zenodo.25873496}
+}</pre>
+    </section>
+
+    <footer>
+      <a href="../index.html">Nicolás León Parra</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X">0009-0004-0498-426X</a>
+    </footer>
+  </main>
+</body>
+</html>

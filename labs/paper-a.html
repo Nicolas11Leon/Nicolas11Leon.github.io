@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paper A Interactive Lab — Real-Base Carry Sieves &amp; Survival Polytopes | Nicolás León Parra</title>
-  <meta name="description" content="Interactive mathematical laboratory for 'Carry Sieves in Real Bases and Bounded-Precision Irreducibles' by Nicolás León Parra: real-base carry sieves S_b and M_b, first-kind discontinuities at p^{1/k}, survival polytopes Vol(P_k)=2^{-(k-1)}, alternating dyadic ladder, semiprime swap duality (A355514/A355515), hyperbolic extinction, and giant ninth CF partial quotient a_9." />
+  <title>Paper A Interactive Lab — Carry Sieves in Real Bases &amp; Dyadic Ladders | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders' (DOI 10.5281/zenodo.25873496) by Nicolás León Parra: real-base carry sieves S_b and M_b, variable-depth prime-purity transition at d(N) = 1 + (1/2) log_2(ln ln N) + O(1), survival polytopes Vol(P_k)=2^{-(k-1)} (101 chambers), first-kind discontinuities at p^{1/k}, semiprime swap duality, hyperbolic extinction, and giant ninth CF partial quotient a_9." />
   <link rel="canonical" href="https://nicolas11leon.github.io/labs/paper-a.html" />
-  <meta name="citation_title" content="Carry Sieves in Real Bases and Bounded-Precision Irreducibles: Exact Extension, Survival Polytopes, First-Kind Discontinuities, and Prime Powers" />
+  <meta name="citation_title" content="Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders" />
   <meta name="citation_author" content="León Parra, Nicolás" />
   <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
-  <meta name="citation_publication_date" content="2026/12/29" />
+  <meta name="citation_publication_date" content="2027/01/01" />
+  <meta name="citation_doi" content="10.5281/zenodo.25873496" />
+  <meta name="citation_pdf_url" content="https://nicolas11leon.github.io/papers/carry-sieves-bounded-precision-irreducibles.pdf" />
+  <meta name="citation_abstract_html_url" content="https://nicolas11leon.github.io/papers/carry-sieves-bounded-precision-irreducibles.html" />
   <meta name="citation_language" content="en" />
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "Carry Sieves in Real Bases and Bounded-Precision Irreducibles: Exact Extension, Survival Polytopes, First-Kind Discontinuities, and Prime Powers",
+  "headline": "Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders",
   "author": {
     "@type": "Person",
     "name": "Nicolás León Parra",
@@ -27,7 +30,8 @@
       "https://scholar.google.com/citations?user=mi3siSQAAAAJ"
     ]
   },
-  "datePublished": "2026-12-29",
+  "datePublished": "2027-01-01",
+  "sameAs": "https://doi.org/10.5281/zenodo.25873496",
   "url": "https://nicolas11leon.github.io/labs/paper-a.html",
   "isPartOf": {
     "@type": "WebSite",
@@ -47,6 +51,8 @@
       </a>
       <div class="obs-controls">
         <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="../papers/carry-sieves-bounded-precision-irreducibles.pdf" target="_blank" rel="noopener">PDF (30 pp.)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25873496" target="_blank" rel="noopener">Zenodo DOI</a>
         <a class="obs-btn" href="atlas.html">Atlas 33×33</a>
         <a class="obs-btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4</a>
         <button id="btn-lang" class="obs-btn">EN / ES</button>
@@ -62,11 +68,13 @@
         <span class="badge lean" data-es="Lean 4: W3.5 + 13 teoremas P29 (W3.1 en revisión de dominio ≥1)" data-en="Lean 4: W3.5 + 13 P29 theorems (W3.1 ≥1 domain fix tracked)">Lean 4: W3.5 + P29</span>
         <span class="badge oeis">Cf. OEIS A355514, A355515</span>
       </div>
-      <h1>Carry Sieves in Real Bases and Bounded-Precision Irreducibles: Exact Extension, Survival Polytopes, First-Kind Discontinuities, and Prime Powers</h1>
-      <p class="lead" data-es="¿Qué ocurre cuando extiendes los irreducibles de precisión acotada (<code>D_k^(b)</code> y su espejo <code>M_k^(b)</code>) desde bases enteras hasta <strong>cualquier base real b &gt; 1</strong> como <code>3/2</code>, <code>φ</code>, <code>e</code> o <code>π</code>? Una criba continua cuya intersección es exactamente los primos <code>S_b ∩ M_b = ℙ</code>, politopos de volumen <code>2^(−(k−1))</code>, una escalera diádica que aniquila todo compuesto con <code>Ω(n) ≥ 3</code> y un cociente parcial gigante <code>a₉</code> de más de mil dígitos." data-en="What happens when you extend bounded-precision irreducibles (<code>D_k^(b)</code> and its mirror <code>M_k^(b)</code>) from integer bases to <strong>any real base b &gt; 1</strong> such as <code>3/2</code>, <code>φ</code>, <code>e</code>, or <code>π</code>? A continuous carry sieve whose intersection is identically the primes <code>S_b ∩ M_b = ℙ</code>, survival polytopes of exact volume <code>2^(−(k−1))</code>, an alternating dyadic ladder that eliminates every composite with <code>Ω(n) ≥ 3</code>, and a giant ninth CF partial quotient <code>a₉</code> exceeding 1,295 digits."></p>
+      <h1>Carry Sieves in Real Bases and the Prime-Purity Transition of Dyadic Ladders</h1>
+      <p class="lead" data-es="¿Qué ocurre cuando extiendes los irreducibles de precisión acotada (<code>D_k^(b)</code> y su espejo <code>M_k^(b)</code>) desde bases enteras hasta <strong>cualquier base real b &gt; 1</strong> como <code>3/2</code>, <code>φ</code>, <code>e</code> o <code>π</code>? Una criba continua cuya intersección es exactamente los primos <code>S_b ∩ M_b = ℙ</code>, politopos de volumen <code>2^(−(k−1))</code> (101 cámaras certificadas), una escalera diádica con <strong>transición de fase uniforme en d(N) = 1 + ½ log₂(ln ln N) + O(1)</strong> (pura en primos hasta <code>88,731,750</code> en profundidad 10) y un cociente parcial gigante <code>a₉</code> de más de mil dígitos." data-en="What happens when you extend bounded-precision irreducibles (<code>D_k^(b)</code> and its mirror <code>M_k^(b)</code>) from integer bases to <strong>any real base b &gt; 1</strong> such as <code>3/2</code>, <code>φ</code>, <code>e</code>, or <code>π</code>? A continuous carry sieve whose intersection is identically the primes <code>S_b ∩ M_b = ℙ</code>, survival polytopes of exact volume <code>2^(−(k−1))</code> (101 exported chambers), an alternating dyadic ladder with a <strong>uniform prime-purity phase transition at d(N) = 1 + ½ log₂(ln ln N) + O(1)</strong> (prime-pure through <code>88,731,750</code> at depth 10), and a giant ninth CF partial quotient <code>a₉</code> exceeding 1,295 digits."></p>
 
       <div class="provenance-bar">
-        <span class="badge doi" data-es="Flagship Consolidado (P26 + P28 + P29)" data-en="Consolidated Flagship (P26 + P28 + P29)">Flagship Consolidado</span>
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25873496" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25873496</a>
+        <a class="badge" href="../papers/carry-sieves-bounded-precision-irreducibles.pdf" target="_blank" rel="noopener" data-es="Descargar Paper Formal (PDF, 30 pp.)" data-en="Download Formal Paper (PDF, 30 pp.)">Descargar Paper Formal (PDF, 30 pp.)</a>
+        <a class="badge" href="../papers/carry-sieves-bounded-precision-irreducibles.html" data-es="Ficha Académica &amp; BibTeX" data-en="Academic Summary &amp; Citation">Ficha Académica &amp; BibTeX</a>
         <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener">Lean 4: W3.5 &amp; P29</a>
         <a class="badge oeis" href="https://oeis.org/A355514" target="_blank" rel="noopener">OEIS A355514</a>
         <a class="badge oeis" href="https://oeis.org/A355515" target="_blank" rel="noopener">OEIS A355515</a>
@@ -324,8 +332,8 @@
     </section>
 
     <footer class="obs-footer">
-      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
-      <div>Flagship Paper A · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+      <div>© 2026–2027 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25873496" target="_blank" rel="noopener">10.5281/zenodo.25873496</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
     </footer>
   </main>
 
