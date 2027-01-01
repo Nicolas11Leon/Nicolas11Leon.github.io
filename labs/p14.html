@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P14 Interactive Lab — F₂-Subspace Cut Polytopes, Arithmetic Borwein Integrals &amp; Eternal Polygon Locking | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Polytope Volumes of F_2-Subspace Corner Laws, Exact Arithmetic Borwein Integrals, Geometric Anti-Randomness Invariants, and Eternal Polygon Phase-Locking' (DOI 10.5281/zenodo.25462832) by Nicolás León Parra: exact arithmetic Borwein breakdown vs eternal pi/2 auditor, F_2-subspace cut-polytope volume calculator (h_gamma_s, CUT(K_{1,1,k}), sharpness (6,10,15)), rotatable 3D stealth-order torus projection ({k^2 phi} vs i.i.d.), and animated eternal finite-slip polygon phase-locking." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p14.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Polytope Volumes of F₂-Subspace Corner Laws, Exact Arithmetic Borwein Integrals, Geometric Anti-Randomness Invariants, and Eternal Polygon Phase-Locking" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25462832" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Polytope Volumes of F₂-Subspace Corner Laws, Exact Arithmetic Borwein Integrals, Geometric Anti-Randomness Invariants, and Eternal Polygon Phase-Locking",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25462832",
+    "url": "https://nicolas11leon.github.io/labs/p14.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;
+      margin-bottom: 0.9rem;
+    }
+    .table-scroll {
+      max-height: 280px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .table-scroll tr.clickable { cursor: pointer; }
+    .table-scroll tr.clickable:hover { background: var(--accent-soft); }
+    .table-scroll tr.selected-row { background: var(--creative-bg); font-weight: 700; }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.52rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.14); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.42); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.theory { background: var(--theory-bg); color: var(--theory-text); border: 1px solid var(--theory-border); }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.78rem; color: var(--muted);
+      margin-top: 0.55rem; justify-content: center;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 4px; vertical-align: middle;
+    }
+    .verdict-box {
+      border-radius: 14px; padding: 0.9rem 1.1rem; margin: 0.7rem 0 0.95rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.eternal { background: var(--diff-bg); border-color: var(--diff-border); }
+    .verdict-box.broken { background: var(--creative-bg); border-color: var(--creative-border); }
+    .verdict-box.alert { background: rgba(220, 38, 38, 0.10); border-color: rgba(220, 38, 38, 0.36); }
+    .verdict-box h4 { margin: 0 0 0.25rem; font-size: 0.95rem; color: var(--text); }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P14" data-en="Mathematical Observatory · P14">Observatorio Matemático · P14</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25462832" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/polytope-volumes-borwein-integrals-and-polygon-locking/verify_geom_borwein.py" target="_blank" rel="noopener">verify_geom_borwein.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P14 EN VIVO · 3 MODELOS EXACTOS" data-en="● LIVE P14 · 3 EXACT MODELS">● P14 EN VIVO · 3 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25462832</span>
+        <span class="badge lean" data-es="Unificación por Símplices de Esquina" data-en="L¹ Corner-Simplex Unification">Unificación por Símplices de Esquina</span>
+      </div>
+      <h1>Polytope Volumes of 𝔽<sub>2</sub>-Subspace Corner Laws, Exact Arithmetic Borwein Integrals, Geometric Anti-Randomness Invariants, and Eternal Polygon Phase-Locking</h1>
+      <p class="lead" data-es="Una misma geometría de <strong>recorte de símplices de esquina L¹</strong> une cuatro territorios: (1) <strong>integrales aritméticas de Borwein</strong> con rupturas racionales exactas (<code>1/21,600</code> en primos, <code>1/31,104</code> en Fibonacci multiplicativo, <code>70/82</code> dígitos en primos impares) frente a seis familias <strong>eternas iguales a π/2</strong> (incluyendo Aquiles con <code>Σ 1/n ≈ 0.06913 &lt; 1</code>); (2) <strong>politopos de corte 𝔽₂</strong> (demihipercubos <code>1 − 2^{s−1}/s!</code>, hub-joins <code>k!/(2k+1)!!</code> y el contraejemplo agudo <code>(6,10,15) → 0</code>); (3) <strong>orden furtivo 3D</strong> donde <code>{k²φ}</code> imita a i.i.d. en <code>V_disk/π = 11/36</code> pero colapsa en un plano de Marsaglia; y (4) <strong>bloqueo eterno de polígonos</strong> con exactamente <code>1, 2</code> o <code>3</code> deslizamientos para toda la eternidad." data-en="A single geometry of <strong>L¹ corner-simplex slicing</strong> unifies four domains: (1) <strong>exact arithmetic Borwein integrals</strong> with sharp rational breakdowns (<code>1/21,600</code> on primes, <code>1/31,104</code> on multiplicative Fibonacci, <code>70/82</code>-digit odd primes) versus six <strong>eternal π/2 families</strong> (including Achilles numbers with <code>Σ 1/n ≈ 0.06913 &lt; 1</code>); (2) <strong>𝔽₂-subspace cut polytopes</strong> (demihypercubes <code>1 − 2^{s−1}/s!</code>, hub-joins <code>k!/(2k+1)!!</code>, and sharpness counterexample <code>(6,10,15) → 0</code>); (3) <strong>3D stealth order</strong> where <code>{k²φ}</code> mimics i.i.d. at <code>V_disk/π = 11/36</code> while collapsing onto a Marsaglia plane; and (4) <strong>eternal polygon phase-locking</strong> with strictly <code>1, 2</code>, or <code>3</code> slips forever."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25462832" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25462832</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/polytope-volumes-borwein-integrals-and-polygon-locking/verify_geom_borwein.py" target="_blank" rel="noopener" data-es="✓ Verificador: papers/polytope-volumes-borwein-integrals-and-polygon-locking/verify_geom_borwein.py" data-en="✓ Verifier: papers/polytope-volumes-borwein-integrals-and-polygon-locking/verify_geom_borwein.py">✓ Verificador: verify_geom_borwein.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Integrales Aritméticas de Borwein: Ruptura vs π/2 Eterno" data-en="1. Exact Arithmetic Borwein Integrals: Finite Break vs Eternal π/2">1. Integrales Aritméticas de Borwein</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Politopos de Corte 𝔽₂ &amp; Orden Furtivo 3D" data-en="2. 𝔽₂-Subspace Cut Polytopes &amp; 3D Stealth Order">2. Politopos 𝔽₂ &amp; Orden Furtivo 3D</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Bloqueo Eterno de Polígonos con Deslizamientos Finitos" data-en="3. Eternal Finite-Slip Polygon Phase-Locking">3. Bloqueo Eterno de Polígonos</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: ARITHMETIC BORWEIN INTEGRALS ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Apilar pasos dentro de una caja de 1 metro hasta que asoma el primer milímetro" data-en="Stacking steps inside a 1-meter box until the very first millimeter pokes out">Apilar pasos contra el muro rojo y = 1</h2>
+          <p data-es="La misteriosa integral trigonométrica de Borwein <code>(2/π) ∫ sinc(x) ∏ sinc(x/a_k) dx</code> mide en realidad la probabilidad de que una caminata aleatoria con pasos <code>±1/a₁, …, ±1/aₙ</code> no se salga nunca de <code>[−1, 1]</code>. Mientras la suma de pasos <code>Σ 1/a_k ≤ 1</code>, es <strong>físicamente imposible tocar el muro</strong> y la integral vale exactamente <code>π/2</code>. ¡En el instante exacto en que <code>Σ 1/a_k</code> rebasa <code>1</code>, dos esquinas diminutas del hipercubo sobresalen y el valor cae de golpe! Y si una familia infinita (cuadrados, factoriales o Aquiles) suma menos que <code>1</code> para siempre, jamás toca el muro y la integral vale <strong>π/2 eternamente</strong>." data-en="The famous Borwein integral <code>(2/π) ∫ sinc(x) ∏ sinc(x/a_k) dx</code> secretly measures the probability that a random walk with step sizes <code>±1/a₁, …, ±1/aₙ</code> stays inside <code>[−1, 1]</code>. As long as the step sum <code>Σ 1/a_k ≤ 1</code>, the walker <strong>cannot physically reach the wall</strong>, so the integral equals <code>π/2</code> identically. The exact moment <code>Σ 1/a_k</code> crosses <code>1</code>, two tiny opposite hypercube corners poke past the wall and the integral drops! And if an infinite arithmetic family (squares, factorials, or Achilles numbers) stays below <code>1</code> forever, it never touches the wall and equals <strong>π/2 for all eternity</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Contraste vs Borwein–Borwein (2001) Clásico" data-en="⚖️ Contrast vs Classical Borwein–Borwein (2001)">⚖️ Contraste vs Borwein Clásico</div>
+          <h2 data-es="De impares clásicos (ruptura en 15) a quiebres exactos en primos y 6 familias eternas" data-en="From classical odd integers (break at 15) to prime-arithmetic breaks &amp; 6 eternal families">De impares clásicos a familias eternas</h2>
+          <p data-es="En el rompecabezas clásico de Borwein–Borwein (2001), los impares <code>3, 5, 7, 9, 11, 13, 15</code> rompen en <code>a₇ = 15</code>. Sustituirlos por secuencias aritméticas revela: (1) <strong>quiebres racionales exactos por símplice de esquina</strong>: <code>1/21,600</code> en primos (<code>p = 5</code>), <code>1/31,104</code> en Fibonacci multiplicativo (<code>18</code>, justo tras la suma crítica exacta <code>1/2 + 1/3 + 1/6 = 1</code>), <code>70/82</code> dígitos en primos impares (<code>p = 29</code>), <code>73/92</code> dígitos en semiprimos (<code>35</code>) y ruptura en <code>402</code> en 3-casi-primos; y (2) <strong>seis familias eternas</strong> (poderosos, factoriales, primoriales, cuadrados, <code>p_n p_{n+1}</code> y Aquiles con <code>Σ 1/n ≈ 0.06913 &lt; 1</code>)." data-en="In the classical Borwein–Borwein (2001) puzzle, odd integers <code>3, 5, 7, 9, 11, 13, 15</code> break at <code>a₇ = 15</code>. Replacing them with arithmetic sequences reveals: (1) <strong>exact corner-simplex rational drops</strong>: <code>1/21,600</code> on primes (<code>p = 5</code>), <code>1/31,104</code> on multiplicative Fibonacci (<code>18</code>, right after the exact critical sum <code>1/2 + 1/3 + 1/6 = 1</code>), a <code>70/82</code>-digit rational on odd primes (<code>p = 29</code>), a <code>73/92</code>-digit rational on semiprimes (<code>35</code>), and a break at <code>402</code> on 3-almost primes; plus (2) <strong>six eternal families</strong> (powerful, factorials, primorials, squares, <code>p_n p_{n+1}</code>, and Achilles with <code>Σ 1/n ≈ 0.06913 &lt; 1</code>)."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 1.3 (Rupturas &amp; No-Ruptura Eterna)" data-en="📐 Formal Theory · Theorem 1.3 (Breakdowns &amp; Eternal Non-Breaking)">📐 Teoría Formal · Teorema 1.3</div>
+          <h2 data-es="Déficit exacto por símplice de esquina y suma cerrada de Aquiles" data-en="Exact corner-simplex deficit &amp; Goldbach–Euler Achilles closed form">Símplice de esquina &amp; teorema eterno</h2>
+          <div class="math-formula">
+            B(a<sub>1</sub>,…,a<sub>n</sub>) := (2/π) ∫<sub>0</sub><sup>∞</sup> sinc(x) ∏<sub>k=1..n</sub> sinc(x/a<sub>k</sub>) dx = ℙ(|Σ U<sub>k</sub>/a<sub>k</sub>| &lt; 1)<br/>
+            1 − B(a<sub>1</sub>,…,a<sub>n</sub>) = (∏ a<sub>k</sub> / (2<sup>n−1</sup> n!)) · (Σ 1/a<sub>k</sub> − 1)<sup>n</sup> &nbsp; (first crossing)<br/>
+            Σ<sub>n∈Ach</sub> 1/n = (ζ(2)ζ(3)/ζ(6) − 1) + Σ<sub>k≥2</sub> μ(k)(ζ(k) − 1) = 0.0691320684… &lt; 1 ⇒ I<sub>∞</sub> = π/2
+          </div>
+          <p data-es="El déficit de primer cruce recorta exactamente <em>dos</em> símplices de esquina opuestos y congruentes de <code>[−1, 1]ⁿ</code>: exactamente el mismo mecanismo geométrico que produce los volúmenes <code>1 − 2^{s−1}/s!</code> de los demihipercubos <code>hγ_s</code>." data-en="The first-crossing deficit slices off exactly <em>two</em> opposite congruent corner n-simplices from <code>[−1, 1]ⁿ</code> — the exact same L¹ corner-slicing geometry governing the demihypercube volumes <code>1 − 2^{s−1}/s!</code> of <code>hγ_s</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Exact Arithmetic Borwein Auditor -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Auditor Interactivo de Integrales de Borwein (BigInt Exacto)" data-en="Model 1 · Interactive Exact-BigInt Borwein Sequence Auditor">Modelo 1 · Auditor de Integrales de Borwein</h3>
+            <p data-es="Selecciona una familia aritmética para trazar las sumas recíprocas parciales Σ 1/a_k frente al muro rojo y = 1 y calcular en BigInt exacto el déficit de símplice de esquina en el primer cruce." data-en="Pick an arithmetic family to plot partial reciprocal sums Σ 1/a_k against the red Borwein wall y = 1 and compute the exact BigInt first-crossing corner-simplex drop deficit."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m1-families">
+          <button class="obs-btn active" data-kind="primes" data-es="Primos (rompe en 5)" data-en="Primes (breaks at 5)">Primos (5)</button>
+          <button class="obs-btn" data-kind="odd_primes" data-es="Primos impares (rompe en 29)" data-en="Odd primes (breaks at 29)">Primos impares (29)</button>
+          <button class="obs-btn" data-kind="semiprimes" data-es="Semiprimos (rompe en 35)" data-en="Semiprimes (breaks at 35)">Semiprimos (35)</button>
+          <button class="obs-btn" data-kind="mult_fib" data-es="Fibonacci mult. (rompe en 18)" data-en="Mult. Fibonacci (breaks at 18)">Fibonacci mult. (18)</button>
+          <button class="obs-btn" data-kind="squares" data-es="★ Cuadrados (ETERNA π/2)" data-en="★ Squares (ETERNAL π/2)">★ Cuadrados</button>
+          <button class="obs-btn" data-kind="factorials" data-es="★ Factoriales (ETERNA π/2)" data-en="★ Factorials (ETERNAL π/2)">★ Factoriales</button>
+          <button class="obs-btn" data-kind="achilles" data-es="★ Aquiles (ETERNA · 0.06913)" data-en="★ Achilles (ETERNAL · 0.06913)">★ Aquiles</button>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis" style="margin-top:0.75rem;"></div>
+        <div class="verdict-box" id="m1-verdict"></div>
+
+        <div class="lab-split-7-5">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p14-m1" height="310"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#dc2626"></i><span data-es="Muro de Borwein y = 1.0" data-en="Borwein Wall y = 1.0">Muro y = 1.0</span></span>
+              <span><i class="legend-dot" style="background:#059669"></i><span data-es="Suma parcial segura (≤ 1 ⇒ π/2)" data-en="Safe partial sum (≤ 1 ⇒ π/2)">Seguro (≤ 1)</span></span>
+              <span><i class="legend-dot" style="background:#d97706"></i><span data-es="Cruce / Ruptura (> 1)" data-en="Breach / Break (> 1)">Ruptura (> 1)</span></span>
+              <span><i class="legend-dot" style="background:#7c3aed"></i><span data-es="Techo infinito exacto (si es eterna)" data-en="Exact infinite ceiling (if eternal)">Techo infinito</span></span>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Desglose paso a paso de Σ 1/a_k" data-en="Step-by-step audit of Σ 1/a_k">Desglose paso a paso</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-step-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;">
+          <h4 style="margin:0 0 0.45rem;" data-es="Mapa Maestro: Rupturas Aritméticas Exactas vs Familias Eternas π/2" data-en="Master Audit: Exact Arithmetic Breakdowns vs Eternal π/2 Families">Mapa Maestro de Familias de Borwein</h4>
+          <div class="table-scroll" style="max-height:240px;">
+            <table class="obs-table mono" id="m1-summary-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: F2 CUT POLYTOPES & 3D STEALTH ORDER ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Rebanar esquinas de un cubo — y atrapar a un lobo disfrazado en 3D" data-en="Slicing corners off a cube — and unmasking a stealth wolf in 3D">Politopos 𝔽₂ &amp; el disfraz 3D de {k²φ}</h2>
+          <p data-es="<strong>Parte A:</strong> Cuando los símbolos de Legendre <code>(b_i/p)</code> obedecen una regla como <code>2·3 = 6</code>, las esquinas de paridad impar del cubo <code>[0,1]³</code> quedan prohibidas y al rebanarlas surge un tetraedro perfecto de volumen <strong>1/3</strong>. <strong>Parte B:</strong> ¿Cómo esconder orden perfecto a simple vista? La secuencia cuadrática de Weyl <code>{k²φ}</code> pasa <em>todas</em> las pruebas 1D y 2D con notas idénticas a números aleatorios (<code>V_disk/π = 11/36</code>, <code>ArcTV = 1/3</code>, <code>ρ₁(c) = −1/3</code>). Pero en 3D <code>(X_k, X_{k+1}, X_{k+2})</code>, ¡cada punto cae atrapado sobre un único plano de Marsaglia <code>X_{k+2} − 2X_{k+1} + X_k ≡ 2φ (mod 1)</code>!" data-en="<strong>Part A:</strong> When Legendre symbols <code>(b_i/p)</code> satisfy a multiplicative law like <code>2·3 = 6</code>, odd-parity corners of the unit cube <code>[0,1]³</code> become forbidden; slicing them off leaves a regular tetrahedron of exact volume <strong>1/3</strong>. <strong>Part B:</strong> How can a sequence hide rigid order in plain sight? The quadratic Weyl orbit <code>{k²φ}</code> mimics true i.i.d. randomness across EVERY 1D and 2D invariant (<code>V_disk/π = 11/36</code>, <code>ArcTV = 1/3</code>, <code>ρ₁(c) = −1/3</code>). Rotate into 3D <code>(X_k, X_{k+1}, X_{k+2})</code> and the disguise collapses: every triple lies flat on a single Marsaglia plane <code>X_{k+2} − 2X_{k+1} + X_k ≡ 2φ (mod 1)</code>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Agudeza 𝔽₂ (6, 10, 15) &amp; Trampa de Tests 2D" data-en="⚖️ 𝔽₂-Sharpness (6, 10, 15) &amp; Failure of 2D Tests">⚖️ Agudeza (6,10,15) &amp; Ceguera 2D</div>
+          <h2 data-es="Independencia en ℤ no basta; y el volumen de disco solo no ve a {k²φ}" data-en="ℤ-independence is not enough; and 2D disk volume alone is blind to {k²φ}">Por qué falla ℤ y fallan tests 2D</h2>
+          <p data-es="Para la fórmula hub-join <code>Vol = k!/(2k+1)!!</code>, la independencia multiplicativa ordinaria sobre <code>ℤ</code> <strong>NO basta</strong>: el trío <code>(6, 10, 15)</code> tiene matriz de exponentes con <code>det = −2 ≠ 0</code> (independiente sobre <code>ℤ</code>), pero <code>6·10·15 = 30²</code> crea una relación en <code>ℚˣ/(ℚˣ)²</code>, derrumbando <code>(6, 10, 15, 60, 90)</code> de volumen <code>2/15</code> a <strong>volumen 0</strong>! Análogamente, las pruebas clásicas de aleatoriedad 1D/2D (KS, MSSD, <code>V_disk/π = 11/36</code>) son ciegas al orden furtivo de <code>{k²φ}</code> y RANDU hasta pasar al toro 3D." data-en="For the hub-join volume formula <code>Vol = k!/(2k+1)!!</code>, ordinary multiplicative independence over <code>ℤ</code> is <strong>NOT sufficient</strong>: the triple <code>(6, 10, 15)</code> has prime-exponent determinant <code>det = −2 ≠ 0</code> (independent over <code>ℤ</code>), yet <code>6·10·15 = 30²</code> injects a linear dependence in <code>ℚˣ/(ℚˣ)²</code>, collapsing <code>(6, 10, 15, 60, 90)</code> from volume <code>2/15</code> down to <strong>exact volume 0</strong>! Similarly, classical 1D/2D randomness tests (KS, MSSD, <code>V_disk/π = 11/36</code>) are blind to stealth order in <code>{k²φ}</code> and RANDU until lifted to the 3D torus."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 1.1, 1.4, 1.5 &amp; Prop. 4.1" data-en="📐 Formal Theory · Theorems 1.1, 1.4, 1.5 &amp; Prop. 4.1">📐 Teoremas 1.1, 1.4, 1.5 &amp; Prop. 4.1</div>
+          <h2 data-es="Demihipercubos, Hub-Joins, Identidad V_disk–MSSD y Plano 3D" data-en="Demihypercubes, Hub-Joins, V_disk–MSSD Identity &amp; 3D Plane">Volúmenes de Corte &amp; Plano de Marsaglia</h2>
+          <div class="math-formula">
+            Vol<sub>s</sub>(CUT(C<sub>s</sub>)) = Vol<sub>s</sub>(hγ<sub>s</sub>) = 1 − 2<sup>s−1</sup>/s! &nbsp; (1/3, 2/3, 13/15, 43/45)<br/>
+            Vol<sub>2k+1</sub>(CUT(K<sub>1,1,k</sub>)) = 2<sup>k</sup>(k!)<sup>2</sup> / (2k+1)! = k! / (2k+1)!! &nbsp; (1/3, 2/15, 2/35, 8/315)<br/>
+            V<sub>disk</sub>(N)/π = E<sub>N</sub><sup>tr</sup>[X<sup>2</sup>] − (1/6) MSSD<sub>N</sub> → 11/36 &nbsp; (i.i.d. &amp; {k<sup>2</sup>φ}); &nbsp; X<sub>k+2</sub> − 2X<sub>k+1</sub> + X<sub>k</sub> ≡ 2φ (mod 1)
+          </div>
+          <p data-es="El espectro 3D FFT desenmascara de golpe el orden furtivo: pico/media = <strong>1,164.8</strong> para <code>{k²φ}</code> y <strong>1,195.9</strong> para RANDU, frente a apenas <strong>9.7</strong> en PCG64." data-en="3D FFT spectral analysis unmasks stealth order decisively: peak-to-mean ratio = <strong>1,164.8</strong> for <code>{k²φ}</code> and <strong>1,195.9</strong> for RANDU, versus just <strong>9.7</strong> for PCG64."></p>
+        </article>
+      </div>
+
+      <!-- Model 2A: Cut-Polytope Volume Calculator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2A · Calculadora Exacta de Politopos de Corte 𝔽₂ &amp; Contraejemplo (6, 10, 15)" data-en="Model 2A · Exact 𝔽₂-Subspace Cut-Polytope Volume Calculator &amp; (6, 10, 15) Counterexample">Modelo 2A · Calculadora de Politopos de Corte 𝔽₂</h3>
+            <p data-es="Selecciona cualquier tupla de bases para ejecutar eliminación gaussiana exacta sobre 𝔽₂ en los exponentes primos, hallar su rango r, código de paridad y volumen exacto BigInt." data-en="Pick any base tuple to run live exact 𝔽₂ Gaussian elimination on prime exponents, compute the exact rank r, parity-check law, and BigInt Euclidean volume."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2a-presets">
+          <button class="obs-btn mono active" data-pid="c3">(2, 3, 6) → 1/3</button>
+          <button class="obs-btn mono" data-pid="c4">(2, 3, 5, 30) → 2/3</button>
+          <button class="obs-btn mono" data-pid="c5">(2, 3, 5, 7, 210) → 13/15</button>
+          <button class="obs-btn mono" data-pid="hub1">Hub k=1 → 1/3</button>
+          <button class="obs-btn mono" data-pid="hub2">Hub k=2 → 2/15</button>
+          <button class="obs-btn mono" data-pid="hub3">Hub k=3 → 2/35</button>
+          <button class="obs-btn mono" data-pid="hub4">Hub k=4 → 8/315</button>
+          <button class="obs-btn mono" data-pid="sharp">⚠ (6, 10, 15) → 0</button>
+        </div>
+
+        <div class="kpi-grid" id="m2a-kpis" style="margin-top:0.75rem;"></div>
+        <div class="verdict-box" id="m2a-verdict"></div>
+
+        <div class="lab-split-7-5">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p14-m2-poly" height="275"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="Demihipercubos CUT(C_s) = 1 − 2^{s−1}/s!" data-en="Demihypercubes CUT(C_s) = 1 − 2^{s−1}/s!">CUT(C_s)</span></span>
+              <span><i class="legend-dot" style="background:#059669"></i><span data-es="Hub-Joins CUT(K_{1,1,k}) = k!/(2k+1)!!" data-en="Hub-Joins CUT(K_{1,1,k}) = k!/(2k+1)!!">CUT(K_{1,1,k})</span></span>
+              <span><i class="legend-dot" style="background:#dc2626"></i><span data-es="Colapso de agudeza (6,10,15) → 0" data-en="Sharpness collapse (6,10,15) → 0">(6,10,15) → 0</span></span>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Matriz de exponentes mod 2 &amp; Ley de paridad" data-en="Prime-exponent matrix mod 2 &amp; Parity-check law">Matriz mod 2 &amp; Ley de paridad</h4>
+            <div class="table-scroll" style="max-height:245px;">
+              <table class="obs-table mono" id="m2a-matrix-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model 2B: Live 3D Stealth-Order Torus Projection -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2B · Proyección 3D en Vivo del Orden Furtivo: i.i.d. Uniforme vs {k²φ}" data-en="Model 2B · Live 3D Stealth-Order Torus Projection: i.i.d. Uniform vs {k²φ}">Modelo 2B · Proyección 3D: i.i.d. vs {k²φ}</h3>
+            <p data-es="Arrastra el cubo 3D para rotar la cámara o pulsa «Alinear al Plano de Marsaglia ★» para ver cómo {k²φ} colapsa en láminas planas exactas mientras i.i.d. Uniforme sigue siendo una nube homogénea, aunque ambos marquen V_disk/π ≈ 11/36." data-en="Drag the 3D cube to orbit the camera or click 'Snap to Marsaglia Plane ★' to watch {k²φ} collapse into razor-sharp parallel sheets while i.i.d. Uniform remains an isotropic cloud — even though both score V_disk/π ≈ 11/36."></p>
+          </div>
+          <div class="pill-row" style="margin:0;">
+            <button class="obs-btn primary" id="m2b-snap-plane" data-es="★ Alinear al Plano (1, −2, 1)" data-en="★ Snap to Plane (1, −2, 1)">★ Alinear al Plano</button>
+            <button class="obs-btn" id="m2b-reset-cam" data-es="Vista 3D inicial" data-en="Default 3D view">Vista 3D inicial</button>
+            <button class="obs-btn" id="m2b-spin" data-es="⏸ Pausar giro" data-en="⏸ Pause spin">⏸ Pausar giro</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2b-modes">
+          <button class="obs-btn active" data-mode="split" data-es="Comparación lado a lado: i.i.d. vs {k²φ}" data-en="Side-by-side: i.i.d. vs {k²φ}">Lado a lado: i.i.d. vs {k²φ}</button>
+          <button class="obs-btn" data-mode="quad" data-es="Solo Weyl cuadrático {k²φ}" data-en="Quadratic Weyl {k²φ} only">Solo {k²φ}</button>
+          <button class="obs-btn" data-mode="iid" data-es="Solo i.i.d. Uniforme [0,1)" data-en="i.i.d. Uniform [0,1) only">Solo i.i.d.</button>
+          <button class="obs-btn" data-mode="lin" data-es="Weyl lineal {kφ} (curva 1D)" data-en="Linear Weyl {kφ} (1D curve)">Weyl lineal {kφ}</button>
+        </div>
+
+        <div class="kpi-grid" id="m2b-kpis" style="margin-top:0.65rem;"></div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-p14-m2-3d" height="350" style="cursor:grab;"></canvas>
+        </div>
+        <div class="legend-row">
+          <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="i.i.d. Uniforme (nube 3D completa)" data-en="i.i.d. Uniform (isotropic 3D cloud)">i.i.d. Uniforme</span></span>
+          <span><i class="legend-dot" style="background:#d97706"></i><span data-es="Weyl cuadrático {k²φ}: atrapado en X_{k+2} − 2X_{k+1} + X_k ≡ 2φ (mod 1)" data-en="Quadratic Weyl {k²φ}: trapped on X_{k+2} − 2X_{k+1} + X_k ≡ 2φ (mod 1)">{k²φ} en plano 3D</span></span>
+          <span><i class="legend-dot" style="background:#7c3aed"></i><span data-es="Weyl lineal {kφ}: colapsa a segmentos 1D" data-en="Linear Weyl {kφ}: collapses to 1D line segments">{kφ} en segmentos 1D</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: ETERNAL POLYGON PHASE-LOCKING ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Polígonos que llenan el círculo tan rápido que el acarreo se clava en 1 para siempre" data-en="Polygons filling the circle so fast that the carry locks at 1 forever">Polígonos que bloquean el odómetro para siempre</h2>
+          <p data-es="Inscribe un polígono regular de <code>n</code> lados dentro de un círculo unitario y mide qué fracción del área llena: <code>a_n = (n / 2π) sin(2π/n)</code>. Un triángulo llena el <code>41.3%</code>, un pentágono el <code>75.7%</code> y un 13-ágono ya llena el <code>96.2%</code>. Como la brecha que falta se encoge como <code>1/n²</code>, la suma total de <strong>todos</strong> los déficits hasta el infinito es finita y siempre menor que <code>3</code>. Por eso, para <em>cualquier</em> sucesión creciente de polígonos (<code>n_k ≥ 3</code>), el odómetro solo puede tropezar <strong>1, 2 o 3 veces en toda la eternidad</strong> — y luego queda clavado en <code>c_k = 1</code> para siempre!" data-en="Inscribe a regular <code>n</code>-gon inside the unit circle and measure the fraction of circle area it covers: <code>a_n = (n / 2π) sin(2π/n)</code>. A triangle covers <code>41.3%</code>, a pentagon <code>75.7%</code>, and a 13-gon already covers <code>96.2%</code>. Because the missing gap shrinks like <code>1/n²</code>, the total deficit summed all the way to infinity is finite and strictly below <code>3</code>! Hence for <em>any</em> strictly increasing sequence of polygons (<code>n_k ≥ 3</code>), the carry odometer can slip at most <strong>1, 2, or 3 times in all of eternity</strong> — and then locks at <code>c_k = 1</code> forever!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Contraste vs Bloqueo Logarítmico de Primos (P13)" data-en="⚖️ Contrast vs Prime-Product Logarithmic Locking (P13)">⚖️ Bloqueo Eterno (P14) vs Logarítmico (P13)</div>
+          <h2 data-es="De infinitos deslizamientos logarítmicos Z(N) → ∞ a Z(∞) ∈ {1, 2, 3}" data-en="From infinitely many logarithmic slips Z(N) → ∞ to finite Z(∞) ∈ {1, 2, 3}">De Z(N) → ∞ a Z(∞) ∈ {1, 2, 3}</h2>
+          <p data-es="En P13, los productos de primos consecutivos <code>√(p_k p_{k+1})</code> logran bloqueo asintótico al 100%, pero sus déficits divergen como <code>(log p_N)²/8 → ∞</code>, produciendo <strong>infinitos deslizamientos</strong>. Aquí, gracias a <code>1 − a_n ~ 2π²/(3n²)</code>, el déficit total converge universalmente debajo de <code>8π²/27 &lt; 3872/1323 &lt; 3</code>: los primos impares sufren <strong>exactamente 2 deslizamientos para siempre</strong> (<code>p = 3, 11</code>; bloqueo eterno desde <code>p ≥ 13</code>), los enteros <code>n ≥ 3</code> exactamente <strong>3</strong> (<code>3, 5, 18</code>), y cuadrados o semiprimos exactamente <strong>1</strong> (<code>4</code>)." data-en="In P13, consecutive prime products <code>√(p_k p_{k+1})</code> reach 100% asymptotic carry locking, yet their deficits diverge like <code>(log p_N)²/8 → ∞</code>, causing <strong>infinitely many slips</strong>. Here, because <code>1 − a_n ~ 2π²/(3n²)</code>, the total deficit is uniformly bounded by <code>8π²/27 &lt; 3872/1323 &lt; 3</code>: odd primes suffer <strong>exactly 2 slips forever</strong> (<code>p = 3, 11</code>; permanently locked for all <code>p ≥ 13</code>), integers <code>n ≥ 3</code> suffer exactly <strong>3</strong> (<code>3, 5, 18</code>), and both squares and semiprimes suffer exactly <strong>1</strong> (<code>4</code>)."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 1.6 (Bloqueo Eterno de Polígonos)" data-en="📐 Formal Theory · Theorem 1.6 (Eternal Finite-Slip Polygon Locking)">📐 Teoría Formal · Teorema 1.6</div>
+          <h2 data-es="Cota universal 1 ≤ Z(∞) ≤ 3 y series cerradas en ζ(2m) y P(2m)" data-en="Universal bound 1 ≤ Z(∞) ≤ 3 and exact ζ(2m) / P(2m) closed forms">Cota universal 1 ≤ Z(∞) ≤ 3</h2>
+          <div class="math-formula">
+            a<sub>n</sub> = (n / 2π) sin(2π/n) ∈ (0, 1), &nbsp; D<sub>poly</sub> := Σ<sub>k≥1</sub> (1 − a<sub>n_k</sub>) &lt; 8π<sup>2</sup>/27 &lt; 3872/1323 &lt; 3<br/>
+            Z(∞) = ⌈D<sub>poly</sub>⌉ ∈ {1, 2, 3}: &nbsp; ℙ<sub>≥3</sub> → 2 (p=3,11), &nbsp; ℤ<sub>≥3</sub> → 3 (3,5,18), &nbsp; □<sub>≥4</sub> &amp; A<sup>(2)</sup> → 1 (n=4)<br/>
+            D<sub>poly</sub>(ℙ<sub>≥3</sub>) = Σ<sub>m≥1</sub> (−1)<sup>m−1</sup> (2π)<sup>2m</sup> / (2m+1)! · (P(2m) − 2<sup>−2m</sup>) = 1.1591425605…
+          </div>
+          <p data-es="En primos impares, tras el 2.º deslizamiento en <code>p = 11</code> queda un resto <code>r₄ = 0.987852…</code>, mientras que la cola infinita completa de déficits para todo <code>p ≥ 13</code> suma apenas <code>0.146995 &lt; r₄</code>, certificando <code>c_k = 1</code> para todo <code>p ≥ 13</code>." data-en="On odd primes, right after the 2nd slip at <code>p = 11</code> the remainder sits at <code>r₄ = 0.987852…</code>, while the entire infinite tail of deficits for all <code>p ≥ 13</code> totals just <code>0.146995 &lt; r₄</code>, certifying <code>c_k = 1</code> for every prime <code>p ≥ 13</code> forever."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Eternal Finite-Slip Polygon Locking -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Simulador Animado de Bloqueo Eterno de Polígonos (45 pasos)" data-en="Model 3 · Animated Eternal Finite-Slip Polygon Phase-Locking Simulator (45 steps)">Modelo 3 · Simulador de Bloqueo Eterno de Polígonos</h3>
+            <p data-es="Elige una familia aritmética y recorre paso a paso (o reproduce la animación) la inscripción del n_k-ágono en el círculo unitario mientras el déficit acumulado se congela debajo de ⌈D_poly⌉ ∈ {1, 2, 3}." data-en="Pick an arithmetic family and step through (or play the animation) as the inscribed regular n_k-gon fills the unit circle while the cumulative deficit settles permanently below ⌈D_poly⌉ ∈ {1, 2, 3}."></p>
+          </div>
+          <div class="pill-row" style="margin:0;">
+            <button class="obs-btn primary" id="m3-play" data-es="▶ Animar pasos" data-en="▶ Play steps">▶ Animar pasos</button>
+            <button class="obs-btn" id="m3-reset" data-es="↺ Reiniciar k=1" data-en="↺ Reset k=1">↺ Reiniciar k=1</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-families">
+          <button class="obs-btn active" data-kind="odd_primes" data-es="Primos impares (2 slips: 3, 11)" data-en="Odd primes (2 slips: 3, 11)">Primos impares (2)</button>
+          <button class="obs-btn" data-kind="integers" data-es="Enteros n ≥ 3 (3 slips: 3, 5, 18)" data-en="Integers n ≥ 3 (3 slips: 3, 5, 18)">Enteros n ≥ 3 (3)</button>
+          <button class="obs-btn" data-kind="squares" data-es="Cuadrados n² ≥ 4 (1 slip: 4)" data-en="Squares n² ≥ 4 (1 slip: 4)">Cuadrados (1)</button>
+          <button class="obs-btn" data-kind="semiprimes" data-es="Semiprimos (1 slip: 4)" data-en="Semiprimes (1 slip: 4)">Semiprimos (1)</button>
+        </div>
+
+        <div class="slider-group" style="max-width:460px;margin:0.75rem 0 0.9rem;">
+          <label>
+            <span data-es="Paso inspeccionado k (1..45)" data-en="Inspected step k (1..45)">Paso inspeccionado k</span>
+            <span class="mono" id="m3-step-val">k = 5 · n = 13</span>
+          </label>
+          <input type="range" id="m3-step" min="1" max="45" step="1" value="5" />
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="lab-grid-2">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p14-m3-gon" height="305"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#059669"></i><span data-es="Polígono bloqueado (c_k = 1)" data-en="Locked polygon (c_k = 1)">Bloqueado (c_k = 1)</span></span>
+              <span><i class="legend-dot" style="background:#dc2626"></i><span data-es="Polígono en deslizamiento (c_k = 0)" data-en="Phase-slip polygon (c_k = 0)">Deslizamiento (c_k = 0)</span></span>
+            </div>
+          </div>
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p14-m3-lock" height="305"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="Déficit acumulado Δ_k = Σ(1 − a_j)" data-en="Cumulative deficit Δ_k = Σ(1 − a_j)">Déficit Δ_k</span></span>
+              <span><i class="legend-dot" style="background:#7c3aed"></i><span data-es="Límite infinito exacto D_poly" data-en="Exact infinite limit D_poly">Límite D_poly</span></span>
+              <span><i class="legend-dot" style="background:#dc2626"></i><span data-es="Umbrales enteros de deslizamiento" data-en="Integer slip thresholds">Umbrales 1, 2, 3</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-top:1rem;">
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Primeros 20 pasos de la cadena (clic para saltar al polígono)" data-en="First 20 chain steps (click to inspect polygon)">Primeros 20 pasos</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m3-step-table"></table>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Teorema 1.6 · Resumen Certificado de las 4 Familias Eternas" data-en="Theorem 1.6 · Certified Summary of All 4 Eternal Families">Resumen de las 4 Familias</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m3-theorem-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25462832" target="_blank" rel="noopener">10.5281/zenodo.25462832</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { factBig, gcdBig, fmtBig } from './core/math-engine.js';
+    import { borweinSequenceAudit, polygonPhaseLockSim } from './core/wave2-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    /* ==================== EXACT BIGINT RATIONAL HELPERS ==================== */
+    function exactCornerDeficitBig(aInts) {
+      // Exact reduced fraction for: (prod a_k / (2^(n-1) * n!)) * (sum 1/a_k - 1)^n
+      const n = aInts.length;
+      let sumNum = 0n, sumDen = 1n, prod = 1n;
+      for (const v of aInts) {
+        const a = BigInt(v);
+        sumNum = sumNum * a + sumDen;
+        sumDen *= a;
+        const g = gcdBig(sumNum, sumDen);
+        sumNum /= g; sumDen /= g;
+        prod *= a;
+      }
+      const excNum = sumNum - sumDen;
+      const num = prod * (excNum ** BigInt(n));
+      const den = (1n << BigInt(n - 1)) * factBig(n) * (sumDen ** BigInt(n));
+      const g = gcdBig(num, den);
+      const rn = num / g;
+      const rd = den / g;
+      return { rn, rd, sumNum, sumDen };
+    }
+
+    function sciFromBigFrac(rn, rd) {
+      if (rn === 0n) return '0';
+      const ns = rn.toString(), ds = rd.toString();
+      const leadN = Number(ns.slice(0, 15));
+      const leadD = Number(ds.slice(0, 15));
+      const exp = (ns.length - Math.min(15, ns.length)) - (ds.length - Math.min(15, ds.length));
+      let mant = leadN / leadD;
+      let e = exp;
+      while (mant < 1) { mant *= 10; e--; }
+      while (mant >= 10) { mant /= 10; e++; }
+      return `${mant.toFixed(6)} × 10^(${e})`;
+    }
+
+    /* ==================== MODEL 1: ARITHMETIC BORWEIN AUDITOR ==================== */
+    const BORWEIN_META = {
+      primes:     { es: 'Todos los primos (2, 3, 5, …)', en: 'All primes (2, 3, 5, …)', ceiling: null, closed: '—' },
+      odd_primes: { es: 'Primos impares (3, 5, 7, …)', en: 'Odd primes (3, 5, 7, …)', ceiling: null, closed: '—' },
+      semiprimes: { es: 'Semiprimos (4, 6, 9, …)', en: 'Semiprimes (4, 6, 9, …)', ceiling: null, closed: '—' },
+      mult_fib:   { es: 'Fibonacci multiplicativo (2, 3, 6, 18, 108)', en: 'Multiplicative Fibonacci (2, 3, 6, 18, 108)', ceiling: null, closed: '1/2+1/3+1/6 = 1' },
+      squares:    { es: 'Cuadrados n² ≥ 4 (ETERNA)', en: 'Squares n² ≥ 4 (ETERNAL)', ceiling: Math.PI * Math.PI / 6 - 1, closed: 'π²/6 − 1 ≈ 0.644934' },
+      factorials: { es: 'Factoriales n! ≥ 2 (ETERNA)', en: 'Factorials n! ≥ 2 (ETERNAL)', ceiling: Math.E - 2, closed: 'e − 2 ≈ 0.718282' },
+      achilles:   { es: 'Números de Aquiles (ETERNA)', en: 'Achilles numbers (ETERNAL)', ceiling: 0.06913206841581434, closed: 'ζ(2)ζ(3)/ζ(6)−1+Σμ(k)(ζ(k)−1) ≈ 0.069132' }
+    };
+
+    const BORWEIN_MASTER = [
+      { kind: 'primes',     nameEs: 'Primos ≥ 2', nameEn: 'Primes ≥ 2', brk: 'p₃ = 5', def: '1 / 21,600 (4.63×10⁻⁵)', eternal: false },
+      { kind: 'odd_primes', nameEs: 'Primos impares ≥ 3', nameEn: 'Odd primes ≥ 3', brk: 'p₁₀ = 29', def: '70/82 digits (1.82×10⁻¹²)', eternal: false },
+      { kind: 'semiprimes', nameEs: 'Semiprimos Ω=2', nameEn: 'Semiprimes Ω=2', brk: 's₁₃ = 35', def: '73/92 digits (4.46×10⁻¹⁹)', eternal: false },
+      { kind: 'mult_fib',   nameEs: 'Fibonacci mult.', nameEn: 'Mult. Fibonacci', brk: 'm₄ = 18', def: '1 / 31,104 (3.22×10⁻⁵)', eternal: false },
+      { kind: null,         nameEs: '3-casi-primos Ω=3', nameEn: '3-almost primes Ω=3', brk: 'a₉₆ = 402', def: 'First crossing at k=96', eternal: false },
+      { kind: 'squares',    nameEs: 'Cuadrados n² ≥ 4', nameEn: 'Squares n² ≥ 4', brk: '∞ (never)', def: '0 (Σ = π²/6−1 ≈ 0.6449)', eternal: true },
+      { kind: 'factorials', nameEs: 'Factoriales n! ≥ 2', nameEn: 'Factorials n! ≥ 2', brk: '∞ (never)', def: '0 (Σ = e−2 ≈ 0.7183)', eternal: true },
+      { kind: 'achilles',   nameEs: 'Aquiles (72, 108, …)', nameEn: 'Achilles (72, 108, …)', brk: '∞ (never)', def: '0 (Σ ≈ 0.069132 < 1)', eternal: true }
+    ];
+
+    let activeBorweinKind = 'primes';
+
+    function renderModel1() {
+      document.querySelectorAll('#m1-families button').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-kind') === activeBorweinKind);
+      });
+
+      const audit = borweinSequenceAudit(activeBorweinKind);
+      const meta = BORWEIN_META[activeBorweinKind];
+      let exactDef = null;
+      if (!audit.eternal && audit.breakIdx) {
+        const prefix = audit.steps.slice(0, audit.breakIdx).map(s => s.a);
+        exactDef = exactCornerDeficitBig(prefix);
+      }
+
+      const defLabel = audit.eternal
+        ? '0 (EXACT π/2)'
+        : (exactDef.rd.toString().length <= 12
+            ? `${fmtBig(exactDef.rn)} / ${fmtBig(exactDef.rd)}`
+            : `${exactDef.rn.toString().length}d / ${exactDef.rd.toString().length}d`);
+      const defSci = audit.eternal ? '0' : sciFromBigFrac(exactDef.rn, exactDef.rd);
+      const breakSumVal = audit.breakIdx ? audit.steps[audit.breakIdx - 1].sum : audit.finalSum;
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Veredicto de la integral', 'Integral verdict')}</div><div class="kpi-value mono" style="color:${audit.eternal ? 'var(--diff-text)' : 'var(--creative-text)'}">${audit.eternal ? t('ETERNA = π/2', 'ETERNAL = π/2') : t(`ROMPE en a_${audit.breakIdx} = ${audit.breakVal}`, `BREAKS at a_${audit.breakIdx} = ${audit.breakVal}`)}</div></div>
+        <div class="kpi"><div class="kpi-label">${audit.eternal ? t('Techo infinito Σ 1/a_k', 'Infinite ceiling Σ 1/a_k') : t('Suma en el primer cruce', 'Sum at first crossing')}</div><div class="kpi-value mono">${audit.eternal ? meta.ceiling.toFixed(6) + ' < 1' : breakSumVal.toFixed(6) + ' > 1'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Déficit exacto 1 − B (BigInt)', 'Exact deficit 1 − B (BigInt)')}</div><div class="kpi-value mono" style="color:var(--accent)">${defLabel}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Magnitud del salto Δ', 'Drop magnitude Δ')}</div><div class="kpi-value mono">${defSci}</div></div>
+      `;
+
+      const vBox = document.getElementById('m1-verdict');
+      vBox.className = 'verdict-box ' + (audit.eternal ? 'eternal' : 'broken');
+      if (audit.eternal) {
+        vBox.innerHTML = `
+          <h4>★ ${t(`No-Ruptura Eterna: ${meta.es}`, `Eternal Non-Breaking: ${meta.en}`)}</h4>
+          <p>${t(`La serie infinita converge estrictamente debajo del muro rojo: Σ 1/a_k = ${meta.closed} < 1. Por el Teorema 1.3(2), la integral producto infinita vale exactamente π/2 para todo N ≥ 1 y en el límite N → ∞.`, `The infinite reciprocal series converges strictly below the red wall: Σ 1/a_k = ${meta.closed} < 1. By Theorem 1.3(2), the product integral equals π/2 identically for all N ≥ 1 and in the infinite limit N → ∞.`)}</p>
+        `;
+      } else {
+        const extraFrac = exactDef.rd.toString().length <= 12
+          ? `1 − B = ${fmtBig(exactDef.rn)} / ${fmtBig(exactDef.rd)} ≈ ${defSci}`
+          : `1 − B ≈ ${defSci} (${exactDef.rn.toString().length}-${t('dígitos', 'digit')} / ${exactDef.rd.toString().length}-${t('dígitos', 'digit')} BigInt)`;
+        vBox.innerHTML = `
+          <h4>⚡ ${t(`Primer cruce en k = ${audit.breakIdx} (a_k = ${audit.breakVal})`, `First crossing at k = ${audit.breakIdx} (a_k = ${audit.breakVal})`)}</h4>
+          <p>${t(`Hasta k = ${audit.breakIdx - 1}, la suma es ${audit.steps[audit.breakIdx - 2].sum.toFixed(6)} ≤ 1 y la integral vale exactamente π/2. Al incorporar 1/${audit.breakVal}, dos símplices de esquina salen de [−1,1]^${audit.breakIdx} con déficit exacto `, `Through k = ${audit.breakIdx - 1}, the sum is ${audit.steps[audit.breakIdx - 2].sum.toFixed(6)} ≤ 1 and the integral equals π/2 identically. Adding 1/${audit.breakVal} slices two corner simplices from [−1,1]^${audit.breakIdx} with exact deficit `)}<span class="mono"><strong>${extraFrac}</strong></span>.</p>
+        `;
+      }
+
+      document.getElementById('m1-step-table').innerHTML = `
+        <thead>
+          <tr><th>k</th><th>a<sub>k</sub></th><th>1/a<sub>k</sub></th><th>Σ 1/a<sub>j</sub></th><th>${t('Estado', 'Status')}</th></tr>
+        </thead>
+        <tbody>
+          ${audit.steps.map(st => {
+            const isFirstBreak = !audit.eternal && st.idx === audit.breakIdx;
+            const pill = st.broken
+              ? `<span class="status-pill ${isFirstBreak ? 'err' : 'warn'}">${isFirstBreak ? t('★ QUIEBRE', '★ BREAK') : t('Roto', 'Broken')}</span>`
+              : `<span class="status-pill ok">= π/2</span>`;
+            return `<tr${isFirstBreak ? ' class="selected-row"' : ''}>
+              <td>${st.idx}</td><td>${st.a}</td><td>${(1 / st.a).toFixed(5)}</td><td>${st.sum.toFixed(6)}</td><td>${pill}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      `;
+
+      document.getElementById('m1-summary-table').innerHTML = `
+        <thead>
+          <tr><th>${t('Familia aritmética', 'Arithmetic family')}</th><th>${t('Ruptura', 'Break')}</th><th>${t('Déficit / Suma infinita', 'Deficit / Infinite sum')}</th><th>${t('Régimen', 'Regime')}</th></tr>
+        </thead>
+        <tbody>
+          ${BORWEIN_MASTER.map(r => `
+            <tr${r.kind ? ` class="clickable${r.kind === activeBorweinKind ? ' selected-row' : ''}" data-pick-kind="${r.kind}"` : ''}>
+              <td>${t(r.nameEs, r.nameEn)}</td>
+              <td>${r.brk}</td>
+              <td>${r.def}</td>
+              <td><span class="status-pill ${r.eternal ? 'ok' : 'warn'}">${r.eternal ? t('Eterna π/2', 'Eternal π/2') : t('Quiebre finito', 'Finite break')}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      document.querySelectorAll('#m1-summary-table tr[data-pick-kind]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          activeBorweinKind = tr.getAttribute('data-pick-kind');
+          renderModel1();
+        });
+      });
+
+      drawModel1Canvas(audit, meta);
+    }
+
+    function drawModel1Canvas(audit, meta) {
+      const canvas = document.getElementById('canvas-p14-m1');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const steps = audit.steps;
+      const padL = 46, padR = 20, padT = 28, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = Math.max(1.22, audit.finalSum + 0.14);
+      const toX = i => padL + (i / Math.max(1, steps.length - 1)) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      // Breach zone shading (y > 1)
+      const yWall = toY(1.0);
+      ctx.fillStyle = pal.redFill;
+      ctx.fillRect(padL, padT, plotW, yWall - padT);
+
+      // Grid lines
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let v = 0; v <= maxY; v += 0.25) {
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(v.toFixed(2), 6, y + 3);
+      }
+
+      // Red Borwein wall y = 1.0
+      ctx.strokeStyle = pal.red; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(padL, yWall); ctx.lineTo(w - padR, yWall); ctx.stroke();
+      ctx.fillStyle = pal.red; ctx.font = '700 10.5px ui-monospace, monospace';
+      ctx.fillText(t('MURO DE BORWEIN  y = 1.0', 'BORWEIN WALL  y = 1.0'), w - padR - 158, yWall - 6);
+
+      // Eternal ceiling line if applicable
+      if (audit.eternal && meta.ceiling) {
+        const yCeil = toY(meta.ceiling);
+        ctx.save(); ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(padL, yCeil); ctx.lineTo(w - padR, yCeil); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.purple; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText(`∞ = ${meta.ceiling.toFixed(5)} < 1`, padL + 8, Math.max(padT + 14, yCeil - 6));
+      }
+
+      // Title
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(t(`Sumas parciales Σ 1/a_k — ${meta.es}`, `Partial sums Σ 1/a_k — ${meta.en}`), padL, 17);
+
+      // Polyline of partial sums
+      ctx.strokeStyle = audit.eternal ? pal.green : pal.blue;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      steps.forEach((st, i) => {
+        const x = toX(i), y = toY(st.sum);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Points + labels
+      steps.forEach((st, i) => {
+        const x = toX(i), y = toY(st.sum);
+        const isFirstBreak = !audit.eternal && st.idx === audit.breakIdx;
+        ctx.fillStyle = isFirstBreak ? pal.red : (st.broken ? pal.amber : pal.green);
+        ctx.beginPath(); ctx.arc(x, y, isFirstBreak ? 6.2 : 4.2, 0, Math.PI * 2); ctx.fill();
+        if (isFirstBreak) {
+          ctx.fillStyle = pal.red; ctx.font = '700 10.5px ui-monospace, monospace';
+          ctx.fillText(`★ a=${st.a}`, Math.min(w - 65, x + 7), y - 7);
+        }
+        if (steps.length <= 12 || i % 2 === 0 || i === steps.length - 1 || isFirstBreak) {
+          ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(st.a), x, h - 11);
+          ctx.textAlign = 'left';
+        }
+      });
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+    }
+
+    document.querySelectorAll('#m1-families button').forEach(b => {
+      b.addEventListener('click', () => {
+        activeBorweinKind = b.getAttribute('data-kind');
+        renderModel1();
+      });
+    });
+
+    /* ==================== MODEL 2A: F2 CUT-POLYTOPE CALCULATOR ==================== */
+    const POLY_PRESETS = {
+      c3:   { bases: [2, 3, 6], kind: 'demi', s: 3, graph: 'CUT(C₃) = hγ₃', vn: 1n, vd: 3n, parityEs: 'x₁ ⊕ x₂ ⊕ x₃ = 0  (2·3·6 = 6²)', parityEn: 'x₁ ⊕ x₂ ⊕ x₃ = 0  (2·3·6 = 6²)' },
+      c4:   { bases: [2, 3, 5, 30], kind: 'demi', s: 4, graph: 'CUT(C₄) = hγ₄', vn: 2n, vd: 3n, parityEs: 'x₁ ⊕ x₂ ⊕ x₃ ⊕ x₄ = 0  (2·3·5·30 = 30²)', parityEn: 'x₁ ⊕ x₂ ⊕ x₃ ⊕ x₄ = 0  (2·3·5·30 = 30²)' },
+      c5:   { bases: [2, 3, 5, 7, 210], kind: 'demi', s: 5, graph: 'CUT(C₅) = hγ₅', vn: 13n, vd: 15n, parityEs: 'x₁ ⊕ x₂ ⊕ x₃ ⊕ x₄ ⊕ x₅ = 0  (∏ = 210²)', parityEn: 'x₁ ⊕ x₂ ⊕ x₃ ⊕ x₄ ⊕ x₅ = 0  (∏ = 210²)' },
+      hub1: { bases: [2, 3, 6], kind: 'hub', k: 1, graph: 'CUT(K_{1,1,1})', vn: 1n, vd: 3n, parityEs: 'Hub p₀=2: x₀ ⊕ x₁ ⊕ y₁ = 0', parityEn: 'Hub p₀=2: x₀ ⊕ x₁ ⊕ y₁ = 0' },
+      hub2: { bases: [2, 3, 5, 6, 10], kind: 'hub', k: 2, graph: 'CUT(K_{1,1,2})', vn: 2n, vd: 15n, parityEs: 'x₀⊕x₁⊕y₁ = 0,  x₀⊕x₂⊕y₂ = 0', parityEn: 'x₀⊕x₁⊕y₁ = 0,  x₀⊕x₂⊕y₂ = 0' },
+      hub3: { bases: [2, 3, 5, 7, 6, 10, 14], kind: 'hub', k: 3, graph: 'CUT(K_{1,1,3})', vn: 2n, vd: 35n, parityEs: '3 ciclos acoplados en hub p₀ = 2', parityEn: '3 hub-coupled cycles on p₀ = 2' },
+      hub4: { bases: [2, 3, 5, 7, 11, 6, 10, 14, 22], kind: 'hub', k: 4, graph: 'CUT(K_{1,1,4})', vn: 8n, vd: 315n, parityEs: '4 ciclos acoplados en hub p₀ = 2', parityEn: '4 hub-coupled cycles on p₀ = 2' },
+      sharp:{ bases: [6, 10, 15, 60, 90], kind: 'sharp', k: 2, graph: 'DEGENERATE (rank 2 < 3)', vn: 0n, vd: 1n, parityEs: '¡6·10·15 = 30² ⇒ x₀ ⊕ x₁ ⊕ x₂ = 0! (det = −2 ≠ 0 en ℤ)', parityEn: '6·10·15 = 30² ⇒ x₀ ⊕ x₁ ⊕ x₂ = 0! (det = −2 ≠ 0 over ℤ)' }
+    };
+
+    function f2PrimeAnalysis(bases) {
+      const primeSet = new Set();
+      const facList = bases.map(b => {
+        const m = new Map();
+        let n = b;
+        for (let p = 2; p * p <= n; p++) {
+          while (n % p === 0) { m.set(p, (m.get(p) || 0) + 1); n /= p; }
+        }
+        if (n > 1) m.set(n, (m.get(n) || 0) + 1);
+        for (const p of m.keys()) primeSet.add(p);
+        return m;
+      });
+      const ps = Array.from(primeSet).sort((a, b) => a - b);
+      const rows = facList.map(m => ps.map(p => (m.get(p) || 0) & 1));
+      // Gaussian elimination over F_2
+      const mat = rows.map(r => r.slice());
+      let rank = 0;
+      for (let col = 0; col < ps.length && rank < mat.length; col++) {
+        let piv = -1;
+        for (let r = rank; r < mat.length; r++) if (mat[r][col] === 1) { piv = r; break; }
+        if (piv === -1) continue;
+        [mat[rank], mat[piv]] = [mat[piv], mat[rank]];
+        for (let r = 0; r < mat.length; r++) {
+          if (r !== rank && mat[r][col] === 1) {
+            for (let c = col; c < ps.length; c++) mat[r][c] ^= mat[rank][c];
+          }
+        }
+        rank++;
+      }
+      return { ps, rows, rank, vertices: 1 << rank };
+    }
+
+    let activePolyId = 'c3';
+
+    function renderModel2A() {
+      document.querySelectorAll('#m2a-presets button').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-pid') === activePolyId);
+      });
+      const spec = POLY_PRESETS[activePolyId];
+      const f2 = f2PrimeAnalysis(spec.bases);
+      const d = spec.bases.length;
+      const volStr = spec.vn === 0n ? '0' : `${spec.vn}/${spec.vd}`;
+      const volDec = Number(spec.vn) / Number(spec.vd);
+
+      document.getElementById('m2a-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Dimensión d &amp; Rango 𝔽₂', 'Dimension d &amp; 𝔽₂-Rank')}</div><div class="kpi-value mono">d = ${d} · r = ${f2.rank}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Vértices |V(b)| = 2^r', 'Vertices |V(b)| = 2^r')}</div><div class="kpi-value mono">${f2.vertices}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Politopo de corte', 'Cut polytope')}</div><div class="kpi-value mono" style="color:var(--accent)">${spec.graph}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Volumen exacto Vol_d', 'Exact volume Vol_d')}</div><div class="kpi-value mono" style="color:${spec.vn === 0n ? '#ef4444' : 'var(--diff-text)'}">${volStr} <span style="font-size:0.76rem;color:var(--muted);">(${volDec.toFixed(5)})</span></div></div>
+      `;
+
+      const vBox = document.getElementById('m2a-verdict');
+      vBox.className = 'verdict-box ' + (spec.kind === 'sharp' ? 'alert' : 'eternal');
+      if (spec.kind === 'sharp') {
+        vBox.innerHTML = `
+          <h4>⚠ ${t('Contraejemplo de agudeza: (6, 10, 15) — ¡Independiente en ℤ, colapsado en 𝔽₂!', 'Sharpness counterexample: (6, 10, 15) — ℤ-independent yet 𝔽₂-collapsed!')}</h4>
+          <p>${t('Los exponentes de (6, 10, 15) sobre {2, 3, 5} tienen det = −2 ≠ 0, así que ningún producto 6^a 10^b 15^c = 1 tiene solución no trivial. Pero 6·10·15 = 900 = 30² colapsa el rango 𝔽₂ de 3 a 2: solo sobreviven 4 vértices en ℝ⁵ y Vol₅ = 0 ≠ 2/15.', 'The prime-exponent matrix of (6, 10, 15) over {2, 3, 5} has det = −2 ≠ 0, so no nontrivial 6^a 10^b 15^c = 1 exists over ℤ. Yet 6·10·15 = 900 = 30² drops the 𝔽₂-rank from 3 to 2: only 4 vertices survive in ℝ⁵ and Vol₅ collapses to 0 ≠ 2/15.')}</p>
+        `;
+      } else if (spec.kind === 'demi') {
+        vBox.innerHTML = `
+          <h4>✓ ${t(`Demihipercubo ${spec.graph}: Vol_${spec.s} = 1 − 2^${spec.s - 1}/${spec.s}! = ${volStr}`, `Demihypercube ${spec.graph}: Vol_${spec.s} = 1 − 2^${spec.s - 1}/${spec.s}! = ${volStr}`)}</h4>
+          <p>${t('Ley de paridad:', 'Parity check:')} <span class="mono"><strong>${t(spec.parityEs, spec.parityEn)}</strong></span>. ${t(`Se recortan ${1 << (spec.s - 1)} símplices de esquina impares disjuntos de volumen 1/${spec.s}!.`, `Slices off ${1 << (spec.s - 1)} disjoint odd corner simplices each of volume 1/${spec.s}!.`)}</p>
+        `;
+      } else {
+        vBox.innerHTML = `
+          <h4>✓ ${t(`Hub-Join ${spec.graph}: Vol_${2 * spec.k + 1} = ${spec.k}! / (${2 * spec.k + 1})!! = ${volStr}`, `Hub-Join ${spec.graph}: Vol_${2 * spec.k + 1} = ${spec.k}! / (${2 * spec.k + 1})!! = ${volStr}`)}</h4>
+          <p>${t('Estructura:', 'Structure:')} <span class="mono"><strong>${t(spec.parityEs, spec.parityEn)}</strong></span>. ${t('Fórmula Beta–Jacobiana exacta: 2^k (k!)² / (2k+1)!.', 'Exact Jacobian–Beta identity: 2^k (k!)² / (2k+1)!.')}</p>
+        `;
+      }
+
+      document.getElementById('m2a-matrix-table').innerHTML = `
+        <thead>
+          <tr><th>b<sub>i</sub></th>${f2.ps.map(p => `<th>v<sub>${p}</sub> mod 2</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+          ${spec.bases.map((b, i) => `
+            <tr><td><strong>${b}</strong></td>${f2.rows[i].map(v => `<td style="color:${v ? 'var(--accent)' : 'var(--muted)'};font-weight:${v ? 700 : 400}">${v}</td>`).join('')}</tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      drawModel2APoly();
+    }
+
+    function drawModel2APoly() {
+      const canvas = document.getElementById('canvas-p14-m2-poly');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const items = [
+        { id: 'c3',    lbl: 'hγ₃\n(2,3,6)',      val: 1 / 3,   frac: '1/3',   col: pal.blue },
+        { id: 'c4',    lbl: 'hγ₄\n(2,3,5,30)',   val: 2 / 3,   frac: '2/3',   col: pal.blue },
+        { id: 'c5',    lbl: 'hγ₅\n(2..210)',     val: 13 / 15, frac: '13/15', col: pal.blue },
+        { id: 'hub1',  lbl: 'Hub k=1\nK₁,₁,₁',   val: 1 / 3,   frac: '1/3',   col: pal.green },
+        { id: 'hub2',  lbl: 'Hub k=2\nK₁,₁,₂',   val: 2 / 15,  frac: '2/15',  col: pal.green },
+        { id: 'hub3',  lbl: 'Hub k=3\nK₁,₁,₃',   val: 2 / 35,  frac: '2/35',  col: pal.green },
+        { id: 'hub4',  lbl: 'Hub k=4\nK₁,₁,₄',   val: 8 / 315, frac: '8/315', col: pal.green },
+        { id: 'sharp', lbl: '⚠ (6,10,15)\nrank 2', val: 0,     frac: '0',     col: pal.red }
+      ];
+
+      const padL = 42, padR = 14, padT = 28, padB = 42;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toY = v => padT + plotH * (1 - v / 1.05);
+
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let v = 0; v <= 1.001; v += 0.2) {
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(v.toFixed(1), 8, y + 3);
+      }
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(t('Volúmenes exactos de politopos de corte 𝔽₂', 'Exact 𝔽₂ Cut-Polytope Volumes'), padL, 17);
+
+      const step = plotW / items.length;
+      const bw = Math.min(44, step * 0.64);
+      items.forEach((it, idx) => {
+        const cx = padL + idx * step + step / 2;
+        const y = toY(it.val);
+        const bh = Math.max(it.val === 0 ? 3 : 4, toY(0) - y);
+        ctx.fillStyle = it.col;
+        ctx.fillRect(cx - bw / 2, toY(0) - bh, bw, bh);
+        if (it.id === activePolyId) {
+          ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.5;
+          ctx.strokeRect(cx - bw / 2 - 2, toY(0) - bh - 2, bw + 4, bh + 4);
+        }
+        ctx.fillStyle = it.id === activePolyId ? pal.amber : pal.text;
+        ctx.font = '700 10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(it.frac, cx, toY(0) - bh - 6);
+        const lines = it.lbl.split('\n');
+        ctx.fillStyle = pal.muted; ctx.font = '600 9px ui-monospace, monospace';
+        ctx.fillText(lines[0], cx, h - 22);
+        if (lines[1]) ctx.fillText(lines[1], cx, h - 10);
+      });
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+    }
+
+    document.querySelectorAll('#m2a-presets button').forEach(b => {
+      b.addEventListener('click', () => {
+        activePolyId = b.getAttribute('data-pid');
+        renderModel2A();
+      });
+    });
+
+    /* ==================== MODEL 2B: 3D STEALTH-ORDER TORUS PROJECTION ==================== */
+    // Exact fixed-point BigInt golden ratio so {k^2 * phi} has zero floating-point drift!
+    const SCALE_38 = 10n ** 38n;
+    const PHI_38 = 161803398874989484820458683436563811772n; // floor(phi * 10^38)
+    const TWO_PHI_MOD1 = (2 * ((1 + Math.sqrt(5)) / 2)) % 1;
+
+    function buildStealthSequences(N = 620) {
+      // Deterministic PRNG (Mulberry32) for reproducible i.i.d. Uniform control
+      let seed = 20261207;
+      const rand = () => {
+        seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+        let z = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        z = (z + Math.imul(z ^ (z >>> 7), 61 | z)) ^ z;
+        return ((z ^ (z >>> 14)) >>> 0) / 4294967296;
+      };
+      const iid = [], quad = [], lin = [];
+      for (let k = 1; k <= N; k++) {
+        iid.push(rand());
+        const kb = BigInt(k);
+        const qMod = (kb * kb * PHI_38) % SCALE_38;
+        quad.push(Number(qMod / 10n ** 23n) / 1e15);
+        const lMod = (kb * PHI_38) % SCALE_38;
+        lin.push(Number(lMod / 10n ** 23n) / 1e15);
+      }
+      return { iid, quad, lin };
+    }
+
+    function computeAntiRandomStats(xs) {
+      const m = xs.length;
+      let vDisk = 0, eTr = 0, mssd = 0, arcTV = 0;
+      for (let i = 0; i < m - 1; i++) {
+        vDisk += (xs[i] * xs[i] + xs[i] * xs[i + 1] + xs[i + 1] * xs[i + 1]) / 3;
+        mssd += (xs[i + 1] - xs[i]) ** 2;
+        arcTV += Math.abs(xs[i + 1] - xs[i]);
+      }
+      for (let i = 0; i < m; i++) eTr += xs[i] * xs[i];
+      eTr = (eTr - 0.5 * (xs[0] * xs[0] + xs[m - 1] * xs[m - 1])) / (m - 1);
+      vDisk /= (m - 1);
+      mssd /= (m - 1);
+      arcTV /= (m - 1);
+
+      // Model A carries and lag-1 carry autocorrelation
+      let r = 0;
+      const cs = [];
+      for (let i = 0; i < m; i++) {
+        const s = r + xs[i];
+        const c = s >= 1 ? 1 : 0;
+        r = s - c;
+        cs.push(c);
+      }
+      const mc = cs.reduce((a, b) => a + b, 0) / m;
+      const vc = cs.reduce((a, b) => a + (b - mc) ** 2, 0) / m;
+      let cov1 = 0;
+      for (let i = 0; i < m - 1; i++) cov1 += (cs[i] - mc) * (cs[i + 1] - mc);
+      const rho1c = (cov1 / (m - 1)) / Math.max(1e-12, vc);
+
+      // Max 3D Marsaglia plane residual for X_{k+2} - 2 X_{k+1} + X_k == 2*phi (mod 1)
+      let maxPlaneErr = 0;
+      for (let i = 0; i < m - 2; i++) {
+        let diff = (xs[i + 2] - 2 * xs[i + 1] + xs[i] - TWO_PHI_MOD1) % 1;
+        if (diff < 0) diff += 1;
+        const err = Math.min(diff, 1 - diff);
+        if (err > maxPlaneErr) maxPlaneErr = err;
+      }
+      return { vDisk, eTrMinusMssd6: eTr - mssd / 6, arcTV, rho1c, maxPlaneErr };
+    }
+
+    const STEALTH_SEQS = buildStealthSequences(620);
+    const STATS_IID = computeAntiRandomStats(STEALTH_SEQS.iid);
+    const STATS_QUAD = computeAntiRandomStats(STEALTH_SEQS.quad);
+    const STATS_LIN = computeAntiRandomStats(STEALTH_SEQS.lin);
+
+    let mode3D = 'split';
+    let rotY = 0.62, rotX = 0.36;
+    let spin3D = true;
+    let drag3D = false, lastX3D = 0, lastY3D = 0;
+
+    function projectCube(p, cx, cy, scale) {
+      const x = p[0] - 0.5, y = p[1] - 0.5, z = p[2] - 0.5;
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const persp = 4.6 / (4.6 - z2 * 0.55);
+      return [cx + x1 * scale * persp, cy - y2 * scale * persp, z2];
+    }
+
+    function renderModel2BKpis() {
+      const eleven36 = (11 / 36).toFixed(4);
+      document.getElementById('m2b-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">V<sub>disk</sub>/π (th. 11/36 = ${eleven36})</div><div class="kpi-value mono">i.i.d. ${STATS_IID.vDisk.toFixed(4)} · {k²φ} ${STATS_QUAD.vDisk.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">ArcTV (th. 1/3 = 0.3333)</div><div class="kpi-value mono">i.i.d. ${STATS_IID.arcTV.toFixed(4)} · {k²φ} ${STATS_QUAD.arcTV.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Acarreo ρ₁(c) (th. −0.333)', 'Carry ρ₁(c) (th. −0.333)')}</div><div class="kpi-value mono">i.i.d. ${STATS_IID.rho1c.toFixed(3)} · {k²φ} ${STATS_QUAD.rho1c.toFixed(3)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Residuo plano 3D Marsaglia', '3D Marsaglia plane residual')}</div><div class="kpi-value mono"><span style="color:var(--accent)">i.i.d. ${STATS_IID.maxPlaneErr.toFixed(3)}</span> · <span style="color:var(--creative-text)">{k²φ} ${STATS_QUAD.maxPlaneErr.toFixed(6)}</span></div></div>
+      `;
+    }
+
+    function drawCubeCloud(ctx, pal, seq, color, cx, cy, scale, title) {
+      // Wireframe unit cube [0,1]^3
+      const corners = [
+        [0,0,0],[1,0,0],[1,1,0],[0,1,0],
+        [0,0,1],[1,0,1],[1,1,1],[0,1,1]
+      ].map(c => projectCube(c, cx, cy, scale));
+      const edges = [
+        [0,1],[1,2],[2,3],[3,0],
+        [4,5],[5,6],[6,7],[7,4],
+        [0,4],[1,5],[2,6],[3,7]
+      ];
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      edges.forEach(([a, b]) => {
+        ctx.beginPath(); ctx.moveTo(corners[a][0], corners[a][1]); ctx.lineTo(corners[b][0], corners[b][1]); ctx.stroke();
+      });
+
+      // Plot 3D consecutive triples (X_k, X_{k+1}, X_{k+2})
+      ctx.fillStyle = color;
+      for (let i = 0; i < seq.length - 2; i++) {
+        const pt = projectCube([seq[i], seq[i + 1], seq[i + 2]], cx, cy, scale);
+        ctx.beginPath();
+        ctx.arc(pt[0], pt[1], 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(title, cx, 20);
+      ctx.textAlign = 'left';
+    }
+
+    function drawModel2B3D() {
+      const canvas = document.getElementById('canvas-p14-m2-3d');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 350);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      if (mode3D === 'split' && w >= 520) {
+        const scale = Math.min(w * 0.28, h * 0.48);
+        drawCubeCloud(ctx, pal, STEALTH_SEQS.iid, pal.blue, w * 0.26, h * 0.54, scale,
+          t('i.i.d. Uniforme [0,1) — Nube 3D', 'i.i.d. Uniform [0,1) — 3D Cloud'));
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(w * 0.5, 14); ctx.lineTo(w * 0.5, h - 14); ctx.stroke();
+        drawCubeCloud(ctx, pal, STEALTH_SEQS.quad, pal.amber, w * 0.74, h * 0.54, scale,
+          t('Weyl cuadrático {k²φ} — Plano Marsaglia', 'Quadratic Weyl {k²φ} — Marsaglia Plane'));
+      } else {
+        const scale = Math.min(w * 0.42, h * 0.54);
+        const seq = mode3D === 'iid' ? STEALTH_SEQS.iid : (mode3D === 'lin' ? STEALTH_SEQS.lin : STEALTH_SEQS.quad);
+        const col = mode3D === 'iid' ? pal.blue : (mode3D === 'lin' ? pal.purple : pal.amber);
+        const lbl = mode3D === 'iid'
+          ? t('i.i.d. Uniforme [0,1) — Nube homogénea', 'i.i.d. Uniform [0,1) — Isotropic cloud')
+          : mode3D === 'lin'
+          ? t('Weyl lineal {kφ} — Segmentos 1D', 'Linear Weyl {kφ} — 1D segments')
+          : t('Weyl cuadrático {k²φ} — X_{k+2} − 2X_{k+1} + X_k ≡ 2φ (mod 1)', 'Quadratic Weyl {k²φ} — X_{k+2} − 2X_{k+1} + X_k ≡ 2φ (mod 1)');
+        drawCubeCloud(ctx, pal, seq, col, w * 0.5, h * 0.54, scale, lbl);
+      }
+
+      // Camera angle hint
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText(`θy=${(rotY * 180 / Math.PI).toFixed(0)}°  θx=${(rotX * 180 / Math.PI).toFixed(0)}°`, 12, h - 10);
+    }
+
+    const c3d = document.getElementById('canvas-p14-m2-3d');
+    c3d.addEventListener('pointerdown', e => { drag3D = true; lastX3D = e.clientX; lastY3D = e.clientY; c3d.style.cursor = 'grabbing'; });
+    window.addEventListener('pointerup', () => { drag3D = false; c3d.style.cursor = 'grab'; });
+    window.addEventListener('pointermove', e => {
+      if (!drag3D) return;
+      rotY += (e.clientX - lastX3D) * 0.01;
+      rotX = Math.max(-1.4, Math.min(1.4, rotX + (e.clientY - lastY3D) * 0.01));
+      lastX3D = e.clientX; lastY3D = e.clientY;
+      drawModel2B3D();
+    });
+
+    document.getElementById('m2b-snap-plane').addEventListener('click', () => {
+      // Exact edge-on orientation for plane x - 2y + z = const: rotY = pi/4, rotX = atan(1/sqrt(2))
+      spin3D = false;
+      rotY = Math.PI / 4;
+      rotX = Math.atan(1 / Math.SQRT2);
+      document.getElementById('m2b-spin').textContent = t('▶ Reanudar giro', '▶ Resume spin');
+      drawModel2B3D();
+    });
+    document.getElementById('m2b-reset-cam').addEventListener('click', () => {
+      rotY = 0.62; rotX = 0.36;
+      drawModel2B3D();
+    });
+    document.getElementById('m2b-spin').addEventListener('click', () => {
+      spin3D = !spin3D;
+      document.getElementById('m2b-spin').textContent = spin3D ? t('⏸ Pausar giro', '⏸ Pause spin') : t('▶ Reanudar giro', '▶ Resume spin');
+    });
+    document.querySelectorAll('#m2b-modes button').forEach(b => {
+      b.addEventListener('click', () => {
+        mode3D = b.getAttribute('data-mode');
+        document.querySelectorAll('#m2b-modes button').forEach(x => x.classList.toggle('active', x === b));
+        drawModel2B3D();
+      });
+    });
+
+    /* ==================== MODEL 3: ETERNAL POLYGON PHASE-LOCKING ==================== */
+    const POLY_FAMILY_META = {
+      odd_primes: { es: 'Primos impares (p ≥ 3)', en: 'Odd primes (p ≥ 3)', dInf: 1.1591425605, dStr: '1.15914256…', zInf: 2, slips: '3, 11', lockFrom: 'p ≥ 13' },
+      integers:   { es: 'Enteros (n ≥ 3)',        en: 'Integers (n ≥ 3)',   dInf: 2.3609713023, dStr: '2.36097130…', zInf: 3, slips: '3, 5, 18', lockFrom: 'n ≥ 19' },
+      squares:    { es: 'Cuadrados (n² ≥ 4)',     en: 'Squares (n² ≥ 4)',   dInf: 0.4916131706, dStr: '0.49161317…', zInf: 1, slips: '4', lockFrom: 'n ≥ 9' },
+      semiprimes: { es: 'Semiprimos (Ω(n)=2)',    en: 'Semiprimes (Ω(n)=2)', dInf: 0.8644735,   dStr: '0.864473…',   zInf: 1, slips: '4', lockFrom: 's ≥ 6' }
+    };
+
+    let activePolyKind = 'odd_primes';
+    let polyPlaying = false;
+    let polyTimer = null;
+
+    function computePolyWithRemainders(kind) {
+      const sim = polygonPhaseLockSim(kind, 45);
+      let r = 0;
+      const detailed = sim.rows.map((row, idx) => {
+        const rPrev = r;
+        const s = rPrev + row.a;
+        const c = Math.floor(s);
+        r = s - c;
+        return { k: idx + 1, ...row, rPrev, rNext: r };
+      });
+      return { sim, detailed };
+    }
+
+    function renderModel3() {
+      document.querySelectorAll('#m3-families button').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-kind') === activePolyKind);
+      });
+
+      const { sim, detailed } = computePolyWithRemainders(activePolyKind);
+      const meta = POLY_FAMILY_META[activePolyKind];
+      const stepIdx = parseInt(document.getElementById('m3-step').value, 10);
+      const cur = detailed[stepIdx - 1];
+      document.getElementById('m3-step-val').textContent = `k = ${cur.k} · n = ${cur.n} (${cur.c === 0 ? 'SLIP c=0' : 'LOCK c=1'})`;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Deslizamientos eternos Z(∞)', 'Eternal slips Z(∞)')}</div><div class="kpi-value mono" style="color:var(--accent)">${meta.zInf} <span style="font-size:0.76rem;color:var(--muted);">(${t('en', 'at')} ${meta.slips})</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Bloqueo permanente (c_k = 1)', 'Permanent lock (c_k = 1)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">∀ ${meta.lockFrom}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Déficit Σ₄₅ vs D_poly exacto', 'Deficit Σ₄₅ vs exact D_poly')}</div><div class="kpi-value mono">${sim.delta.toFixed(5)} / ${meta.dStr}</div></div>
+        <div class="kpi"><div class="kpi-label">${t(`Área a(${cur.n}) &amp; resto r_${cur.k}`, `Area a(${cur.n}) &amp; rem r_${cur.k}`)}</div><div class="kpi-value mono">${cur.a.toFixed(5)} · r=${cur.rNext.toFixed(4)}</div></div>
+      `;
+
+      document.getElementById('m3-step-table').innerHTML = `
+        <thead>
+          <tr><th>k</th><th>n<sub>k</sub></th><th>a(n<sub>k</sub>)</th><th>Δ<sub>k</sub></th><th>c<sub>k</sub></th></tr>
+        </thead>
+        <tbody>
+          ${detailed.slice(0, 20).map(row => `
+            <tr class="clickable${row.k === stepIdx ? ' selected-row' : ''}" data-step-k="${row.k}">
+              <td>${row.k}</td>
+              <td><strong>${row.n}</strong></td>
+              <td>${row.a.toFixed(5)}</td>
+              <td>${row.delta.toFixed(5)}</td>
+              <td><span class="status-pill ${row.c === 0 ? 'err' : 'ok'}">${row.c === 0 ? '0 (SLIP)' : '1 (LOCK)'}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      document.querySelectorAll('#m3-step-table tr[data-step-k]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          document.getElementById('m3-step').value = tr.getAttribute('data-step-k');
+          renderModel3();
+        });
+      });
+
+      document.getElementById('m3-theorem-table').innerHTML = `
+        <thead>
+          <tr><th>${t('Familia', 'Family')}</th><th>D<sub>poly</sub></th><th>Z(∞)</th><th>${t('Slips', 'Slips')}</th><th>${t('Bloqueo', 'Lock')}</th></tr>
+        </thead>
+        <tbody>
+          ${Object.entries(POLY_FAMILY_META).map(([k, m]) => `
+            <tr class="clickable${k === activePolyKind ? ' selected-row' : ''}" data-thm-kind="${k}">
+              <td>${t(m.es, m.en)}</td>
+              <td>${m.dStr}</td>
+              <td style="font-weight:700;color:var(--accent)">${m.zInf}</td>
+              <td>{${m.slips}}</td>
+              <td><span class="status-pill ok">${m.lockFrom}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      document.querySelectorAll('#m3-theorem-table tr[data-thm-kind]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          activePolyKind = tr.getAttribute('data-thm-kind');
+          renderModel3();
+        });
+      });
+
+      drawModel3Gon(cur);
+      drawModel3Lock(detailed, meta, stepIdx);
+    }
+
+    function drawModel3Gon(cur) {
+      const canvas = document.getElementById('canvas-p14-m3-gon');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 305);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.5, cy = h * 0.44;
+      const R = Math.min(w * 0.30, h * 0.33);
+
+      // Unit circle
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+      // Inscribed regular n-gon (cap drawing vertices at 180 for smoothness)
+      const sides = Math.min(cur.n, 180);
+      ctx.fillStyle = cur.c === 0 ? pal.redFill : pal.greenFill;
+      ctx.strokeStyle = cur.c === 0 ? pal.red : pal.green;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i < sides; i++) {
+        const ang = -Math.PI / 2 + (2 * Math.PI * i) / sides;
+        const px = cx + R * Math.cos(ang);
+        const py = cy + R * Math.sin(ang);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Center label
+      ctx.fillStyle = pal.text; ctx.font = '700 13px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`n = ${cur.n}`, cx, cy - 4);
+      ctx.fillStyle = pal.muted; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(`a(n) = ${(cur.a * 100).toFixed(2)}%`, cx, cy + 14);
+
+      ctx.fillStyle = cur.c === 0 ? pal.red : pal.green;
+      ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(
+        cur.c === 0
+          ? t(`k = ${cur.k}: DESLIZAMIENTO c_k = 0`, `k = ${cur.k}: PHASE SLIP c_k = 0`)
+          : t(`k = ${cur.k}: BLOQUEADO c_k = 1`, `k = ${cur.k}: PHASE-LOCKED c_k = 1`),
+        cx, 19
+      );
+      ctx.textAlign = 'left';
+
+      // Bottom carry-odometer gauge: r_{k-1} + a(n_k) vs threshold 1.0
+      const gx = 24, gw = w - 48, gy = h - 52, gh = 18;
+      const maxG = 2.0;
+      const toGX = v => gx + (v / maxG) * gw;
+
+      ctx.fillStyle = pal.grid;
+      ctx.fillRect(gx, gy, gw, gh);
+      // r_{k-1} bar (blue)
+      ctx.fillStyle = pal.blue;
+      ctx.fillRect(gx, gy, toGX(cur.rPrev) - gx, gh);
+      // + a(n_k) bar (green or red)
+      ctx.fillStyle = cur.c === 0 ? pal.red : pal.green;
+      ctx.fillRect(toGX(cur.rPrev), gy, toGX(cur.a) - gx, gh);
+
+      // Threshold x = 1.0 line
+      const xOne = toGX(1.0);
+      ctx.strokeStyle = pal.text; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(xOne, gy - 5); ctx.lineTo(xOne, gy + gh + 5); ctx.stroke();
+
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText(`r_${cur.k - 1} + a(${cur.n}) = ${(cur.rPrev + cur.a).toFixed(4)}`, gx, gy - 8);
+      ctx.fillText('0', gx, gy + gh + 14);
+      ctx.textAlign = 'center';
+      ctx.fillText('1.0 (carry)', xOne, gy + gh + 14);
+      ctx.textAlign = 'right';
+      ctx.fillText('2.0', gx + gw, gy + gh + 14);
+      ctx.textAlign = 'left';
+    }
+
+    function drawModel3Lock(detailed, meta, stepIdx) {
+      const canvas = document.getElementById('canvas-p14-m3-lock');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 305);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const N = detailed.length;
+      const padL = 42, padR = 16, padT = 28, padB = 52;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = Math.max(meta.zInf + 0.25, 1.35);
+      const toX = k => padL + ((k - 1) / (N - 1)) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      // Integer slip thresholds y = 1, 2, 3
+      for (let m = 1; m <= 3; m++) {
+        if (m > maxY) break;
+        const y = toY(m);
+        ctx.save(); ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = pal.red; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.red; ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.fillText(`Z=${m}`, 6, y + 3);
+      }
+
+      // Infinite limit D_poly (purple dashed)
+      const yInf = toY(meta.dInf);
+      ctx.save(); ctx.setLineDash([6, 3]);
+      ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(padL, yInf); ctx.lineTo(w - padR, yInf); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = pal.purple; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText(`D_poly = ${meta.dStr} (< 3)`, w - padR - 155, Math.max(padT + 12, yInf - 5));
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(t('Déficit acumulado Δ_k & Cinta de Bloqueo Eterno', 'Cumulative deficit Δ_k & Eternal Lock Tape'), padL, 17);
+
+      // Cumulative deficit curve
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      detailed.forEach((row, i) => {
+        const x = toX(row.k), y = toY(row.delta);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Mark slip points (red) and current step (amber ring)
+      detailed.forEach(row => {
+        const x = toX(row.k), y = toY(row.delta);
+        if (row.c === 0) {
+          ctx.fillStyle = pal.red;
+          ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '700 9.5px ui-monospace, monospace';
+          ctx.fillText(`n=${row.n}`, x + 5, y - 5);
+        }
+        if (row.k === stepIdx) {
+          ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.stroke();
+        }
+      });
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      // Permanent lock binary tape at bottom
+      const tapeY = h - 30;
+      const bw = Math.max(3, plotW / N - 1.2);
+      ctx.fillStyle = pal.muted; ctx.font = '700 9.5px ui-monospace, monospace';
+      ctx.fillText('c_k', 12, tapeY + 11);
+      detailed.forEach((row, i) => {
+        const x = padL + (i / N) * plotW;
+        ctx.fillStyle = row.c === 0 ? pal.red : pal.green;
+        ctx.fillRect(x, row.c === 0 ? tapeY - 2 : tapeY + 1, bw, row.c === 0 ? 17 : 12);
+        if (row.k === stepIdx) {
+          ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.8;
+          ctx.strokeRect(x - 1, tapeY - 3, bw + 2, 19);
+        }
+      });
+    }
+
+    document.querySelectorAll('#m3-families button').forEach(b => {
+      b.addEventListener('click', () => {
+        activePolyKind = b.getAttribute('data-kind');
+        document.getElementById('m3-step').value = '5';
+        renderModel3();
+      });
+    });
+    document.getElementById('m3-step').addEventListener('input', renderModel3);
+    document.getElementById('m3-reset').addEventListener('click', () => {
+      document.getElementById('m3-step').value = '1';
+      renderModel3();
+    });
+    document.getElementById('m3-play').addEventListener('click', () => {
+      polyPlaying = !polyPlaying;
+      const btn = document.getElementById('m3-play');
+      if (polyPlaying) {
+        btn.textContent = t('⏸ Pausar animación', '⏸ Pause animation');
+        polyTimer = setInterval(() => {
+          if (activeTab !== 't3') return;
+          const inp = document.getElementById('m3-step');
+          const next = (parseInt(inp.value, 10) % 45) + 1;
+          inp.value = String(next);
+          renderModel3();
+        }, 420);
+      } else {
+        btn.textContent = t('▶ Animar pasos', '▶ Play steps');
+        if (polyTimer) { clearInterval(polyTimer); polyTimer = null; }
+      }
+    });
+
+    /* ==================== ANIMATION LOOP, TAB SWITCHING & SHELL SYNC ==================== */
+    function anim3DLoop() {
+      if (spin3D && !drag3D && activeTab === 't2') {
+        rotY += 0.0055;
+        drawModel2B3D();
+      }
+      requestAnimationFrame(anim3DLoop);
+    }
+
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') { renderModel2A(); renderModel2BKpis(); drawModel2B3D(); }
+      else if (activeTab === 't3') renderModel3();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        document.getElementById('m2b-spin').textContent = spin3D ? t('⏸ Pausar giro', '⏸ Pause spin') : t('▶ Reanudar giro', '▶ Resume spin');
+        document.getElementById('m3-play').textContent = polyPlaying ? t('⏸ Pausar animación', '⏸ Pause animation') : t('▶ Animar pasos', '▶ Play steps');
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderModel1();
+    renderModel2A();
+    renderModel2BKpis();
+    drawModel2B3D();
+    renderModel3();
+    requestAnimationFrame(anim3DLoop);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P12 Interactive Lab — Prime-Power Residue Invariance, Vandermonde Conservation &amp; 1D Matrix Fermat Quotients | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Prime-Power Residue Invariance, Vandermonde Conservation Laws, and One-Dimensional Matrix Fermat Quotients' (DOI 10.5281/zenodo.25462827) by Nicolás León Parra: live radical CRT criterion &amp; powerful/Achilles refutation scanner (392, 484, 675), BigInt Vandermonde conservation with Wieferich amplification to mod p^{2m}, and 1D Matrix Fermat-Lucas quotient analyzer in GL_2(Z/p^2 Z)." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p12.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Prime-Power Residue Invariance, Vandermonde Conservation Laws, and One-Dimensional Matrix Fermat Quotients" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25462827" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Prime-Power Residue Invariance, Vandermonde Conservation Laws, and One-Dimensional Matrix Fermat Quotients",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25462827",
+    "url": "https://nicolas11leon.github.io/labs/p12.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end;
+      margin-bottom: 0.9rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 112px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 295px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .verdict-box {
+      border-radius: 14px; padding: 0.95rem 1.15rem; margin-bottom: 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.pass {
+      background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text);
+    }
+    .verdict-box.fail {
+      background: rgba(220, 38, 38, 0.10); border-color: rgba(220, 38, 38, 0.36); color: #ef4444;
+    }
+    .verdict-box.warn {
+      background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text);
+    }
+    .verdict-box.theory {
+      background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text);
+    }
+    .verdict-box h4 { margin: 0 0 0.3rem; font-size: 0.98rem; }
+    .verdict-box p { margin: 0; font-size: 0.87rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.bad { background: rgba(220, 38, 38, 0.13); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.42); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.theory { background: var(--theory-bg); color: var(--theory-text); border: 1px solid var(--theory-border); }
+
+    .mat-eq-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 0.85rem; padding: 0.95rem 1rem; margin-bottom: 1rem;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px;
+    }
+    .mat-block { display: flex; flex-direction: column; align-items: center; gap: 0.28rem; }
+    .mat-caption { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .mat-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(54px, auto)); gap: 0.25rem 0.75rem;
+      padding: 0.45rem 0.75rem; border-radius: 10px;
+      border-left: 2.5px solid var(--accent); border-right: 2.5px solid var(--accent);
+      background: var(--surface); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem; font-weight: 700; text-align: right;
+    }
+    .mat-op { font-size: 1.1rem; font-weight: 700; color: var(--muted); }
+    .padic-tape {
+      display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+      padding: 0.65rem 0.85rem; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      margin-bottom: 0.9rem;
+    }
+    .padic-cell {
+      display: flex; flex-direction: column; align-items: center;
+      min-width: 48px; padding: 0.28rem 0.45rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .padic-cell.zero { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .padic-cell.lead { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); font-weight: 700; }
+    .padic-pow { font-size: 0.66rem; opacity: 0.75; }
+    .padic-dig { font-size: 0.86rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P12" data-en="Mathematical Observatory · P12">Observatorio Matemático · P12</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25462827" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/prime-power-residue-conservation/verify_prime_power_residues.py" target="_blank" rel="noopener">verify_prime_power_residues.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P12 EN VIVO · 3 MODELOS EXACTOS" data-en="● LIVE P12 · 3 EXACT MODELS">● P12 EN VIVO · 3 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25462827</span>
+        <span class="badge lean" data-es="Aritmética Exacta BigInt · GL₂(ℤ/p²ℤ)" data-en="Exact BigInt Arithmetic · GL₂(ℤ/p²ℤ)">Aritmética Exacta BigInt · GL₂(ℤ/p²ℤ)</span>
+      </div>
+      <h1>Prime-Power Residue Invariance, Vandermonde Conservation Laws, and One-Dimensional Matrix Fermat Quotients</h1>
+      <p class="lead" data-es="¿Por qué <code>b^{p^{kr}} ≡ b^{p^r} (mod p^{r+1})</code> se conserva incondicionalmente en toda potencia prima, pero <strong>colapsa en números poderosos y de Aquiles</strong> empezando exactamente en <code>392 = 2³·7²</code>? Este laboratorio explora en aritmética exacta <code>BigInt</code> el criterio radical CRT, la eliminación universal de <strong>Vandermonde</strong> que amplifica primos de Wieferich hasta <code>mod p^{2m}</code>, y el colapso unidimensional de los cocientes de Fermat–Lucas matriciales en <strong>GL₂(ℤ/p²ℤ)</strong>." data-en="Why does <code>b^{p^{kr}} ≡ b^{p^r} (mod p^{r+1})</code> hold unconditionally for every prime power, yet <strong>fail on powerful and Achilles numbers</strong> starting sharply at <code>392 = 2³·7²</code>? This exact <code>BigInt</code> laboratory brings to life the radical CRT criterion, universal <strong>Vandermonde conservation laws</strong> amplifying Wieferich primes straight to <code>mod p^{2m}</code>, and the one-dimensional subspace collapse of matrix Fermat–Lucas quotients in <strong>GL₂(ℤ/p²ℤ)</strong>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25462827" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25462827</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/prime-power-residue-conservation/verify_prime_power_residues.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_prime_power_residues.py" data-en="✓ Verifier: verify_prime_power_residues.py">✓ Verificador: verify_prime_power_residues.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Invariancia en Potencias Primas &amp; Refutación Poderosos/Aquiles" data-en="1. Prime-Power Invariance &amp; Powerful/Achilles Refutation">1. Invariancia &amp; Refutación Poderosos/Aquiles</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Conservación Universal de Vandermonde &amp; Amplificación Wieferich" data-en="2. Universal Vandermonde Conservation &amp; Wieferich Amplification">2. Vandermonde &amp; Amplificación Wieferich</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Cociente Fermat–Lucas Matricial 1D en GL₂(ℤ/p²ℤ)" data-en="3. 1D Matrix Fermat–Lucas Quotient in GL₂(ℤ/p²ℤ)">3. Cociente Fermat–Lucas Matricial 1D</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: PRIME-POWER INVARIANCE & POWERFUL/ACHILLES ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="El truco que nunca falla en potencias primas… hasta que choca en 392" data-en="The trick that never fails on prime powers… until it crashes at 392">El truco que falla justo en 392</h2>
+          <p data-es="Toma cualquier potencia prima como <code>n = 25 = 5²</code> o <code>49 = 7²</code>. Calcula <code>2^{25} mod 25</code> (da <code>7</code>) y luego eleva el exponente al cuadrado: <code>2^{625} mod 25</code>… ¡vuelve a dar exactamente <strong>7</strong>! Parece tan mágico que uno sospecharía que funciona para todo «número poderoso» (donde cada primo aparece al menos al cuadrado). Prueba con <code>n = 392 = 2³·7²</code>: <code>2^{392} mod 392 = 312</code>, pero <code>2^{392²} mod 392 = 128</code>. ¡Se rompió! Porque los engranajes de <code>2³</code> y <code>7²</code> no sincronizan: el ciclo de <code>2 mod 7</code> dura <code>3</code>, y <code>3</code> no divide a <code>392·391</code>." data-en="Pick any prime power like <code>n = 25 = 5²</code> or <code>49 = 7²</code>. Compute <code>2^{25} mod 25</code> (which is <code>7</code>) and then square the huge exponent to <code>2^{625} mod 25</code>… it lands on <strong>7</strong> again! It feels so magical that you might guess every «powerful» number (all prime exponents ≥ 2) obeys it. Test <code>n = 392 = 2³·7²</code>: <code>2^{392} mod 392 = 312</code>, while <code>2^{392²} mod 392 = 128</code>. Crash! The gears of <code>2³</code> and <code>7²</code> go out of sync because the cycle of <code>2 mod 7</code> has length <code>3</code>, which fails to divide <code>392·391</code>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a Euler–Fermat y Carmichael clásicos?" data-en="⚖️ What changes vs. classical Euler–Fermat &amp; Carmichael numbers?">⚖️ Contraste vs Euler–Fermat &amp; Carmichael</div>
+          <h2 data-es="Criterio Radical CRT y una cuarta clase infinita fuera de A124240" data-en="Radical CRT Criterion &amp; an infinite fourth class beyond A124240">Criterio Radical CRT y Clase (iv)</h2>
+          <p data-es="El teorema clásico de Euler–Fermat exige <code>gcd(b, n) = 1</code>, y los números de Carmichael cumplen <code>λ(n) | (n − 1)</code>. Aquí el <strong>Criterio Radical CRT</strong> da una equivalencia exacta para <em>todo</em> <code>(b, n, k)</code> reduciendo <code>ord_{p^e}(b)</code> al primo base <code>ord_p(b) | n(n^{k−1} − 1)</code>. Eso no solo refuta la extensión a poderosos/Aquiles (contraejemplo mínimo <code>392</code> para <code>b ∈ {2,3,5,10}</code>; <code>484</code> y <code>675</code> para <code>b = 7</code>), sino que revela que el conjunto de invariancia universal <code>{n : λ(n) | n(n−1)}</code> incluye una <strong>Clase (iv)</strong> infinita con términos «mixtos» como <code>21, 28, 45, 66</code> donde <code>λ(n)</code> no divide ni a <code>n</code> ni a <code>n−1</code> por separado." data-en="Classical Euler–Fermat requires <code>gcd(b, n) = 1</code>, and Carmichael numbers satisfy <code>λ(n) | (n − 1)</code>. Here the <strong>Radical CRT Criterion</strong> gives an exact if-and-only-if law for <em>all</em> <code>(b, n, k)</code>, collapsing <code>ord_{p^e}(b)</code> down to the prime order <code>ord_p(b) | n(n^{k−1} − 1)</code>. This refutes powerful/Achilles generalizations (minimal counterexample <code>392</code> for <code>b ∈ {2,3,5,10}</code>; <code>484</code> / <code>675</code> for <code>b = 7</code>) and exposes an infinite <strong>Class (iv)</strong> inside <code>{n : λ(n) | n(n−1)}</code> containing «mixed» moduli like <code>21, 28, 45, 66</code> where <code>λ(n)</code> divides neither <code>n</code> nor <code>n−1</code> individually!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 1, Teorema 4 &amp; Proposición 2" data-en="📐 Formal Theory · Theorem 1, Theorem 4 &amp; Proposition 2">📐 Teoría Formal · Teoremas 1 &amp; 4</div>
+          <h2 data-es="Invariancia reforzada mod p^{r+1} y Criterio Radical CRT" data-en="Strengthened mod p^{r+1} invariance &amp; Radical CRT Criterion">Invariancia mod p<sup>r+1</sup> &amp; Criterio CRT</h2>
+          <div class="math-formula">
+            Potencia prima (Thm. 1): &nbsp; b<sup>p<sup>kr</sup></sup> ≡ b<sup>p<sup>r</sup></sup> (mod p<sup>r+1</sup>), &nbsp; v<sub>p</sub>(b<sup>p<sup>kr</sup></sup> − b<sup>p<sup>r</sup></sup>) = r + ω<sub>p</sub>(b) &nbsp; (p impar, p ∤ b)<br/>
+            Criterio Radical CRT (Thm. 4): &nbsp; N<sub>b</sub><sup>[k]</sup>(n) = N<sub>b</sub>(n) &nbsp;⇔&nbsp; ∀ p | n (p ∤ b), &nbsp; ord<sub>p</sub>(b) | n(n<sup>k−1</sup> − 1)<br/>
+            Invariancia universal (Prop. 2): &nbsp; {n : λ(n) | n(n−1)} = (i) Primos ⊔ (ii) p<sup>r</sup> ⊔ (iii) Carmichael ⊔ (iv) {6,12,18,20,21,24,28,36,45,66,…}
+          </div>
+          <p data-es="Para <code>n = 2^{2a+1}·7^{2c}</code> con <code>gcd(2a+1, 2c) = 1</code> (familia infinita de números de Aquiles), <code>n ≡ 2 (mod 3)</code> implica <code>3 ∤ n(n−1)</code> mientras <code>3 | ord_7(b)</code> para <code>b ∈ {2, 3, 5, 10}</code>." data-en="For the infinite Achilles family <code>n = 2^{2a+1}·7^{2c}</code> with <code>gcd(2a+1, 2c) = 1</code>, <code>n ≡ 2 (mod 3)</code> forces <code>3 ∤ n(n−1)</code> while <code>3 | ord_7(b)</code> for every <code>b ∈ {2, 3, 5, 10}</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Power Invariance Explorer & Live 200-Term Powerful/Achilles Scan -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador Radical CRT N_b^{[k]}(n) = N_b(n) &amp; Escáner Vivo de 200 Poderosos y 200 Aquiles" data-en="Model 1 · Live Radical CRT Explorer N_b^{[k]}(n) = N_b(n) &amp; First-200 Powerful/Achilles Scanner">Modelo 1 · Explorador CRT &amp; Escáner Poderosos/Aquiles</h3>
+            <p data-es="Verifica en aritmética exacta BigInt cualquier (b, n, k), audita cada divisor primo p | n mediante ord_p(b) | n(n^{k−1}−1) y observa en vivo el barrido de los primeros 200 números poderosos y 200 números de Aquiles." data-en="Check any (b, n, k) in exact BigInt arithmetic, audit every prime divisor p | n against ord_p(b) | n(n^{k−1}−1), and watch the live scan of the first 200 powerful numbers and first 200 Achilles numbers."></p>
+          </div>
+          <div class="pill-row" id="m1-bases" style="margin:0;">
+            <button class="obs-btn mono active" data-b="2">b = 2</button>
+            <button class="obs-btn mono" data-b="3">b = 3</button>
+            <button class="obs-btn mono" data-b="5">b = 5</button>
+            <button class="obs-btn mono" data-b="7">b = 7</button>
+            <button class="obs-btn mono" data-b="10">b = 10</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m1-presets">
+          <button class="obs-btn mono" data-n="25" data-b="" data-es="25 = 5² (Potencia prima)" data-en="25 = 5² (Prime power)">25 = 5²</button>
+          <button class="obs-btn mono" data-n="49" data-b="" data-es="49 = 7² (Potencia prima)" data-en="49 = 7² (Prime power)">49 = 7²</button>
+          <button class="obs-btn mono" data-n="561" data-b="" data-es="561 (Carmichael)" data-en="561 (Carmichael)">561 (Carmichael)</button>
+          <button class="obs-btn mono active" data-n="392" data-b="2" data-es="392 = 2³·7² ★ Mín. fallo (b=2)" data-en="392 = 2³·7² ★ Min fail (b=2)">392 ★ Mín. fallo</button>
+          <button class="obs-btn mono" data-n="484" data-b="7" data-es="484 = 2²·11² (Mín. pod. b=7)" data-en="484 = 2²·11² (Min pow. b=7)">484 (b=7)</button>
+          <button class="obs-btn mono" data-n="675" data-b="7" data-es="675 = 3³·5² (Mín. Aquiles b=7)" data-en="675 = 3³·5² (Min Achilles b=7)">675 (b=7)</button>
+          <button class="obs-btn mono" data-n="21" data-b="" data-es="21 (Clase iv mixta)" data-en="21 (Class iv mixed)">21 (Clase iv)</button>
+          <button class="obs-btn mono" data-n="28" data-b="" data-es="28 (Clase iv mixta)" data-en="28 (Class iv mixed)">28 (Clase iv)</button>
+          <button class="obs-btn mono" data-n="45" data-b="" data-es="45 (Clase iv mixta)" data-en="45 (Class iv mixed)">45 (Clase iv)</button>
+          <button class="obs-btn mono" data-n="66" data-b="" data-es="66 (Clase iv mixta)" data-en="66 (Class iv mixed)">66 (Clase iv)</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.7rem;">
+          <div class="ctrl-field">
+            <label for="m1-in-b" data-es="Base b (≥ 2)" data-en="Base b (≥ 2)">Base b</label>
+            <input id="m1-in-b" class="obs-input mono" type="number" min="2" max="1000" value="2" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m1-in-n" data-es="Módulo n (≥ 2)" data-en="Modulus n (≥ 2)">Módulo n</label>
+            <input id="m1-in-n" class="obs-input mono" type="number" min="2" max="500000" value="392" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m1-in-k" data-es="Potencia k (n^k)" data-en="Exponent k (n^k)">k</label>
+            <select id="m1-in-k" class="obs-input mono">
+              <option value="2" selected>k = 2 (n²)</option>
+              <option value="3">k = 3 (n³)</option>
+              <option value="4">k = 4 (n⁴)</option>
+              <option value="5">k = 5 (n⁵)</option>
+            </select>
+          </div>
+          <button id="m1-run" class="obs-btn primary" data-es="Auditar (b, n, k)" data-en="Audit (b, n, k)">Auditar</button>
+          <span id="m1-err" style="color:#ef4444;font-size:0.84rem;font-weight:600;"></span>
+        </div>
+
+        <div class="verdict-box fail" id="m1-verdict"></div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:1rem;">
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Auditoría Primo por Primo del Criterio Radical CRT" data-en="Prime-by-Prime Radical CRT Audit">Auditoría Radical CRT</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-crt-table"></table>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Resumen del Escáner en Vivo (200 Poderosos vs 200 Aquiles)" data-en="Live Scanner Summary (First 200 Powerful vs 200 Achilles)">Resumen Escáner 200 Poderosos/Aquiles</h4>
+            <div id="m1-scan-stats" class="step-list"></div>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-p12-scan" height="310"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: UNIVERSAL VANDERMONDE CONSERVATION ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un balancín algebraico que borra el ruido y amplifica primos de Wieferich" data-en="An algebraic seesaw that wipes out noise and amplifies Wieferich primes">El balancín que amplifica Wieferich</h2>
+          <p data-es="Cada potencia modular <code>b^{p−1} = 1 + ε</code> oculta una diminuta vibración <code>ε = p·q_p(b)</code>. Si colocas <strong>dos</strong> potencias especiales en un balancín con pesos <code>(1, 2)</code> y exponentes <code>(−1, +1/2)</code>, sus vibraciones lineales empujan en sentidos opuestos y <strong>se anulan por completo</strong>, dejando solo <code>ε²</code>. Con <strong>m puntos</strong> (eliminación de Vandermonde), borras de golpe <code>m − 1</code> órdenes y queda <code>p^m q_p(b)^m</code>. Si <code>p</code> es un legendario <strong>primo de Wieferich</strong> (<code>1093</code>, <code>3511</code>, <code>487</code>, <code>11</code>, <code>3</code>) donde <code>p | q_p(b)</code>, ¡ese cero extra se multiplica por <code>m</code> y salta directo hasta <strong>mod p^{2m}</strong>!" data-en="Every modular power <code>b^{p−1} = 1 + ε</code> carries a tiny wobble <code>ε = p·q_p(b)</code>. Balance <strong>two</strong> powers on a seesaw with weights <code>(1, 2)</code> and exponents <code>(−1, +1/2)</code>: their first-order wobbles push in opposite directions and <strong>cancel identically</strong>, leaving only <code>ε²</code>. Use <strong>m points</strong> (Vandermonde elimination) to erase <code>m − 1</code> powers at once, isolating <code>p^m q_p(b)^m</code>. And whenever <code>p</code> is a rare <strong>Wieferich prime</strong> (<code>1093</code>, <code>3511</code>, <code>487</code>, <code>11</code>, <code>3</code>) where <code>p | q_p(b)</code>, that extra factor is amplified <code>m</code>-fold — vaulting straight to <strong>mod p^{2m}</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué supera frente a las congruencias clásicas mod p^m?" data-en="⚖️ What improves over classical mod p^m congruences?">⚖️ Universal incluso para p ≤ m</div>
+          <h2 data-es="Funciona incluso cuando p ≤ m (como p = 3 en m = 3, 4)" data-en="Holds universally even when p ≤ m (including p = 3 at m = 3, 4)">Válido incluso para p ≤ m</h2>
+          <p data-es="Las expansiones binomiales p-ádicas clásicas suelen exigir <code>p &gt; m</code> para evitar que <code>m!</code> anule denominadores en <code>𝔽_p</code>. El <strong>Teorema 3</strong> evita esa restricción probando que la combinación de Lagrange aniquila los polinomios <code>C(α S_r, j)</code> <strong>idénticamente en ℚ</strong> mientras cada coeficiente binomial vive en <code>ℤ_{(p)}</code>. Así la ley de orden <code>m</code> vale para <strong>todo primo impar p ∤ b</strong> (¡incluso <code>p = 3</code> en <code>m = 3, 4</code>!), y el caso <code>b = 10, p = 3, m = 2</code> muestra exactamente el desplazamiento <code>v_0 = v_3(3/4) = 1</code> que eleva la valuación a <code>1 + 2·2 = 5</code>." data-en="Classical p-adic binomial expansions typically require <code>p &gt; m</code> so factorials <code>m!</code> remain invertible modulo <code>p</code>. <strong>Theorem 3</strong> removes this barrier completely: Lagrange weights annihilate the binomial polynomials <code>C(α S_r, j)</code> <strong>identically over ℚ</strong> while every term stays integral in <code>ℤ_{(p)}</code>. Hence the order-<code>m</code> conservation law holds for <strong>every odd prime p ∤ b</strong> (even <code>p = 3</code> at <code>m = 3, 4</code>!), and <code>b = 10, p = 3, m = 2</code> cleanly exhibits the extra shift <code>v_0 = v_3(3/4) = 1</code> boosting the exact valuation to <code>1 + 2·2 = 5</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 3 &amp; Corolario 1 (m = 2, 3, 4)" data-en="📐 Formal Theory · Theorem 3 &amp; Corollary 1 (m = 2, 3, 4)">📐 Teoría Formal · Teorema 3</div>
+          <h2 data-es="Conservación universal mod p^m y ley exacta v_0 + m·ω_p(b)" data-en="Universal mod p^m conservation &amp; exact law v_0 + m·ω_p(b)">Conservación mod p<sup>m</sup> &amp; Amplificación</h2>
+          <div class="math-formula">
+            X<sub>i</sub> = (b/p)<sup>k<sub>i</sub> r</sup> b<sup>k<sub>i</sub>(p<sup>r</sup>−1)/2</sup> (α<sub>i</sub> = k<sub>i</sub>/2), &nbsp; Σ<sub>i=1..m</sub> c<sub>i</sub> α<sub>i</sub><sup>t</sup> = 0 (1 ≤ t ≤ m−1), &nbsp; C = Σ c<sub>i</sub><br/>
+            Σ c<sub>i</sub> X<sub>i</sub> ≡ C + κ<sub>m</sub> S<sub>r</sub><sup>m</sup> p<sup>m</sup> q<sub>p</sub>(b)<sup>m</sup> (mod p<sup>m+1</sup>), &nbsp; κ<sub>m</sub> = (−1)<sup>m−1</sup> C (∏ α<sub>i</sub>) / m!<br/>
+            v<sub>0</sub> = v<sub>p</sub>(κ<sub>m</sub>) &lt; ω<sub>p</sub>(b) &nbsp;⇒&nbsp; v<sub>p</sub>(Σ c<sub>i</sub> X<sub>i</sub> − C) = v<sub>0</sub> + m · ω<sub>p</sub>(b) &nbsp; [Wieferich ω ≥ 2 ⇒ mod p<sup>2m</sup>]
+          </div>
+          <p data-es="Leyes explícitas: <code>m=2</code>: <code>c=(1,2), α=(−1, ½), C=3, κ₂=3/4</code>; <code>m=3</code>: <code>c=(1,−3,8), α=(−1,1,½), C=6, κ₃=−1/2</code>; <code>m=4</code>: <code>c=(−1,−1,4,4), α=(−1,1,½,−½), C=6, κ₄=−1/16</code>." data-en="Explicit laws: <code>m=2</code>: <code>c=(1,2), α=(−1, ½), C=3, κ₂=3/4</code>; <code>m=3</code>: <code>c=(1,−3,8), α=(−1,1,½), C=6, κ₃=−1/2</code>; <code>m=4</code>: <code>c=(−1,−1,4,4), α=(−1,1,½,−½), C=6, κ₄=−1/16</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: BigInt Vandermonde Conservation & Wieferich Amplifier -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Verificador Exacto BigInt de Conservación Vandermonde (m = 2, 3, 4) &amp; Amplificación Wieferich" data-en="Model 2 · Exact BigInt Vandermonde Conservation Checker (m = 2, 3, 4) &amp; Wieferich Amplifier">Modelo 2 · Verificador BigInt de Vandermonde</h3>
+            <p data-es="Calcula exactamente en BigInt los residuos X_i modulo p^{16}, cuenta la valuación p-ádica real v_p(Σ c_i X_i − C) dígito a dígito y observa cómo los primos de Wieferich saltan de mod p^m a mod p^{2m}." data-en="Computes exact BigInt residues X_i modulo p^{16}, measures the exact p-adic valuation v_p(Σ c_i X_i − C) digit by digit, and reveals Wieferich primes vaulting straight from mod p^m to mod p^{2m}."></p>
+          </div>
+          <div class="pill-row" id="m2-laws" style="margin:0;">
+            <button class="obs-btn mono" data-law="m2c">m = 2 (α: −1, ½)</button>
+            <button class="obs-btn mono" data-law="m2t">m = 2 (α: −1, 1)</button>
+            <button class="obs-btn mono" data-law="m3">m = 3 (α: −1, 1, ½)</button>
+            <button class="obs-btn mono active" data-law="m4">m = 4 (α: ±1, ±½)</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-presets">
+          <button class="obs-btn mono active" data-b="2" data-p="1093" data-es="b=2, p=1093 ★ Wieferich #1" data-en="b=2, p=1093 ★ Wieferich #1">b=2, p=1093 ★</button>
+          <button class="obs-btn mono" data-b="2" data-p="3511" data-es="b=2, p=3511 ★ Wieferich #2" data-en="b=2, p=3511 ★ Wieferich #2">b=2, p=3511 ★</button>
+          <button class="obs-btn mono" data-b="3" data-p="11" data-es="b=3, p=11 ★ Wieferich" data-en="b=3, p=11 ★ Wieferich">b=3, p=11 ★</button>
+          <button class="obs-btn mono" data-b="10" data-p="487" data-es="b=10, p=487 ★ Wieferich" data-en="b=10, p=487 ★ Wieferich">b=10, p=487 ★</button>
+          <button class="obs-btn mono" data-b="10" data-p="3" data-es="b=10, p=3 ★ (p≤m, v₀=1 en m=2!)" data-en="b=10, p=3 ★ (p≤m, v₀=1 at m=2!)">b=10, p=3 ★</button>
+          <button class="obs-btn mono" data-b="5" data-p="20771" data-es="b=5, p=20771 ★ Wieferich" data-en="b=5, p=20771 ★ Wieferich">b=5, p=20771 ★</button>
+          <button class="obs-btn mono" data-b="7" data-p="5" data-es="b=7, p=5 ★ Wieferich" data-en="b=7, p=5 ★ Wieferich">b=7, p=5 ★</button>
+          <button class="obs-btn mono" data-b="2" data-p="17" data-es="b=2, p=17 (Ordinario ω=1)" data-en="b=2, p=17 (Ordinary ω=1)">b=2, p=17 (ω=1)</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.7rem;">
+          <div class="ctrl-field">
+            <label for="m2-in-b" data-es="Base b (≥ 2)" data-en="Base b (≥ 2)">Base b</label>
+            <input id="m2-in-b" class="obs-input mono" type="number" min="2" max="1000" value="2" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m2-in-p" data-es="Primo impar p (p ∤ b)" data-en="Odd prime p (p ∤ b)">Primo p</label>
+            <input id="m2-in-p" class="obs-input mono" type="number" min="3" max="100000" value="1093" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m2-in-r" data-es="Nivel r (p^r − 1)" data-en="Power level r (p^r − 1)">Nivel r</label>
+            <select id="m2-in-r" class="obs-input mono">
+              <option value="1" selected>r = 1 (p − 1)</option>
+              <option value="2">r = 2 (p² − 1)</option>
+              <option value="3">r = 3 (p³ − 1)</option>
+            </select>
+          </div>
+          <button id="m2-run" class="obs-btn primary" data-es="Calcular en BigInt" data-en="Compute in BigInt">Calcular en BigInt</button>
+          <span id="m2-err" style="color:#ef4444;font-size:0.84rem;font-weight:600;"></span>
+        </div>
+
+        <div class="verdict-box pass" id="m2-verdict"></div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <h4 style="margin:0 0 0.35rem;font-size:0.88rem;" data-es="Cinta de dígitos p-ádicos exactos de (Σ c_i X_i − C) en base p" data-en="Exact base-p digit tape of the residual (Σ c_i X_i − C)">Cinta p-ádica del residuo</h4>
+        <div class="padic-tape" id="m2-tape"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-p12-vandermonde" height="295"></canvas>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="obs-table mono" id="m2-ladder-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: 1D MATRIX FERMAT-LUCAS QUOTIENT ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Cuatro números en una matriz… ¡que solo pueden vivir sobre una recta 1D!" data-en="Four entries in a 2×2 matrix — forced onto a single 1D straight line!">Una matriz 2×2 atrapada en una línea 1D</h2>
+          <p data-es="Una matriz <code>2×2</code> tiene 4 entradas libres, así que su «cociente de Fermat matricial» <code>Q_p(M) = (M^{p−ε} − λ_p I)/p mod p</code> podría apuntar a cualquier dirección en un espacio de 4 dimensiones. Sin embargo, cuando el determinante es <code>Q = ±1</code> (Fibonacci, Pell, Chebyshev), <strong>tres dimensiones se evaporan</strong>: toda matriz <code>Q_p(M)</code> cae exactamente sobre la recta 1D <code>c_p(M)·J_{P,Q}</code>. Por eso su rango solo puede ser <strong>2</strong> (casi siempre) o <strong>0</strong> (un rarísimo primo de <em>Lucas–Wieferich / Wall–Sun–Sun</em>). ¡El rango 1 queda prohibido para siempre!" data-en="A <code>2×2</code> matrix has 4 independent entries, so you might expect its «matrix Fermat quotient» <code>Q_p(M) = (M^{p−ε} − λ_p I)/p mod p</code> to wander anywhere inside a 4D space. Yet whenever the determinant is <code>Q = ±1</code> (Fibonacci, Pell, Chebyshev), <strong>three dimensions vanish</strong>: every single <code>Q_p(M)</code> collapses onto the 1D line <code>c_p(M)·J_{P,Q}</code>! Thus its matrix rank over <code>𝔽_p</code> is either <strong>2</strong> (generically) or <strong>0</strong> (an ultra-rare <em>Lucas–Wieferich / Wall–Sun–Sun</em> prime). Rank 1 is mathematically impossible!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Desacoplamiento de Dos Canales (M_{3, −2} en p = 83 vs p = 1093)" data-en="⚖️ Exact Two-Channel Decoupling (M_{3, −2} at p = 83 vs p = 1093)">⚖️ Desacoplamiento en M<sub>3,−2</sub></div>
+          <h2 data-es="Escalar q_p(Q)·I vs canal sin traza c_p(M)·J_{P,Q}" data-en="Scalar channel q_p(Q)·I vs traceless channel c_p(M)·J_{P,Q}">Canal escalar vs canal sin traza</h2>
+          <p data-es="Las congruencias clásicas de Arnold y Zarelua trabajan en trazas o potencias globales. El <strong>Teorema 6</strong> separa limpiamente <code>Q_p(M_{P,Q})</code> en dos canales ortogonales: el escalar <code>(λ_p q_p(Q)/2) I</code> y el canal sin traza <code>c_p(M) J_{P,Q} ∈ sl₂(𝔽_p)</code>. En la matriz no unimodular <code>M_{3,−2}</code> ambos canales se separan en vivo: en <code>p = 83</code> se apaga Lucas (<code>c_{83} = 0</code>, pues <code>83² | U_{82}</code>) dejando una matriz <strong>puramente escalar</strong> <code>24·I</code>; al revés, en el primo de Wieferich <code>p = 1093</code> se apaga el determinante (<code>q_{1093}(−2) = 0</code>) colapsando <code>Q_{1093}</code> sobre la recta 1D sin traza <code>266·J_{3,−2}</code>!" data-en="Classical matrix Fermat–Euler congruences (Arnold, Zarelua) treat global powers or traces. <strong>Theorem 6</strong> splits <code>Q_p(M_{P,Q})</code> cleanly into two orthogonal channels: the scalar determinant part <code>(λ_p q_p(Q)/2) I</code> and the traceless Lucas channel <code>c_p(M) J_{P,Q} ∈ sl₂(𝔽_p)</code>. On the non-unimodular companion <code>M_{3,−2}</code>, the two channels decouple dramatically: at <code>p = 83</code>, the Lucas channel vanishes (<code>c_{83} = 0</code>, since <code>83² | U_{82}</code>) leaving a <strong>purely scalar</strong> matrix <code>24·I</code>; conversely, at the Wieferich prime <code>p = 1093</code>, <code>q_{1093}(−2) = 0</code> kills the scalar part and collapses <code>Q_{1093}</code> onto the traceless 1D line <code>266·J_{3,−2}</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 6 &amp; 7 en GL₂(ℤ/p²ℤ)" data-en="📐 Formal Theory · Theorems 6 &amp; 7 in GL₂(ℤ/p²ℤ)">📐 Teoría Formal · Teoremas 6 &amp; 7</div>
+          <h2 data-es="Descomposición ortogonal, dicotomía de rango 0/2 y elevación mod p⁴" data-en="Orthogonal decomposition, rank 0/2 dichotomy &amp; mod p⁴ lifting">Descomposición 1D &amp; Dicotomía 0/2</h2>
+          <div class="math-formula">
+            M<sub>P,Q</sub> = [[P, −Q], [1, 0]], &nbsp; Δ = P² − 4Q, &nbsp; ε = (Δ/p), &nbsp; λ<sub>p</sub> = Q<sup>(1−ε)/2</sup>, &nbsp; J<sub>P,Q</sub> = M<sub>P,Q</sub> − (P/2) I<br/>
+            Q<sub>p</sub>(M) := (M<sup>p−ε</sup> − λ<sub>p</sub> I)/p ≡ (λ<sub>p</sub> q<sub>p</sub>(Q) / 2) I + c<sub>p</sub>(M) J<sub>P,Q</sub> (mod p), &nbsp; c<sub>p</sub>(M) = (U<sub>p−ε</sub>/p) mod p<br/>
+            Si Q = ±1: &nbsp; rank<sub>𝔽<sub>p</sub></sub> Q<sub>p</sub>(M) ∈ {0, 2}; &nbsp;&nbsp; M<sup>p<sup>2k</sup></sup> ≡ M<sup>p<sup>2</sup></sup> (mod p<sup>3</sup>), &nbsp; eleva a mod p<sup>4</sup> ⇔ c<sub>p</sub>(M) = 0
+          </div>
+          <p data-es="Con la escalera binaria de Lucas se logra una aceleración media de <strong>2.17×</strong> sobre potenciación matricial 2×2 directa en la búsqueda de primos de Wall–Sun–Sun." data-en="Using the scalar binary Lucas ladder achieves a <strong>2.17×</strong> wall-clock speedup over direct 2×2 matrix powering when scanning for Wall–Sun–Sun primes."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: 1D Matrix Fermat-Lucas Quotient Lab & Prime Spectrum -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Laboratorio de Cocientes de Fermat–Lucas Matriciales Q_p(M_{P,Q}) &amp; Espectro de c_p(M)/p" data-en="Model 3 · Matrix Fermat–Lucas Quotient Lab Q_p(M_{P,Q}) &amp; Prime Spectrum of c_p(M)/p">Modelo 3 · Laboratorio Q<sub>p</sub>(M<sub>P,Q</sub>) &amp; Espectro</h3>
+            <p data-es="Inspecciona en vivo las 4 familias del paper (Fibonacci, Pell, Chebyshev y M_{3,−2}) o cualquier (P, Q, p): verifica la descomposición 2×2 entrada por entrada, la dicotomía de rango 0/2 y el espectro de c_p(M)/p." data-en="Inspect all 4 companion families from the paper (Fibonacci, Pell, Chebyshev, and M_{3,−2}) or any custom (P, Q, p): verify the 2×2 decomposition entry by entry, the rank 0/2 dichotomy, and the live prime spectrum of c_p(M)/p."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-presets">
+          <button class="obs-btn mono active" data-P="1" data-Q="-1" data-p="1063" data-es="Fibonacci M_{1,−1} · p=1063 (casi-WSS)" data-en="Fibonacci M_{1,−1} · p=1063 (near-WSS)">Fibonacci p=1063</button>
+          <button class="obs-btn mono" data-P="1" data-Q="-1" data-p="733" data-es="Fibonacci M_{1,−1} · p=733 (c_p=1)" data-en="Fibonacci M_{1,−1} · p=733 (c_p=1)">Fibonacci p=733</button>
+          <button class="obs-btn mono" data-P="2" data-Q="-1" data-p="13" data-es="Pell M_{2,−1} · p=13 ★ LW (rango 0)" data-en="Pell M_{2,−1} · p=13 ★ LW (rank 0)">Pell p=13 ★</button>
+          <button class="obs-btn mono" data-P="2" data-Q="-1" data-p="31" data-es="Pell M_{2,−1} · p=31 ★ LW (rango 0)" data-en="Pell M_{2,−1} · p=31 ★ LW (rank 0)">Pell p=31 ★</button>
+          <button class="obs-btn mono" data-P="4" data-Q="1" data-p="103" data-es="Chebyshev M_{4,1} · p=103 ★ LW (rango 0)" data-en="Chebyshev M_{4,1} · p=103 ★ LW (rank 0)">Chebyshev p=103 ★</button>
+          <button class="obs-btn mono" data-P="3" data-Q="-2" data-p="83" data-es="M_{3,−2} · p=83 ★ (c=0, puro escalar)" data-en="M_{3,−2} · p=83 ★ (c=0, pure scalar)">M_{3,−2} p=83 ★</button>
+          <button class="obs-btn mono" data-P="3" data-Q="-2" data-p="1093" data-es="M_{3,−2} · p=1093 ★ (q_p=0, puro 1D)" data-en="M_{3,−2} · p=1093 ★ (q_p=0, pure 1D)">M_{3,−2} p=1093 ★</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.7rem;">
+          <div class="ctrl-field">
+            <label for="m3-in-P">P (tr M)</label>
+            <input id="m3-in-P" class="obs-input mono" type="number" min="-50" max="50" value="1" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m3-in-Q">Q (det M ≠ 0)</label>
+            <input id="m3-in-Q" class="obs-input mono" type="number" min="-50" max="50" value="-1" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m3-in-p" data-es="Primo impar p (p ∤ QΔ)" data-en="Odd prime p (p ∤ QΔ)">Primo p</label>
+            <input id="m3-in-p" class="obs-input mono" type="number" min="3" max="100000" value="1063" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m3-in-pmax" data-es="Tope espectro" data-en="Spectrum ceiling">Espectro q ≤</label>
+            <select id="m3-in-pmax" class="obs-input mono">
+              <option value="300">q ≤ 300</option>
+              <option value="600">q ≤ 600</option>
+              <option value="1200" selected>q ≤ 1,200</option>
+            </select>
+          </div>
+          <button id="m3-run" class="obs-btn primary" data-es="Analizar Q_p(M)" data-en="Analyze Q_p(M)">Analizar Q_p(M)</button>
+          <span id="m3-err" style="color:#ef4444;font-size:0.84rem;font-weight:600;"></span>
+        </div>
+
+        <div class="verdict-box theory" id="m3-verdict"></div>
+        <div class="mat-eq-row" id="m3-mat-eq"></div>
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-p12-spectrum" height="315" style="cursor:pointer;"></canvas>
+        </div>
+        <div class="step-item" id="m3-spec-stats" style="margin-top:0.75rem;font-size:0.86rem;"></div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25462827" target="_blank" rel="noopener">10.5281/zenodo.25462827</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, fmtBig, primesUpTo } from './core/math-engine.js';
+    import { checkPowerInvariance, isPowerful, isAchilles, matrixFermatAnalysis } from './core/wave2-engine.js';
+    import { isPrimeInt, factorizeInt, modPowBig, modInvInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => (currentLang === 'es' ? es : en);
+
+    /* ==================== NUMBER-THEORY EXACT HELPERS ==================== */
+    function fmtFactors(n) {
+      const f = factorizeInt(n);
+      if (!f.length) return String(n);
+      return f.map(([p, e]) => (e === 1 ? `${p}` : `${p}^${e}`)).join(' · ');
+    }
+
+    function multOrderModP(b, p) {
+      if (p === 2) return 1;
+      let ord = p - 1;
+      const bB = BigInt(((b % p) + p) % p);
+      const pB = BigInt(p);
+      for (const [q] of factorizeInt(p - 1)) {
+        while (ord % q === 0 && modPowBig(bB, BigInt(ord / q), pB) === 1n) {
+          ord /= q;
+        }
+      }
+      return ord;
+    }
+
+    function carmichaelLambda(n) {
+      const f = factorizeInt(n);
+      let L = 1n;
+      const lcm = (a, b) => (a / gcdBig(a, b)) * b;
+      for (const [p, e] of f) {
+        let lp;
+        if (p === 2) lp = e <= 2 ? BigInt(1 << (e - 1)) : BigInt(1 << (e - 2));
+        else lp = (BigInt(p) ** BigInt(e - 1)) * BigInt(p - 1);
+        L = lcm(L, lp);
+      }
+      return L;
+    }
+
+    function classifyModulus(n) {
+      const f = factorizeInt(n);
+      const lam = carmichaelLambda(n);
+      const nB = BigInt(n);
+      const univ = (nB * (nB - 1n)) % lam === 0n;
+      if (f.length === 1 && f[0][1] === 1) {
+        return { kind: 'prime', univ, lam, es: 'Clase (i) · Primo', en: 'Class (i) · Prime' };
+      }
+      if (f.length === 1 && f[0][1] >= 2) {
+        return { kind: 'prime_power', univ, lam, es: 'Clase (ii) · Potencia prima propia', en: 'Class (ii) · Proper prime power' };
+      }
+      const squarefree = f.every(([, e]) => e === 1);
+      if (squarefree && (nB - 1n) % lam === 0n) {
+        return { kind: 'carmichael', univ, lam, es: 'Clase (iii) · Número de Carmichael', en: 'Class (iii) · Carmichael number' };
+      }
+      if (univ) {
+        const divN = nB % lam === 0n;
+        return {
+          kind: 'class4', univ, lam,
+          es: divN ? 'Clase (iv) · Universal (λ|n, A124240)' : 'Clase (iv) · Universal MIXTO (λ∤n y λ∤n−1)',
+          en: divN ? 'Class (iv) · Universal (λ|n, A124240)' : 'Class (iv) · MIXED Universal (λ∤n & λ∤n−1)'
+        };
+      }
+      if (isAchilles(n)) return { kind: 'achilles', univ, lam, es: 'Número de Aquiles (poderoso no potencia)', en: 'Achilles number (powerful, not perfect power)' };
+      if (isPowerful(n)) return { kind: 'powerful', univ, lam, es: 'Poderoso compuesto (potencia perfecta)', en: 'Composite powerful (perfect power)' };
+      return { kind: 'ordinary', univ, lam, es: 'Compuesto ordinario', en: 'Ordinary composite' };
+    }
+
+    function modInvBig(a, m) {
+      let t0 = 0n, newT = 1n, r = m, newR = ((a % m) + m) % m;
+      while (newR !== 0n) {
+        const q = r / newR;
+        [t0, newT] = [newT, t0 - q * newT];
+        [r, newR] = [newR, r - q * newR];
+      }
+      if (r > 1n) return null;
+      return t0 < 0n ? t0 + m : t0;
+    }
+
+    function vpBig(x, pB) {
+      if (x === 0n) return Infinity;
+      let v = 0, y = x < 0n ? -x : x;
+      while (y % pB === 0n) { y /= pB; v++; }
+      return v;
+    }
+
+    /* Precompute exact first 200 powerful numbers & first 200 Achilles numbers via a^2 * b^3 */
+    const FIRST200_POWERFUL = [];
+    const FIRST200_ACHILLES = [];
+    {
+      const powSet = new Set();
+      const LIM = 80000;
+      for (let b = 1; b * b * b <= LIM; b++) {
+        const b3 = b * b * b;
+        for (let a = 1; a * a * b3 <= LIM; a++) {
+          const val = a * a * b3;
+          if (val >= 4) powSet.add(val);
+        }
+      }
+      const sorted = [...powSet].sort((x, y) => x - y);
+      for (const x of sorted) {
+        if (FIRST200_POWERFUL.length < 200) FIRST200_POWERFUL.push(x);
+        if (FIRST200_ACHILLES.length < 200 && isAchilles(x)) FIRST200_ACHILLES.push(x);
+        if (FIRST200_POWERFUL.length === 200 && FIRST200_ACHILLES.length === 200) break;
+      }
+    }
+
+    /* ==================== MODEL 1: PRIME-POWER INVARIANCE & POWERFUL/ACHILLES SCAN ==================== */
+    let m1ScanCache = null;
+
+    function runModel1() {
+      const b = parseInt(document.getElementById('m1-in-b').value, 10);
+      const n = parseInt(document.getElementById('m1-in-n').value, 10);
+      const k = parseInt(document.getElementById('m1-in-k').value, 10);
+      const errEl = document.getElementById('m1-err');
+      if (!Number.isInteger(b) || !Number.isInteger(n) || b < 2 || b > 1000 || n < 2 || n > 500000) {
+        errEl.textContent = t('Ingresa enteros válidos: 2 ≤ b ≤ 1000, 2 ≤ n ≤ 500000.', 'Enter valid integers: 2 ≤ b ≤ 1000, 2 ≤ n ≤ 500000.');
+        return;
+      }
+      errEl.textContent = '';
+
+      // Sync quick base buttons
+      document.querySelectorAll('#m1-bases button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-b'), 10) === b);
+      });
+
+      const res = checkPowerInvariance(b, n, k);
+      const facs = factorizeInt(n);
+      const cls = classifyModulus(n);
+      const nB = BigInt(n);
+      const expGap = nB * (nB ** BigInt(k - 1) - 1n);
+
+      // Prime-by-prime Radical CRT check
+      let allCrtPass = true;
+      const crtRows = facs.map(([p, e]) => {
+        const dividesB = (b % p === 0);
+        if (dividesB) {
+          return { p, e, dividesB: true, ord: null, rem: 0, pass: true };
+        }
+        const ord = multOrderModP(b, p);
+        const rem = Number(expGap % BigInt(ord));
+        const pass = rem === 0;
+        if (!pass) allCrtPass = false;
+        return { p, e, dividesB: false, ord, rem, pass };
+      });
+
+      // Strengthened prime-power valuation when n = p^r
+      let ppLiftHtml = '';
+      if (facs.length === 1) {
+        const [p, r] = facs[0];
+        const pB = BigInt(p);
+        const modNext = pB ** BigInt(r + 1);
+        const liftOk = modPowBig(BigInt(b), nB ** BigInt(k), modNext) === modPowBig(BigInt(b), nB, modNext);
+        let omegaTxt = '';
+        if (b % p !== 0 && p >= 3) {
+          const om = vpBig((modPowBig(BigInt(b), pB - 1n, pB ** 10n) - 1n + pB ** 10n) % (pB ** 10n), pB);
+          omegaTxt = ` · ω_${p}(${b}) = ${om} ⇒ v_${p}(b^{p^{kr}} − b^{p^r}) = ${r} + ${om} = ${r + om}`;
+        }
+        ppLiftHtml = ` · <strong>${t('Refuerzo Thm. 1 mod p^{r+1}', 'Thm. 1 mod p^{r+1} lift')}: ${liftOk ? '✓' : '✗'}</strong>${omegaTxt}`;
+      }
+
+      // Verdict box
+      const vBox = document.getElementById('m1-verdict');
+      vBox.className = 'verdict-box ' + (res.invariant ? 'pass' : 'fail');
+      vBox.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.35rem;">
+          <h4>N<sub>${b}</sub><sup>[${k}]</sup>(${n}) ${res.invariant ? '=' : '≠'} N<sub>${b}</sub>(${n}) — ${res.invariant ? t('✓ INVARIANTE VERIFICADO', '✓ INVARIANT VERIFIED') : t('✗ REFUTADO (CONTRAEJEMPLO)', '✗ REFUTED (COUNTEREXAMPLE)')}</h4>
+          <span class="status-pill ${cls.univ ? 'ok' : (cls.kind === 'achilles' || cls.kind === 'powerful' ? 'warn' : 'info')}">${t(cls.es, cls.en)}</span>
+        </div>
+        <p class="mono">n = ${n} = ${fmtFactors(n)} · λ(n) = ${cls.lam.toString()} · ${t('Criterio Radical CRT', 'Radical CRT check')}: ${allCrtPass === res.invariant ? '✓ 100% ' + t('coincidente', 'matched') : '✗'}${ppLiftHtml}</p>
+      `;
+
+      // KPIs
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">b<sup>n</sup> mod n (r₁)</div><div class="kpi-value mono">${res.r1}</div></div>
+        <div class="kpi"><div class="kpi-label">b<sup>n^${k}</sup> mod n (r<sub>${k}</sub>)</div><div class="kpi-value mono" style="color:${res.invariant ? 'var(--diff-text)' : '#ef4444'}">${res.rk}</div></div>
+        <div class="kpi"><div class="kpi-label">N<sub>${b}</sub>(${n}) vs N<sub>${b}</sub><sup>[${k}]</sup>(${n})</div><div class="kpi-value mono">${(res.r1 / n).toFixed(4)} vs ${(res.rk / n).toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">λ(${n}) | n(n−1)</div><div class="kpi-value mono">${cls.univ ? '✓ ' + t('Universal ∀b', 'Universal ∀b') : '✗ ' + t('Depende de b', 'Base-dependent')}</div></div>
+      `;
+
+      // Radical CRT audit table
+      let tbl = `<thead><tr>
+        <th>p<sup>e</sup> ‖ n</th>
+        <th>p | b?</th>
+        <th>ord<sub>p</sub>(${b})</th>
+        <th>n(n<sup>${k - 1}</sup>−1) mod ord</th>
+        <th>${t('Veredicto', 'Check')}</th>
+      </tr></thead><tbody>`;
+      crtRows.forEach(r => {
+        const pe = r.e === 1 ? `${r.p}` : `${r.p}<sup>${r.e}</sup>`;
+        tbl += `<tr>
+          <td><strong>${pe}</strong></td>
+          <td>${r.dividesB ? t('Sí (0 ≡ 0)', 'Yes (0 ≡ 0)') : t('No', 'No')}</td>
+          <td>${r.dividesB ? '—' : r.ord}</td>
+          <td>${r.dividesB ? '0' : r.rem}</td>
+          <td><span class="status-pill ${r.pass ? 'ok' : 'bad'}">${r.pass ? '✓ PASS' : '✗ FAIL'}</span></td>
+        </tr>`;
+      });
+      tbl += '</tbody>';
+      document.getElementById('m1-crt-table').innerHTML = tbl;
+
+      // Live scan of first 200 powerful & first 200 Achilles numbers for (b, k)
+      const powRes = FIRST200_POWERFUL.map(x => {
+        const chk = checkPowerInvariance(b, x, k);
+        const isPP = factorizeInt(x).length === 1;
+        return { n: x, pass: chk.invariant, isPP };
+      });
+      const achRes = FIRST200_ACHILLES.map(x => {
+        const chk = checkPowerInvariance(b, x, k);
+        return { n: x, pass: chk.invariant };
+      });
+
+      const powPass = powRes.filter(x => x.pass).length;
+      const powPP = powRes.filter(x => x.isPP).length;
+      const powComp = powRes.length - powPP;
+      const powCompPass = powRes.filter(x => !x.isPP && x.pass).length;
+      const achPass = achRes.filter(x => x.pass).length;
+      const minPowFail = powRes.find(x => !x.pass)?.n ?? null;
+      const minAchFail = achRes.find(x => !x.pass)?.n ?? null;
+
+      m1ScanCache = { b, k, powRes, achRes, powPass, powPP, powComp, powCompPass, achPass, minPowFail, minAchFail };
+
+      document.getElementById('m1-scan-stats').innerHTML = `
+        <div class="step-item">
+          <strong>${t('Primeros 200 Poderosos', 'First 200 Powerful')}</strong> (4..${FIRST200_POWERFUL[199].toLocaleString('en-US')}):
+          <span class="mono"><strong>${powPass}/200 (${(powPass / 2).toFixed(1)}%)</strong></span>
+          · ${t('Potencias primas', 'Prime powers')}: <span class="mono">${powPP}/${powPP} (100%)</span>
+          · ${t('Compuestos', 'Composite')}: <span class="mono">${powCompPass}/${powComp} (${(100 * powCompPass / Math.max(1, powComp)).toFixed(1)}%)</span>
+        </div>
+        <div class="step-item">
+          <strong>${t('Primeros 200 Aquiles', 'First 200 Achilles')}</strong> (72..${FIRST200_ACHILLES[199].toLocaleString('en-US')}):
+          <span class="mono"><strong>${achPass}/200 (${(achPass / 2).toFixed(1)}%)</strong></span>
+          ${t('— al remover potencias primas y perfectas la tasa cae abruptamente.', '— removing prime & perfect powers sharply drops the invariance rate.')}
+        </div>
+        <div class="step-item" style="border-color:rgba(220,38,38,0.35);background:rgba(220,38,38,0.06);">
+          <strong>${t('Contraejemplos mínimos en vivo', 'Live minimal counterexamples')} (b=${b}, k=${k}):</strong><br/>
+          ${t('Poderoso mínimo', 'Min powerful fail')}: <strong class="mono">${minPowFail ? `${minPowFail} = ${fmtFactors(minPowFail)}` : '—'}</strong> ·
+          ${t('Aquiles mínimo', 'Min Achilles fail')}: <strong class="mono">${minAchFail ? `${minAchFail} = ${fmtFactors(minAchFail)}` : '—'}</strong>
+        </div>
+      `;
+
+      drawModel1Scan();
+    }
+
+    function drawModel1Scan() {
+      const canvas = document.getElementById('canvas-p12-scan');
+      if (!canvas || activeTab !== 't1' || !m1ScanCache) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 310);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const sc = m1ScanCache;
+      const padL = 48, padR = 18;
+      const plotW = w - padL - padR;
+
+      // Top section: 200-item barcodes for Powerful and Achilles
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Escáner en vivo (b = ${sc.b}, k = ${sc.k}): primeros 200 Poderosos vs 200 Aquiles [azul=p^r, verde=pasa, rojo=falla]`,
+        `Live scan (b = ${sc.b}, k = ${sc.k}): first 200 Powerful vs 200 Achilles [blue=p^r, green=pass, red=fail]`
+      ), padL, 18);
+
+      const cellW = plotW / 200;
+      const row1Y = 34, rowH = 22, row2Y = 74;
+
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText(t('Pod.', 'Pow.'), 8, row1Y + 15);
+      ctx.fillText(t('Aqu.', 'Ach.'), 8, row2Y + 15);
+
+      let firstPowFailIdx = -1, firstAchFailIdx = -1;
+      sc.powRes.forEach((it, i) => {
+        if (!it.pass && firstPowFailIdx === -1) firstPowFailIdx = i;
+        ctx.fillStyle = it.isPP ? pal.blue : (it.pass ? pal.green : pal.red);
+        ctx.fillRect(padL + i * cellW, row1Y, Math.max(1.2, cellW - 0.35), rowH);
+      });
+      sc.achRes.forEach((it, i) => {
+        if (!it.pass && firstAchFailIdx === -1) firstAchFailIdx = i;
+        ctx.fillStyle = it.pass ? pal.green : pal.red;
+        ctx.fillRect(padL + i * cellW, row2Y, Math.max(1.2, cellW - 0.35), rowH);
+      });
+
+      // Annotate minimal counterexamples
+      if (firstPowFailIdx >= 0) {
+        const fx = padL + firstPowFailIdx * cellW + cellW / 2;
+        ctx.fillStyle = pal.amber; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText(`▼ #${firstPowFailIdx + 1}: n=${sc.minPowFail}`, Math.min(w - 120, Math.max(padL, fx - 12)), row1Y - 3);
+      }
+      if (firstAchFailIdx >= 0) {
+        const fx = padL + firstAchFailIdx * cellW + cellW / 2;
+        ctx.fillStyle = pal.amber; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText(`▼ #${firstAchFailIdx + 1}: n=${sc.minAchFail}`, Math.min(w - 120, Math.max(padL, fx - 12)), row2Y - 3);
+      }
+
+      // Bottom section: Cumulative pass rate curves (i = 1..200)
+      const topC = 128, botC = h - 32;
+      const chartH = botC - topC;
+      const toX = idx => padL + (idx / 199) * plotW;
+      const toY = pct => topC + chartH * (1 - pct / 100);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(t(
+        'Tasa acumulada de invariancia (% que pasan hasta el término i = 1..200)',
+        'Running invariance pass rate (% passing up to index i = 1..200)'
+      ), padL, topC - 8);
+
+      [0, 25, 50, 75, 100].forEach(p => {
+        const y = toY(p);
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`${p}%`, 8, y + 3);
+      });
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, topC); ctx.lineTo(padL, botC); ctx.lineTo(w - padR, botC); ctx.stroke();
+
+      const drawCurve = (arr, col, label) => {
+        let hits = 0;
+        ctx.strokeStyle = col; ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        let lastY = botC;
+        arr.forEach((it, i) => {
+          if (it.pass) hits++;
+          const pct = (100 * hits) / (i + 1);
+          const x = toX(i), y = toY(pct);
+          lastY = y;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.fillStyle = col; ctx.font = '700 10px ui-monospace, monospace';
+        const txt = `${label}: ${(100 * hits / arr.length).toFixed(1)}%`;
+        ctx.fillText(txt, w - padR - ctx.measureText(txt).width - 4, Math.max(topC + 12, Math.min(botC - 6, lastY - 5)));
+      };
+
+      drawCurve(sc.powRes, pal.blue, t('Poderosos', 'Powerful'));
+      drawCurve(sc.achRes, pal.amber, t('Aquiles', 'Achilles'));
+
+      [1, 50, 100, 150, 200].forEach(ix => {
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`#${ix}`, toX(ix - 1) - 10, h - 10);
+      });
+    }
+
+    document.querySelectorAll('#m1-bases button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m1-in-b').value = btn.getAttribute('data-b');
+        runModel1();
+      });
+    });
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m1-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('m1-in-n').value = btn.getAttribute('data-n');
+        const forceB = btn.getAttribute('data-b');
+        if (forceB) document.getElementById('m1-in-b').value = forceB;
+        runModel1();
+      });
+    });
+    document.getElementById('m1-in-k').addEventListener('change', runModel1);
+    document.getElementById('m1-run').addEventListener('click', () => {
+      document.querySelectorAll('#m1-presets button').forEach(b => b.classList.remove('active'));
+      runModel1();
+    });
+
+    /* ==================== MODEL 2: BIGINT VANDERMONDE CONSERVATION & WIEFERICH ==================== */
+    const VAND_LAWS = {
+      m2c: { m: 2, ks: [-2, 1],        cs: [1n, 2n],         C: 3n, kappaNum: 3,  kappaDen: 4,  expr: 'X₋₁ + 2·X₁/₂ − 3',               kappaStr: '3/4' },
+      m2t: { m: 2, ks: [-2, 2],        cs: [1n, 1n],         C: 2n, kappaNum: 1,  kappaDen: 1,  expr: 'X₋₁ + X₊₁ − 2',                  kappaStr: '1' },
+      m3:  { m: 3, ks: [-2, 2, 1],     cs: [1n, -3n, 8n],    C: 6n, kappaNum: -1, kappaDen: 2,  expr: 'X₋₁ − 3·X₊₁ + 8·X₁/₂ − 6',       kappaStr: '−1/2' },
+      m4:  { m: 4, ks: [-2, 2, 1, -1], cs: [-1n, -1n, 4n, 4n], C: 6n, kappaNum: -1, kappaDen: 16, expr: '4(X₁/₂ + X₋₁/₂) − (X₊₁ + X₋₁) − 6', kappaStr: '−1/16' }
+    };
+
+    let m2LawKey = 'm4';
+    let m2LastData = null;
+
+    function evalVandermondeLaw(b, p, r, lawKey) {
+      const L = VAND_LAWS[lawKey];
+      const pB = BigInt(p), bB = BigInt(b);
+      const E = 16n;
+      const mod = pB ** E;
+      const bInv = modInvBig(bB, mod);
+      const pr = pB ** BigInt(r);
+      const leg = modPowBig(bB, (pB - 1n) >> 1n, pB) === 1n ? 1n : -1n;
+      const epsR = (r % 2 === 0 || leg === 1n) ? 1n : -1n;
+
+      const X = (k) => {
+        const base = k >= 0 ? bB : bInv;
+        const absK = BigInt(Math.abs(k));
+        const exp = (absK * (pr - 1n)) >> 1n;
+        let val = modPowBig(base, exp, mod);
+        if ((Math.abs(k) & 1) === 1 && epsR === -1n) val = (mod - val) % mod;
+        return val;
+      };
+
+      let sum = 0n;
+      for (let i = 0; i < L.ks.length; i++) {
+        sum = (sum + L.cs[i] * X(L.ks[i])) % mod;
+      }
+      const diff = ((sum - L.C) % mod + mod) % mod;
+      const vObs = vpBig(diff, pB);
+
+      // Exact omega_p(b) = v_p(b^(p-1) - 1)
+      const fermatDiff = ((modPowBig(bB, pB - 1n, mod) - 1n) % mod + mod) % mod;
+      const omega = vpBig(fermatDiff, pB);
+      const qpModP = Number((fermatDiff / pB) % pB);
+
+      // v_0 = v_p(kappa_m) for odd prime p (denominators are powers of 2 so only kappaNum can carry p!)
+      const v0 = vpBig(BigInt(Math.abs(L.kappaNum)), pB);
+      const vPred = v0 < omega ? v0 + L.m * omega : null;
+
+      // Extract first 10 base-p digits of diff
+      const digits = [];
+      let tmp = diff;
+      for (let j = 0; j < 10; j++) {
+        digits.push(Number(tmp % pB));
+        tmp /= pB;
+      }
+
+      return { b, p, r, lawKey, L, omega, qpModP, v0, vObs, vPred, digits, isWieferich: omega >= 2, leg: Number(leg) };
+    }
+
+    function runModel2() {
+      const b = parseInt(document.getElementById('m2-in-b').value, 10);
+      const p = parseInt(document.getElementById('m2-in-p').value, 10);
+      const r = parseInt(document.getElementById('m2-in-r').value, 10);
+      const errEl = document.getElementById('m2-err');
+
+      if (!Number.isInteger(b) || !Number.isInteger(p) || b < 2 || p < 3 || p > 100000 || !isPrimeInt(p)) {
+        errEl.textContent = t('Ingresa una base b ≥ 2 y un primo impar p ≤ 100,000.', 'Enter base b ≥ 2 and an odd prime p ≤ 100,000.');
+        return;
+      }
+      if (b % p === 0) {
+        errEl.textContent = t(`Se requiere p ∤ b (aquí ${p} divide a ${b}).`, `Requires p ∤ b (here ${p} divides ${b}).`);
+        return;
+      }
+      errEl.textContent = '';
+
+      const cur = evalVandermondeLaw(b, p, r, m2LawKey);
+      const allLaws = ['m2c', 'm2t', 'm3', 'm4'].map(k => evalVandermondeLaw(b, p, r, k));
+      m2LastData = { cur, allLaws };
+
+      // Verdict box
+      const vBox = document.getElementById('m2-verdict');
+      vBox.className = 'verdict-box ' + (cur.isWieferich ? 'pass' : 'theory');
+      const ampTag = cur.isWieferich
+        ? `<span class="status-pill ok">★ WIEFERICH (ω_${p}(${b}) = ${cur.omega} ⇒ mod p^${cur.vObs})</span>`
+        : `<span class="status-pill info">${t(`Primo ordinario (ω_${p}(${b}) = 1 ⇒ mod p^${cur.vObs})`, `Ordinary prime (ω_${p}(${b}) = 1 ⇒ mod p^${cur.vObs})`)}</span>`;
+      vBox.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.35rem;">
+          <h4>${cur.L.expr} ≡ 0 (mod ${p}<sup>${cur.vObs}</sup>)</h4>
+          ${ampTag}
+        </div>
+        <p>${t(
+          `Con m = ${cur.L.m} puntos y r = ${r}, la eliminación de Vandermonde aniquila los primeros ${cur.L.m - 1} órdenes de p·q_p(b) idénticamente en ℚ. Aquí v₀ = v_${p}(${cur.L.kappaStr}) = ${cur.v0} y ω_${p}(${b}) = ${cur.omega}, logrando una valuación exacta BigInt de v_${p} = ${cur.vObs}${cur.vPred !== null ? ` (= ${cur.v0} + ${cur.L.m}·${cur.omega} ✓)` : ''}.`,
+          `With m = ${cur.L.m} nodes and r = ${r}, Vandermonde elimination annihilates the first ${cur.L.m - 1} powers of p·q_p(b) identically over ℚ. Here v₀ = v_${p}(${cur.L.kappaStr}) = ${cur.v0} and ω_${p}(${b}) = ${cur.omega}, achieving an exact BigInt valuation of v_${p} = ${cur.vObs}${cur.vPred !== null ? ` (= ${cur.v0} + ${cur.L.m}·${cur.omega} ✓)` : ''}.`
+        )}</p>
+      `;
+
+      // KPIs
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">ω<sub>${p}</sub>(${b}) = v<sub>p</sub>(b<sup>p−1</sup>−1)</div><div class="kpi-value mono" style="color:${cur.isWieferich ? 'var(--diff-text)' : 'inherit'}">${cur.omega} ${cur.isWieferich ? '(★ Wieferich!)' : '(q_p=' + cur.qpModP + ')'}</div></div>
+        <div class="kpi"><div class="kpi-label">v<sub>0</sub> = v<sub>${p}</sub>(κ<sub>${cur.L.m}</sub> = ${cur.L.kappaStr})</div><div class="kpi-value mono">${cur.v0}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Fórmula v₀ + m·ω_p(b)', 'Formula v₀ + m·ω_p(b)')}</div><div class="kpi-value mono">${cur.vPred !== null ? `${cur.v0} + ${cur.L.m}×${cur.omega} = ${cur.vPred}` : `≥ ${cur.L.m * cur.omega}`}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Valuación BigInt observada', 'Observed BigInt v_p')}</div><div class="kpi-value mono" style="color:var(--accent)">${cur.vObs} ${cur.vPred === cur.vObs ? '✓ EXACT' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">(b / p) Legendre</div><div class="kpi-value mono">${cur.leg === 1 ? '+1' : '−1'}</div></div>
+      `;
+
+      // p-adic digit tape
+      const tapeEl = document.getElementById('m2-tape');
+      tapeEl.innerHTML = cur.digits.map((d, idx) => {
+        const cls = idx < cur.vObs ? 'zero' : (idx === cur.vObs ? 'lead' : '');
+        return `<div class="padic-cell ${cls}"><span class="padic-pow">p<sup>${idx}</sup></span><span class="padic-dig">${d}</span></div>`;
+      }).join('');
+
+      // Ladder comparison table across all 4 laws
+      let tbl = `<thead><tr>
+        <th>${t('Ley', 'Law')}</th>
+        <th>m</th>
+        <th>κ<sub>m</sub></th>
+        <th>v<sub>0</sub></th>
+        <th>${t('Pred.', 'Pred.')}</th>
+        <th>${t('BigInt v_p', 'BigInt v_p')}</th>
+      </tr></thead><tbody>`;
+      allLaws.forEach(item => {
+        const isSel = item.lawKey === m2LawKey;
+        tbl += `<tr style="${isSel ? 'background:var(--creative-bg);font-weight:700;' : ''}">
+          <td>${item.lawKey === 'm2c' ? 'm=2 (−1,½)' : item.lawKey === 'm2t' ? 'm=2 (−1,1)' : item.lawKey === 'm3' ? 'm=3 (−1,1,½)' : 'm=4 (±1,±½)'}</td>
+          <td>${item.L.m}</td>
+          <td>${item.L.kappaStr}</td>
+          <td>${item.v0}</td>
+          <td>${item.vPred !== null ? item.vPred : '≥' + (item.L.m * item.omega)}</td>
+          <td style="color:${item.vObs >= 2 * item.L.m ? 'var(--diff-text)' : 'inherit'};font-weight:700;">${item.vObs}</td>
+        </tr>`;
+      });
+      tbl += '</tbody>';
+      document.getElementById('m2-ladder-table').innerHTML = tbl;
+
+      drawModel2Canvas();
+    }
+
+    function drawModel2Canvas() {
+      const canvas = document.getElementById('canvas-p12-vandermonde');
+      if (!canvas || activeTab !== 't2' || !m2LastData) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const { cur, allLaws } = m2LastData;
+      const padL = 44, padR = 20, padT = 36, padB = 42;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+
+      // Bars for m=1 (raw Fermat), m=2 (coupled), m=2 (trace), m=3, m=4
+      const items = [
+        { lbl: 'm=1 (raw)',  m: 1, ordV: 1, obsV: cur.omega, sel: false },
+        { lbl: 'm=2 (−1,½)', m: 2, ordV: 2, obsV: allLaws[0].vObs, sel: m2LawKey === 'm2c' },
+        { lbl: 'm=2 (−1,1)', m: 2, ordV: 2, obsV: allLaws[1].vObs, sel: m2LawKey === 'm2t' },
+        { lbl: 'm=3',        m: 3, ordV: 3, obsV: allLaws[2].vObs, sel: m2LawKey === 'm3' },
+        { lbl: 'm=4',        m: 4, ordV: 4, obsV: allLaws[3].vObs, sel: m2LawKey === 'm4' }
+      ];
+      const maxV = Math.max(9, ...items.map(x => x.obsV + 1));
+      const toY = v => padT + plotH * (1 - v / maxV);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Amplificación p-ádica (b=${cur.b}, p=${cur.p}, ω=${cur.omega}): gris=ordinario (m) vs barra=observado (v₀+m·ω)`,
+        `p-adic Amplification (b=${cur.b}, p=${cur.p}, ω=${cur.omega}): gray=ordinary (m) vs bar=observed (v₀+m·ω)`
+      ), padL, 18);
+
+      for (let v = 0; v <= maxV; v += 2) {
+        const y = toY(v);
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`p^${v}`, 8, y + 3);
+      }
+
+      const baseY = toY(0);
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, baseY); ctx.lineTo(w - padR, baseY); ctx.stroke();
+
+      const slot = plotW / items.length;
+      const bw = Math.min(34, slot * 0.28);
+
+      items.forEach((it, i) => {
+        const cx = padL + (i + 0.5) * slot;
+        // Ordinary baseline bar (left)
+        const yOrd = toY(it.ordV);
+        ctx.fillStyle = pal.grid;
+        ctx.fillRect(cx - bw - 3, yOrd, bw, baseY - yOrd);
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+        ctx.strokeRect(cx - bw - 3, yOrd, bw, baseY - yOrd);
+
+        // Observed bar (right)
+        const yObs = toY(it.obsV);
+        ctx.fillStyle = it.sel ? pal.amber : (it.obsV > it.ordV ? pal.green : pal.blue);
+        ctx.fillRect(cx + 3, yObs, bw, baseY - yObs);
+
+        // Value labels
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(String(it.ordV), cx - bw / 2 - 6, yOrd - 4);
+        ctx.fillStyle = it.sel ? pal.amber : (it.obsV > it.ordV ? pal.green : pal.text);
+        ctx.font = '700 11px ui-monospace, monospace';
+        ctx.fillText(`p^${it.obsV}`, cx + 4, yObs - 5);
+
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(it.lbl, cx - ctx.measureText(it.lbl).width / 2, h - 14);
+      });
+    }
+
+    document.querySelectorAll('#m2-laws button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2LawKey = btn.getAttribute('data-law');
+        document.querySelectorAll('#m2-laws button').forEach(b => b.classList.toggle('active', b === btn));
+        runModel2();
+      });
+    });
+    document.querySelectorAll('#m2-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m2-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('m2-in-b').value = btn.getAttribute('data-b');
+        document.getElementById('m2-in-p').value = btn.getAttribute('data-p');
+        runModel2();
+      });
+    });
+    document.getElementById('m2-in-r').addEventListener('change', runModel2);
+    document.getElementById('m2-run').addEventListener('click', () => {
+      document.querySelectorAll('#m2-presets button').forEach(b => b.classList.remove('active'));
+      runModel2();
+    });
+
+    /* ==================== MODEL 3: 1D MATRIX FERMAT-LUCAS QUOTIENT IN GL_2(Z/p^2 Z) ==================== */
+    let m3SpectrumCache = null;
+    let m3SpecHits = [];
+
+    function matPowMod(P, Q, expBig, mod) {
+      const matMul = (A, B) => [
+        [((A[0][0] * B[0][0] + A[0][1] * B[1][0]) % mod + mod) % mod, ((A[0][0] * B[0][1] + A[0][1] * B[1][1]) % mod + mod) % mod],
+        [((A[1][0] * B[0][0] + A[1][1] * B[1][0]) % mod + mod) % mod, ((A[1][0] * B[0][1] + A[1][1] * B[1][1]) % mod + mod) % mod]
+      ];
+      let res = [[1n, 0n], [0n, 1n]];
+      let base = [[((BigInt(P) % mod) + mod) % mod, ((-BigInt(Q) % mod) + mod) % mod], [1n, 0n]];
+      let e = expBig;
+      while (e > 0n) {
+        if (e & 1n) res = matMul(res, base);
+        base = matMul(base, base);
+        e >>= 1n;
+      }
+      return res;
+    }
+
+    function runModel3() {
+      const P = parseInt(document.getElementById('m3-in-P').value, 10);
+      const Q = parseInt(document.getElementById('m3-in-Q').value, 10);
+      const p = parseInt(document.getElementById('m3-in-p').value, 10);
+      const pMax = parseInt(document.getElementById('m3-in-pmax').value, 10);
+      const errEl = document.getElementById('m3-err');
+
+      if (!Number.isInteger(P) || !Number.isInteger(Q) || !Number.isInteger(p) || Q === 0 || p < 3 || p > 100000 || !isPrimeInt(p)) {
+        errEl.textContent = t('Ingresa enteros P, Q ≠ 0 y un primo impar p ≤ 100,000.', 'Enter integers P, Q ≠ 0 and an odd prime p ≤ 100,000.');
+        return;
+      }
+      const delta = P * P - 4 * Q;
+      if (delta === 0) {
+        errEl.textContent = t('Se requiere discriminante Δ = P² − 4Q ≠ 0.', 'Requires nonzero discriminant Δ = P² − 4Q ≠ 0.');
+        return;
+      }
+      if (Math.abs(Q) % p === 0 || Math.abs(delta) % p === 0) {
+        errEl.textContent = t(`Se requiere p ∤ Q·Δ (aquí p = ${p} divide a Q = ${Q} o Δ = ${delta}).`, `Requires p ∤ Q·Δ (here p = ${p} divides Q = ${Q} or Δ = ${delta}).`);
+        return;
+      }
+      errEl.textContent = '';
+
+      const res = matrixFermatAnalysis(P, Q, p);
+      const pB = BigInt(p), p2 = pB * pB;
+      const inv2 = modInvInt(2, p);
+      const lam = res.eps === 1 ? 1 : ((Q % p) + p) % p;
+      const qAbs = BigInt(Math.abs(Q));
+      const qpQ = Number((((modPowBig(qAbs, pB - 1n, p2) - 1n) % p2 + p2) % p2) / pB) % p;
+      const scalarCoeff = (((lam * qpQ) % p) * inv2) % p;
+
+      // J_{P,Q} mod p = [[P/2, -Q], [1, -P/2]]
+      const pHalf = ((((P % p) + p) % p) * inv2) % p;
+      const J = [
+        [pHalf, (((-Q) % p) + p) % p],
+        [1, (p - pHalf) % p]
+      ];
+      const cJ = [
+        [(res.cp * J[0][0]) % p, (res.cp * J[0][1]) % p],
+        [(res.cp * J[1][0]) % p, (res.cp * J[1][1]) % p]
+      ];
+      const decompVerified =
+        ((scalarCoeff + cJ[0][0]) % p === res.Qp[0][0]) &&
+        (cJ[0][1] === res.Qp[0][1]) &&
+        (cJ[1][0] === res.Qp[1][0]) &&
+        ((scalarCoeff + cJ[1][1]) % p === res.Qp[1][1]);
+
+      // Verify Theorem 7: M^{p^4} === M^{p^2} (mod p^3) and check mod p^4 lift
+      const p3 = p2 * pB, p4 = p3 * pB;
+      const M_p2_mod4 = matPowMod(P, Q, p2, p4);
+      const M_p4_mod4 = matPowMod(P, Q, p2 * p2, p4);
+      const eqModP3 = [0, 1].every(i => [0, 1].every(j => (M_p4_mod4[i][j] - M_p2_mod4[i][j]) % p3 === 0n));
+      const eqModP4 = [0, 1].every(i => [0, 1].every(j => M_p4_mod4[i][j] === M_p2_mod4[i][j]));
+
+      const isUnimod = (Q === 1 || Q === -1);
+      const cSym = Math.min(res.cp, p - res.cp);
+
+      // Verdict Box
+      const vBox = document.getElementById('m3-verdict');
+      let vClass = 'theory', vTitle = '', vBody = '';
+      if (res.rankFp === 0) {
+        vClass = 'pass';
+        vTitle = t(`★ PRIMO DE LUCAS–WIEFERICH (Q_${p}(M) = 0, rango 0 · eleva a mod p⁴)`, `★ LUCAS–WIEFERICH PRIME (Q_${p}(M) = 0, rank 0 · lifts to mod p⁴)`);
+        vBody = t(
+          `Tanto el canal escalar q_${p}(${Q}) = 0 como el canal de Lucas c_${p}(M) = 0 se anulan simultáneamente: p² | U_${res.exp}(${P}, ${Q}) y la matriz M^{p⁴} ≡ M^{p²} salta hasta mod p⁴.`,
+          `Both the scalar channel q_${p}(${Q}) = 0 and the Lucas channel c_${p}(M) = 0 vanish simultaneously: p² | U_${res.exp}(${P}, ${Q}) and M^{p⁴} ≡ M^{p²} lifts cleanly to mod p⁴.`
+        );
+      } else if (res.cp === 0 && !isUnimod) {
+        vClass = 'warn';
+        vTitle = t(`★ DESACOPLAMIENTO PURO: c_${p}(M) = 0 ⇒ Q_${p}(M) = ${scalarCoeff}·I (puramente escalar)`, `★ PURE DECOUPLING: c_${p}(M) = 0 ⇒ Q_${p}(M) = ${scalarCoeff}·I (purely scalar)`);
+        vBody = t(
+          `¡El canal de Lucas se apaga por completo (${p}² | U_${res.exp}(${P}, ${Q})) pero el determinante Q = ${Q} aporta q_${p}(${Q}) = ${qpQ} ≠ 0, dejando una matriz escalar pura de rango 2!`,
+          `The Lucas channel vanishes completely (${p}² | U_${res.exp}(${P}, ${Q})) while the non-unimodular determinant Q = ${Q} supplies q_${p}(${Q}) = ${qpQ} ≠ 0, leaving a pure scalar rank-2 matrix!`
+        );
+      } else if (qpQ === 0 && !isUnimod) {
+        vClass = 'pass';
+        vTitle = t(`★ COLAPSO WIEFERICH A 1D SIN TRAZA: q_${p}(${Q}) = 0 ⇒ Q_${p}(M) = ${res.cp}·J_{${P},${Q}}`, `★ WIEFERICH COLLAPSE TO 1D TRACELESS LINE: q_${p}(${Q}) = 0 ⇒ Q_${p}(M) = ${res.cp}·J_{${P},${Q}}`);
+        vBody = t(
+          `Como p = ${p} es primo de Wieferich para base |Q| = ${Math.abs(Q)}, el canal escalar se anula (tr Q_p ≡ 0) y Q_p(M) colapsa a la recta unidimensional 𝔽_p·J_{${P},${Q}}!`,
+          `Because p = ${p} is a base-|Q| (${Math.abs(Q)}) Wieferich prime, the scalar channel vanishes (tr Q_p ≡ 0) and Q_p(M) collapses onto the 1D traceless line 𝔽_p·J_{${P},${Q}}!`
+        );
+      } else if (isUnimod) {
+        vClass = cSym <= 3 ? 'warn' : 'theory';
+        vTitle = t(
+          `Subespacio 1D 𝔽_p·J_{${P},${Q}} (Q = ${Q} ⇒ rango ${res.rankFp})${cSym <= 3 ? ` · ★ Casi-WSS (|c_sym| = ${cSym})` : ''}`,
+          `1D Subspace 𝔽_p·J_{${P},${Q}} (Q = ${Q} ⇒ rank ${res.rankFp})${cSym <= 3 ? ` · ★ Near-WSS (|c_sym| = ${cSym})` : ''}`
+        );
+        vBody = t(
+          `Con Q = ${Q}, q_${p}(Q) = 0 idénticamente: Q_p(M) = ${res.cp}·J_{${P},${Q}} vive en la línea 1D sin traza (rango 0 o 2, nunca 1). Aquí |c_sym|/p = ${(cSym / p).toExponential(3)}.`,
+          `With Q = ${Q}, q_${p}(Q) = 0 identically: Q_p(M) = ${res.cp}·J_{${P},${Q}} lives on the 1D traceless line (rank 0 or 2, never 1). Here |c_sym|/p = ${(cSym / p).toExponential(3)}.`
+        );
+      } else {
+        vClass = 'theory';
+        vTitle = t(`Descomposición genérica de dos canales en GL₂(ℤ/${p}²ℤ)`, `Generic two-channel decomposition in GL₂(ℤ/${p}²ℤ)`);
+        vBody = t(
+          `Ambos canales están activos: escalar (λ_p q_p(Q)/2) = ${scalarCoeff} y canal sin traza c_p(M) = ${res.cp}. Identidad exacta entrada por entrada: ${decompVerified ? '✓' : '✗'}.`,
+          `Both channels are active: scalar part (λ_p q_p(Q)/2) = ${scalarCoeff} and traceless Lucas part c_p(M) = ${res.cp}. Entry-by-entry identity verified: ${decompVerified ? '✓' : '✗'}.`
+        );
+      }
+      vBox.className = 'verdict-box ' + vClass;
+      vBox.innerHTML = `<h4>${vTitle}</h4><p>${vBody}</p>`;
+
+      // Visual 2x2 Matrix Equation
+      const matHtml = (A) => `<div class="mat-grid"><span>${A[0][0]}</span><span>${A[0][1]}</span><span>${A[1][0]}</span><span>${A[1][1]}</span></div>`;
+      document.getElementById('m3-mat-eq').innerHTML = `
+        <div class="mat-block">
+          <div class="mat-caption">Q<sub>${p}</sub>(M<sub>${P},${Q}</sub>) mod ${p}</div>
+          ${matHtml(res.Qp)}
+        </div>
+        <div class="mat-op">≡</div>
+        <div class="mat-block">
+          <div class="mat-caption">${t('Escalar', 'Scalar')} (${scalarCoeff}·I)</div>
+          ${matHtml([[scalarCoeff, 0], [0, scalarCoeff]])}
+        </div>
+        <div class="mat-op">+</div>
+        <div class="mat-block">
+          <div class="mat-caption">${t('Sin traza', 'Traceless')} (${res.cp}·J<sub>${P},${Q}</sub>)</div>
+          ${matHtml(cJ)}
+        </div>
+        <div class="mat-op" style="color:${decompVerified ? 'var(--diff-text)' : '#ef4444'}">${decompVerified ? '✓' : '✗'}</div>
+      `;
+
+      // KPIs
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">Δ = P² − 4Q &amp; ε = (Δ/p)</div><div class="kpi-value mono">Δ = ${delta} · ε = ${res.eps === 1 ? '+1 (Split)' : '−1 (Inert)'}</div></div>
+        <div class="kpi"><div class="kpi-label">q<sub>${p}</sub>(${Q}) mod ${p}</div><div class="kpi-value mono" style="color:${qpQ === 0 ? 'var(--diff-text)' : 'inherit'}">${qpQ} ${qpQ === 0 ? '(0 ✓)' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">c<sub>${p}</sub>(M) = (U<sub>${res.exp}</sub>/p) mod p</div><div class="kpi-value mono" style="color:${res.cp === 0 ? 'var(--diff-text)' : 'inherit'}">${res.cp} (|c<sub>sym</sub>| = ${cSym})</div></div>
+        <div class="kpi"><div class="kpi-label">rank<sub>𝔽<sub>p</sub></sub> Q<sub>p</sub>(M)</div><div class="kpi-value mono">${res.rankFp} ${isUnimod ? '(∈ {0, 2})' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">M<sup>p⁴</sup> ≡ M<sup>p²</sup> (Thm. 7)</div><div class="kpi-value mono">mod p³: ${eqModP3 ? '✓' : '✗'} · mod p⁴: ${eqModP4 ? '★ ✓' : '✗'}</div></div>
+      `;
+
+      // Compute prime spectrum of c_q(M)/q up to pMax
+      const ps = primesUpTo(pMax).filter(q => q >= 3 && Math.abs(Q) % q !== 0 && Math.abs(delta) % q !== 0);
+      const pts = ps.map(q => {
+        const r = matrixFermatAnalysis(P, Q, q);
+        return { q, eps: r.eps, cp: r.cp, frac: r.cp / q, isLW: r.isLucasWieferich, rank: r.rankFp };
+      });
+      const mean = pts.reduce((a, x) => a + x.frac, 0) / Math.max(1, pts.length);
+      const variance = pts.reduce((a, x) => a + (x.frac - mean) ** 2, 0) / Math.max(1, pts.length);
+      const lwPrimes = pts.filter(x => x.isLW).map(x => x.q);
+      const nSplit = pts.filter(x => x.eps === 1).length;
+      const nInert = pts.length - nSplit;
+
+      m3SpectrumCache = { P, Q, p, pMax, delta, pts, mean, variance, lwPrimes, nSplit, nInert };
+
+      document.getElementById('m3-spec-stats').innerHTML = `
+        <strong>${t('Espectro en vivo', 'Live Spectrum')} M<sub>${P},${Q}</sub> (q ≤ ${pMax}, n = ${pts.length} ${t('primos', 'primes')}):</strong>
+        Split: <span class="mono">${nSplit}</span> · Inert: <span class="mono">${nInert}</span> ·
+        ${t('Media', 'Mean')}: <span class="mono">${mean.toFixed(4)}</span> (ref. 0.5000) ·
+        ${t('Varianza', 'Variance')}: <span class="mono">${variance.toFixed(5)}</span> (ref. 1/12 ≈ 0.08333) ·
+        <strong>${t('Ceros c_q(M) = 0 detectados', 'Zeros c_q(M) = 0 found')}:</strong>
+        <span class="mono" style="color:var(--diff-text);">${lwPrimes.length ? lwPrimes.join(', ') : t('ninguno ≤ ' + pMax, 'none ≤ ' + pMax)}</span>
+      `;
+
+      drawModel3Spectrum();
+    }
+
+    function drawModel3Spectrum() {
+      const canvas = document.getElementById('canvas-p12-spectrum');
+      if (!canvas || activeTab !== 't3' || !m3SpectrumCache) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 315);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const sc = m3SpectrumCache;
+      const padL = 48, padR = 20, padT = 36, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toX = q => padL + (q / sc.pMax) * plotW;
+      const toY = f => padT + plotH * (1 - f);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Espectro normalizado c_q(M_{${sc.P},${sc.Q}})/q (q ≤ ${sc.pMax}) · azul=split, morado=inert, verde=c_q=0 (clic para elegir q)`,
+        `Normalized spectrum c_q(M_{${sc.P},${sc.Q}})/q (q ≤ ${sc.pMax}) · blue=split, violet=inert, green=c_q=0 (click any dot)`
+      ), padL, 18);
+
+      // Grid & reference mean 0.5
+      [0, 0.25, 0.5, 0.75, 1.0].forEach(yv => {
+        const y = toY(yv);
+        ctx.strokeStyle = yv === 0.5 ? pal.axis : pal.grid;
+        ctx.lineWidth = yv === 0.5 ? 1.2 : 1;
+        if (yv === 0.5) { ctx.save(); ctx.setLineDash([4, 4]); }
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        if (yv === 0.5) ctx.restore();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(yv.toFixed(2), 8, y + 3);
+      });
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      // X ticks
+      [0, Math.round(sc.pMax * 0.25), Math.round(sc.pMax * 0.5), Math.round(sc.pMax * 0.75), sc.pMax].forEach(qt => {
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(String(qt), toX(qt) - 10, h - 12);
+      });
+
+      m3SpecHits = [];
+      sc.pts.forEach(pt => {
+        const px = toX(pt.q), py = toY(pt.frac);
+        const isSel = pt.q === sc.p;
+        if (pt.isLW) {
+          // Glowing green diamond on y = 0!
+          ctx.fillStyle = pal.green;
+          ctx.beginPath();
+          ctx.moveTo(px, py - 7); ctx.lineTo(px + 6, py); ctx.lineTo(px, py + 7); ctx.lineTo(px - 6, py);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = pal.green; ctx.font = '700 11px ui-monospace, monospace';
+          ctx.fillText(`★ p=${pt.q}`, Math.min(w - padR - 54, px + 8), py - 8);
+        } else {
+          ctx.fillStyle = isSel ? pal.amber : (pt.eps === 1 ? pal.blue : pal.purple);
+          ctx.beginPath();
+          ctx.arc(px, py, isSel ? 6 : 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          if (isSel) {
+            ctx.strokeStyle = pal.red; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = pal.amber; ctx.font = '700 11px ui-monospace, monospace';
+            ctx.fillText(`p=${pt.q} (c=${pt.cp})`, Math.min(w - padR - 95, Math.max(padL + 4, px - 28)), Math.max(padT + 14, py - 12));
+          }
+        }
+        m3SpecHits.push({ q: pt.q, x: px, y: py });
+      });
+    }
+
+    document.getElementById('canvas-p12-spectrum').addEventListener('click', ev => {
+      const rect = ev.currentTarget.getBoundingClientRect();
+      const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      let best = null, bestD = 22;
+      for (const pt of m3SpecHits) {
+        const d = Math.hypot(pt.x - mx, pt.y - my);
+        if (d < bestD) { bestD = d; best = pt.q; }
+      }
+      if (best) {
+        document.getElementById('m3-in-p').value = best;
+        runModel3();
+      }
+    });
+
+    document.querySelectorAll('#m3-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m3-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('m3-in-P').value = btn.getAttribute('data-P');
+        document.getElementById('m3-in-Q').value = btn.getAttribute('data-Q');
+        document.getElementById('m3-in-p').value = btn.getAttribute('data-p');
+        runModel3();
+      });
+    });
+    document.getElementById('m3-in-pmax').addEventListener('change', runModel3);
+    document.getElementById('m3-run').addEventListener('click', () => {
+      document.querySelectorAll('#m3-presets button').forEach(b => b.classList.remove('active'));
+      runModel3();
+    });
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { runModel1(); }
+      else if (activeTab === 't2') { runModel2(); }
+      else if (activeTab === 't3') { runModel3(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+    runModel1();
+    runModel2();
+    runModel3();
+  </script>
+</body>
+</html>

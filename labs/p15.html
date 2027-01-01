@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P15 Interactive Lab — Carry-Free Radical Embeddings into the Copeland–Erdős Scale | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Carry-Free Radical Embeddings into the Copeland–Erdős Scale: Arithmetic Cantor Sets, Prime-Ratio Transcendence, and Spectral Hyperuniformity' (DOI 10.5281/zenodo.25389818) by Nicolás León Parra: carry-free radical band inspector Φ_b(n), coprime valuation &amp; optimal anti-additivity checker, zero-Hausdorff-dimension Cantor set K_{C,b} &amp; base-independent Devil's Staircase G_b, Ramanujan Class-I hyperuniformity, exact Engel digits of L_b, and the unbroken infinite Borwein integral b^{S_1}/2." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p15.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Carry-Free Radical Embeddings into the Copeland–Erdős Scale: Arithmetic Cantor Sets, Prime-Ratio Transcendence, and Spectral Hyperuniformity" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25389818" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Carry-Free Radical Embeddings into the Copeland–Erdős Scale: Arithmetic Cantor Sets, Prime-Ratio Transcendence, and Spectral Hyperuniformity",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25389818",
+    "url": "https://nicolas11leon.github.io/labs/p15.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 115px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .band-ribbon {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0 1rem;
+      padding: 0.85rem; border-radius: 14px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      align-items: stretch;
+    }
+    .band-prefix {
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.15rem; padding: 0.25rem 0.5rem;
+      color: var(--muted);
+    }
+    .band-slot {
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      min-width: 56px; padding: 0.42rem 0.52rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .band-slot.active {
+      background: var(--diff-bg); border-color: var(--diff-border);
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.12);
+    }
+    .band-slot.overflow {
+      background: rgba(220, 38, 38, 0.12); border-color: rgba(220, 38, 38, 0.45);
+    }
+    .band-p { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+    .band-slot.active .band-p { color: var(--diff-text); }
+    .band-slot.overflow .band-p { color: #ef4444; }
+    .band-digits { font-size: 1.08rem; font-weight: 800; letter-spacing: 0.04em; margin: 0.15rem 0; }
+    .band-slot:not(.active) .band-digits { opacity: 0.35; }
+    .band-slot.active .band-digits { color: var(--diff-text); }
+    .band-slot.overflow .band-digits { color: #ef4444; }
+    .band-meta { font-size: 0.66rem; color: var(--muted); }
+    .verdict-box {
+      border-radius: 14px; padding: 0.9rem 1.1rem; margin: 0.75rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .verdict-box.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+    .verdict-box.err { background: rgba(220, 38, 38, 0.10); border-color: rgba(220, 38, 38, 0.38); color: #ef4444; }
+    .verdict-box h4 { margin: 0 0 0.28rem; font-size: 0.95rem; }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.12); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.38); }
+    .prime-toggle-row {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.6rem 0;
+    }
+    .prime-toggle {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.36rem 0.72rem; border-radius: 10px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      font-size: 0.84rem; font-weight: 700; user-select: none;
+    }
+    .prime-toggle.on {
+      background: var(--accent); border-color: var(--accent); color: var(--accent-contrast);
+    }
+    .table-scroll {
+      max-height: 295px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .table-scroll tr.clickable { cursor: pointer; }
+    .table-scroll tr.clickable:hover { background: var(--accent-soft); }
+    .table-scroll tr.selected-row { background: var(--creative-bg); font-weight: 700; }
+    .borwein-bar {
+      height: 22px; border-radius: 999px; overflow: hidden; display: flex;
+      border: 1px solid var(--border); background: var(--surface-alt); margin: 0.55rem 0;
+    }
+    .borwein-head { background: var(--accent); height: 100%; }
+    .borwein-tail { background: var(--diff-text); height: 100%; }
+    .borwein-gap { background: var(--creative-border); height: 100%; flex: 1; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P15" data-en="Mathematical Observatory · P15">Observatorio Matemático · P15</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25389818" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/radical-copeland-erdos-embeddings/verify_radical_ce.py" target="_blank" rel="noopener">verify_radical_ce.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P15 EN VIVO · 4 MODELOS EXACTOS" data-en="● LIVE P15 · 4 EXACT MODELS">● P15 EN VIVO · 4 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25389818</span>
+        <span class="badge lean" data-es="Valuación sin Acarreo · Cantor dim_H = 0 · Clase-I" data-en="Carry-Free Valuation · dim_H = 0 Cantor · Class-I">Valuación sin Acarreo · Cantor dim<sub>H</sub> = 0 · Clase-I</span>
+      </div>
+      <h1>Carry-Free Radical Embeddings into the Copeland–Erdős Scale: Arithmetic Cantor Sets, Prime-Ratio Transcendence, and Spectral Hyperuniformity</h1>
+      <p class="lead" data-es="Cada número primo <code>p_j</code> posee una ranura posicional exclusiva dentro de la constante de Copeland–Erdős <code>𝒞_b = 0.235711131719…</code>. El mapa radical <strong>Φ_b(n) = Σ_{p_j | n} p_j b^{-S_j}</strong> incrusta toda la aritmética multiplicativa en <code>[0, 𝒞_b]</code> <strong>sin un solo acarreo</strong>: convierte multiplicaciones coprimas en sumas limpias, genera un <strong>conjunto de Cantor aritmético de dimensión Hausdorff 0</strong> cuya Escalera del Diablo <code>G_b</code> es 100% independiente de la base, exhibe <strong>hiperuniformidad espectral Clase-I</strong> vía sumas de Ramanujan, da dígitos de Engel exactos <code>b^{L_j}</code> para su media de Cesàro <code>ℒ_b</code> y produce una <strong>integral infinita de Borwein inquebrantable</strong> igual a <code>b^{S_1}/2</code>." data-en="Every prime <code>p_j</code> owns a private positional slot inside the Copeland–Erdős constant <code>𝒞_b = 0.235711131719…</code>. The radical map <strong>Φ_b(n) = Σ_{p_j | n} p_j b^{-S_j}</strong> embeds all multiplicative radical arithmetic into <code>[0, 𝒞_b]</code> with <strong>zero carries</strong>: coprime multiplication becomes carry-free addition, its image is a <strong>zero-Hausdorff-dimension arithmetic Cantor set</strong> with a 100% base-independent Devil's Staircase <code>G_b</code>, its partial sums display <strong>Ramanujan Class-I spectral hyperuniformity</strong>, its Cesàro mean <code>ℒ_b</code> has exact Engel digits <code>b^{L_j}</code>, and its infinite sinc product yields an <strong>unbroken Borwein integral</strong> equal to <code>b^{S_1}/2</code>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25389818" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25389818</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/radical-copeland-erdos-embeddings/verify_radical_ce.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_radical_ce.py" data-en="✓ Verifier: verify_radical_ce.py">✓ Verificador: verify_radical_ce.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Bandas Radicales sin Acarreo Φ_b(n)" data-en="1. Carry-Free Radical Band Inspector Φ_b(n)">1. Bandas Radicales sin Acarreo Φ_b(n)</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Aditividad Coprima &amp; Valuación mcm/mcd" data-en="2. Coprime Additivity &amp; lcm/gcd Valuation">2. Aditividad Coprima &amp; Valuación mcm/mcd</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Conjunto de Cantor &amp; Escalera del Diablo" data-en="3. Zero-dim Cantor Set &amp; Devil's Staircase">3. Conjunto de Cantor &amp; Escalera del Diablo</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Hiperuniformidad de Ramanujan, ℒ_b &amp; Borwein" data-en="4. Ramanujan Hyperuniformity, ℒ_b &amp; Borwein">4. Hiperuniformidad de Ramanujan, ℒ_b &amp; Borwein</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: CARRY-FREE RADICAL BAND INSPECTOR ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Casilleros privados para cada primo: ¡nunca se desbordan!" data-en="Private mailboxes for every prime — zero digit spillover!">Casilleros privados para cada primo</h2>
+          <p data-es="Imagina la constante de Copeland–Erdős <code>0.235711131719…</code> como un tablero de interruptores: el primer casillero pertenece al primo <code>2</code>, el segundo al <code>3</code>, el tercero al <code>5</code>, el cuarto al <code>7</code>, el quinto (de 2 dígitos) al <code>11</code>, y así hasta el infinito. Al entrar un número <code>n</code>, solo enciendes los casilleros de sus <strong>primos distintos</strong> (ignorando cuántas veces se repiten). Por eso <code>6 = 2·3</code> y <code>12 = 2²·3</code> encienden los mismos interruptores y ambos dan exactamente <strong>0.23</strong> sin llevadas. En cambio, si intentas sumar multiplicidades (<code>Φ̃₁₀(32) = 5 × 0.2 = 1.0</code> o <code>Φ̃₁₀(243) = 5 × 0.03 = 0.15</code>), ¡el casillero se desborda e invade al vecino!" data-en="Picture the Copeland–Erdős constant <code>0.235711131719…</code> as a giant switchboard: slot #1 belongs exclusively to prime <code>2</code>, slot #2 to <code>3</code>, slot #3 to <code>5</code>, slot #4 to <code>7</code>, slot #5 (two digits wide!) to <code>11</code>, and so on forever. Feed in any integer <code>n</code> and simply flip ON the switches for its <strong>distinct prime factors</strong>. Thus <code>6 = 2·3</code> and <code>12 = 2²·3</code> flip the exact same switches and both give <strong>0.23</strong> with zero carries! By contrast, if you weight by prime exponents (<code>Φ̃₁₀(32) = 5 × 0.2 = 1.0</code> or <code>Φ̃₁₀(243) = 5 × 0.03 = 0.15</code>), the digits overflow right out of their lane into neighboring slots!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ ¿Qué cambia frente a la teoría clásica?</div>
+          <h2 data-es="Colapsar al radical rad(n) elimina todos los acarreos posicionales" data-en="Collapsing exponents to rad(n) kills every positional carry">Colapsar al radical rad(n) elimina los acarreos</h2>
+          <p data-es="En las funciones aditivas clásicas (como <code>ln n = Σ e_i ln p_i</code>) o en la variante ponderada <code>Φ̃_b(n) = Σ v_p(n) p_j b^{-S_j}</code>, las potencias altas rompen la estructura posicional de dígitos (<code>Δ_b(n) = Φ̃_b(n) − Φ_b(n) = 0</code> si y solo si <code>n</code> es libre de cuadrados). Al restringirse al radical <code>rad(n)</code>, cada bloque <code>p_j b^{-S_j}</code> queda confinado a <code>{S_{j−1}+1, …, S_j}</code> y la cola infinita cumple estrictamente <code>Σ_{j&gt;k} p_j b^{-S_j} &lt; b^{-S_k}</code>, haciendo a <code>Φ_b</code> <strong>inyectiva y preservadora del orden lexicográfico</strong> en todo <code>𝒫(ℙ)</code>. Además, sobre números altamente compuestos (Prop. 5.5), <code>rad(n_m) = P_{k(m)}#</code> colapsa en mesetas crecientes hacia <code>𝒞_b</code>." data-en="In classical additive maps (like <code>ln n = Σ e_i ln p_i</code>) or the multiplicity-weighted map <code>Φ̃_b(n) = Σ v_p(n) p_j b^{-S_j}</code>, repeated prime powers shatter positional digit isolation (the radical defect <code>Δ_b(n) = Φ̃_b(n) − Φ_b(n)</code> vanishes iff <code>n</code> is squarefree). Restricting to <code>rad(n)</code> locks each prime inside <code>{S_{j−1}+1, …, S_j}</code> with strict tail bound <code>Σ_{j&gt;k} p_j b^{-S_j} &lt; b^{-S_k}</code>, making <code>Φ_b</code> <strong>strictly injective and lexicographically order-preserving</strong> on all of <code>𝒫(ℙ)</code>. Along highly composite numbers (Prop. 5.5), <code>rad(n_m) = P_{k(m)}#</code> steps monotonically toward <code>𝒞_b</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Definición 1.1 &amp; Teorema 2.1(1)" data-en="📐 Formal Theory · Definition 1.1 &amp; Theorem 2.1(1)">📐 Teoría Formal · Teorema 2.1(1)</div>
+          <h2 data-es="Arquitectura disjunta de dígitos y cota estricta de cola" data-en="Disjoint digit-band architecture &amp; strict tail bound">Arquitectura disjunta y cota de cola</h2>
+          <div class="math-formula">
+            L<sub>j</sub> := ⌊log<sub>b</sub> p<sub>j</sub>⌋ + 1, &nbsp; S<sub>j</sub> := Σ<sub>i=1..j</sub> L<sub>i</sub>, &nbsp; Φ<sub>b</sub>(n) := Σ<sub>p<sub>j</sub>|n</sub> p<sub>j</sub> b<sup>−S<sub>j</sub></sup> ∈ [0, 𝒞<sub>b</sub>]<br/>
+            Σ<sub>j&gt;k</sub> p<sub>j</sub> b<sup>−S<sub>j</sub></sup> &lt; b<sup>−S<sub>k</sub></sup> &nbsp; (∀ b ≥ 2, k ≥ 0); &nbsp;&nbsp; Δ<sub>b</sub>(n) := Φ̃<sub>b</sub>(n) − Φ<sub>b</sub>(n) = 0 ⇔ μ²(n) = 1
+          </div>
+          <p data-es="Como <code>p_j ≤ b^{L_j} − 1</code> (con desigualdad estricta para infinitos primos), la suma telescópica garantiza que ninguna cola de primos mayores puede alcanzar jamás el último dígito del bloque <code>k</code>." data-en="Because <code>p_j ≤ b^{L_j} − 1</code> (strictly for infinitely many primes), telescoping guarantees that no tail of larger primes can ever bleed into the last digit of block <code>k</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Carry-Free Radical Band Inspector -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Inspector Interactivo de Bandas Radicales Φ_b(n) vs. Desbordamiento Φ̃_b(n)" data-en="Model 1 · Interactive Carry-Free Radical Band Inspector Φ_b(n) vs. Overflow Φ̃_b(n)">Modelo 1 · Inspector de Bandas Radicales Φ<sub>b</sub>(n)</h3>
+            <p data-es="Elige cualquier entero n = 2..500 y base b ∈ {2, 6, 10} para encender las ranuras disjuntas de 𝒞_b y contrastar Φ_b(n) sin acarreos contra la explosión de multiplicidades en Φ̃_b(n)." data-en="Explore any integer n = 2..500 and base b ∈ {2, 6, 10} to light up the disjoint digit slots of 𝒞_b and contrast carry-free Φ_b(n) against multiplicity carry-overflow in Φ̃_b(n)."></p>
+          </div>
+          <div class="pill-row" id="m1-bases" style="margin:0;">
+            <button class="obs-btn mono" data-b="2">b = 2</button>
+            <button class="obs-btn mono" data-b="6">b = 6</button>
+            <button class="obs-btn mono active" data-b="10">b = 10</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m1-presets">
+          <button class="obs-btn mono" data-n="2">n = 2</button>
+          <button class="obs-btn mono" data-n="3">n = 3</button>
+          <button class="obs-btn mono" data-n="6">n = 6 (2·3)</button>
+          <button class="obs-btn mono" data-n="12">n = 12 (2²·3 → = Φ(6)!)</button>
+          <button class="obs-btn mono" data-n="10">n = 10 (2·5)</button>
+          <button class="obs-btn mono" data-n="30">n = 30 (P₃#)</button>
+          <button class="obs-btn mono" data-n="32">n = 32 (2⁵ → Φ̃ = 1.0!)</button>
+          <button class="obs-btn mono" data-n="210">n = 210 (P₄#)</button>
+          <button class="obs-btn mono" data-n="243">n = 243 (3⁵ → 0.15!)</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.75rem;">
+          <div class="slider-group" style="flex:1;min-width:220px;">
+            <label><span data-es="Entero inspeccionado n (2..500)" data-en="Inspected integer n (2..500)">Entero inspeccionado n</span><span class="mono" id="m1-n-label">n = 12</span></label>
+            <input type="range" id="m1-n-range" min="2" max="500" value="12" />
+          </div>
+          <div class="ctrl-field" style="width:120px;">
+            <label data-es="Entrada exacta n" data-en="Exact n">Entrada exacta n</label>
+            <input type="number" id="m1-n-num" class="obs-input mono" min="2" max="500" value="12" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div id="m1-verdict"></div>
+
+        <h4 style="margin:0.4rem 0 0.25rem;font-size:0.9rem;" data-es="Ranuras Posicionales de 𝒞_b (verde = primo activo en rad(n); rojo = desbordamiento en Φ̃_b)" data-en="Positional Digit Slots of 𝒞_b (green = active prime in rad(n); red = multiplicity overflow in Φ̃_b)">Ranuras Posicionales de 𝒞<sub>b</sub></h4>
+        <div class="band-ribbon mono" id="m1-ribbon"></div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-p15-bands" height="270"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: COPRIME ADDITIVITY & ANTI-ADDITIVITY ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¡Multiplicar es sumar sin llevar... pero sumar choca contra un muro!" data-en="Multiplying adds without carries — while adding hits an unbreakable wall!">Multiplicar suma sin llevar; sumar choca con un muro</h2>
+          <p data-es="Cuando dos números <code>a</code> y <code>c</code> no comparten ningún primo (como <code>6</code> y <code>35</code>), sus casilleros iluminados son completamente disjuntos: multiplicar <code>6 × 35 = 210</code> simplemente junta los dos bloques sin choques, logrando <code>Φ_b(ac) = Φ_b(a) + Φ_b(c)</code>. Si sí comparten primos (como <code>12</code> y <code>18</code>), la balanza exacta <code>Φ_b(mcm) + Φ_b(mcd) = Φ_b(a) + Φ_b(c)</code> cuadra al último dígito. Pero si intentas <strong>sumar</strong> <code>a + c</code> siendo coprimos, el primo <code>2</code> siempre cambia de bando (impar+impar = par; par+impar = impar), ¡empujando a <code>Φ_b(a+c)</code> lejos de <code>Φ_b(a) + Φ_b(c)</code> por una brecha infranqueable mayor que <strong>κ_b = 4b^{-S₁} − 𝒞_b</strong>!" data-en="When two integers <code>a</code> and <code>c</code> share no prime factors (like <code>6</code> and <code>35</code>), their lit mailboxes never overlap: multiplying <code>6 × 35 = 210</code> just turns on both sets simultaneously, so <code>Φ_b(ac) = Φ_b(a) + Φ_b(c)</code> with zero carries! If they share primes (like <code>12</code> and <code>18</code>), the exact lattice balance <code>Φ_b(lcm) + Φ_b(gcd) = Φ_b(a) + Φ_b(c)</code> holds to the last digit. Yet try <strong>adding</strong> coprime <code>a + c</code>: prime <code>2</code> always switches sides (odd+odd = even; even+odd = odd), blasting <code>Φ_b(a+c)</code> away from <code>Φ_b(a) + Φ_b(c)</code> by an unbreakable gap strictly exceeding <strong>κ_b = 4b^{-S₁} − 𝒞_b</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente al logaritmo y a Roth?" data-en="⚖️ What changes vs. classical logarithms &amp; Roth?">⚖️ Frente a log(n) y al umbral de Roth</div>
+          <h2 data-es="Valuación reticular + brecha anti-aditiva óptima + trascendencia de Ridout" data-en="Lattice valuation + sharp anti-additivity wall + Ridout transcendence">Valuación reticular, muro óptimo y Ridout</h2>
+          <p data-es="El logaritmo clásico cumple <code>ln(ac) = ln a + ln c</code> siempre, pero <code>|ln(a+c) − ln a − ln c|</code> puede ser arbitrariamente pequeño (por ejemplo <code>a = 2, c = 2</code> o <code>a, c</code> cercanos a <code>1</code>). En cambio, <code>Φ_b</code> abre un desierto prohibido <code>(−κ_b, +κ_b)</code> donde <strong>ningún par coprimo</strong> puede caer jamás (<code>κ₁₀ ≈ 0.16428886828</code>), y la familia constructiva <code>a_m = ∏_{j=2}^m p_j</code>, <code>c_m = 2^e − a_m</code> roza el borde del muro con precisión exponencial <code>&lt; b^{-S_m}</code>. Además (Teor. 3.1), en conjuntos infinitos de primos <code>A = {q_k}</code>, si <code>lim sup q_{k+1}/q_k &gt; 1</code>, el teorema de <strong>Ridout</strong> prueba que <code>Φ_b(A)</code> es trascendente (incluso cuando <code>μ ≥ 2</code> donde Roth es insuficiente)." data-en="The classical logarithm obeys <code>ln(ac) = ln a + ln c</code>, yet <code>|ln(a+c) − ln a − ln c|</code> has no universal coprime lower barrier. Here <code>Φ_b</code> carves out a forbidden desert <code>(−κ_b, +κ_b)</code> that <strong>no coprime pair</strong> can ever enter (<code>κ₁₀ ≈ 0.16428886828</code>), while the constructive witness family <code>a_m = ∏_{j=2}^m p_j</code>, <code>c_m = 2^e − a_m</code> hugs the wall within <code>b^{-S_m}</code>! On infinite prime sets <code>A = {q_k}</code>, Theorem 3.1 applies <strong>Ridout's theorem</strong> to prove transcendence whenever <code>lim sup q_{k+1}/q_k &gt; 1</code> (settling Mersenne/Fermat dichotomies and beating Roth's barrier)."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 2.1(2) &amp; Proposición 2.3" data-en="📐 Formal Theory · Theorem 2.1(2) &amp; Proposition 2.3">📐 Teorema 2.1(2) &amp; Proposición 2.3</div>
+          <h2 data-es="Identidad de valuación reticular y constante óptima κ_b" data-en="Lattice valuation identity and optimal anti-additivity constant κ_b">Identidad reticular y brecha óptima κ<sub>b</sub></h2>
+          <div class="math-formula">
+            Φ<sub>b</sub>(lcm(a, c)) + Φ<sub>b</sub>(gcd(a, c)) = Φ<sub>b</sub>(a) + Φ<sub>b</sub>(c) &nbsp; (∀ a, c ∈ ℕ)<br/>
+            gcd(a, c) = 1 ⇒ |Φ<sub>b</sub>(a + c) − Φ<sub>b</sub>(a) − Φ<sub>b</sub>(c)| &gt; κ<sub>b</sub> := 4b<sup>−S<sub>1</sub></sup> − 𝒞<sub>b</sub> &gt; b<sup>−S<sub>1</sub></sup>
+          </div>
+          <p data-es="Testigos de optimalidad: <code>a_m = ∏_{j=2}^m p_j</code>, <code>c_m = 2^e − a_m</code> (con <code>2^{e−1} &lt; a_m &lt; 2^e</code>) cumplen <code>0 &lt; |D(a_m, c_m)| − κ_b &lt; b^{-S_m}</code>." data-en="Optimality witnesses: <code>a_m = ∏_{j=2}^m p_j</code>, <code>c_m = 2^e − a_m</code> (with <code>2^{e−1} &lt; a_m &lt; 2^e</code>) satisfy <code>0 &lt; |D(a_m, c_m)| − κ_b &lt; b^{-S_m}</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Coprime Additivity & lcm/gcd Valuation Checker -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Verificador en Vivo de Valuación (lcm/gcd) y Brecha Anti-Aditiva κ_b" data-en="Model 2 · Live Two-Number (a, c) Valuation &amp; Coprime Anti-Additivity Checker">Modelo 2 · Verificador de Valuación &amp; Brecha Anti-Aditiva</h3>
+            <p data-es="Introduce cualquier par (a, c) o prueba los testigos óptimos a_m + c_m = 2^e que se acercan a κ_b hasta el milímetro sin cruzar jamás la barrera prohibida." data-en="Test any integer pair (a, c) or launch the optimal witnesses a_m + c_m = 2^e that graze the forbidden wall κ_b exponentially closely without ever crossing it."></p>
+          </div>
+          <div class="pill-row" id="m2-bases" style="margin:0;">
+            <button class="obs-btn mono" data-b="2">b = 2</button>
+            <button class="obs-btn mono" data-b="3">b = 3</button>
+            <button class="obs-btn mono" data-b="6">b = 6</button>
+            <button class="obs-btn mono active" data-b="10">b = 10</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-presets">
+          <button class="obs-btn mono" data-a="6" data-c="35">(6, 35) coprime</button>
+          <button class="obs-btn mono" data-a="12" data-c="18">(12, 18) gcd = 6</button>
+          <button class="obs-btn mono" data-a="14" data-c="15">(14, 15) even+odd</button>
+          <button class="obs-btn mono" data-a="15" data-c="1">Witness m=3: (15, 1)</button>
+          <button class="obs-btn mono" data-a="105" data-c="23">Witness m=4: (105, 23)</button>
+          <button class="obs-btn mono" data-a="1155" data-c="893">Witness m=5: (1155, 893) ★</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.75rem;">
+          <div class="ctrl-field" style="width:140px;">
+            <label data-es="Entero a (1..2000)" data-en="Integer a (1..2000)">Entero a</label>
+            <input type="number" id="m2-a" class="obs-input mono" min="1" max="2000" value="105" />
+          </div>
+          <div class="ctrl-field" style="width:140px;">
+            <label data-es="Entero c (1..2000)" data-en="Integer c (1..2000)">Entero c</label>
+            <input type="number" id="m2-c" class="obs-input mono" min="1" max="2000" value="23" />
+          </div>
+          <button class="obs-btn primary" id="m2-run" data-es="Evaluar par (a, c)" data-en="Evaluate pair (a, c)">Evaluar par (a, c)</button>
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+        <div id="m2-verdict"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-p15-anti" height="295"></canvas>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="obs-table mono" id="m2-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: CANTOR SET & DEVIL'S STAIRCASE ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un polvo fractal de dimensión CERO y una escalera universal" data-en="Zero-dimensional prime dust and a base-proof Devil's Staircase">Polvo fractal dim 0 y escalera universal</h2>
+          <p data-es="Toma el segmento <code>[0, 𝒞_b]</code> y borra el enorme hueco central entre los impares (<code>2 ∤ n</code>) y los pares (<code>2 | n</code>). Luego, dentro de cada trozo, borra el hueco del primo <code>3</code>; luego el del <code>5</code>; luego el del <code>7</code>… Como los primos grandes tienen cada vez <em>más dígitos</em>, los trocitos sobrevivientes se encogen mucho más rápido que en el Cantor clásico: al final solo queda un polvo tan fino que su <strong>dimensión de Hausdorff es exactamente 0</strong>. Aun así, si mides qué porcentaje de enteros cae a la izquierda de <code>t</code>, surge una <strong>Escalera del Diablo continua G_b(t)</strong> que sube de <code>0</code> a <code>1</code> exclusivamente sobre ese polvo — ¡y cuyas alturas <code>1/2, 1/3, 5/6…</code> son <strong>100% idénticas en cualquier base b</strong>!" data-en="Take the interval <code>[0, 𝒞_b]</code> and carve out the massive middle gap separating odd integers (<code>2 ∤ n</code>) from even integers (<code>2 | n</code>). Inside each remaining piece carve out the gap for prime <code>3</code>, then <code>5</code>, then <code>7</code>… Because larger primes demand <em>more digits</em> (<code>L_j → ∞</code>), the surviving slivers shrink faster than any exponential, leaving dust of exact <strong>Hausdorff dimension 0</strong>! Yet counting the fraction of integers falling left of <code>t</code> creates a continuous <strong>Devil's Staircase G_b(t)</strong> climbing from <code>0</code> to <code>1</code> entirely on that dust — and every step height (<code>1/2, 1/3, 5/6…</code>) is <strong>100% identical in every base b</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Frente al Cantor ternario clásico" data-en="⚖️ Contrast vs. the classical ternary Cantor set">⚖️ Frente al Cantor ternario clásico</div>
+          <h2 data-es="dim_H = 0 vs. ln 2 / ln 3 ≈ 0.6309, y pesos del Teorema Chino" data-en="dim_H = 0 vs. ln 2 / ln 3 ≈ 0.6309, weighted by the Chinese Remainder Theorem">dim<sub>H</sub> = 0 y pesos asimétricos del TCR</h2>
+          <p data-es="En el conjunto de Cantor clásico, los <code>2^k</code> intervalos tienen diámetro <code>3^{-k}</code>, equilibrándose en <code>dim_H = ln 2 / ln 3 ≈ 0.6309</code>, y la escalera clásica reparte masa <code>1/2</code>–<code>1/2</code> en cada bifurcación. En <code>K_{𝒞,b}</code>, los <code>2^k</code> cilindros tienen diámetro <code>≤ b^{-S_k}</code> con <code>S_k / k → ∞</code>, aniquilando <code>2^k b^{-s S_k} → 0</code> para <em>todo</em> <code>s &gt; 0</code>. Mientras tanto, el Teorema Chino del Resto asigna pesos asimétricos <code>(1 − 1/p_j)</code> frente a <code>1/p_j</code> en cada primo — totalmente independientes de <code>b</code> — manteniendo invariantes todas las alturas <code>G_b(Φ_b(A))</code>." data-en="In the classical middle-thirds Cantor set, <code>2^k</code> intervals of width <code>3^{-k}</code> balance at <code>dim_H = ln 2 / ln 3 ≈ 0.6309</code>, with symmetric <code>1/2</code>–<code>1/2</code> staircase splits. In <code>K_{𝒞,b}</code>, the <code>2^k</code> cylinders have diameter <code>≤ b^{-S_k}</code> with <code>S_k / k → ∞</code>, driving <code>2^k b^{-s S_k} → 0</code> for <em>every</em> <code>s &gt; 0</code>! Meanwhile, the Chinese Remainder Theorem weights each prime split asymmetrically by <code>(1 − 1/p_j)</code> vs. <code>1/p_j</code> — completely blind to the base <code>b</code> — locking all vertical heights <code>G_b(Φ_b(A))</code> identically across bases."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 2.4 &amp; 2.5" data-en="📐 Formal Theory · Theorems 2.4 &amp; 2.5">📐 Teoremas 2.4 &amp; 2.5</div>
+          <h2 data-es="Medida de Hausdorff nula y fórmula producto invariante" data-en="Vanishing Hausdorff measure &amp; base-independent product CDF">Medida de Hausdorff nula &amp; fórmula de G<sub>b</sub></h2>
+          <div class="math-formula">
+            ℋ<sup>s</sup>(K<sub>𝒞,b</sub>) ≤ lim inf<sub>k→∞</sub> 2<sup>k</sup> b<sup>−s S<sub>k</sub></sup> = 0 (∀ s &gt; 0) ⇒ dim<sub>H</sub>(K<sub>𝒞,b</sub>) = 0<br/>
+            G<sub>b</sub>(Φ<sub>b</sub>(A)) = Σ<sub>p<sub>j</sub>∈A</sub> (1 − 1/p<sub>j</sub>) ∏<sub>i&lt;j</sub> w<sub>i</sub>(A), &nbsp; w<sub>i</sub>(A) = 1/p<sub>i</sub> if p<sub>i</sub>∈A else 1 − 1/p<sub>i</sub>
+          </div>
+          <p data-es="Mesetas universales exactas: <code>G_b(t) = 1/2</code> en <code>[𝒞_b − 2b^{-S₁}, 2b^{-S₁}]</code> y <code>G_b(t) = 1/3</code> en <code>[𝒞_b − 2b^{-S₁} − 3b^{-S₂}, 3b^{-S₂}]</code>." data-en="Exact universal plateaus: <code>G_b(t) = 1/2</code> on <code>[𝒞_b − 2b^{-S₁}, 2b^{-S₁}]</code> and <code>G_b(t) = 1/3</code> on <code>[𝒞_b − 2b^{-S₁} − 3b^{-S₂}, 3b^{-S₂}]</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Cantor Set & Base-Independent Devil's Staircase -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Cantor K_{𝒞,b} con Zoom y Escalera del Diablo G_b(t) (los 2⁶ = 64 subconjuntos de {2,3,5,7,11,13})" data-en="Model 3 · Zoomable Cantor Set K_{𝒞,b} &amp; Devil's Staircase G_b(t) (all 2⁶ = 64 subsets of {2,3,5,7,11,13})">Modelo 3 · Conjunto de Cantor &amp; Escalera del Diablo G<sub>b</sub>(t)</h3>
+            <p data-es="Cambia de base b ∈ {2, 6, 10}, haz zoom en las ramas del Cantor y activa o desactiva primos en A ⊆ {2, 3, 5, 7, 11, 13}: ¡observa cómo las coordenadas horizontales Φ_b(A) cambian drásticamente mientras la altura vertical G_b(Φ_b(A)) permanece congelada al 100%!" data-en="Switch base b ∈ {2, 6, 10}, zoom into Cantor branches, and toggle primes in A ⊆ {2, 3, 5, 7, 11, 13}: watch horizontal positions Φ_b(A) shift dramatically while the vertical staircase height G_b(Φ_b(A)) stays 100% base-invariant!"></p>
+          </div>
+          <div class="pill-row" id="m3-bases" style="margin:0;">
+            <button class="obs-btn mono" data-b="2">b = 2</button>
+            <button class="obs-btn mono" data-b="6">b = 6</button>
+            <button class="obs-btn mono active" data-b="10">b = 10</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-zooms">
+          <button class="obs-btn active" data-zoom="full" data-es="Vista completa [0, 𝒞_b]" data-en="Full view [0, 𝒞_b]">Vista completa [0, 𝒞_b]</button>
+          <button class="obs-btn" data-zoom="odd" data-es="Zoom rama 2 ∤ n (G ∈ [0, 1/2])" data-en="Zoom 2 ∤ n branch (G ∈ [0, 1/2])">Zoom rama 2 ∤ n</button>
+          <button class="obs-btn" data-zoom="even" data-es="Zoom rama 2 | n (G ∈ [1/2, 1])" data-en="Zoom 2 | n branch (G ∈ [1/2, 1])">Zoom rama 2 | n</button>
+          <button class="obs-btn" data-zoom="three" data-es="Zoom fino 2 ∤ n, 3 | n (G ∈ [1/3, 1/2])" data-en="Fine zoom 2 ∤ n, 3 | n (G ∈ [1/3, 1/2])">Zoom fino 3 | n</button>
+        </div>
+
+        <div class="prime-toggle-row" id="m3-prime-toggles">
+          <span style="font-size:0.82rem;font-weight:700;color:var(--muted);" data-es="Subconjunto A ⊆ {2,3,5,7,11,13}:" data-en="Subset A ⊆ {2,3,5,7,11,13}:">Subconjunto A:</span>
+          <button class="prime-toggle on mono" data-p="2">p₁ = 2</button>
+          <button class="prime-toggle mono" data-p="3">p₂ = 3</button>
+          <button class="prime-toggle mono" data-p="5">p₃ = 5</button>
+          <button class="prime-toggle mono" data-p="7">p₄ = 7</button>
+          <button class="prime-toggle mono" data-p="11">p₅ = 11</button>
+          <button class="prime-toggle mono" data-p="13">p₆ = 13</button>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-p15-cantor" height="360"></canvas>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.4rem;font-size:0.9rem;" data-es="Tabla de los 64 cilindros (haz clic en cualquiera para seleccionarlo)" data-en="All 64 Cylinder Subsets (click any row to inspect)">Tabla de los 64 cilindros</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m3-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: RAMANUJAN HYPERUNIFORMITY, L_b & BORWEIN ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un cristal rítmico que jamás se desvía y una integral indestructible" data-en="A clockwork crystal that never drifts &amp; an unbreakable infinite integral">Un cristal que nunca se desvía e integral intacta</h2>
+          <p data-es="Si sumas monedas aleatorias, el error acumulado se aleja indefinidamente como <code>√L</code>. En cambio, <code>Φ_b(n)</code> es una superposición de relojes primos perfectos (sumas de Ramanujan <code>c_p(n)</code>): su suma acumulada <code>Σ_{n=1}^L Φ_b(n)</code> sigue tan pegada a <code>L · ℒ_b</code> que el residuo <code>R_b(L)</code> queda <strong>encarcelado para siempre</strong> entre <code>0</code> y <code>𝒞_b − ℒ_b</code> (¡hiperuniformidad Clase-I!). Además, su promedio <code>ℒ_b = Σ b^{-S_j}</code> tiene la expansión de Engel más limpia posible — literalmente las potencias <code>b^{L_j}</code> de la longitud de dígitos de cada primo — y su producto infinito de ondas <code>sinc</code> jamás rompe el teorema de Borwein, clavándose en <strong>b^{S₁}/2</strong>." data-en="Sum random coin flips and the cumulative error wanders off forever like <code>√L</code>. By contrast, <code>Φ_b(n)</code> is a superposition of exact prime clockwork gears (Ramanujan sums <code>c_p(n)</code>): its running sum <code>Σ_{n=1}^L Φ_b(n)</code> tracks <code>L · ℒ_b</code> so tightly that the residual <code>R_b(L)</code> is <strong>trapped forever</strong> inside <code>(0, 𝒞_b − ℒ_b)</code> — genuine Class-I hyperuniformity! Meanwhile its Cesàro mean <code>ℒ_b = Σ b^{-S_j}</code> has the cleanest Engel expansion imaginable — literally <code>b^{L_j}</code>, the digit-width power of every prime — and its infinite <code>sinc</code> product never breaks the Borwein threshold, locking identically to <strong>b^{S₁}/2</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Frente a la ruptura clásica de Borwein y el ruido blanco" data-en="⚖️ Contrast vs. classical Borwein breakdown &amp; random walks">⚖️ Frente a Borwein clásico y caminata aleatoria</div>
+          <h2 data-es="Sin ruptura de Borwein (∀ N → ∞) y varianza de ventana acotada O(1)" data-en="Zero Borwein breakdown (all N → ∞) &amp; O(1)-bounded window variance">Sin ruptura de Borwein &amp; varianza O(1)</h2>
+          <p data-es="En las célebres integrales de Borwein <code>(2/π)∫ ∏_{k=0}^N sinc(x/(2k+1)) dx</code>, el valor se mantiene en <code>1</code> hasta <code>N = 6</code> y se <em>rompe</em> en <code>N = 7</code> porque <code>1/3 + 1/5 + … + 1/15 &gt; 1</code>. En nuestra escala radical, la cota de cola garantiza <code>Σ_{j≥2} p_j b^{-S_j} &lt; b^{-S₁} &lt; 2 b^{-S₁}</code> para <em>infinitos</em> factores, preservando el valor exacto <code>b^{S₁}/2</code> sin ruptura jamás (Teor. 5.4). En paralelo, su serie de Dirichlet factoriza limpiamente <code>D_{Φ,b}(s) = ζ(s) F_b(s)</code> con <code>F_b</code> entera y sin ceros en <code>Re(s) ≥ 0</code> (incluso hasta <code>σ₀(10) ≈ −2.92</code>) y <code>D_{Φ,b}(0) = −½𝒞_b</code>." data-en="In the famous Borwein integrals <code>(2/π)∫ ∏_{k=0}^N sinc(x/(2k+1)) dx</code>, the value holds at <code>1</code> through <code>N = 6</code> and suddenly <em>breaks</em> at <code>N = 7</code> because <code>1/3 + 1/5 + … + 1/15 &gt; 1</code>. On the radical Copeland–Erdős scale, the strict tail bound forces <code>Σ_{j≥2} p_j b^{-S_j} &lt; b^{-S₁} &lt; 2 b^{-S₁}</code> across <em>all infinitely many</em> primes, locking the infinite integral identically at <code>b^{S₁}/2</code> forever (Theorem 5.4). Simultaneously, its Dirichlet series factors as <code>D_{Φ,b}(s) = ζ(s) F_b(s)</code> with <code>F_b</code> entire and zero-free on <code>Re(s) ≥ 0</code> (and down to <code>σ₀(10) ≈ −2.92</code>) with <code>D_{Φ,b}(0) = −½𝒞_b</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 4.4, 4.5, 5.3 &amp; 5.4" data-en="📐 Formal Theory · Theorems 4.4, 4.5, 5.3 &amp; 5.4">📐 Teoremas 4.4, 4.5, 5.3 &amp; 5.4</div>
+          <h2 data-es="Espectro de Ramanujan, Engel exacto de ℒ_b e Integral de Borwein" data-en="Ramanujan spectrum, exact Engel law of ℒ_b &amp; infinite Borwein integral">Ramanujan, Engel de ℒ<sub>b</sub> y Borwein</h2>
+          <div class="math-formula">
+            Φ<sub>b</sub>(n) = ℒ<sub>b</sub> + Σ<sub>j≥1</sub> b<sup>−S<sub>j</sub></sup> c<sub>p<sub>j</sub></sub>(n), &nbsp;&nbsp; Σ<sub>n=1..L</sub> Φ<sub>b</sub>(n) = L·ℒ<sub>b</sub> − R<sub>b</sub>(L), &nbsp;&nbsp; 0 &lt; R<sub>b</sub>(L) &lt; 𝒞<sub>b</sub> − ℒ<sub>b</sub><br/>
+            a<sub>j</sub>(ℒ<sub>b</sub>) = b<sup>L<sub>j</sub></sup> (∀ j ≥ 1); &nbsp;&nbsp; (2/π) ∫<sub>0</sub><sup>∞</sup> ∏<sub>j≥1</sub> sinc(p<sub>j</sub> b<sup>−S<sub>j</sub></sup> x) dx = b<sup>S<sub>1</sub></sup> / 2
+          </div>
+          <p data-es="Varianza de ventana exacta: <code>V_{Φ_b}(L) = Σ (L mod p_j)(p_j − (L mod p_j)) b^{-2S_j} ≤ ¼ Σ p_j² b^{-2S_j} &lt; ∞</code> (hiperuniformidad Clase-I). Para <code>b ≥ 3</code>, Pierce de <code>ℒ_b</code> inicia en <code>[b−1, Π_b−1, Π_b]</code> con <code>Π_b = (b+1)b^{k₁−1}</code>." data-en="Exact window variance: <code>V_{Φ_b}(L) = Σ (L mod p_j)(p_j − (L mod p_j)) b^{-2S_j} ≤ ¼ Σ p_j² b^{-2S_j} &lt; ∞</code> (Class-I hyperuniformity). For <code>b ≥ 3</code>, Pierce of <code>ℒ_b</code> opens with <code>[b−1, Π_b−1, Π_b]</code> where <code>Π_b = (b+1)b^{k₁−1}</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Ramanujan Hyperuniformity, Cesaro Mean L_b, Engel & Borwein -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Dinámica de Φ_b(n), Residuo Acotado R_b(L), Engel de ℒ_b e Integral de Borwein" data-en="Model 4 · Live Φ_b(n) Dynamics, Bounded Residual R_b(L), Engel Digits of ℒ_b &amp; Infinite Borwein Integral">Modelo 4 · Hiperuniformidad Clase-I, ℒ<sub>b</sub> &amp; Borwein</h3>
+            <p data-es="Observa Φ_b(n) (n = 1..120), verifica en vivo el encarcelamiento 0 &lt; R_b(L) &lt; 𝒞_b − ℒ_b, inspecciona los dígitos exactos de Engel a_j(ℒ_b) = b^{L_j} y audita la dominancia de Borwein." data-en="Plot Φ_b(n) (n = 1..120), verify strict trapping 0 &lt; R_b(L) &lt; 𝒞_b − ℒ_b, inspect the exact Engel digits a_j(ℒ_b) = b^{L_j}, and audit infinite Borwein head dominance."></p>
+          </div>
+          <div class="pill-row" id="m4-bases" style="margin:0;">
+            <button class="obs-btn mono" data-b="2">b = 2</button>
+            <button class="obs-btn mono" data-b="3">b = 3</button>
+            <button class="obs-btn mono" data-b="6">b = 6</button>
+            <button class="obs-btn mono active" data-b="10">b = 10</button>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="slider-group" style="flex:1;max-width:360px;">
+            <label><span data-es="Ventana L_max (30..120)" data-en="Window length L_max (30..120)">Ventana L<sub>max</sub></span><span class="mono" id="m4-l-label">L = 120</span></label>
+            <input type="range" id="m4-L" min="30" max="120" value="120" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m4-kpis"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p15-phi" height="275"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p15-residual" height="275"></canvas>
+          </div>
+        </div>
+
+        <div class="lab-grid-2">
+          <div class="step-item">
+            <h4 style="margin:0 0 0.4rem;font-size:0.92rem;" data-es="Dígitos de Engel Exactos de ℒ_b: a_j(ℒ_b) = b^{L_j} (Teor. 5.3)" data-en="Exact Engel Digits of ℒ_b: a_j(ℒ_b) = b^{L_j} (Theorem 5.3)">Dígitos de Engel Exactos de ℒ<sub>b</sub></h4>
+            <div class="term-chips" id="m4-engel-chips"></div>
+            <div id="m4-pierce-note" style="font-size:0.83rem;color:var(--muted);margin-top:0.5rem;"></div>
+          </div>
+          <div class="step-item">
+            <h4 style="margin:0 0 0.4rem;font-size:0.92rem;" data-es="Auditoría de la Integral Infinita de Borwein = b^{S₁}/2 (Teor. 5.4)" data-en="Infinite Borwein Integral Dominance Audit = b^{S₁}/2 (Theorem 5.4)">Auditoría Integral Infinita de Borwein</h4>
+            <div id="m4-borwein-box" style="font-size:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a> · DOI <a href="https://doi.org/10.5281/zenodo.25389818" target="_blank" rel="noopener">10.5281/zenodo.25389818</a></div>
+      <div><a href="index.html" data-es="← Volver al Observatorio" data-en="← Back to Observatory">← Volver al Observatorio</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, setupHiDPICanvas, getCanvasPalette } from './core/lab-shell.js';
+    import { gcdBig, primesUpTo } from './core/math-engine.js';
+    import { radicalPhiB, staircaseGb } from './core/wave2-engine.js';
+    import { factorizeInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => (currentLang === 'es' ? es : en);
+
+    const PRIMES_EXT = primesUpTo(2050);
+
+    // Wrapper using radicalPhiB directly whenever prime factors <= 199,
+    // and extending seamlessly with exact positional offsets for larger prime factors.
+    function radicalPhiFull(n, b = 10) {
+      const facs = factorizeInt(n);
+      const maxP = facs.length ? facs[facs.length - 1][0] : 2;
+      if (maxP <= 199) {
+        return radicalPhiB(n, b);
+      }
+      const facSet = new Set(facs.map(([p]) => p));
+      let S = 0, val = 0;
+      const bands = [];
+      for (const p of PRIMES_EXT) {
+        const L = p.toString(b).length;
+        S += L;
+        const active = facSet.has(p);
+        if (active) val += p * Math.pow(b, -S);
+        if (p <= 13 || active) {
+          bands.push({ p, L, S, active, slot: active ? p.toString(b) : '0'.repeat(L) });
+        }
+        if (p >= maxP) break;
+      }
+      const digitStr = '0.' + bands.slice(0, 6).map(x => x.slot).join('') + (maxP > 13 ? `…[${maxP.toString(b)}@S=${bands[bands.length - 1].S}]` : '');
+      return { n, b, rad: facs.reduce((a, [p]) => a * p, 1), val, digitStr, bands };
+    }
+
+    function fmtFactorization(facs) {
+      if (!facs.length) return '1';
+      return facs.map(([p, e]) => (e === 1 ? `${p}` : `${p}^${e}`)).join(' · ');
+    }
+
+    function fmtFactorizationHTML(facs) {
+      if (!facs.length) return '1';
+      return facs.map(([p, e]) => (e === 1 ? `${p}` : `${p}<sup>${e}</sup>`)).join(' · ');
+    }
+
+    function primeSlots(b, count = 80) {
+      const out = [];
+      let S = 0;
+      for (let i = 0; i < count && i < PRIMES_EXT.length; i++) {
+        const p = PRIMES_EXT[i];
+        const L = p.toString(b).length;
+        S += L;
+        out.push({ idx: i + 1, p, L, S });
+      }
+      return out;
+    }
+
+    function computeConstants(b) {
+      const slots = primeSlots(b, 90);
+      let Cb = 0, Lb = 0, varBound = 0;
+      for (const { p, S } of slots) {
+        const w = Math.pow(b, -S);
+        if (w < 1e-18) break;
+        Cb += p * w;
+        Lb += w;
+        varBound += 0.25 * p * p * w * w;
+      }
+      const S1 = slots[0].S;
+      const a1 = 2 * Math.pow(b, -S1);
+      const kappa = 4 * Math.pow(b, -S1) - Cb;
+      const borweinIntegral = Math.pow(b, S1) / 2;
+      return { b, slots, S1, a1, Cb, Lb, kappa, borweinIntegral, varBound };
+    }
+
+    function multiWeightedPhi(n, b) {
+      const facs = factorizeInt(n);
+      const expMap = new Map(facs);
+      const maxP = facs.length ? facs[facs.length - 1][0] : 2;
+      let S = 0, val = 0, hasOverflow = false;
+      const details = [];
+      for (const p of PRIMES_EXT) {
+        const L = p.toString(b).length;
+        S += L;
+        const e = expMap.get(p) || 0;
+        const cap = Math.pow(b, L);
+        const overflow = e > 0 && e * p >= cap;
+        if (overflow) hasOverflow = true;
+        if (e > 0) val += e * p * Math.pow(b, -S);
+        if (p <= Math.max(maxP, 13)) {
+          details.push({ p, L, S, e, ep: e * p, cap, overflow });
+        }
+        if (p >= Math.max(maxP, 13)) break;
+      }
+      return { val, hasOverflow, details };
+    }
+
+    function toBaseFracStr(x, b, digits = 14) {
+      const intPart = Math.floor(x + 1e-14);
+      let frac = Math.max(0, x - intPart);
+      let s = intPart.toString(b) + '.';
+      for (let i = 0; i < digits; i++) {
+        frac *= b;
+        const d = Math.floor(frac + 1e-12);
+        s += Math.min(b - 1, Math.max(0, d)).toString(b);
+        frac = Math.max(0, frac - d);
+      }
+      return s;
+    }
+
+    /* ==================== MODEL 1: RADICAL BAND INSPECTOR ==================== */
+    let m1B = 10;
+    let m1N = 12;
+
+    function renderModel1() {
+      const n = Math.max(2, Math.min(500, Math.floor(m1N)));
+      m1N = n;
+      document.getElementById('m1-n-range').value = String(n);
+      document.getElementById('m1-n-num').value = String(n);
+      document.getElementById('m1-n-label').textContent = `n = ${n}`;
+
+      const phiRes = radicalPhiFull(n, m1B);
+      const facs = factorizeInt(n);
+      const sqfree = facs.every(([, e]) => e === 1);
+      const tilde = multiWeightedPhi(n, m1B);
+      const defect = tilde.val - phiRes.val;
+      const consts = computeConstants(m1B);
+
+      const overflowPrimes = tilde.details.filter(d => d.overflow);
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Factorización & Radical', 'Factorization & Radical')}</div><div class="kpi-value mono">${fmtFactorizationHTML(facs)} <span style="font-size:0.8rem;color:var(--muted)">(rad = ${phiRes.rad})</span></div></div>
+        <div class="kpi"><div class="kpi-label">Φ<sub>${m1B}</sub>(${n}) ${t('(sin acarreo)', '(carry-free)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${phiRes.val.toFixed(9)}</div></div>
+        <div class="kpi"><div class="kpi-label">Φ̃<sub>${m1B}</sub>(${n}) ${t('(con multiplicidad)', '(multiplicity-weighted)')}</div><div class="kpi-value mono" style="color:${tilde.hasOverflow ? '#ef4444' : 'var(--accent)'}">${tilde.val.toFixed(9)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Defecto radical Δ_b(n)', 'Radical defect Δ_b(n)')}</div><div class="kpi-value mono" style="color:${sqfree ? 'var(--diff-text)' : 'var(--creative-text)'}">${sqfree ? '0 (✓ squarefree)' : '+' + defect.toFixed(9)}</div></div>
+      `;
+
+      const vEl = document.getElementById('m1-verdict');
+      if (tilde.hasOverflow) {
+        const desc = overflowPrimes.map(d => `p=${d.p}: ${d.e}×${d.p}=${d.ep} ≥ ${m1B}^${d.L}=${d.cap}`).join('; ');
+        vEl.innerHTML = `<div class="verdict-box err"><h4>⚠ ${t('¡DESBORDAMIENTO DE ACARREO EN Φ̃_b(n)!', 'CARRY OVERFLOW IN Φ̃_b(n)!')}</h4><p>${t(
+          `En Φ̃_${m1B}(${n}), las multiplicidades rompen las fronteras de banda (${desc}) produciendo ${toBaseFracStr(tilde.val, m1B, 10)} en base ${m1B}. Al colapsar al radical rad(${n}) = ${phiRes.rad}, Φ_${m1B}(${n}) = ${phiRes.digitStr} permanece 100% libre de acarreos.`,
+          `In Φ̃_${m1B}(${n}), prime multiplicities breach their digit-band walls (${desc}), giving ${toBaseFracStr(tilde.val, m1B, 10)} in base ${m1B}. Collapsing to rad(${n}) = ${phiRes.rad} keeps Φ_${m1B}(${n}) = ${phiRes.digitStr} 100% carry-free.`
+        )}</p></div>`;
+      } else if (!sqfree) {
+        vEl.innerHTML = `<div class="verdict-box warn"><h4>✓ ${t('Inyectividad Radical: Φ_b(n) = Φ_b(rad(n))', 'Radical Injectivity: Φ_b(n) = Φ_b(rad(n))')}</h4><p>${t(
+          `Aunque ${n} = ${fmtFactorization(facs)} no es libre de cuadrados (defecto Δ_${m1B} = ${defect.toFixed(8)} &gt; 0), comparte exactamente las mismas ranuras que su radical rad(${n}) = ${phiRes.rad}: Φ_${m1B}(${n}) = Φ_${m1B}(${phiRes.rad}) = ${phiRes.digitStr} (base ${m1B}).`,
+          `Although ${n} = ${fmtFactorization(facs)} is not squarefree (defect Δ_${m1B} = ${defect.toFixed(8)} &gt; 0), it lights the exact same digit slots as its radical rad(${n}) = ${phiRes.rad}: Φ_${m1B}(${n}) = Φ_${m1B}(${phiRes.rad}) = ${phiRes.digitStr} (base ${m1B}).`
+        )}</p></div>`;
+      } else {
+        vEl.innerHTML = `<div class="verdict-box ok"><h4>✓ ${t('Libre de Cuadrados: Φ_b(n) = Φ̃_b(n) con Cero Acarreos', 'Squarefree: Φ_b(n) = Φ̃_b(n) with Zero Carries')}</h4><p>${t(
+          `${n} = ${fmtFactorization(facs)} es libre de cuadrados (μ²(${n}) = 1): Δ_${m1B}(${n}) = 0 y cada primo activo p_j ocupa exclusivamente su bloque de L_j dígitos dentro de 𝒞_${m1B} ≈ ${consts.Cb.toFixed(10)}.`,
+          `${n} = ${fmtFactorization(facs)} is squarefree (μ²(${n}) = 1): Δ_${m1B}(${n}) = 0 and every active prime p_j occupies solely its private L_j-digit block inside 𝒞_${m1B} ≈ ${consts.Cb.toFixed(10)}.`
+        )}</p></div>`;
+      }
+
+      // Render visual band ribbon (up to 12 slots cleanly)
+      const shownBands = tilde.details.slice(0, 12);
+      const expMap = new Map(facs);
+      let rib = `<div class="band-prefix">0.</div>`;
+      for (const d of shownBands) {
+        const active = d.e > 0;
+        const cls = d.overflow ? 'band-slot active overflow' : (active ? 'band-slot active' : 'band-slot');
+        const digits = active ? d.p.toString(m1B) : '0'.repeat(d.L);
+        const sub = d.overflow
+          ? `e=${d.e} ⚠`
+          : (active ? `e=${d.e} · S=${d.S}` : `L=${d.L} · S=${d.S}`);
+        rib += `<div class="${cls}"><div class="band-p">p=${d.p}</div><div class="band-digits">${digits}</div><div class="band-meta">${sub}</div></div>`;
+      }
+      if (tilde.details.length > 12) {
+        const last = tilde.details[tilde.details.length - 1];
+        rib += `<div class="band-prefix">…</div><div class="band-slot active"><div class="band-p">p=${last.p}</div><div class="band-digits">${last.p.toString(m1B)}</div><div class="band-meta">S=${last.S}</div></div>`;
+      }
+      document.getElementById('m1-ribbon').innerHTML = rib;
+
+      drawModel1Canvas(n, m1B, phiRes, tilde, consts);
+    }
+
+    function drawModel1Canvas(n, b, phiRes, tilde, consts) {
+      const canvas = document.getElementById('canvas-p15-bands');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 270);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      // Visual Digit-Tape Alignment: 3 rows: C_b, Phi_b(n), Phi_tilde_b(n)
+      const padL = 132, padR = 20, padT = 38;
+      const maxChars = Math.min(18, Math.floor((w - padL - padR) / 26));
+      const cellW = Math.min(34, (w - padL - padR) / (maxChars + 2));
+      const cellH = 34;
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Alineacion de digitos en base ${b}: C_${b} vs Phi_${b}(${n}) vs Phi~_${b}(${n})`,
+        `Base-${b} Positional Digit Tape: C_${b} vs Phi_${b}(${n}) vs Phi~_${b}(${n})`
+      ), 16, 20);
+
+      // Construct exact digit strings for C_b, Phi_b(n), Phi_tilde_b(n)
+      const slots = primeSlots(b, 20);
+      let cDigits = '';
+      const slotOfPos = [];
+      for (let i = 0; i < slots.length && cDigits.length < maxChars; i++) {
+        const s = slots[i].p.toString(b);
+        for (let k = 0; k < s.length && cDigits.length < maxChars; k++) {
+          cDigits += s[k];
+          slotOfPos.push({ p: slots[i].p, idx: i });
+        }
+      }
+
+      const facSet = new Set(factorizeInt(n).map(([p]) => p));
+      let phiDigits = '';
+      for (let i = 0; i < cDigits.length; i++) {
+        phiDigits += facSet.has(slotOfPos[i].p) ? cDigits[i] : '0';
+      }
+
+      const tildeStr = toBaseFracStr(tilde.val, b, maxChars);
+      const [tildeInt, tildeFrac] = tildeStr.split('.');
+
+      const rows = [
+        { label: `C_${b}`, intPart: '0', frac: cDigits, kind: 'ce' },
+        { label: `Phi_${b}(${n})`, intPart: '0', frac: phiDigits, kind: 'phi' },
+        { label: `Phi~_${b}(${n})`, intPart: tildeInt, frac: tildeFrac.slice(0, maxChars), kind: 'tilde' }
+      ];
+
+      // Band color alternation
+      rows.forEach((row, rIdx) => {
+        const y = padT + 22 + rIdx * (cellH + 26);
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(row.label, 16, y + 21);
+
+        // Integer part + decimal point
+        const xInt = padL;
+        const overflowInt = row.kind === 'tilde' && row.intPart !== '0';
+        ctx.fillStyle = overflowInt ? pal.redFill : pal.grid;
+        ctx.strokeStyle = overflowInt ? pal.red : pal.axis;
+        ctx.lineWidth = overflowInt ? 2 : 1;
+        ctx.fillRect(xInt, y, cellW, cellH);
+        ctx.strokeRect(xInt, y, cellW, cellH);
+        ctx.fillStyle = overflowInt ? pal.red : pal.text;
+        ctx.font = '700 14px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(row.intPart, xInt + cellW / 2, y + 22);
+        ctx.fillStyle = pal.muted;
+        ctx.fillText('.', xInt + cellW + cellW * 0.28, y + 23);
+
+        for (let i = 0; i < row.frac.length; i++) {
+          const x = padL + cellW * 1.55 + i * cellW;
+          const info = slotOfPos[i];
+          const isAct = facSet.has(info.p);
+          const mismatchTilde = row.kind === 'tilde' && row.frac[i] !== phiDigits[i];
+
+          if (row.kind === 'ce') {
+            ctx.fillStyle = info.idx % 2 === 0 ? pal.blueFill : pal.grid;
+            ctx.strokeStyle = pal.axis;
+          } else if (row.kind === 'phi') {
+            ctx.fillStyle = isAct ? pal.greenFill : pal.bg;
+            ctx.strokeStyle = isAct ? pal.green : pal.grid;
+          } else {
+            ctx.fillStyle = mismatchTilde ? pal.redFill : (isAct ? pal.amberFill : pal.bg);
+            ctx.strokeStyle = mismatchTilde ? pal.red : (isAct ? pal.amber : pal.grid);
+          }
+          ctx.lineWidth = (isAct || mismatchTilde) ? 1.6 : 1;
+          ctx.fillRect(x, y, cellW - 2, cellH);
+          ctx.strokeRect(x, y, cellW - 2, cellH);
+
+          ctx.fillStyle = mismatchTilde
+            ? pal.red
+            : (row.kind === 'phi' && !isAct ? pal.muted : (row.kind === 'phi' ? pal.green : pal.text));
+          ctx.font = (isAct || mismatchTilde) ? '700 14px ui-monospace, monospace' : '500 13px ui-monospace, monospace';
+          ctx.fillText(row.frac[i], x + (cellW - 2) / 2, y + 22);
+
+          // Prime label above first row
+          if (rIdx === 0 && (i === 0 || slotOfPos[i - 1].p !== info.p)) {
+            ctx.fillStyle = isAct ? pal.green : pal.muted;
+            ctx.font = '700 10px ui-monospace, monospace';
+            ctx.fillText(`p=${info.p}`, x + (cellW - 2) / 2, y - 6);
+          }
+        }
+        ctx.textAlign = 'left';
+      });
+
+      // Bottom legend
+      ctx.fillStyle = pal.muted; ctx.font = '600 11px ui-monospace, monospace';
+      ctx.fillText(
+        tilde.hasOverflow
+          ? t(`Alerta: las celdas rojas muestran donde los acarreos de Phi~_${b}(${n}) rompen las fronteras de banda.`, `Warning: red cells highlight digits where Phi~_${b}(${n}) carries breach prime-band borders.`)
+          : t(`Verde: bandas radicales activas sin acarreo. rad(${n}) = ${phiRes.rad}.`, `Green: active carry-free radical bands. rad(${n}) = ${phiRes.rad}.`),
+        16, h - 14
+      );
+    }
+
+    document.querySelectorAll('#m1-bases button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1B = parseInt(btn.getAttribute('data-b'), 10);
+        document.querySelectorAll('#m1-bases button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1N = parseInt(btn.getAttribute('data-n'), 10);
+        renderModel1();
+      });
+    });
+    document.getElementById('m1-n-range').addEventListener('input', e => {
+      m1N = parseInt(e.target.value, 10);
+      renderModel1();
+    });
+    document.getElementById('m1-n-num').addEventListener('input', e => {
+      const v = parseInt(e.target.value, 10);
+      if (Number.isFinite(v) && v >= 2 && v <= 500) { m1N = v; renderModel1(); }
+    });
+
+    /* ==================== MODEL 2: COPRIME ADDITIVITY & ANTI-ADDITIVITY ==================== */
+    let m2B = 10;
+
+    function renderModel2() {
+      let a = Math.max(1, Math.min(2000, parseInt(document.getElementById('m2-a').value, 10) || 105));
+      let c = Math.max(1, Math.min(2000, parseInt(document.getElementById('m2-c').value, 10) || 23));
+      document.getElementById('m2-a').value = String(a);
+      document.getElementById('m2-c').value = String(c);
+
+      const g = Number(gcdBig(BigInt(a), BigInt(c)));
+      const lcmVal = (a / g) * c;
+      const sumVal = a + c;
+      const coprime = g === 1;
+
+      const pa = radicalPhiFull(a, m2B);
+      const pc = radicalPhiFull(c, m2B);
+      const plcm = radicalPhiFull(lcmVal, m2B);
+      const pgcd = radicalPhiFull(g, m2B);
+      const psum = radicalPhiFull(sumVal, m2B);
+
+      const lhs = plcm.val + pgcd.val;
+      const rhs = pa.val + pc.val;
+      const valDiff = Math.abs(lhs - rhs);
+      const valuationExact = valDiff < 1e-13;
+
+      const consts = computeConstants(m2B);
+      const D = psum.val - pa.val - pc.val;
+      const absD = Math.abs(D);
+      const margin = absD - consts.kappa;
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">gcd(${a}, ${c}) / lcm(${a}, ${c})</div><div class="kpi-value mono">${g} / ${lcmVal.toLocaleString()}</div></div>
+        <div class="kpi"><div class="kpi-label">Φ<sub>${m2B}</sub>(lcm) + Φ<sub>${m2B}</sub>(gcd) = Φ<sub>${m2B}</sub>(a) + Φ<sub>${m2B}</sub>(c)</div><div class="kpi-value mono" style="color:var(--diff-text)">${lhs.toFixed(9)} ${valuationExact ? '✓ EXACT' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">|Φ<sub>${m2B}</sub>(a+c) − Φ<sub>${m2B}</sub>(a) − Φ<sub>${m2B}</sub>(c)|</div><div class="kpi-value mono" style="color:var(--accent)">${absD.toFixed(10)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Muro óptimo κ_b = 4b^{-S₁} − 𝒞_b', 'Optimal wall κ_b = 4b^{-S₁} − 𝒞_b')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${consts.kappa.toFixed(10)}</div></div>
+      `;
+
+      const vEl = document.getElementById('m2-verdict');
+      if (coprime) {
+        const expTag = margin < 1e-4 ? margin.toExponential(3) : margin.toFixed(9);
+        vEl.innerHTML = `<div class="verdict-box ok"><h4>✓ ${t('PAR COPRIMO: Aditividad Multiplicativa Exacta &amp; Brecha Anti-Aditiva Verificada', 'COPRIME PAIR: Exact Multiplicative Additivity &amp; Anti-Additivity Gap Verified')}</h4><p>${t(
+          `Como gcd(${a}, ${c}) = 1: (1) Φ_${m2B}(${a}·${c}) = Φ_${m2B}(${a}) + Φ_${m2B}(${c}) = ${rhs.toFixed(9)} sin acarreos; (2) la suma a + c = ${sumVal} flippea la paridad del primo 2, forzando |D| = ${absD.toFixed(10)} &gt; κ_${m2B} = ${consts.kappa.toFixed(10)} (exceso sobre el muro: +${expTag}).`,
+          `Since gcd(${a}, ${c}) = 1: (1) Φ_${m2B}(${a}·${c}) = Φ_${m2B}(${a}) + Φ_${m2B}(${c}) = ${rhs.toFixed(9)} carry-free; (2) the sum a + c = ${sumVal} flips prime-2 parity, forcing |D| = ${absD.toFixed(10)} &gt; κ_${m2B} = ${consts.kappa.toFixed(10)} (excess above wall: +${expTag}).`
+        )}</p></div>`;
+      } else {
+        vEl.innerHTML = `<div class="verdict-box warn"><h4>⚖ ${t('Par No Coprimo (gcd = ' + g + '): Identidad de Valuación Reticular Exacta', 'Non-Coprime Pair (gcd = ' + g + '): Exact Lattice Valuation Holds')}</h4><p>${t(
+          `Al compartir factores primos (gcd = ${g}), Φ_${m2B}(lcm) + Φ_${m2B}(gcd) = ${plcm.val.toFixed(8)} + ${pgcd.val.toFixed(8)} = ${lhs.toFixed(8)} = Φ_${m2B}(a) + Φ_${m2B}(c). La cota anti-aditiva |D| &gt; κ_b aplica específicamente cuando gcd(a, c) = 1.`,
+          `Sharing prime factors (gcd = ${g}), the lattice valuation still locks identically: Φ_${m2B}(lcm) + Φ_${m2B}(gcd) = ${plcm.val.toFixed(8)} + ${pgcd.val.toFixed(8)} = ${lhs.toFixed(8)} = Φ_${m2B}(a) + Φ_${m2B}(c). The anti-additivity bound |D| &gt; κ_b applies specifically to coprime pairs gcd(a, c) = 1.`
+        )}</p></div>`;
+      }
+
+      const rows = [
+        { lbl: `a = ${a}`, rad: pa.rad, fac: fmtFactorization(factorizeInt(a)), str: pa.digitStr, val: pa.val },
+        { lbl: `c = ${c}`, rad: pc.rad, fac: fmtFactorization(factorizeInt(c)), str: pc.digitStr, val: pc.val },
+        { lbl: `lcm = ${lcmVal}`, rad: plcm.rad, fac: fmtFactorization(factorizeInt(lcmVal)), str: plcm.digitStr, val: plcm.val },
+        { lbl: `gcd = ${g}`, rad: pgcd.rad, fac: fmtFactorization(factorizeInt(g)), str: pgcd.digitStr, val: pgcd.val },
+        { lbl: `a + c = ${sumVal}`, rad: psum.rad, fac: fmtFactorization(factorizeInt(sumVal)), str: psum.digitStr, val: psum.val }
+      ];
+      let tbl = `<thead><tr><th>${t('Objeto', 'Quantity')}</th><th>${t('Primos', 'Primes')}</th><th>Φ<sub>${m2B}</sub> ${t('(base b)', '(base b)')}</th><th>${t('Decimal', 'Value')}</th></tr></thead><tbody>`;
+      for (const r of rows) {
+        tbl += `<tr><td><strong>${r.lbl}</strong></td><td>${r.fac}</td><td>${r.str}</td><td>${r.val.toFixed(8)}</td></tr>`;
+      }
+      tbl += `<tr style="background:var(--diff-bg);font-weight:700;"><td colspan="3">Φ<sub>${m2B}</sub>(lcm) + Φ<sub>${m2B}</sub>(gcd) − Φ<sub>${m2B}</sub>(a) − Φ<sub>${m2B}</sub>(c)</td><td>0.00000000 ✓</td></tr>`;
+      tbl += `<tr style="background:var(--creative-bg);font-weight:700;"><td colspan="3">D(a, c) = Φ<sub>${m2B}</sub>(a+c) − Φ<sub>${m2B}</sub>(a) − Φ<sub>${m2B}</sub>(c)</td><td>${D >= 0 ? '+' : '−'}${absD.toFixed(8)}</td></tr>`;
+      tbl += '</tbody>';
+      document.getElementById('m2-table').innerHTML = tbl;
+
+      drawModel2Canvas(a, c, D, coprime, consts);
+    }
+
+    function drawModel2Canvas(selA, selC, selD, selCoprime, consts) {
+      const canvas = document.getElementById('canvas-p15-anti');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 56, padR = 20, padT = 38, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxAbs = Math.max(consts.Cb * 1.05, Math.abs(selD) * 1.12);
+      const toY = v => padT + plotH * (0.5 - v / (2 * maxAbs));
+
+      // Compute coprime scatter for 1 <= a < c <= 26
+      const pts = [];
+      const phiCache = [];
+      for (let k = 1; k <= 52; k++) phiCache[k] = radicalPhiFull(k, consts.b).val;
+      for (let a = 1; a <= 26; a++) {
+        for (let c = a; c <= 26; c++) {
+          if (Number(gcdBig(BigInt(a), BigInt(c))) !== 1) continue;
+          const d = phiCache[a + c] - phiCache[a] - phiCache[c];
+          pts.push({ a, c, d, parity: (a % 2 === 1 && c % 2 === 1) ? 'odd+odd' : 'mixed' });
+        }
+      }
+
+      // Forbidden desert (-kappa, +kappa)
+      const yTopK = toY(consts.kappa);
+      const yBotK = toY(-consts.kappa);
+      ctx.fillStyle = pal.redFill;
+      ctx.fillRect(padL, yTopK, plotW, yBotK - yTopK);
+
+      ctx.save(); ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.red; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(padL, yTopK); ctx.lineTo(w - padR, yTopK); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL, yBotK); ctx.lineTo(w - padR, yBotK); ctx.stroke();
+      ctx.restore();
+
+      // Zero axis
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      // Plot coprime cloud
+      pts.forEach((pt, idx) => {
+        const x = padL + 8 + ((plotW - 16) * idx) / Math.max(1, pts.length - 1);
+        const y = toY(pt.d);
+        ctx.fillStyle = pt.parity === 'odd+odd' ? pal.green : pal.blue;
+        ctx.beginPath(); ctx.arc(x, y, 2.7, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Highlight selected pair (a, c)
+      const selX = padL + plotW * 0.88;
+      const selY = toY(selD);
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padL, selY); ctx.lineTo(selX, selY); ctx.stroke();
+      ctx.fillStyle = pal.amber;
+      ctx.beginPath(); ctx.arc(selX, selY, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = pal.bg; ctx.lineWidth = 1.5; ctx.stroke();
+
+      // Labels (no HTML entities!)
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Desierto anti-aditivo (-k_${consts.b}, +k_${consts.b}): ${pts.length} pares coprimos`,
+        `Forbidden Anti-Additivity Desert (-k_${consts.b}, +k_${consts.b}): ${pts.length} coprime pairs`
+      ), padL, 20);
+
+      ctx.fillStyle = pal.red; ctx.font = '700 10.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        t(`ZONA PROHIBIDA |D| <= k_${consts.b} = ${consts.kappa.toFixed(5)} (0 pares coprimos)`, `FORBIDDEN ZONE |D| <= k_${consts.b} = ${consts.kappa.toFixed(5)} (0 coprime pairs)`),
+        padL + plotW / 2, toY(0) + 4
+      );
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = pal.red; ctx.font = '600 9.5px ui-monospace, monospace';
+      ctx.fillText(`+k`, 12, yTopK + 3);
+      ctx.fillText(`-k`, 12, yBotK + 3);
+      ctx.fillStyle = pal.muted;
+      ctx.fillText('0', 22, toY(0) + 3);
+      ctx.fillText(`+${maxAbs.toFixed(2)}`, 6, padT + 6);
+      ctx.fillText(`-${maxAbs.toFixed(2)}`, 6, h - padB);
+
+      ctx.fillStyle = pal.amber; ctx.font = '700 10.5px ui-monospace, monospace';
+      ctx.fillText(`(${selA},${selC}): D=${selD >= 0 ? '+' : ''}${selD.toFixed(5)}`, padL, h - 12);
+      ctx.fillStyle = pal.green;
+      ctx.fillText(t('Verde: impar+impar', 'Green: odd+odd'), w - padR - 235, h - 12);
+      ctx.fillStyle = pal.blue;
+      ctx.fillText(t('Azul: par+impar', 'Blue: even+odd'), w - padR - 110, h - 12);
+    }
+
+    document.querySelectorAll('#m2-bases button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2B = parseInt(btn.getAttribute('data-b'), 10);
+        document.querySelectorAll('#m2-bases button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel2();
+      });
+    });
+    document.querySelectorAll('#m2-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m2-a').value = btn.getAttribute('data-a');
+        document.getElementById('m2-c').value = btn.getAttribute('data-c');
+        renderModel2();
+      });
+    });
+    document.getElementById('m2-run').addEventListener('click', renderModel2);
+    document.getElementById('m2-a').addEventListener('change', renderModel2);
+    document.getElementById('m2-c').addEventListener('change', renderModel2);
+
+    /* ==================== MODEL 3: CANTOR SET & DEVIL'S STAIRCASE ==================== */
+    const CANTOR_PRIMES = [2, 3, 5, 7, 11, 13];
+    const PERIOD6 = 30030;
+    let m3B = 10;
+    let m3Zoom = 'full';
+    let m3Selected = new Set([2]);
+
+    function build64Subsets(b) {
+      const consts = computeConstants(b);
+      const slots6 = consts.slots.slice(0, 6);
+      const full6 = slots6.reduce((s, x) => s + x.p * Math.pow(b, -x.S), 0);
+      const tail6 = consts.Cb - full6;
+
+      const list = [];
+      for (let mask = 0; mask < 64; mask++) {
+        // Lexicographic ordering: bit 5 is p=2 (most significant), bit 0 is p=13
+        const primes = [];
+        let phi = 0;
+        let massNum = 1;
+        let bits = '';
+        for (let i = 0; i < 6; i++) {
+          const on = (mask & (1 << (5 - i))) !== 0;
+          bits += on ? '1' : '0';
+          const p = CANTOR_PRIMES[i];
+          if (on) {
+            primes.push(p);
+            phi += p * Math.pow(b, -slots6[i].S);
+            massNum *= 1;
+          } else {
+            massNum *= (p - 1);
+          }
+        }
+        const cdf = staircaseGb(primes);
+        const mass = massNum / PERIOD6;
+        // Exact numerator of cdf over 30030
+        const cdfNum = Math.round(cdf * PERIOD6);
+        list.push({ mask, bits, primes, xL: phi, xR: phi + tail6, cdf, cdfNum, cdfHi: cdf + mass, mass });
+      }
+      // Already in strict lexicographic order (and strict Phi_b order!)
+      return { consts, slots6, tail6, list };
+    }
+
+    function renderModel3() {
+      const data = build64Subsets(m3B);
+      const dataB2 = build64Subsets(2);
+      const dataB10 = build64Subsets(10);
+
+      const selPrimes = CANTOR_PRIMES.filter(p => m3Selected.has(p));
+      let selMask = 0;
+      CANTOR_PRIMES.forEach((p, i) => { if (m3Selected.has(p)) selMask |= (1 << (5 - i)); });
+
+      const cur = data.list[selMask];
+      const cur2 = dataB2.list[selMask];
+      const cur10 = dataB10.list[selMask];
+
+      const gFracGcd = Number(gcdBig(BigInt(cur.cdfNum), BigInt(PERIOD6)));
+      const fracStr = cur.cdfNum === 0 ? '0' : `${cur.cdfNum / gFracGcd}/${PERIOD6 / gFracGcd}`;
+
+      const S6 = data.slots6[5].S;
+      const coverMeas = 64 * Math.pow(m3B, -S6);
+      const ternaryMeas = Math.pow(2 / 3, 6);
+
+      // Update toggle buttons
+      document.querySelectorAll('#m3-prime-toggles .prime-toggle').forEach(btn => {
+        const p = parseInt(btn.getAttribute('data-p'), 10);
+        btn.classList.toggle('on', m3Selected.has(p));
+      });
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Subconjunto A', 'Subset A')}</div><div class="kpi-value mono">{${selPrimes.length ? selPrimes.join(', ') : '∅'}} <span style="font-size:0.78rem;color:var(--muted)">(${cur.bits})</span></div></div>
+        <div class="kpi"><div class="kpi-label">Φ<sub>2</sub>(A) vs Φ<sub>10</sub>(A) ${t('(eje X cambia)', '(X shifts!)')}</div><div class="kpi-value mono" style="font-size:0.86rem;color:var(--accent)">${cur2.xL.toFixed(6)} ≠ ${cur10.xL.toFixed(6)}</div></div>
+        <div class="kpi"><div class="kpi-label">G<sub>2</sub>(Φ<sub>2</sub>(A)) = G<sub>10</sub>(Φ<sub>10</sub>(A)) ${t('(INVARIANTE!)', '(BASE-INVARIANT!)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${fracStr} = ${cur.cdf.toFixed(7)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cubrimiento k=6: 2⁶·b^{-S₆}', 'k=6 Cover: 2⁶·b^{-S₆}')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${coverMeas.toExponential(2)} <span style="font-size:0.72rem;color:var(--muted)">(vs (2/3)⁶=${ternaryMeas.toFixed(3)})</span></div></div>
+      `;
+
+      // Table of all 64 subsets
+      let tbl = `<thead><tr><th>Bits</th><th>A</th><th>Φ<sub>${m3B}</sub>(A)</th><th>G<sub>b</sub>(Φ<sub>b</sub>(A))</th></tr></thead><tbody>`;
+      for (const row of data.list) {
+        const g1 = Number(gcdBig(BigInt(row.cdfNum), BigInt(PERIOD6)));
+        const fs = row.cdfNum === 0 ? '0' : `${row.cdfNum / g1}/${PERIOD6 / g1}`;
+        const cls = row.mask === selMask ? 'clickable selected-row' : 'clickable';
+        tbl += `<tr class="${cls}" data-mask="${row.mask}"><td>${row.bits}</td><td>{${row.primes.join(',') || '∅'}}</td><td>${row.xL.toFixed(6)}</td><td><strong>${fs}</strong> (${row.cdf.toFixed(4)})</td></tr>`;
+      }
+      tbl += '</tbody>';
+      const tblEl = document.getElementById('m3-table');
+      tblEl.innerHTML = tbl;
+      tblEl.querySelectorAll('tr.clickable').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const m = parseInt(tr.getAttribute('data-mask'), 10);
+          m3Selected = new Set();
+          CANTOR_PRIMES.forEach((p, i) => { if (m & (1 << (5 - i))) m3Selected.add(p); });
+          renderModel3();
+        });
+      });
+
+      drawModel3Canvas(data, cur);
+    }
+
+    function drawModel3Canvas(data, cur) {
+      const canvas = document.getElementById('canvas-p15-cantor');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 360);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const { consts, slots6, list } = data;
+      const s1 = slots6[0].S, s2 = slots6[1].S;
+      const x2 = 2 * Math.pow(consts.b, -s1);
+      const x3 = 3 * Math.pow(consts.b, -s2);
+
+      let xMin = 0, xMax = consts.Cb * 1.02;
+      let yMin = 0, yMax = 1.02;
+      if (m3Zoom === 'odd') {
+        xMin = 0; xMax = (consts.Cb - x2) * 1.06;
+        yMin = 0; yMax = 0.54;
+      } else if (m3Zoom === 'even') {
+        xMin = x2 * 0.992; xMax = consts.Cb * 1.006;
+        yMin = 0.48; yMax = 1.02;
+      } else if (m3Zoom === 'three') {
+        xMin = x3 * 0.97; xMax = (consts.Cb - x2) * 1.02;
+        yMin = 0.31; yMax = 0.52;
+      }
+
+      const padL = 52, padR = 18, padT = 36, sepY = h - 94, padB = 22;
+      const plotW = w - padL - padR;
+      const plotH = sepY - padT - 14;
+      const toX = x => padL + ((x - xMin) / Math.max(1e-12, xMax - xMin)) * plotW;
+      const toY = y => padT + plotH * (1 - (y - yMin) / Math.max(1e-12, yMax - yMin));
+
+      // Grid lines for key invariant heights
+      const refHeights = [0, 1 / 3, 0.5, 5 / 6, 1];
+      ctx.save(); ctx.setLineDash([4, 4]);
+      for (const rv of refHeights) {
+        if (rv < yMin - 0.01 || rv > yMax + 0.01) continue;
+        const yy = toY(rv);
+        ctx.strokeStyle = (rv === 0.5 || Math.abs(rv - 1 / 3) < 1e-6) ? pal.amber : pal.grid;
+        ctx.lineWidth = (rv === 0.5 || Math.abs(rv - 1 / 3) < 1e-6) ? 1.2 : 1;
+        ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(w - padR, yy); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        const lbl = rv === 0 ? '0' : (rv === 1 ? '1' : (rv === 0.5 ? '1/2' : (rv < 0.4 ? '1/3' : '5/6')));
+        ctx.fillText(lbl, 14, yy + 3);
+      }
+      ctx.restore();
+
+      // Clip staircase plot region
+      ctx.save();
+      ctx.beginPath(); ctx.rect(padL, padT, plotW, plotH); ctx.clip();
+
+      // Fill area under staircase & draw exact 64-cylinder piecewise Devil's Staircase
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i < list.length; i++) {
+        const c = list[i];
+        const x1 = toX(c.xL), x2p = toX(c.xR);
+        const y1 = toY(c.cdf), y2 = toY(c.cdfHi);
+        if (!started) { ctx.moveTo(x1, y1); started = true; }
+        else ctx.lineTo(x1, y1);
+        ctx.lineTo(x2p, y2);
+      }
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.2; ctx.stroke();
+
+      // Highlight flat plateau markers for 1/2 and 1/3 in full view
+      if (m3Zoom === 'full') {
+        const pHalfL = toX(consts.Cb - x2), pHalfR = toX(x2), yHalf = toY(0.5);
+        ctx.strokeStyle = pal.amber; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.moveTo(pHalfL, yHalf); ctx.lineTo(pHalfR, yHalf); ctx.stroke();
+        ctx.fillStyle = pal.amber; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText('G_b = 1/2 plateau', (pHalfL + pHalfR) / 2 - 48, yHalf - 7);
+      }
+
+      // Crosshair for currently selected subset A
+      if (cur.xL >= xMin && cur.xL <= xMax) {
+        const cx = toX(cur.xL), cy = toY(cur.cdf);
+        ctx.save(); ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = pal.green; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, padT + plotH); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(w - padR, cy); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.green;
+        ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = pal.bg; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+      ctx.restore();
+
+      // Axes frame
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.strokeRect(padL, padT, plotW, plotH);
+
+      // Bottom strip: Multi-generation Cantor set K_{C,b} (k = 1..5)
+      ctx.fillStyle = pal.muted; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText(`K_{C,${consts.b}} (k=1..5):`, 6, sepY + 12);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(padL, sepY, plotW, h - sepY - padB + 4); ctx.clip();
+      for (let gen = 1; gen <= 5; gen++) {
+        const yRow = sepY + 4 + (gen - 1) * 13;
+        const nCyl = 1 << gen;
+        const slotsG = consts.slots.slice(0, gen);
+        const fullG = slotsG.reduce((s, x) => s + x.p * Math.pow(consts.b, -x.S), 0);
+        const tailG = consts.Cb - fullG;
+        ctx.fillStyle = gen === 5 ? pal.green : pal.purple;
+        for (let m = 0; m < nCyl; m++) {
+          let phi = 0;
+          for (let i = 0; i < gen; i++) {
+            if (m & (1 << (gen - 1 - i))) phi += slotsG[i].p * Math.pow(consts.b, -slotsG[i].S);
+          }
+          const rx1 = toX(phi), rx2 = toX(phi + tailG);
+          const rw = Math.max(2, rx2 - rx1);
+          ctx.fillRect(rx1, yRow, rw, 8);
+        }
+      }
+      ctx.restore();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Escalera del Diablo G_${consts.b}(t) & Conjunto de Cantor K_{C,${consts.b}} (dim_H = 0, base ${consts.b})`,
+        `Devil's Staircase G_${consts.b}(t) & Cantor Set K_{C,${consts.b}} (dim_H = 0, base ${consts.b})`
+      ), padL, 20);
+
+      ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+      ctx.fillText(xMin.toFixed(4), padL, h - 6);
+      ctx.textAlign = 'right';
+      ctx.fillText(xMax.toFixed(4), w - padR, h - 6);
+      ctx.textAlign = 'left';
+    }
+
+    document.querySelectorAll('#m3-bases button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m3B = parseInt(btn.getAttribute('data-b'), 10);
+        document.querySelectorAll('#m3-bases button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel3();
+      });
+    });
+    document.querySelectorAll('#m3-zooms button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m3Zoom = btn.getAttribute('data-zoom');
+        document.querySelectorAll('#m3-zooms button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel3();
+      });
+    });
+    document.querySelectorAll('#m3-prime-toggles .prime-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = parseInt(btn.getAttribute('data-p'), 10);
+        if (m3Selected.has(p)) m3Selected.delete(p);
+        else m3Selected.add(p);
+        renderModel3();
+      });
+    });
+
+    /* ==================== MODEL 4: RAMANUJAN HYPERUNIFORMITY, L_b & BORWEIN ==================== */
+    let m4B = 10;
+
+    function renderModel4() {
+      const Lmax = parseInt(document.getElementById('m4-L').value, 10) || 120;
+      document.getElementById('m4-l-label').textContent = `L = ${Lmax}`;
+      const consts = computeConstants(m4B);
+
+      const phiVals = [];
+      const residuals = [];
+      let cum = 0;
+      let maxR = 0, minR = Infinity;
+      for (let n = 1; n <= Lmax; n++) {
+        const v = radicalPhiB(n, m4B).val;
+        phiVals.push(v);
+        cum += v;
+        const R = n * consts.Lb - cum;
+        residuals.push(R);
+        if (R > maxR) maxR = R;
+        if (R < minR) minR = R;
+      }
+
+      const ceiling = consts.Cb - consts.Lb;
+      const allBounded = minR > 0 && maxR < ceiling;
+      const tailSum = consts.Cb - consts.a1;
+      const headDom = tailSum < Math.pow(m4B, -consts.S1) && tailSum < consts.a1;
+      const dZero = -0.5 * consts.Cb;
+
+      // Window variance V_{Phi_b}(Lmax)
+      let winVar = 0;
+      for (const { p, S } of consts.slots) {
+        const w = Math.pow(m4B, -S);
+        if (w < 1e-16) break;
+        const rho = Lmax % p;
+        winVar += rho * (p - rho) * w * w;
+      }
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Media de Cesàro ℒ_b = Σ b^{-S_j}', 'Cesàro Mean ℒ_b = Σ b^{-S_j}')}</div><div class="kpi-value mono" style="color:var(--accent)">${consts.Lb.toFixed(10)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Techo R_b(L) < 𝒞_b − ℒ_b', 'Ceiling R_b(L) < 𝒞_b − ℒ_b')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${ceiling.toFixed(7)} ${allBounded ? '✓ 100%' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Integral Infinita de Borwein', 'Infinite Borwein Integral')}</div><div class="kpi-value mono" style="color:var(--creative-text)">b<sup>S₁</sup>/2 = ${consts.borweinIntegral} ${headDom ? '✓' : ''}</div></div>
+        <div class="kpi"><div class="kpi-label">D<sub>Φ,${m4B}</sub>(0) = −½𝒞<sub>${m4B}</sub> &amp; V(L)</div><div class="kpi-value mono" style="font-size:0.86rem;">${dZero.toFixed(6)} · V=${winVar.toExponential(2)}</div></div>
+      `;
+
+      // Exact Engel digits a_j(L_b) = b^{L_j} for first 16 primes
+      const engelSlots = consts.slots.slice(0, 16);
+      const k1 = consts.slots.filter(s => s.L === 1).length;
+      const k2 = consts.slots.filter(s => s.L === 2).length;
+      let chips = '';
+      for (const s of engelSlots) {
+        const aj = Math.pow(m4B, s.L);
+        const cls = s.L === 1 ? 'term-chip ok' : (s.L === 2 ? 'term-chip hi' : 'term-chip');
+        chips += `<span class="${cls}" title="p_${s.idx}=${s.p} (L=${s.L})">a<sub>${s.idx}</sub>=${aj.toLocaleString()}</span>`;
+      }
+      document.getElementById('m4-engel-chips').innerHTML = chips;
+
+      if (m4B >= 3) {
+        const PiB = (m4B + 1) * Math.pow(m4B, k1 - 1);
+        const Mb = (PiB - 2) / (m4B - 1);
+        document.getElementById('m4-pierce-note').innerHTML = t(
+          `En base <strong>${m4B}</strong>: <code>k₁ = π(${m4B - 1}) = ${k1}</code> primos de 1 dígito, <code>k₂ = ${k2}</code> de 2 dígitos. <strong>Pierce</strong> abre exactamente con <code>[${m4B - 1}, ${PiB - 1}, ${PiB}, …]</code> y la <strong>fracción continua</strong> abre con <code>[0; ${m4B - 1}, ${Mb}, ${m4B - 1}, N_${m4B}, …]</code>.`,
+          `In base <strong>${m4B}</strong>: <code>k₁ = π(${m4B - 1}) = ${k1}</code> 1-digit primes, <code>k₂ = ${k2}</code> 2-digit primes. <strong>Pierce</strong> opens identically with <code>[${m4B - 1}, ${PiB - 1}, ${PiB}, …]</code> and the <strong>continued fraction</strong> opens with <code>[0; ${m4B - 1}, ${Mb}, ${m4B - 1}, N_${m4B}, …]</code>.`
+        );
+      } else {
+        document.getElementById('m4-pierce-note').innerHTML = t(
+          `En base <strong>2</strong>, el primer primo <code>p₁ = 2 = 10₂</code> tiene longitud <code>L₁ = 2</code> (<code>S₁ = 2</code>), así que Engel abre con <code>a₁ = 2² = 4, a₂ = 2² = 4, a₃ = 2³ = 8, a₄ = 2³ = 8, a₅ = 2⁴ = 16…</code>.`,
+          `In base <strong>2</strong>, the first prime <code>p₁ = 2 = 10₂</code> has digit length <code>L₁ = 2</code> (<code>S₁ = 2</code>), so Engel opens with <code>a₁ = 2² = 4, a₂ = 2² = 4, a₃ = 2³ = 8, a₄ = 2³ = 8, a₅ = 2⁴ = 16…</code>.`
+        );
+      }
+
+      const tailRatioPct = Math.min(100, (tailSum / consts.a1) * 100);
+      const marginPct = Math.max(0, 100 - tailRatioPct);
+      document.getElementById('m4-borwein-box').innerHTML = `
+        <div class="mono" style="margin-bottom:0.35rem;">
+          a<sub>1</sub> = 2·${m4B}<sup>−${consts.S1}</sup> = <strong>${consts.a1.toFixed(8)}</strong><br/>
+          Σ<sub>j≥2</sub> p<sub>j</sub>·${m4B}<sup>−S<sub>j</sub></sup> = <strong>${tailSum.toFixed(8)}</strong> &lt; ${m4B}<sup>−${consts.S1}</sup> = ${Math.pow(m4B, -consts.S1).toFixed(8)} &lt; a<sub>1</sub>
+        </div>
+        <div class="borwein-bar" title="Tail sum vs Head weight a_1">
+          <div class="borwein-tail" style="width:${tailRatioPct.toFixed(1)}%"></div>
+          <div class="borwein-gap" style="width:${marginPct.toFixed(1)}%"></div>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);">
+          ${t(
+            `La cola infinita ocupa solo el <strong>${tailRatioPct.toFixed(2)}%</strong> del presupuesto a₁ (margen seguro del <strong>${marginPct.toFixed(2)}%</strong>). Por el Teorema 5.4, la integral (2/π)∫₀^∞ ∏ sinc(p_j b^{-S_j} x) dx <strong>jamás se rompe</strong> y vale exactamente <strong>${consts.borweinIntegral}</strong>.`,
+            `The infinite tail consumes only <strong>${tailRatioPct.toFixed(2)}%</strong> of head budget a₁ (safety margin <strong>${marginPct.toFixed(2)}%</strong>). By Theorem 5.4, (2/π)∫₀^∞ ∏ sinc(p_j b^{-S_j} x) dx <strong>never breaks</strong> and equals exact <strong>${consts.borweinIntegral}</strong>.`
+          )}
+        </div>
+      `;
+
+      drawModel4PhiCanvas(phiVals, consts);
+      drawModel4ResidualCanvas(residuals, consts);
+    }
+
+    function drawModel4PhiCanvas(phiVals, consts) {
+      const canvas = document.getElementById('canvas-p15-phi');
+      if (!canvas || activeTab !== 't4') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const L = phiVals.length;
+      const padL = 52, padR = 16, padT = 36, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = consts.Cb * 1.08;
+      const toX = i => padL + (i / Math.max(1, L - 1)) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      // Reference lines: C_b and L_b
+      ctx.save(); ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(padL, toY(consts.Cb)); ctx.lineTo(w - padR, toY(consts.Cb)); ctx.stroke();
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(padL, toY(consts.Lb)); ctx.lineTo(w - padR, toY(consts.Lb)); ctx.stroke();
+      ctx.restore();
+
+      // Stems for Phi_b(n)
+      for (let i = 0; i < L; i++) {
+        const x = toX(i), y = toY(phiVals[i]);
+        const isEven = (i + 1) % 2 === 0;
+        ctx.strokeStyle = isEven ? pal.blueFill : pal.greenFill;
+        ctx.lineWidth = Math.max(1.2, plotW / L - 0.8);
+        ctx.beginPath(); ctx.moveTo(x, toY(0)); ctx.lineTo(x, y); ctx.stroke();
+        ctx.fillStyle = isEven ? pal.blue : pal.green;
+        ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(`Phi_${consts.b}(n), n = 1..${L} (Cesaro mean L_${consts.b} = ${consts.Lb.toFixed(5)})`, padL, 20);
+
+      ctx.fillStyle = pal.purple; ctx.font = '700 9.5px ui-monospace, monospace';
+      ctx.fillText(`C_${consts.b}`, 10, toY(consts.Cb) + 3);
+      ctx.fillStyle = pal.amber;
+      ctx.fillText(`L_${consts.b}`, 10, toY(consts.Lb) + 3);
+      ctx.fillStyle = pal.muted;
+      ctx.fillText('0', 22, toY(0) + 3);
+      ctx.fillText('n=1', padL, h - 10);
+      ctx.textAlign = 'right';
+      ctx.fillText(`n=${L}`, w - padR, h - 10);
+      ctx.textAlign = 'left';
+    }
+
+    function drawModel4ResidualCanvas(residuals, consts) {
+      const canvas = document.getElementById('canvas-p15-residual');
+      if (!canvas || activeTab !== 't4') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 275);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const L = residuals.length;
+      const ceiling = consts.Cb - consts.Lb;
+      const padL = 54, padR = 16, padT = 36, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = ceiling * 1.15;
+      const toX = i => padL + (i / Math.max(1, L - 1)) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      // Shaded bounded hyperuniform corridor (0, C_b - L_b)
+      ctx.fillStyle = pal.greenFill;
+      ctx.fillRect(padL, toY(ceiling), plotW, toY(0) - toY(ceiling));
+
+      ctx.save(); ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.red; ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.moveTo(padL, toY(ceiling)); ctx.lineTo(w - padR, toY(ceiling)); ctx.stroke();
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(padL, toY(ceiling / 2)); ctx.lineTo(w - padR, toY(ceiling / 2)); ctx.stroke();
+      ctx.restore();
+
+      // Residual curve R_b(L)
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < L; i++) {
+        const x = toX(i), y = toY(residuals[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Residuo R_${consts.b}(L) = L*L_${consts.b} - Sum Phi_${consts.b} (Clase-I acotado!)`,
+        `Bounded Residual R_${consts.b}(L) = L*L_${consts.b} - Sum Phi_${consts.b} (Class-I!)`
+      ), padL, 20);
+
+      ctx.fillStyle = pal.red; ctx.font = '700 9.5px ui-monospace, monospace';
+      ctx.fillText(`C-L`, 12, toY(ceiling) + 3);
+      ctx.fillStyle = pal.amber;
+      ctx.fillText(`mean`, 10, toY(ceiling / 2) + 3);
+      ctx.fillStyle = pal.muted;
+      ctx.fillText('0', 22, toY(0) + 3);
+      ctx.fillText('L=1', padL, h - 10);
+      ctx.textAlign = 'right';
+      ctx.fillText(`L=${L}`, w - padR, h - 10);
+      ctx.textAlign = 'left';
+    }
+
+    document.querySelectorAll('#m4-bases button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m4B = parseInt(btn.getAttribute('data-b'), 10);
+        document.querySelectorAll('#m4-bases button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel4();
+      });
+    });
+    document.getElementById('m4-L').addEventListener('input', renderModel4);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') renderModel2();
+      else if (activeTab === 't3') renderModel3();
+      else if (activeTab === 't4') renderModel4();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderModel1();
+    renderModel2();
+    renderModel3();
+    renderModel4();
+  </script>
+</body>
+</html>

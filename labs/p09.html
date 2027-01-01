@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P09 Interactive Lab — Retrospective Sigma–Delta Duality, Class-I Hyperuniformity &amp; Zeta-Locked d-th Root Stars | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Retrospective Sigma–Delta Duality, Class-I Hyperuniformity of Root Carry Chains, and Zeta-Locked d-th Root Polygonal Stars' (DOI 10.5281/zenodo.25399915) by Nicolás León Parra: live Sigma–Delta carry chain simulator with exact telescoping identity and float64 divergence trap, Class-I hyperuniform window variance and noise-shaping spectrum, 2D complex-plane d-th root polygonal stars with Korselt–Carmichael regularity at d=560 (n=561), and Euler–Maclaurin zeta(-1/d) phase-locking." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p09.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Retrospective Sigma–Delta Duality, Class-I Hyperuniformity of Root Carry Chains, and Zeta-Locked d-th Root Polygonal Stars" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12/07" />
+  <meta name="citation_doi" content="10.5281/zenodo.25399915" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Retrospective Sigma–Delta Duality, Class-I Hyperuniformity of Root Carry Chains, and Zeta-Locked d-th Root Polygonal Stars",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12-07",
+    "sameAs": "https://doi.org/10.5281/zenodo.25399915",
+    "url": "https://nicolas11leon.github.io/labs/p09.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 135px;
+    }
+    .ctrl-field label {
+      font-size: 0.8rem; font-weight: 600; color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 290px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .obs-table tr.hi-row {
+      background: var(--creative-bg); font-weight: 700;
+    }
+    .obs-table tr.ok-row {
+      background: var(--diff-bg); font-weight: 700;
+    }
+    .callout-box {
+      border-radius: 14px; padding: 0.95rem 1.15rem; margin-top: 0.9rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .callout-box.ok {
+      background: var(--diff-bg); border-color: var(--diff-border);
+    }
+    .callout-box.warn {
+      background: var(--creative-bg); border-color: var(--creative-border);
+    }
+    .callout-box.theory {
+      background: var(--theory-bg); border-color: var(--theory-border);
+    }
+    .callout-box h4 { margin: 0 0 0.35rem; font-size: 0.95rem; color: var(--text); }
+    .callout-box p { margin: 0; font-size: 0.87rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.52rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.theory { background: var(--theory-bg); color: var(--theory-text); border: 1px solid var(--theory-border); }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P09" data-en="Mathematical Observatory · P09">Observatorio Matemático · P09</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (33)" data-en="← All Papers (33)">← Todos los Papers (33)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25399915" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/sigmadelta-hyperuniformity-droot-stars/verify_paper9.py" target="_blank" rel="noopener">verify_paper9.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P09 EN VIVO · 4 MODELOS INTERACTIVOS" data-en="● LIVE P09 · 4 INTERACTIVE MODELS">● P09 EN VIVO · 4 MODELOS INTERACTIVOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25399915</span>
+        <span class="badge lean" data-es="ΣΔ Hiperuniformidad &amp; Estrellas d-ésimas" data-en="ΣΔ Hyperuniformity &amp; d-th Root Stars">ΣΔ Hiperuniformidad &amp; Estrellas d-ésimas</span>
+      </div>
+      <h1>Retrospective Sigma–Delta Duality, Class-I Hyperuniformity of Root Carry Chains, and Zeta-Locked <em>d</em>-th Root Polygonal Stars</h1>
+      <p class="lead" data-es="Alimenta una cadena de acarreos <code>s_k = b·r_{k−1} + u_k</code> con raíces fraccionarias como <code>{√p_k}</code> o rotaciones áureas <code>{kφ⁻¹}</code>: hacia adelante el error explota como <code>b^k</code> (atrapando al aritmético <code>float64</code> tras <code>53/log₂ b</code> pasos), pero <strong>hacia atrás contrae exactamente como <code>b^{−j}</code></strong>. En <strong>b = 1</strong> emerge la única <strong>hiperuniformidad espectral Clase-I</strong> (<code>Var(W_L) = 1/6</code>, <code>S_e(ω) ~ ω²/12</code>). Y en el plano complejo, las caminatas de ángulos <code>{∛j}, {∜j}, {√[d]{j}}</code> revelan una tricotomía exacta gobernada por el <strong>criterio de Korselt–Carmichael</strong> (<code>d = 560, n = 561</code>) y un bloqueo perpetuo de orientación en <strong>2π·ζ(−1/d)</strong>." data-en="Feed a carry chain <code>s_k = b·r_{k−1} + u_k</code> with fractional roots like <code>{√p_k}</code> or golden rotations <code>{kφ⁻¹}</code>: forward iteration amplifies perturbations by <code>b^k</code> (trapping IEEE-754 <code>float64</code> after <code>53/log₂ b</code> steps), yet <strong>backward inversion contracts identically as <code>b^{−j}</code></strong>. Precisely at <strong>b = 1</strong> emerges unique <strong>Class-I spectral hyperuniformity</strong> (<code>Var(W_L) = 1/6</code>, <code>S_e(ω) ~ ω²/12</code>). Meanwhile, cumulative-angle walks of <code>{√[d]{j}}</code> in ℂ obey an exact trichotomy ruled by the <strong>Korselt–Carmichael criterion</strong> (<code>d = 560, n = 561</code>) and lock permanently to the real-axis phase <strong>2π·ζ(−1/d)</strong>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25399915" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25399915</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/sigmadelta-hyperuniformity-droot-stars/verify_paper9.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_paper9.py" data-en="✓ Verifier: verify_paper9.py">✓ Verificador: verify_paper9.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Dualidad ΣΔ Retrospectiva &amp; Trampa float64" data-en="1. Retrospective Sigma–Delta Duality &amp; Float64 Trap">1. Dualidad ΣΔ Retrospectiva &amp; Trampa float64</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Hiperuniformidad Clase-I &amp; Espectro ΣΔ" data-en="2. Class-I Hyperuniformity &amp; Noise-Shaping Spectrum">2. Hiperuniformidad Clase-I &amp; Espectro ΣΔ</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Estrellas Poligonales d-ésimas &amp; Tricotomía" data-en="3. Zeta-Locked d-th Root Polygonal Stars &amp; Trichotomy">3. Estrellas Poligonales d-ésimas &amp; Tricotomía</button>
+        <button class="obs-btn" data-tab="t4" data-es="4. Bloqueo de Fase Euler–Maclaurin ζ(−1/d)" data-en="4. Euler–Maclaurin ζ(−1/d) Phase Lock">4. Bloqueo de Fase Euler–Maclaurin ζ(−1/d)</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: RETROSPECTIVE SIGMA-DELTA DUALITY & FLOAT64 TRAP ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Un teléfono roto hacia adelante que es un telescopio perfecto hacia atrás" data-en="A chaotic game of telephone forward — a razor-sharp telescope backward">Un teléfono roto hacia adelante, un telescopio hacia atrás</h2>
+          <p data-es="Imagina una máquina que guarda un resto secreto <code>r_0</code> entre 0 y 1. En cada turno multiplica su resto por <code>b</code>, le suma un número fraccionario <code>u_k</code> (como los decimales de <code>√p_k</code>), escupe el entero <code>c_k</code> (el <strong>acarreo</strong>) y guarda el nuevo resto <code>r_k</code>. Si intentas simular esto hacia adelante con <code>b ≥ 2</code>, cualquier error microscópico se multiplica por <code>b</code> en cada paso —por eso un computador estándar de 64 bits (<code>float64</code>, 53 bits) borra toda la verdad en apenas <strong>52 pasos</strong> con <code>b = 2</code>! Pero si lees la cadena <strong>hacia atrás</strong>, dividir por <code>b^j</code> encoge todos los errores hasta cero y reconstruye <code>r_0</code> con precisión infinita." data-en="Imagine a machine holding a secret remainder <code>r_0</code> between 0 and 1. At each turn it multiplies its remainder by <code>b</code>, adds a fractional drive <code>u_k</code> (like the fractional part of <code>√p_k</code>), spits out the integer carry <code>c_k</code>, and keeps the new remainder <code>r_k</code>. Running forward with <code>b ≥ 2</code> multiplies any tiny rounding speck by <code>b</code> every step — so standard 64-bit arithmetic (<code>float64</code>, 53 bits) loses the entire true orbit after just <strong>52 steps</strong> at <code>b = 2</code>! Yet reading the chain <strong>backward</strong> divides by <code>b^j</code>, shrinking errors exponentially to zero and recovering <code>r_0</code> uniquely."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica y Paper 6?" data-en="⚖️ What changes vs. classical theory &amp; Paper 6?">⚖️ Qué cambia frente a la teoría clásica</div>
+          <h2 data-es="Unicidad dinámica en alfabeto redundante y diagnóstico de pseudo-órbitas" data-en="Dynamical uniqueness in a redundant alphabet &amp; pseudo-orbit diagnosis">Unicidad dinámica &amp; trampa float64</h2>
+          <p data-es="En representaciones base-<code>b</code> clásicas con alfabeto redundante <code>{0,…,b}</code>, cambiar <code>(1,0) ↦ (0,b)</code> produce exactamente la misma suma <code>Σ c_j b^{−j}</code>. Aquí el Teorema 1(3) demuestra <strong>unicidad dinámica estricta</strong>: ningún par distinto puede nacer de la recurrencia porque la primera discrepancia empuja el estado a <code>r'_k = r_k + (c_k − c'_k) ∉ [0,1)</code>. Además, revela la trampa IEEE-754 de 53 bits: en <code>{kφ⁻¹}</code> (<code>b=2</code>), <code>float64</code> colapsa tras 53 pasos (<code>R² = 0.0032</code>), mientras que la aritmética exacta de enteros de punto fijo restaura <code>R² = 0.9976</code> y generaliza la predicción i.i.d. de Paper 6 mediante <code>ρ₁(c) = (ρ₁(u) − b)/(b² + 2)</code>." data-en="In classical base-<code>b</code> numeration with a redundant alphabet <code>{0,…,b}</code>, replacing <code>(1,0) ↦ (0,b)</code> leaves <code>Σ c_j b^{−j}</code> unchanged. Here Theorem 1(3) proves <strong>strict dynamical uniqueness</strong>: no alternate carry string can arise from the recurrence because the first mismatch kicks the state out to <code>r'_k = r_k + (c_k − c'_k) ∉ [0,1)</code>. It also exposes the 53-bit IEEE-754 collapse trap: on <code>{kφ⁻¹}</code> (<code>b=2</code>), <code>float64</code> collapses after 53 steps (<code>R² = 0.0032</code>), whereas exact fixed-point integer arithmetic restores <code>R² = 0.9976</code> and strictly generalizes Paper 6 via <code>ρ₁(c) = (ρ₁(u) − b)/(b² + 2)</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 1 &amp; Observación 2" data-en="📐 Formal Theory · Theorem 1 &amp; Remark 2">📐 Teoría Formal · Teorema 1</div>
+          <h2 data-es="Identidad telescópica retrospectiva e inyectividad en r₀" data-en="Retrospective telescoping identity &amp; strict injectivity in r₀">Identidad telescópica &amp; inyectividad</h2>
+          <div class="math-formula">
+            s<sub>k</sub> = b r<sub>k−1</sub> + u<sub>k</sub>, &nbsp; c<sub>k</sub> = ⌊s<sub>k</sub>⌋ ∈ {0,…,b}, &nbsp; r<sub>k</sub> = {s<sub>k</sub>} ∈ [0,1), &nbsp; e<sub>k</sub> = c<sub>k</sub> − u<sub>k</sub> = b r<sub>k−1</sub> − r<sub>k</sub><br/>
+            r<sub>k</sub> = Σ<sub>j=1..M</sub> (c<sub>k+j</sub> − u<sub>k+j</sub>) b<sup>−j</sup> + r<sub>k+M</sub> b<sup>−M</sup> &nbsp; ⟹ &nbsp; Σ<sub>j≥1</sub> c<sub>j</sub> b<sup>−j</sup> = r<sub>0</sub> + Σ<sub>j≥1</sub> u<sub>j</sub> b<sup>−j</sup> &nbsp; (b ≥ 2)<br/>
+            k<sub>div</sub> ≤ ⌈log<sub>b</sub>(1/δ)⌉, &nbsp; λ = ln b (b ≥ 2) &nbsp; vs. &nbsp; λ = 0 (b = 1)
+          </div>
+          <p data-es="Para <code>Λ₂(𝒫) = Σ {√p_j} 2^{−j} ≈ 0.484058550054495…</code>, la Prop. 5 certifica el intervalo agudo <code>S_M &lt; Λ₂(𝒫) &lt; S_M + 2·2^{−M}</code> (verificado en <code>verify_paper9.py</code> hasta <code>M = 300</code> primos)." data-en="For <code>Λ₂(𝒫) = Σ {√p_j} 2^{−j} ≈ 0.484058550054495…</code>, Prop. 5 certifies the sharp enclosure <code>S_M &lt; Λ₂(𝒫) &lt; S_M + 2·2^{−M}</code> (verified in <code>verify_paper9.py</code> at <code>M = 300</code> primes)."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Retrospective Sigma-Delta Simulator & Float64 Trap -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador en Vivo sigmaDeltaSim(drive, b, N, r₀) y Telescopia Exacta" data-en="Model 1 · Live sigmaDeltaSim(drive, b, N, r₀) Explorer &amp; Exact Telescoping">Modelo 1 · Explorador ΣΔ &amp; Telescopia Exacta</h3>
+            <p data-es="Cambia la señal conductora u_k, la ganancia de realimentación b = 1..6 y el resto inicial r₀ para verificar la identidad telescópica en vivo y ver cuándo la aritmética float64 pierde sus 53 bits." data-en="Switch driving sequence u_k, feedback gain b = 1..6, and initial remainder r₀ to verify the exact telescoping sum live and see where float64 loses all 53 bits of precision."></p>
+          </div>
+          <div class="pill-row" id="m1-drives" style="margin:0;">
+            <button class="obs-btn mono active" data-drive="sqrt_primes">{√p_k}</button>
+            <button class="obs-btn mono" data-drive="golden">{k·φ⁻¹}</button>
+            <button class="obs-btn mono" data-drive="sqrt_n">{√n}</button>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="slider-group" style="flex:1;min-width:170px;">
+            <label><span data-es="Ganancia / base b" data-en="Feedback gain b">Ganancia b</span><span class="mono" id="m1-b-val">b = 2</span></label>
+            <input type="range" id="m1-b" min="1" max="6" value="2" />
+          </div>
+          <div class="slider-group" style="flex:1;min-width:170px;">
+            <label><span data-es="Pasos N" data-en="Steps N">Pasos N</span><span class="mono" id="m1-n-val">N = 64</span></label>
+            <input type="range" id="m1-n" min="24" max="160" step="4" value="64" />
+          </div>
+          <div class="slider-group" style="flex:1;min-width:190px;">
+            <label><span data-es="Resto inicial r₀" data-en="Initial remainder r₀">Resto inicial r₀</span><span class="mono" id="m1-r0-val">r₀ = 0.142857 (1/7)</span></label>
+            <input type="range" id="m1-r0" min="0" max="99" value="14" />
+          </div>
+          <div class="pill-row" id="m1-r0-presets" style="margin:0;">
+            <button class="obs-btn mono" data-r0="0">r₀ = 0</button>
+            <button class="obs-btn mono active" data-r0="0.142857142857">r₀ = 1/7</button>
+            <button class="obs-btn mono" data-r0="0.5">r₀ = 1/2</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="canvas-frame" style="margin-bottom:0.9rem;">
+          <canvas id="canvas-p9-m1" height="260"></canvas>
+        </div>
+
+        <div class="callout-box ok" id="m1-telescope-box" style="margin-top:0;margin-bottom:0.95rem;"></div>
+
+        <div class="lab-grid-2">
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Traza paso a paso (k = 1..40): acarreos c_k y restos r_k" data-en="Step-by-step trace (k = 1..40): carries c_k &amp; remainders r_k">Traza paso a paso (c_k y r_k)</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-trace-table"></table>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Trampa float64 en {√p_k}: primer paso de divergencia k_div vs 53 / log₂ b" data-en="IEEE-754 float64 trap on {√p_k}: first carry divergence k_div vs 53 / log₂ b">Trampa float64: divergencia k_div</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-f64-table"></table>
+            </div>
+            <div class="callout-box warn" id="m1-f64-note" style="margin-top:0.65rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: CLASS-I HYPERUNIFORMITY & NOISE-SHAPING SPECTRUM ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="La cubeta auto-equilibrada: por qué en b = 1 el error jamás se acumula" data-en="The self-balancing bucket: why error NEVER accumulates at b = 1">La cubeta auto-equilibrada en b = 1</h2>
+          <p data-es="Piensa en el cuantizador con <strong>b = 1</strong> como una cubeta de 1 litro que recibe chorros fraccionarios <code>u_k</code> y cada vez que se desborda vacía 1 litro entero (<code>c_k = 1</code>), conservando el sobrante exacto <code>r_k</code> para el siguiente turno. Como el sobrante compensa el error del paso anterior, si sumas el error <code>e_k = c_k − u_k</code> en una ventana de 10, 100 o 10 millones de pasos, casi todo se cancela y el total queda atrapado para siempre en <code>(−1, 1)</code> con varianza plana <strong>1/6</strong>! Pero apenas subes la perilla a <strong>b ≥ 2</strong>, cada sobrante se multiplica y la varianza explota linealmente con el tamaño <code>L</code> de la ventana." data-en="Picture the <strong>b = 1</strong> quantizer as a 1-liter bucket receiving fractional splashes <code>u_k</code>: whenever it overflows, it pours out 1 full liter (<code>c_k = 1</code>) and keeps the exact leftover <code>r_k</code> for the next turn. Because every leftover compensates the previous error, summing <code>e_k = c_k − u_k</code> across 10, 100, or 10 million steps telescopes almost completely — trapping the cumulative error inside <code>(−1, 1)</code> with flat variance <strong>1/6</strong>! Turn the feedback knob to <strong>b ≥ 2</strong>, however, and every leftover gets multiplied, causing window variance to explode linearly with window size <code>L</code>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Contraste frente a ΣΔ clásico e hiperuniformidad" data-en="⚖️ Contrast vs. classical ΣΔ &amp; hyperuniformity">⚖️ Contraste con la teoría clásica</div>
+          <h2 data-es="b actúa como perilla continua entre hiperuniformidad Clase-I y difusión" data-en="b acts as a bifurcation knob between Class-I hyperuniformity and diffusion">Perilla b: hiperuniformidad Clase-I vs difusión</h2>
+          <p data-es="Los moduladores ΣΔ clásicos de primer orden (Gray 1990, Daubechies–DeVore 2003) fijan ganancia unitaria <code>b = 1</code> para crear un cero espectral en <code>ω = 0</code>. Aquí la base entera <code>b ≥ 1</code> unifica la <strong>hiperuniformidad Clase-I</strong> de Torquato–Stillinger (<code>Var(W_L^{(1)}) = 1/6 = O(1)</code>, <code>S_e(ω) ~ ω²/12</code>, exponente <code>α = 2</code>) con el régimen difusivo (<code>b ≥ 2</code>, meseta <code>S_e(0) = (b−1)²/12 &gt; 0</code>). <em>Alcance epistémico (Obs. 1):</em> la cota telescópica en <code>b = 1</code> es incondicional; los Teoremas 2 y 3(2) son exactos bajo la hipótesis de segundo orden (H), no probada aún para <code>{√p_k}</code> pero validada empíricamente con <code>R²_log = 0.9998</code> y <code>α = 2.006</code>." data-en="Classical first-order ΣΔ modulators (Gray 1990, Daubechies–DeVore 2003) fix unit gain <code>b = 1</code> to carve a spectral null at <code>ω = 0</code>. Here integer base <code>b ≥ 1</code> unifies Torquato–Stillinger <strong>Class-I hyperuniformity</strong> (<code>Var(W_L^{(1)}) = 1/6 = O(1)</code>, <code>S_e(ω) ~ ω²/12</code>, exponent <code>α = 2</code>) with diffusive growth (<code>b ≥ 2</code>, flat floor <code>S_e(0) = (b−1)²/12 &gt; 0</code>). <em>Epistemic scope (Remark 1):</em> the <code>b = 1</code> telescoping bound is unconditional; Theorems 2 &amp; 3(2) are exact under second-order hypothesis (H), unproved for arithmetic drives like <code>{√p_k}</code> yet verified empirically to <code>R²_log = 0.9998</code> and <code>α = 2.006</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 2 &amp; 3" data-en="📐 Formal Theory · Theorems 2 &amp; 3">📐 Teoría Formal · Teoremas 2 &amp; 3</div>
+          <h2 data-es="Ley unificada de varianza por ventana y espectro universal S_e(ω)" data-en="Unified window-variance law &amp; universal noise-shaping spectrum S_e(ω)">Ley de varianza &amp; espectro S<sub>e</sub>(ω)</h2>
+          <div class="math-formula">
+            Var(W<sub>L</sub><sup>(b)</sup>) = ((b − 1)² / 12) · L + b / 6 &nbsp;&nbsp; (b = 1 ⟹ 1/6 = O(1) ∀ L ≥ 1)<br/>
+            S<sub>e</sub>(ω) = |b e<sup>−iω</sup> − 1|² / 12 = (b² + 1 − 2b cos ω) / 12, &nbsp;&nbsp; b = 1: (1 − cos ω)/6 ~ ω²/12 (α = 2)<br/>
+            ρ<sub>1</sub>(e) = −b / (b² + 1), &nbsp;&nbsp; ρ<sub>1</sub>(c) = (ρ<sub>1</sub>(u) − b) / (b² + 2)
+          </div>
+          <p data-es="En <code>b = 1</code> el término de volumen <code>(b−1)²L/12</code> se anula idénticamente: sobre seis décadas espectrales (Welch, <code>N = 100,000</code> exacto), <code>{√p_k}</code> da <code>α = 2.0060</code> y <code>{kφ}</code> da <code>α = 1.9615</code>, frente a <code>α = 0.0132</code> en <code>b = 2</code>." data-en="At <code>b = 1</code> the bulk diffusive term <code>(b−1)²L/12</code> vanishes identically: across six spectral decades (Welch PSD, exact <code>N = 100,000</code>), <code>{√p_k}</code> yields <code>α = 2.0060</code> and <code>{kφ}</code> yields <code>α = 1.9615</code>, versus <code>α = 0.0132</code> at <code>b = 2</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Dual Live Canvases (Window Variance & Power Spectrum) -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Gráficos Duales en Vivo: Varianza por Ventana Var(W_L^(b)) y Espectro S_e(ω)" data-en="Model 2 · Dual Live Plots: Window Variance Var(W_L^(b)) &amp; Power Spectrum S_e(ω)">Modelo 2 · Varianza por Ventana &amp; Espectro S<sub>e</sub>(ω)</h3>
+            <p data-es="Observa cómo b = 1 se mantiene plano en Var(W_L) = 1/6 (hiperuniformidad Clase-I) con supresión espectral ω²/12 cerca de ω = 0, mientras que b ≥ 2 explota linealmente y satura en la meseta (b−1)²/12." data-en="Watch b = 1 stay rock-flat at Var(W_L) = 1/6 (Class-I hyperuniform!) with ω²/12 spectral suppression near ω = 0, while b ≥ 2 explodes linearly and flattens onto the (b−1)²/12 floor."></p>
+          </div>
+          <div class="pill-row" id="m2-drives" style="margin:0;">
+            <button class="obs-btn mono active" data-drive="sqrt_primes">{√p_k}</button>
+            <button class="obs-btn mono" data-drive="golden">{k·φ⁻¹}</button>
+            <button class="obs-btn mono" data-drive="sqrt_n">{√n}</button>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div>
+            <div style="font-size:0.78rem;font-weight:600;color:var(--muted);margin-bottom:0.25rem;" data-es="Selecciona ganancia b (compara b = 1 vs b ≥ 2)" data-en="Select gain b (compare b = 1 vs b ≥ 2)">Selecciona ganancia b</div>
+            <div class="pill-row" id="m2-bases" style="margin:0;">
+              <button class="obs-btn mono active" data-b="1">b = 1 ★ (Class-I)</button>
+              <button class="obs-btn mono" data-b="2">b = 2</button>
+              <button class="obs-btn mono" data-b="3">b = 3</button>
+              <button class="obs-btn mono" data-b="4">b = 4</button>
+              <button class="obs-btn mono" data-b="5">b = 5</button>
+              <button class="obs-btn mono" data-b="6">b = 6</button>
+            </div>
+          </div>
+          <div class="slider-group" style="flex:1;min-width:170px;max-width:250px;">
+            <label><span data-es="Muestra N" data-en="Sample size N">Muestra N</span><span class="mono" id="m2-n-val">N = 256</span></label>
+            <input type="range" id="m2-n" min="128" max="320" step="32" value="256" />
+          </div>
+          <button class="obs-btn" id="m2-scale-btn" data-es="Escala PSD: Lineal (cambiar a Log–Log)" data-en="PSD Scale: Linear (switch to Log–Log)">Escala PSD: Lineal</button>
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div class="lab-grid-2">
+          <div class="canvas-frame">
+            <canvas id="canvas-p9-winvar" height="295"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p9-psd" height="295"></canvas>
+          </div>
+        </div>
+
+        <div class="callout-box theory" id="m2-bench-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: ZETA-LOCKED d-TH ROOT POLYGONAL STARS & TRICHOTOMY ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Raíces pares tejen estrellas encerradas; raíces impares disparan rayos láser" data-en="Even roots weave bounded geometric stars; odd roots fire ballistic laser beams">Estrellas cerradas (d par) vs rayos balísticos (d impar)</h2>
+          <p data-es="Camina dando pasos de longitud 1 sobre una hoja infinita: antes de dar el paso <code>j</code>, gira tu brújula según la parte decimal de la raíz <code>{√[d]{j}}</code>. Cuando el grado <code>d</code> es <strong>par</strong> (<code>2, 4, 6, 8…</code>), a mitad de cada ciclo la brújula da media vuelta exacta (<code>+180°</code>), así que cada brazo que sale hacia afuera es cancelado por uno opuesto y quedas atrapado dibujando una <strong>estrella geométrica simétrica</strong>. Cuando <code>d</code> es <strong>impar</strong> (<code>3, 5, 7…</code>), las direcciones nunca se cancelan (<code>|Z_cyc| &gt; 0</code>) y el trazo sale disparado al infinito como un <strong>rayo en zigzag</strong>." data-en="Walk one unit step at a time across an infinite sheet: before step <code>j</code>, rotate your compass by the fractional part of the <code>d</code>-th root <code>{√[d]{j}}</code>. Whenever degree <code>d</code> is <strong>even</strong> (<code>2, 4, 6, 8…</code>), halfway through every cycle your compass flips by an exact half-turn (<code>+180°</code>), so every outward arm cancels against an antipodal twin — trapping your path in a stunning <strong>bounded star</strong>. Whenever <code>d</code> is <strong>odd</strong> (<code>3, 5, 7…</code>), directions never cancel (<code>|Z_cyc| &gt; 0</code>), launching the walk to infinity like a <strong>ballistic zigzag beam</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Contraste con curlicues clásicos &amp; Ley de Korselt–Carmichael" data-en="⚖️ Contrast vs. classical curlicues &amp; Korselt–Carmichael Law">⚖️ Ley de Korselt–Carmichael</div>
+          <h2 data-es="¡Una estrella compuesta regular nace exactamente en el número de Carmichael n = 561!" data-en="A composite regular star appears precisely at the Carmichael number n = 561!">Estrellas regulares = primos impares + números de Carmichael</h2>
+          <p data-es="Las espirales clásicas (<em>curlicues</em> de Berry–Goldberg) usan fases cuadráticas <code>{n²α}</code>. Aquí los bloques algebraicos <code>k^d ≤ j &lt; (k+1)^d</code> producen fases exactas <code>Φ_d(m) ≡ −m^{d+1}/(d+1) − m/2 (mod 1)</code>. Sorpresa numérica del Teorema 7(2): para <code>d</code> par, la estrella es <strong>regular <code>C_{2(d+1)}</code></strong> <em>si y solo si</em> <code>m^n ≡ m (mod n)</code> para todo <code>m</code> (<code>n = d + 1</code>), que por el <strong>criterio de Korselt</strong> ocurre exactamente cuando <code>n</code> es un <strong>primo impar o un número de Carmichael</strong>! Así <code>d = 8</code> (<code>n = 9 = 3²</code>) pierde la regularidad, pero <strong><code>d = 560</code> (<code>n = 561 = 3·11·17</code>)</strong> recupera una estrella regular <code>C_{1122}</code>!" data-en="Classical curlicues (Dekking–Mendès France, Berry–Goldberg) study quadratic Weyl phases <code>{n²α}</code>. Here integer <code>d</code>-th root blocks <code>k^d ≤ j &lt; (k+1)^d</code> produce exact rational phases <code>Φ_d(m) ≡ −m^{d+1}/(d+1) − m/2 (mod 1)</code>. Stunningly, Theorem 7(2) proves that for even <code>d</code>, the star is a <strong>regular <code>C_{2(d+1)}</code> star</strong> <em>if and only if</em> <code>m^n ≡ m (mod n)</code> for all <code>m</code> (<code>n = d + 1</code>) — by <strong>Korselt's criterion</strong>, precisely when <code>n</code> is an <strong>odd prime or a Carmichael number</strong>! Hence <code>d = 8</code> (<code>n = 9 = 3²</code>) breaks regularity, whereas <strong><code>d = 560</code> (<code>n = 561 = 3·11·17</code>)</strong> snaps back into a regular <code>C_{1122}</code> star!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 7 &amp; Proposiciones 8–9" data-en="📐 Formal Theory · Theorem 7 &amp; Propositions 8–9">📐 Teoría Formal · Tricotomía</div>
+          <h2 data-es="Periodo mínimo M_d, no-anulación impar y formas cerradas" data-en="Exact minimal period M_d, unconditional odd non-vanishing &amp; closed forms">Periodo M<sub>d</sub> &amp; formas cerradas</h2>
+          <div class="math-formula">
+            Φ<sub>d</sub>(m) ≡ −m<sup>n</sup>/n − m/2 (mod 1), &nbsp; n = d + 1, &nbsp; R = rad(n)<br/>
+            M<sub>d</sub> = 2R (d par), &nbsp; R/2 (d ≡ 1 mod 4), &nbsp; R (d ≡ 3 mod 4)<br/>
+            d par: Z<sub>cyc</sub><sup>(d)</sup> = 0 (env. Θ(N<sup>(d−1)/2d</sup>) [heur.]); &nbsp;&nbsp; d impar: Z<sub>cyc</sub><sup>(d)</sup> ≠ 0 ∀ d ≥ 3 (env. Θ(N<sup>(d+1)/2d</sup>))<br/>
+            |Z<sub>cyc</sub><sup>(2q−1)</sup>| = √q (q primo impar), &nbsp;&nbsp; |Z<sub>cyc</sub><sup>(2ᵃ−1)</sup>| = 2 sin(π/2<sup>a</sup>)
+          </div>
+          <p data-es="La no-anulación incondicional para todo <code>d ≥ 3</code> impar se demuestra vía Teorema Chino del Resto (CRT) y <em>Lifting-the-Exponent</em> (LTE): cada factor local <code>L_q = q^{e−1}(1 + k_q η_q)</code> con <code>k_q = gcd(n, q−1) ≥ 2</code> no puede anularse porque <code>−1/k_q</code> no es entero algebraico." data-en="Unconditional non-vanishing for every odd <code>d ≥ 3</code> is proved via CRT and Lifting-the-Exponent (LTE): every odd local factor <code>L_q = q^{e−1}(1 + k_q η_q)</code> with <code>k_q = gcd(n, q−1) ≥ 2</code> is nonzero because <code>−1/k_q</code> is not an algebraic integer."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Interactive 2D Complex Plane Polygonal Walk Canvas + Korselt-Carmichael Showcase -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Caminata Poligonal en ℂ de Raíces d-ésimas (rootPolygonWalk) y Escaparate Carmichael" data-en="Model 3 · 2D Complex-Plane d-th Root Polygonal Walk (rootPolygonWalk) &amp; Carmichael Showcase">Modelo 3 · Caminata Poligonal 2D &amp; Korselt–Carmichael</h3>
+            <p data-es="Explora grados d = 2..12 en el plano complejo ℂ: compara las estrellas regulares pares (d = 2, 4, 6), la ruptura compuesta no-Carmichael (d = 8, n = 9), los haces balísticos impares (d = 3, 5, 7) y el rescate de Carmichael en d = 560." data-en="Explore degrees d = 2..12 in the complex plane ℂ: contrast regular even stars (d = 2, 4, 6), composite non-Carmichael breakdown (d = 8, n = 9), odd ballistic beams (d = 3, 5, 7), and the Carmichael rescue at d = 560."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m3-presets">
+          <button class="obs-btn mono active" data-d="2">d = 2 (C₆ ★)</button>
+          <button class="obs-btn mono" data-d="3">d = 3 (|Z|=√2 ↗)</button>
+          <button class="obs-btn mono" data-d="4">d = 4 (C₁₀ ★)</button>
+          <button class="obs-btn mono" data-d="5">d = 5 (|Z|=√3 ↗)</button>
+          <button class="obs-btn mono" data-d="6">d = 6 (C₁₄ ★)</button>
+          <button class="obs-btn mono" data-d="7">d = 7 (|Z|=√(2−√2) ↗)</button>
+          <button class="obs-btn mono" data-d="8">d = 8 (n=9 C₂!)</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.5rem;">
+          <div class="slider-group" style="flex:1;min-width:170px;">
+            <label><span data-es="Grado de raíz d" data-en="Root degree d">Grado d</span><span class="mono" id="m3-d-val">d = 2 (n = 3)</span></label>
+            <input type="range" id="m3-d" min="2" max="12" value="2" />
+          </div>
+          <div class="slider-group" style="flex:1;min-width:190px;">
+            <label><span data-es="Pasos unitarios N" data-en="Unit steps N">Pasos N</span><span class="mono" id="m3-n-val">N = 900</span></label>
+            <input type="range" id="m3-n" min="150" max="2400" step="50" value="900" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-p9-star" height="390"></canvas>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Ciclo de fases Φ_d(m) mod 1 y resultante Z_cyc" data-en="Phase cycle Φ_d(m) mod 1 &amp; resultant Z_cyc">Ciclo Φ<sub>d</sub>(m) mod 1</h4>
+            <div class="step-item mono" id="m3-cycle-box" style="margin-bottom:0.75rem;line-height:1.55;"></div>
+
+            <div class="callout-box ok" style="margin-top:0;">
+              <h4 data-es="★ Escaparate Korselt–Carmichael: d = 560 (n = 561 = 3·11·17)" data-en="★ Korselt–Carmichael Showcase: d = 560 (n = 561 = 3·11·17)">★ Escaparate Korselt–Carmichael: d = 560</h4>
+              <p id="m3-carmichael-desc" style="margin-bottom:0.6rem;"></p>
+              <div class="pill-row" id="m3-korselt-btns" style="margin:0 0 0.55rem;">
+                <button class="obs-btn mono active" data-kd="560">d = 560 (561 ✓)</button>
+                <button class="obs-btn mono" data-kd="1104">d = 1104 (1105 ✓)</button>
+                <button class="obs-btn mono" data-kd="1728">d = 1728 (1729 ✓)</button>
+                <button class="obs-btn mono" data-kd="8">d = 8 (9 = 3² ✗)</button>
+                <button class="obs-btn mono" data-kd="14">d = 14 (15 = 3·5 ✗)</button>
+              </div>
+              <div class="step-item mono" id="m3-korselt-audit"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 4: EULER-MACLAURIN ZETA(-1/d) PHASE LOCK ======================== -->
+    <section class="obs-panel" id="panel-t4">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué la estrella deja de girar para siempre en un ángulo cósmico fijo?" data-en="Why does the star stop spinning forever at one exact cosmic angle?">¿Por qué la estrella congela su orientación?</h2>
+          <p data-es="Cada bloque completo de raíces <code>k^d ≤ j &lt; (k+1)^d</code> casi coincide con el polinomio exacto <code>P_d(k)</code>, pero deja una pequeña astilla de error <code>ε_d(k)</code> que inclina un poquito la estrella. ¿Qué pasaría si esas astillas se acumularan sin parar? ¡La estrella rotaría lentamente como un molino! Sin embargo, el Teorema 10 demuestra que cada astilla se encoge súper rápido como <code>−(d−1)/(12d) · k^{−d}</code>. Como la suma <code>Σ k^{−d}</code> converge a un número finito para todo <code>d ≥ 2</code>, la estrella deja de girar y queda <strong>bloqueada para siempre</strong> en el ángulo exacto <strong>2π·ζ(−1/d)</strong>." data-en="Each complete block of roots <code>k^d ≤ j &lt; (k+1)^d</code> almost equals the exact polynomial <code>P_d(k)</code>, leaving a tiny error sliver <code>ε_d(k)</code> that nudges the star's angle slightly. If those slivers diverged, the star would slowly spin like a pinwheel forever! Instead, Theorem 10 proves every sliver shrinks rapidly as <code>−(d−1)/(12d) · k^{−d}</code>. Because <code>Σ k^{−d}</code> converges absolutely for every <code>d ≥ 2</code>, the total tilt settles down and <strong>permanently locks</strong> the star's orientation at the exact angle <strong>2π·ζ(−1/d)</strong>."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Aclaración Rigurosa sobre ζ(−1/d) (Observación 3)" data-en="⚖️ Rigorous Scope Note on ζ(−1/d) (Remark 3)">⚖️ Alcance real de ζ(−1/d)</div>
+          <h2 data-es="Continuación analítica en el eje real — ajena a los ceros de la franja crítica" data-en="Real-axis analytic continuation — completely unrelated to critical-strip zeros">Eje real únicamente (sin relación con la Hipótesis de Riemann)</h2>
+          <p data-es="Es fundamental distinguir qué significa <code>ζ(−1/d)</code> aquí: proviene puramente de la <strong>continuación analítica por sumación de Euler–Maclaurin en el eje real</strong> de <code>Σ j^{1/d}</code> sobre todos los enteros positivos <code>j ∈ ℕ</code> en el punto <code>s = −1/d ∈ [−1/2, 0)</code>. <strong>No involucra sumas sobre primos ni los ceros no triviales en la franja crítica</strong> (<code>0 &lt; Re(s) &lt; 1</code>), por lo que no tiene implicación alguna sobre la Hipótesis de Riemann. Además, el término líder <code>k^d</code> en <code>P_d(k)</code> se cancela idénticamente." data-en="It is crucial to state clearly what <code>ζ(−1/d)</code> means here: it arises purely from <strong>real-axis Euler–Maclaurin analytic continuation</strong> of <code>Σ j^{1/d}</code> over all positive integers <code>j ∈ ℕ</code> evaluated at <code>s = −1/d ∈ [−1/2, 0)</code>. It involves <strong>no prime sums and no critical-strip zeros</strong> (<code>0 &lt; Re(s) &lt; 1</code>) and carries zero implication for the Riemann Hypothesis. Meanwhile, the leading <code>k^d</code> term in <code>P_d(k)</code> cancels identically."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 6 &amp; 10" data-en="📐 Formal Theory · Theorems 6 &amp; 10">📐 Teoría Formal · Teorema 10</div>
+          <h2 data-es="Error de bloque O(k^{−d}) y ley telescópica de fase" data-en="Exact O(k^{−d}) block error &amp; telescoping phase-lock law">Error O(k<sup>−d</sup>) &amp; fase ζ(−1/d)</h2>
+          <div class="math-formula">
+            P<sub>d</sub>(k) = (d − 1)/(2(d + 1)) + Σ<sub>m=1..d−1</sub> ((d − m)/(d + 1)) C(d + 1, m) k<sup>m</sup><br/>
+            ε<sub>d</sub>(k) = Σ<sub>j=kᵈ..(k+1)ᵈ−1</sub> {√[d]{j}} − P<sub>d</sub>(k) = (1/(12d))((k+1)<sup>1−d</sup> − k<sup>1−d</sup>) + O(k<sup>−3d</sup>) = −((d − 1)/(12d)) k<sup>−d</sup> + O(k<sup>−d−1</sup>)<br/>
+            Σ<sub>j=1..mᵈ−1</sub> {√[d]{j}} ≡ Φ<sub>d</sub>(m) + ζ(−1/d) + (1/(12d)) m<sup>1−d</sup> + O(m<sup>1−3d</sup>) (mod 1)
+          </div>
+          <p data-es="A medida que <code>d → ∞</code>, el constante de bloqueo converge suavemente hacia <code>ζ(0) = −1/2</code> (en <code>d = 560</code> ya vale <code>ζ(−1/560) ≈ −0.498362</code>)." data-en="As <code>d → ∞</code>, the phase-lock constant smoothly approaches <code>ζ(0) = −1/2</code> (already reaching <code>ζ(−1/560) ≈ −0.498362</code> at <code>d = 560</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 4: Live Block Error Curve & Real-Axis Zeta(-1/d) Table -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 4 · Curva en Vivo del Error de Bloque ε_d(k) y Tabla Real de ζ(−1/d)" data-en="Model 4 · Live Euler–Maclaurin Block Error ε_d(k) &amp; Real-Axis ζ(−1/d) Table">Modelo 4 · Error ε<sub>d</sub>(k) &amp; Tabla ζ(−1/d)</h3>
+            <p data-es="Calcula bloque a bloque ε_d(k) = Σ {√[d]{j}} − P_d(k) en tu navegador, compáralo en escala log–log con −((d−1)/(12d))k^{−d} y observa la suma telescópica converger con 6 decimales exactos hacia ζ(−1/d)." data-en="Compute block-by-block ε_d(k) = Σ {√[d]{j}} − P_d(k) live in your browser, compare on log–log axes against −((d−1)/(12d))k^{−d}, and watch the telescoping sum converge to 6 decimal digits of ζ(−1/d)."></p>
+          </div>
+          <div class="pill-row" id="m4-degrees" style="margin:0;">
+            <button class="obs-btn mono active" data-d="2">d = 2 (√j)</button>
+            <button class="obs-btn mono" data-d="3">d = 3 (∛j)</button>
+            <button class="obs-btn mono" data-d="4">d = 4 (∜j)</button>
+            <button class="obs-btn mono" data-d="5">d = 5 (⁵√j)</button>
+          </div>
+        </div>
+
+        <div class="math-formula mono" id="m4-poly-box"></div>
+
+        <div class="kpi-grid" id="m4-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p9-em" height="295"></canvas>
+            </div>
+            <div class="table-scroll" style="margin-top:0.8rem;max-height:220px;">
+              <table class="obs-table mono" id="m4-block-table"></table>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Tabla de referencia en el eje real: ζ(−1/d) y ángulo 2π·ζ(−1/d)" data-en="Real-axis reference table: ζ(−1/d) &amp; lock angle 2π·ζ(−1/d)">Tabla real de ζ(−1/d)</h4>
+            <div class="table-scroll" style="max-height:330px;">
+              <table class="obs-table mono" id="m4-zeta-table"></table>
+            </div>
+            <div class="callout-box theory" style="margin-top:0.75rem;">
+              <h4 data-es="Nota formal (Observación 3)" data-en="Formal Scope Note (Remark 3)">Nota formal (Observación 3)</h4>
+              <p data-es="Todos los valores <code>ζ(−1/d)</code> corresponden exclusivamente a la continuación analítica real de <code>Σ j^{1/d}</code> en <code>s = −1/d ∈ [−1/2, 0)</code> mediante Euler–Maclaurin. No involucran la franja crítica <code>0 &lt; Re(s) &lt; 1</code> ni ceros de Riemann." data-en="Every <code>ζ(−1/d)</code> value here is strictly the real-axis Euler–Maclaurin analytic continuation of <code>Σ j^{1/d}</code> at <code>s = −1/d ∈ [−1/2, 0)</code>. It is completely unrelated to critical-strip zeros (<code>0 &lt; Re(s) &lt; 1</code>) or the Riemann Hypothesis."></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (33 Papers)" data-en="Back to Observatory (33 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25399915" target="_blank" rel="noopener">10.5281/zenodo.25399915</a> · <a href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/sigmadelta-hyperuniformity-droot-stars/verify_paper9.py" target="_blank" rel="noopener">verify_paper9.py</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { combBig, primesUpTo } from './core/math-engine.js';
+    import { sigmaDeltaSim, rootPolygonWalk } from './core/wave2-engine.js';
+    import { isPrimeInt, factorizeInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+
+    function fmtFactorization(n) {
+      if (n <= 1) return '1';
+      return factorizeInt(n).map(([p, e]) => e > 1 ? `${p}^${e}` : String(p)).join('·');
+    }
+
+    function computeDrive(driveKind, N) {
+      const u = [];
+      if (driveKind === 'sqrt_primes') {
+        const ps = primesUpTo(3000).slice(0, N);
+        ps.forEach(p => u.push(Math.sqrt(p) % 1));
+      } else if (driveKind === 'golden') {
+        const phi = (Math.sqrt(5) - 1) / 2;
+        for (let k = 1; k <= N; k++) u.push((k * phi) % 1);
+      } else {
+        for (let k = 1; k <= N; k++) u.push(Math.sqrt(k) % 1);
+      }
+      return u;
+    }
+
+    function driveLabel(kind) {
+      if (kind === 'sqrt_primes') return '{√p_k}';
+      if (kind === 'golden') return '{k·φ⁻¹}';
+      return '{√n}';
+    }
+
+    function lag1Autocorr(arr) {
+      const n = arr.length;
+      if (n < 3) return 0;
+      const mean = arr.reduce((a, x) => a + x, 0) / n;
+      let num = 0, den = 0;
+      for (let i = 0; i < n; i++) {
+        const d = arr[i] - mean;
+        den += d * d;
+        if (i + 1 < n) num += d * (arr[i + 1] - mean);
+      }
+      return den > 0 ? num / den : 0;
+    }
+
+    /* ==================== MODEL 1: RETROSPECTIVE SIGMA-DELTA DUALITY & FLOAT64 TRAP ==================== */
+    const FLOAT64_DIV_TABLE = [
+      { b: 2, kDiv: 52, pred: 53.0, noteEs: 'Exacto en {√p_k}; en {kφ⁻¹} colapsa en k=53 (R²=0.0032)', noteEn: 'Exact on {√p_k}; {kφ⁻¹} collapses at k=53 (R²=0.0032)' },
+      { b: 3, kDiv: 35, pred: 33.4, noteEs: 'float64 oculta desviación real Δ=0.0072 en ρ₁(c)', noteEn: 'float64 masks true Δ=0.0072 deviation in ρ₁(c)' },
+      { b: 4, kDiv: 28, pred: 26.5, noteEs: '2 bits perdidos por paso (λ = ln 4)', noteEn: '2 bits lost per step (λ = ln 4)' },
+      { b: 5, kDiv: 25, pred: 22.8, noteEs: 'Pseudo-órbita tras 25 pasos', noteEn: 'Pseudo-orbit after 25 steps' },
+      { b: 6, kDiv: 21, pred: 20.5, noteEs: 'Amplificación 6^k', noteEn: '6^k amplification' },
+      { b: 7, kDiv: 20, pred: 18.9, noteEs: 'Amplificación 7^k', noteEn: '7^k amplification' },
+      { b: 8, kDiv: 18, pred: 17.7, noteEs: '3 bits perdidos por paso', noteEn: '3 bits lost per step' },
+      { b: 9, kDiv: 18, pred: 16.7, noteEs: 'Amplificación 9^k', noteEn: '9^k amplification' },
+      { b: 10, kDiv: 18, pred: 16.0, noteEs: '53 / log₂(10) ≈ 15.95 dígitos decimales', noteEn: '53 / log₂(10) ≈ 15.95 decimal digits' }
+    ];
+
+    let m1Drive = 'sqrt_primes';
+    let m1B = 2;
+    let m1N = 64;
+    let m1R0 = 0.142857142857;
+
+    function renderModel1() {
+      document.getElementById('m1-b-val').textContent = `b = ${m1B}`;
+      document.getElementById('m1-n-val').textContent = `N = ${m1N}`;
+      const r0Tag = Math.abs(m1R0 - 1 / 7) < 1e-4 ? ' (1/7)' : Math.abs(m1R0 - 0.5) < 1e-4 ? ' (1/2)' : m1R0 === 0 ? ' (0)' : '';
+      document.getElementById('m1-r0-val').textContent = `r₀ = ${m1R0.toFixed(6)}${r0Tag}`;
+
+      const sim = sigmaDeltaSim(m1Drive, m1B, m1N, m1R0);
+      const u = computeDrive(m1Drive, sim.N);
+      const M = Math.min(sim.N, 48);
+
+      // Exact telescoping sums
+      let sumC = 0, sumU = 0;
+      if (m1B === 1) {
+        for (let j = 0; j < sim.N; j++) { sumC += sim.c[j]; sumU += u[j]; }
+      } else {
+        let pow = 1;
+        for (let j = 0; j < M; j++) {
+          pow /= m1B;
+          sumC += sim.c[j] * pow;
+          sumU += u[j] * pow;
+        }
+      }
+      const rTail = m1B === 1 ? sim.r[sim.N - 1] : sim.r[M - 1] * Math.pow(m1B, -M);
+      const rhs = m1B === 1 ? (m1R0 - rTail) : (m1R0 + sumU - rTail);
+      const lhs = m1B === 1 ? (sumC - sumU) : sumC;
+      const residual = Math.abs(lhs - rhs);
+
+      const rho1u = lag1Autocorr(u);
+      const rho1cEmp = lag1Autocorr(sim.c);
+      const rho1cTh = (rho1u - m1B) / (m1B * m1B + 2);
+      const f64Horizon = m1B === 1 ? '∞ (λ = 0)' : `≈ ${(53 / Math.log2(m1B)).toFixed(1)} ${t('pasos', 'steps')}`;
+
+      document.getElementById('m1-kpis').innerHTML = m1B === 1 ? `
+        <div class="kpi"><div class="kpi-label">${t('Telescopia Modelo A: Σ(c_k − u_k)', 'Model A Telescoping: Σ(c_k − u_k)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${lhs.toFixed(9)}</div></div>
+        <div class="kpi"><div class="kpi-label">r₀ − r<sub>${sim.N}</sub> ∈ (−1, 1)</div><div class="kpi-value mono">${rhs.toFixed(9)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Residual |LHS − RHS|', 'Residual |LHS − RHS|')}</div><div class="kpi-value mono" style="color:var(--accent)">${residual.toExponential(2)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Horizonte float64 (53/log₂ b)', 'float64 horizon (53/log₂ b)')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${f64Horizon}</div></div>
+      ` : `
+        <div class="kpi"><div class="kpi-label">Σ<sub>j=1..${M}</sub> c<sub>j</sub> b<sup>−j</sup></div><div class="kpi-value mono" style="color:var(--accent)">${sumC.toFixed(12)}</div></div>
+        <div class="kpi"><div class="kpi-label">r₀ + Σ u<sub>j</sub> b<sup>−j</sup> − r<sub>${M}</sub>b<sup>−${M}</sup></div><div class="kpi-value mono" style="color:var(--diff-text)">${rhs.toFixed(12)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Residual telescópico', 'Telescoping residual')}</div><div class="kpi-value mono">${residual.toExponential(2)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Horizonte float64 (53/log₂ b)', 'float64 horizon (53/log₂ b)')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${f64Horizon}</div></div>
+      `;
+
+      // Find an example (c_k >= 1, c_{k+1} === 0) for dynamical uniqueness illustration
+      let flipIdx = -1;
+      for (let i = 0; i < Math.min(sim.N - 1, 20); i++) {
+        if (sim.c[i] >= 1 && sim.c[i + 1] === 0) { flipIdx = i; break; }
+      }
+      const flipNote = (m1B >= 2 && flipIdx >= 0)
+        ? t(
+            `Unicidad dinámica (Teo. 1(3)): en k = ${flipIdx + 1}, (c_${flipIdx + 1}, c_${flipIdx + 2}) = (${sim.c[flipIdx]}, 0); reemplazarlo por (${sim.c[flipIdx] - 1}, ${m1B}) conserva Σ c_j b^{−j} pero fuerza el estado ilegal r'_${flipIdx + 1} = ${(sim.r[flipIdx] + 1).toFixed(6)} ≥ 1 ∉ [0, 1).`,
+            `Dynamical uniqueness (Thm. 1(3)): at k = ${flipIdx + 1}, (c_${flipIdx + 1}, c_${flipIdx + 2}) = (${sim.c[flipIdx]}, 0); swapping to (${sim.c[flipIdx] - 1}, ${m1B}) preserves Σ c_j b^{−j} identically yet forces the illegal state r'_${flipIdx + 1} = ${(sim.r[flipIdx] + 1).toFixed(6)} ≥ 1 ∉ [0, 1).`
+          )
+        : t(
+            `Autocorrelación generalizada de acarreos: empírica ρ₁(c) = ${rho1cEmp.toFixed(4)} vs teoría (ρ₁(u) − b)/(b² + 2) = ${rho1cTh.toFixed(4)} (con ρ₁(u) = ${rho1u.toFixed(4)}).`,
+            `Generalized carry autocorrelation: empirical ρ₁(c) = ${rho1cEmp.toFixed(4)} vs theory (ρ₁(u) − b)/(b² + 2) = ${rho1cTh.toFixed(4)} (with ρ₁(u) = ${rho1u.toFixed(4)}).`
+          );
+
+      document.getElementById('m1-telescope-box').innerHTML = m1B === 1
+        ? `<h4>${t('Identidad Telescópica Modelo A (b = 1 · Incondicional)', 'Model A Telescoping Identity (b = 1 · Unconditional)')}</h4>
+           <p class="mono">Σ<sub>k=1..${sim.N}</sub> (c<sub>k</sub> − u<sub>k</sub>) = ${lhs.toFixed(10)} = r<sub>0</sub> − r<sub>${sim.N}</sub> = ${m1R0.toFixed(6)} − ${sim.r[sim.N - 1].toFixed(6)} ∈ (−1, 1)</p>
+           <p style="margin-top:0.3rem;">${flipNote}</p>`
+        : `<h4>${t('Dualidad Retrospectiva Exacta (Teorema 1 · b = ' + m1B + ')', 'Exact Retrospective Duality (Theorem 1 · b = ' + m1B + ')')}</h4>
+           <p class="mono">Σ c<sub>j</sub>·${m1B}<sup>−j</sup> = ${sumC.toFixed(12)} &nbsp;‖&nbsp; r<sub>0</sub> + Σ u<sub>j</sub>·${m1B}<sup>−j</sup> = ${(m1R0 + sumU).toFixed(12)} &nbsp;(cola r<sub>${M}</sub>/${m1B}<sup>${M}</sup> = ${rTail.toExponential(3)} &lt; ${Math.pow(m1B, -M).toExponential(3)})</p>
+           <p style="margin-top:0.3rem;">${flipNote}</p>`;
+
+      // Step trace table (first 40 steps)
+      const rowsShow = Math.min(40, sim.N);
+      let traceHtml = `<thead><tr><th>k</th><th>u<sub>k</sub></th><th>s<sub>k</sub></th><th>c<sub>k</sub></th><th>r<sub>k</sub></th><th>e<sub>k</sub> = c<sub>k</sub>−u<sub>k</sub></th></tr></thead><tbody>`;
+      for (let i = 0; i < rowsShow; i++) {
+        const rPrev = i === 0 ? m1R0 : sim.r[i - 1];
+        const sk = m1B * rPrev + u[i];
+        const rowCls = (i === flipIdx) ? ' class="hi-row"' : '';
+        traceHtml += `<tr${rowCls}><td>${i + 1}</td><td>${u[i].toFixed(5)}</td><td>${sk.toFixed(5)}</td><td><strong>${sim.c[i]}</strong></td><td>${sim.r[i].toFixed(5)}</td><td>${sim.e[i] >= 0 ? '+' : ''}${sim.e[i].toFixed(5)}</td></tr>`;
+      }
+      traceHtml += '</tbody>';
+      document.getElementById('m1-trace-table').innerHTML = traceHtml;
+
+      // Float64 divergence table
+      let f64Html = `<thead><tr><th>b</th><th>k<sub>div</sub> ({√p<sub>k</sub>})</th><th>53 / log₂ b</th><th>${t('Observación (Paper 9, Obs. 2)', 'Diagnostic (Paper 9, Remark 2)')}</th></tr></thead><tbody>`;
+      FLOAT64_DIV_TABLE.forEach(row => {
+        const cls = row.b === m1B ? ' class="hi-row"' : '';
+        f64Html += `<tr${cls}><td><strong>${row.b}</strong></td><td><strong>k = ${row.kDiv}</strong></td><td>${row.pred.toFixed(1)}</td><td style="font-family:inherit;font-size:0.79rem;">${t(row.noteEs, row.noteEn)}</td></tr>`;
+      });
+      f64Html += '</tbody>';
+      document.getElementById('m1-f64-table').innerHTML = f64Html;
+
+      document.getElementById('m1-f64-note').innerHTML = `
+        <h4>${t('¿Por qué colapsa float64 en b ≥ 2?', 'Why does float64 collapse for b ≥ 2?')}</h4>
+        <p>${t(
+          'Un error de redondeo inicial δ ≈ 2^{−53} se amplifica exactamente como |r\'_k − r_k| = b^k·δ (exponente de Lyapunov λ = ln b). En {kφ⁻¹} (b = 2, r₀ = 0), la órbita real r_k = {(2^{k+1}−k−2)φ⁻¹} degenera en float64 hacia {−(k+2)φ⁻¹} tras 53 pasos (R² = 0.0032). Para evitarlo, verify_paper9.py usa aritmética entera exacta de punto fijo con W_k = ⌈(N−k)log₂ b⌉ + 160 bits.',
+          'An initial rounding error δ ≈ 2^{−53} amplifies identically as |r\'_k − r_k| = b^k·δ (Lyapunov exponent λ = ln b). On {kφ⁻¹} (b = 2, r₀ = 0), the true orbit r_k = {(2^{k+1}−k−2)φ⁻¹} collapses in float64 onto {−(k+2)φ⁻¹} after 53 steps (R² = 0.0032). To eliminate this trap, verify_paper9.py uses exact integer fixed-point arithmetic with W_k = ⌈(N−k)log₂ b⌉ + 160 bits.'
+        )}</p>
+      `;
+
+      drawModel1Canvas(sim);
+    }
+
+    function drawModel1Canvas(sim) {
+      const canvas = document.getElementById('canvas-p9-m1');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 260);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const showN = Math.min(sim.N, 64);
+      const padL = 42, padR = 20, padT = 34, padB = 30;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const topH = plotH * 0.50;
+      const gap = 14;
+      const botTop = padT + topH + gap;
+      const botH = plotH - topH - gap;
+      const step = plotW / showN;
+
+      ctx.fillStyle = pal.text; ctx.font = '600 11.5px ui-monospace, monospace';
+      ctx.fillText(`${driveLabel(m1Drive)} · b = ${m1B} · ${t('Acarreos c_k (arriba) y Restos r_k (abajo)', 'Carries c_k (top) and Remainders r_k (bottom)')}`, padL, 19);
+
+      // Top panel: carries c_k in {0..b}
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, padT + topH); ctx.lineTo(w - padR, padT + topH); ctx.stroke();
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText(`c=${m1B}`, 8, padT + 8);
+      ctx.fillText('c=0', 8, padT + topH + 3);
+
+      for (let i = 0; i < showN; i++) {
+        const x = padL + i * step + 1;
+        const bw = Math.max(2, step - 2);
+        const bh = (sim.c[i] / Math.max(1, m1B)) * (topH - 4);
+        ctx.fillStyle = sim.c[i] === m1B ? pal.amber : (sim.c[i] === 0 ? pal.muted : pal.blue);
+        ctx.fillRect(x, padT + topH - Math.max(2, bh), bw, Math.max(2, bh));
+      }
+
+      // Bottom panel: remainders r_k in [0, 1)
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, botTop); ctx.lineTo(w - padR, botTop);
+      ctx.moveTo(padL, botTop + botH / 2); ctx.lineTo(w - padR, botTop + botH / 2);
+      ctx.stroke();
+      ctx.strokeStyle = pal.axis;
+      ctx.beginPath(); ctx.moveTo(padL, botTop + botH); ctx.lineTo(w - padR, botTop + botH); ctx.stroke();
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText('r=1', 8, botTop + 6);
+      ctx.fillText('r=0', 8, botTop + botH + 3);
+
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i < showN; i++) {
+        const px = padL + (i + 0.5) * step;
+        const py = botTop + botH * (1 - sim.r[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      for (let i = 0; i < showN; i++) {
+        const px = padL + (i + 0.5) * step;
+        const py = botTop + botH * (1 - sim.r[i]);
+        ctx.fillStyle = pal.green;
+        ctx.beginPath(); ctx.arc(px, py, showN > 45 ? 2.1 : 2.8, 0, Math.PI * 2); ctx.fill();
+        if (i === 0 || (i + 1) % 10 === 0 || i === showN - 1) {
+          ctx.fillStyle = pal.muted; ctx.font = '9.5px ui-monospace, monospace';
+          ctx.fillText(String(i + 1), px - 5, h - 10);
+        }
+      }
+
+      // Mark float64 divergence horizon if inside showN and b >= 2
+      if (m1B >= 2) {
+        const kDiv = 53 / Math.log2(m1B);
+        if (kDiv <= showN) {
+          const xDiv = padL + (kDiv - 0.5) * step;
+          ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.red; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(xDiv, padT); ctx.lineTo(xDiv, botTop + botH); ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = pal.red; ctx.font = '700 10.5px ui-monospace, monospace';
+          const lbl = `float64 ~k=${kDiv.toFixed(1)}`;
+          const lx = Math.min(xDiv + 5, w - padR - 115);
+          ctx.fillText(lbl, lx, padT + 14);
+        }
+      }
+    }
+
+    document.querySelectorAll('#m1-drives button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1Drive = btn.getAttribute('data-drive');
+        document.querySelectorAll('#m1-drives button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+    document.getElementById('m1-b').addEventListener('input', e => { m1B = parseInt(e.target.value, 10); renderModel1(); });
+    document.getElementById('m1-n').addEventListener('input', e => { m1N = parseInt(e.target.value, 10); renderModel1(); });
+    document.getElementById('m1-r0').addEventListener('input', e => {
+      m1R0 = parseInt(e.target.value, 10) / 100;
+      document.querySelectorAll('#m1-r0-presets button').forEach(b => b.classList.remove('active'));
+      renderModel1();
+    });
+    document.querySelectorAll('#m1-r0-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1R0 = parseFloat(btn.getAttribute('data-r0'));
+        document.getElementById('m1-r0').value = String(Math.round(m1R0 * 100));
+        document.querySelectorAll('#m1-r0-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+
+    /* ==================== MODEL 2: CLASS-I HYPERUNIFORMITY & NOISE-SHAPING SPECTRUM ==================== */
+    let m2Drive = 'sqrt_primes';
+    let m2B = 1;
+    let m2N = 256;
+    let m2LogScale = false;
+
+    function renderModel2() {
+      document.getElementById('m2-n-val').textContent = `N = ${m2N}`;
+      const scaleBtn = document.getElementById('m2-scale-btn');
+      if (scaleBtn) {
+        scaleBtn.textContent = m2LogScale
+          ? t('Escala PSD: Log–Log (cambiar a Lineal)', 'PSD Scale: Log–Log (switch to Linear)')
+          : t('Escala PSD: Lineal (cambiar a Log–Log)', 'PSD Scale: Linear (switch to Log–Log)');
+      }
+
+      const sim = sigmaDeltaSim(m2Drive, m2B, m2N, 0.142857142857);
+      const lastW = sim.winVar[sim.winVar.length - 1];
+      const slopeTh = ((m2B - 1) ** 2) / 12;
+      const floorZero = ((m2B - 1) ** 2) / 12;
+      const rho1eEmp = lag1Autocorr(sim.e);
+      const rho1eTh = -m2B / (m2B * m2B + 1);
+
+      const regimeHtml = m2B === 1
+        ? `<span style="color:var(--diff-text)">★ ${t('Hiperuniforme Clase-I (α = 2)', 'Class-I Hyperuniform (α = 2)')}</span>`
+        : `<span style="color:var(--creative-text)">${t('Difusivo (pendiente ' + slopeTh.toFixed(3) + '·L)', 'Diffusive (slope ' + slopeTh.toFixed(3) + '·L)')}</span>`;
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Régimen espectral', 'Spectral regime')}</div><div class="kpi-value">${regimeHtml}</div></div>
+        <div class="kpi"><div class="kpi-label">Var(W<sub>24</sub><sup>(${m2B})</sup>) ${t('emp. / teoría', 'emp. / theory')}</div><div class="kpi-value mono">${lastW.emp.toFixed(4)} / ${lastW.theory.toFixed(4)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Piso baja frecuencia S_e(0⁺)', 'Low-freq floor S_e(0⁺)')}</div><div class="kpi-value mono" style="color:${m2B === 1 ? 'var(--diff-text)' : 'var(--creative-text)'}">${floorZero.toFixed(5)}</div></div>
+        <div class="kpi"><div class="kpi-label">ρ<sub>1</sub>(e) ${t('emp. / teoría', 'emp. / theory')}</div><div class="kpi-value mono">${rho1eEmp.toFixed(4)} / ${rho1eTh.toFixed(4)}</div></div>
+      `;
+
+      document.getElementById('m2-bench-box').innerHTML = `
+        <h4>${t('Referencia exacta N = 100,000 en aritmética entera (Paper 9 · Tabla 2 y Fig. 1)', 'Exact N = 100,000 Integer-Arithmetic Benchmark (Paper 9 · Table 2 & Fig. 1)')}</h4>
+        <p>${t(
+          'En el verificador exacto (N = 100,000, ventanas no solapadas L = 100, Welch PSD 47 segmentos × 4,096): para b = 1, {√p_k} logra Var(W₁₀₀) = 0.1594 (teoría 1/6 ≈ 0.1667) y exponente espectral α = 2.0060 (R²_log = 0.999766) sobre seis décadas; {kφ} logra α = 1.9615 (R²_log = 0.999555). Para b = 2, {√p_k} salta a Var(W₁₀₀) = 8.92 ± 0.38 (teoría 8.67) con meseta α = 0.0132 en S_e(0) = 1/12 ≈ 0.0833.',
+          'In the exact verifier (N = 100,000, non-overlapping windows L = 100, Welch PSD 47 segments × 4,096): at b = 1, {√p_k} achieves Var(W₁₀₀) = 0.1594 (theory 1/6 ≈ 0.1667) and spectral exponent α = 2.0060 (R²_log = 0.999766) across six decades; {kφ} gives α = 1.9615 (R²_log = 0.999555). At b = 2, {√p_k} jumps to Var(W₁₀₀) = 8.92 ± 0.38 (theory 8.67) with flat plateau α = 0.0132 at S_e(0) = 1/12 ≈ 0.0833.'
+        )}</p>
+      `;
+
+      drawModel2Canvases(sim);
+    }
+
+    function drawModel2Canvases(sim) {
+      if (activeTab !== 't2') return;
+      const pal = getCanvasPalette();
+
+      // Canvas A: Window Variance Var(W_L^(b)) for L = 1..24
+      {
+        const canvas = document.getElementById('canvas-p9-winvar');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 48, padR = 18, padT = 36, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const maxEmp = Math.max(...sim.winVar.map(v => v.emp));
+        const maxTh = Math.max(...sim.winVar.map(v => v.theory));
+        const yMax = m2B === 1 ? Math.max(0.45, maxEmp * 1.35) : Math.max(maxEmp, maxTh) * 1.15;
+
+        const toX = L => padL + ((L - 1) / 23) * plotW;
+        const toY = v => padT + plotH * (1 - v / yMax);
+
+        // Horizontal grid
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const v = (yMax * i) / 4;
+          const y = toY(v);
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(v < 1 ? v.toFixed(2) : v.toFixed(1), 6, y + 3);
+        }
+
+        // Axes
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH);
+        ctx.stroke();
+
+        // Always show Class-I hyperuniform floor y = 1/6
+        const yOneSixth = toY(1 / 6);
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.green; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, yOneSixth); ctx.lineTo(w - padR, yOneSixth); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText('b=1: 1/6 = 0.167', w - padR - 102, Math.max(padT + 12, yOneSixth - 5));
+
+        // Theoretical line ((b-1)^2/12)*L + b/6
+        ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        sim.winVar.forEach((pt, idx) => {
+          const px = toX(pt.L), py = toY(pt.theory);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        // Empirical curve + dots
+        ctx.strokeStyle = m2B === 1 ? pal.green : pal.blue; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        sim.winVar.forEach((pt, idx) => {
+          const px = toX(pt.L), py = toY(pt.emp);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        sim.winVar.forEach(pt => {
+          const px = toX(pt.L), py = toY(pt.emp);
+          ctx.fillStyle = m2B === 1 ? pal.green : pal.blue;
+          ctx.beginPath(); ctx.arc(px, py, 3.1, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // X ticks
+        [1, 6, 12, 18, 24].forEach(L => {
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`L=${L}`, toX(L) - 10, h - 10);
+        });
+
+        // Title
+        ctx.fillStyle = pal.text; ctx.font = '600 11.5px ui-monospace, monospace';
+        ctx.fillText(`(A) Var(W_L^(${m2B})) · ${t('Empírico (sólido) vs Teoría (punteado)', 'Empirical (solid) vs Theory (dashed)')}`, padL, 19);
+      }
+
+      // Canvas B: Power Spectrum S_e(w) vs (b^2 + 1 - 2b cos w)/12
+      {
+        const canvas = document.getElementById('canvas-p9-psd');
+        const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+        const padL = 50, padR = 18, padT = 36, padB = 34;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+
+        // Smooth empirical PSD with 3-point moving average for visual clarity
+        const smooth = sim.psd.map((pt, i, arr) => {
+          const a = arr[Math.max(0, i - 1)].emp;
+          const b = pt.emp;
+          const c = arr[Math.min(arr.length - 1, i + 1)].emp;
+          return (a + 2 * b + c) / 4;
+        });
+
+        if (!m2LogScale) {
+          const maxTh = ((m2B + 1) ** 2) / 12;
+          const maxEmp = Math.max(...smooth);
+          const yMax = Math.max(maxTh * 1.18, maxEmp * 1.12);
+          const toX = om => padL + (om / Math.PI) * plotW;
+          const toY = v => padT + plotH * (1 - Math.min(v, yMax) / yMax);
+
+          ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+          for (let i = 0; i <= 4; i++) {
+            const v = (yMax * i) / 4;
+            const y = toY(v);
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+            ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+            ctx.fillText(v < 1 ? v.toFixed(2) : v.toFixed(1), 6, y + 3);
+          }
+
+          ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH);
+          ctx.stroke();
+
+          // Raw DFT dots (subtle)
+          sim.psd.forEach(pt => {
+            ctx.fillStyle = pal.blueFill;
+            ctx.beginPath(); ctx.arc(toX(pt.w), toY(pt.emp), 2.4, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Smoothed empirical PSD
+          ctx.strokeStyle = pal.blue; ctx.lineWidth = 2;
+          ctx.beginPath();
+          sim.psd.forEach((pt, idx) => {
+            const px = toX(pt.w), py = toY(smooth[idx]);
+            if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+
+          // Exact theory curve (b^2 + 1 - 2b cos w)/12
+          ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          for (let i = 0; i <= 120; i++) {
+            const om = (Math.PI * i) / 120;
+            const s = (m2B * m2B + 1 - 2 * m2B * Math.cos(om)) / 12;
+            const px = toX(om), py = toY(s);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // Reference b=1 curve (1 - cos w)/6 when b >= 2
+          if (m2B >= 2) {
+            ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.green; ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            for (let i = 0; i <= 80; i++) {
+              const om = (Math.PI * i) / 80;
+              const s = (1 - Math.cos(om)) / 6;
+              const px = toX(om), py = toY(s);
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          [0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4, Math.PI].forEach((om, idx) => {
+            const lbl = ['0', 'π/4', 'π/2', '3π/4', 'π'][idx];
+            ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+            ctx.fillText(lbl, toX(om) - 8, h - 10);
+          });
+
+          ctx.fillStyle = pal.text; ctx.font = '600 11.5px ui-monospace, monospace';
+          ctx.fillText(`(B) S_e(ω) = (${m2B * m2B + 1} - ${2 * m2B}·cos ω)/12 · ${t('Lineal', 'Linear')}`, padL, 19);
+        } else {
+          // Log-Log PSD plot showing omega^2/12 slope at b=1 vs flat floor at b>=2
+          const minLogW = Math.log10(sim.psd[0].w);
+          const maxLogW = Math.log10(Math.PI);
+          const minLogS = -4.0;
+          const maxLogS = Math.max(0.5, Math.log10(((m2B + 1) ** 2) / 12) + 0.35);
+          const toX = om => padL + ((Math.log10(om) - minLogW) / (maxLogW - minLogW)) * plotW;
+          const toY = v => {
+            const lv = Math.max(minLogS, Math.min(maxLogS, Math.log10(Math.max(1e-6, v))));
+            return padT + plotH * (1 - (lv - minLogS) / (maxLogS - minLogS));
+          };
+
+          ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+          for (let dec = -4; dec <= Math.floor(maxLogS); dec++) {
+            const y = toY(Math.pow(10, dec));
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+            ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+            ctx.fillText(`10^${dec}`, 4, y + 3);
+          }
+
+          ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH);
+          ctx.stroke();
+
+          // Always overlay b=1 slope w^2/12 reference
+          ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.green; ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let i = 0; i <= 100; i++) {
+            const lw = minLogW + ((maxLogW - minLogW) * i) / 100;
+            const om = Math.pow(10, lw);
+            const px = toX(om), py = toY((om * om) / 12);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillText('ω²/12 (α=2)', padL + 8, toY(Math.pow(sim.psd[0].w, 2) / 12) - 8);
+
+          // Empirical dots (log-binned / smoothed)
+          sim.psd.forEach((pt, idx) => {
+            ctx.fillStyle = m2B === 1 ? pal.green : pal.blue;
+            ctx.beginPath(); ctx.arc(toX(pt.w), toY(smooth[idx]), 2.9, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Exact theory curve
+          ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          for (let i = 0; i <= 120; i++) {
+            const lw = minLogW + ((maxLogW - minLogW) * i) / 120;
+            const om = Math.pow(10, lw);
+            const s = (m2B * m2B + 1 - 2 * m2B * Math.cos(om)) / 12;
+            const px = toX(om), py = toY(s);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          [0.05, 0.1, 0.3, 1.0, 3.0].forEach(om => {
+            if (om >= sim.psd[0].w && om <= Math.PI) {
+              ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+              ctx.fillText(String(om), toX(om) - 8, h - 10);
+            }
+          });
+
+          ctx.fillStyle = pal.text; ctx.font = '600 11.5px ui-monospace, monospace';
+          ctx.fillText(`(B) Log-Log S_e(ω) · b = ${m2B} (${m2B === 1 ? 'α = 2 Class-I' : 'S_e(0) = ' + (((m2B - 1) ** 2) / 12).toFixed(3)})`, padL, 19);
+        }
+      }
+    }
+
+    document.querySelectorAll('#m2-drives button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2Drive = btn.getAttribute('data-drive');
+        document.querySelectorAll('#m2-drives button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel2();
+      });
+    });
+    document.querySelectorAll('#m2-bases button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m2B = parseInt(btn.getAttribute('data-b'), 10);
+        document.querySelectorAll('#m2-bases button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel2();
+      });
+    });
+    document.getElementById('m2-n').addEventListener('input', e => { m2N = parseInt(e.target.value, 10); renderModel2(); });
+    document.getElementById('m2-scale-btn').addEventListener('click', () => { m2LogScale = !m2LogScale; renderModel2(); });
+
+    /* ==================== MODEL 3: ZETA-LOCKED d-TH ROOT POLYGONAL STARS & KORSELT-CARMICHAEL ==================== */
+    let m3D = 2;
+    let m3N = 900;
+    let m3KorseltD = 560;
+
+    function modPowInt(base, exp, mod) {
+      let r = 1n, b = BigInt(((base % mod) + mod) % mod), e = BigInt(exp), m = BigInt(mod);
+      while (e > 0n) {
+        if (e & 1n) r = (r * b) % m;
+        b = (b * b) % m;
+        e >>= 1n;
+      }
+      return Number(r);
+    }
+
+    function phiCycle(d, period) {
+      const n = d + 1;
+      const vals = [];
+      let sumRe = 0, sumIm = 0;
+      for (let m = 0; m < period; m++) {
+        // Phi_d(m) = -(m^n / n) - m/2 (mod 1)
+        const mnModN = modPowInt(m, n, n);
+        const raw = -(mnModN / n) - (m % 2) * 0.5;
+        const frac = ((raw % 1) + 1) % 1;
+        vals.push(frac);
+        const ang = 2 * Math.PI * frac;
+        sumRe += Math.cos(ang);
+        sumIm += Math.sin(ang);
+      }
+      return { vals, zRe: sumRe, zIm: sumIm, zAbs: Math.hypot(sumRe, sumIm) };
+    }
+
+    function exactZLabel(d, zAbs) {
+      if (d % 2 === 0) return '0';
+      const n = d + 1;
+      // Check n = 2*q (q odd prime)
+      if (n % 2 === 0 && isPrimeInt(n / 2) && (n / 2) >= 3) {
+        return `√${n / 2} ≈ ${zAbs.toFixed(4)}`;
+      }
+      // Check n = 2^a
+      if ((n & (n - 1)) === 0) {
+        const a = Math.round(Math.log2(n));
+        if (d === 3) return `√2 ≈ ${zAbs.toFixed(4)}`;
+        if (d === 7) return `√(2−√2) ≈ ${zAbs.toFixed(4)}`;
+        return `2 sin(π/${n}) ≈ ${zAbs.toFixed(4)}`;
+      }
+      return zAbs.toFixed(4);
+    }
+
+    function renderKorseltAudit(kd) {
+      const n = kd + 1;
+      const facs = factorizeInt(n);
+      const rad = facs.reduce((a, [p]) => a * p, 1);
+      const walkInfo = rootPolygonWalk(kd, 12);
+      const sqFree = facs.every(([, e]) => e === 1);
+      const primeFlag = isPrimeInt(n);
+      const korseltChecks = facs.map(([p, e]) => ({
+        p, e, divides: (n - 1) % (p - 1) === 0, rem: (n - 1) % (p - 1)
+      }));
+      const isCarmichael = !primeFlag && sqFree && korseltChecks.every(c => c.divides);
+
+      document.getElementById('m3-carmichael-desc').innerHTML = t(
+        'Por el Teorema 7(2), una estrella de grado par d es regular C_{2n} (n = d+1) si y solo si n es un <strong>primo impar</strong> o un <strong>número de Carmichael</strong> (libre de cuadrados con (p−1) | (n−1) para todo primo p | n). Haz clic para auditar en vivo:',
+        'By Theorem 7(2), an even-degree star is a regular C_{2n} star (n = d+1) if and only if n is an <strong>odd prime</strong> or a <strong>Carmichael number</strong> (squarefree with (p−1) | (n−1) for every prime p | n). Click to audit live:'
+      );
+
+      const checkLines = korseltChecks.map(c =>
+        `p = ${c.p}${c.e > 1 ? ` (e=${c.e} ✗ ${t('no libre de cuadrados', 'not squarefree')})` : ''}: (${c.p}−1) = ${c.p - 1} ${c.divides ? '|' : '∤'} ${n - 1} (${c.divides ? '✓' : 'rem ' + c.rem})`
+      ).join('<br/>');
+
+      const verdict = walkInfo.isRegular
+        ? (isCarmichael
+            ? `<span class="status-pill ok">★ ${t('CARMICHAEL REGULAR', 'REGULAR CARMICHAEL')}: C_${2 * n} {${2 * n}/${kd - 1}}</span>`
+            : `<span class="status-pill ok">${t('PRIMO REGULAR', 'REGULAR PRIME')}: C_${2 * n}</span>`)
+        : `<span class="status-pill warn">✗ ${t('NO REGULAR (antipodal C₂)', 'NON-REGULAR (antipodal C₂)')} · M_${kd} = ${walkInfo.period}</span>`;
+
+      document.getElementById('m3-korselt-audit').innerHTML = `
+        <div style="margin-bottom:0.35rem;">${verdict}</div>
+        <div><strong>d = ${kd}</strong> → n = ${n} = ${fmtFactorization(n)}, rad(n) = ${rad}, M<sub>${kd}</sub> = ${walkInfo.period}</div>
+        <div style="margin-top:0.3rem;font-size:0.81rem;">${checkLines}</div>
+        <div style="margin-top:0.3rem;font-size:0.79rem;color:var(--muted);">rootPolygonWalk(${kd}, 12).isRegular === <strong>${walkInfo.isRegular}</strong>${kd === 560 ? ' · ζ(−1/560) ≈ −0.498362' : ''}</div>
+      `;
+    }
+
+    function renderModel3() {
+      const n = m3D + 1;
+      document.getElementById('m3-d-val').textContent = `d = ${m3D} (n = ${n})`;
+      document.getElementById('m3-n-val').textContent = `N = ${m3N}`;
+      document.querySelectorAll('#m3-presets button').forEach(b => {
+        b.classList.toggle('active', parseInt(b.getAttribute('data-d'), 10) === m3D);
+      });
+
+      const walk = rootPolygonWalk(m3D, m3N);
+      const cyc = phiCycle(m3D, walk.period);
+      const rad = factorizeInt(n).reduce((a, [p]) => a * p, 1);
+
+      const regimeStr = walk.isEven
+        ? (walk.isRegular
+            ? `★ ${t('Estrella regular', 'Regular star')} C_${2 * n} {${2 * n}/${m3D - 1}}`
+            : `${t('Estrella antipodal C₂', 'Antipodal C₂ star')} (${walk.period} ${t('brazos', 'arms')})`)
+        : `${t('Haz balístico impar', 'Odd ballistic beam')} ↗`;
+
+      const scalingExp = walk.isEven ? `${m3D - 1}/${2 * m3D}` : `${m3D + 1}/${2 * m3D}`;
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">n = d + 1 &amp; rad(n)</div><div class="kpi-value mono">${n} = ${fmtFactorization(n)} (R=${rad})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Periodo mínimo M_d', 'Minimal period M_d')}</div><div class="kpi-value mono">${walk.period}</div></div>
+        <div class="kpi"><div class="kpi-label">|Z<sub>cyc</sub><sup>(${m3D})</sup>|</div><div class="kpi-value mono" style="color:${walk.isEven ? 'var(--diff-text)' : 'var(--creative-text)'}">${exactZLabel(m3D, cyc.zAbs)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Régimen &amp; escala [heur.]', 'Regime &amp; scaling [heur.]')}</div><div class="kpi-value" style="font-size:0.88rem;">${regimeStr}<br/><span class="mono" style="font-size:0.78rem;color:var(--muted);">Θ(N^{${scalingExp}})</span></div></div>
+      `;
+
+      const fracList = cyc.vals.slice(0, 14).map(v => v.toFixed(3)).join(', ') + (cyc.vals.length > 14 ? ', …' : '');
+      const stepMsg = walk.isEven
+        ? (walk.isRegular
+            ? t(`Paso constante ΔΦ = ${(m3D - 1)}/${2 * n} mod 1 (n = ${n} cumple Korselt!).`, `Constant step ΔΦ = ${m3D - 1}/${2 * n} mod 1 (n = ${n} satisfies Korselt!).`)
+            : t(`n = ${n} NO es primo ni de Carmichael: pasos desiguales, pero Φ(m + ${rad}) ≡ Φ(m) + 1/2 cancela Z_cyc = 0.`, `n = ${n} is neither prime nor Carmichael: unequal steps, yet Φ(m + ${rad}) ≡ Φ(m) + 1/2 still forces Z_cyc = 0.`))
+        : t(`Simetría par Φ(−m) ≡ Φ(m) impide cancelación antipodal: Z_cyc = (${cyc.zRe.toFixed(3)}, ${cyc.zIm.toFixed(3)}i), |Z_cyc| = ${cyc.zAbs.toFixed(4)} > 0.`, `Even symmetry Φ(−m) ≡ Φ(m) prevents antipodal cancellation: Z_cyc = (${cyc.zRe.toFixed(3)}, ${cyc.zIm.toFixed(3)}i), |Z_cyc| = ${cyc.zAbs.toFixed(4)} > 0.`);
+
+      document.getElementById('m3-cycle-box').innerHTML = `
+        <div><strong>Φ<sub>${m3D}</sub>(m) mod 1</strong> (M<sub>${m3D}</sub> = ${walk.period}): [${fracList}]</div>
+        <div style="margin-top:0.35rem;font-family:inherit;font-size:0.83rem;color:var(--muted);">${stepMsg}</div>
+      `;
+
+      renderKorseltAudit(m3KorseltD);
+      drawStarCanvas(walk, cyc);
+    }
+
+    function drawStarCanvas(walk, cyc) {
+      const canvas = document.getElementById('canvas-p9-star');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 390);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const pts = walk.pts;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const [x, y] of pts) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+      const spanX = Math.max(2, maxX - minX);
+      const spanY = Math.max(2, maxY - minY);
+      const pad = 38;
+      const scale = Math.min((w - 2 * pad) / spanX, (h - 2 * pad) / spanY);
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      const toSX = x => w / 2 + (x - cx) * scale;
+      const toSY = y => h / 2 - (y - cy) * scale;
+
+      // Crosshair at origin (0, 0)
+      const ox = toSX(0), oy = toSY(0);
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(16, oy); ctx.lineTo(w - 16, oy);
+      ctx.moveTo(ox, 28); ctx.lineTo(ox, h - 16);
+      ctx.stroke();
+
+      // Draw polygonal walk in color-coded segments for visual depth
+      const segs = 12;
+      const chunk = Math.max(1, Math.ceil((pts.length - 1) / segs));
+      for (let s = 0; s < segs; s++) {
+        const i0 = s * chunk;
+        const i1 = Math.min(pts.length - 1, (s + 1) * chunk);
+        if (i0 >= i1) break;
+        const frac = s / Math.max(1, segs - 1);
+        const hue = walk.isEven ? (205 + frac * 110) : (20 + frac * 35);
+        const light = pal.dark ? (56 + frac * 14) : (42 + frac * 8);
+        ctx.strokeStyle = `hsl(${hue}, 82%, ${light}%)`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(toSX(pts[i0][0]), toSY(pts[i0][1]));
+        for (let i = i0 + 1; i <= i1; i++) {
+          ctx.lineTo(toSX(pts[i][0]), toSY(pts[i][1]));
+        }
+        ctx.stroke();
+      }
+
+      // Origin & endpoint markers
+      ctx.fillStyle = pal.green;
+      ctx.beginPath(); ctx.arc(ox, oy, 4.2, 0, Math.PI * 2); ctx.fill();
+      const last = pts[pts.length - 1];
+      ctx.fillStyle = pal.red;
+      ctx.beginPath(); ctx.arc(toSX(last[0]), toSY(last[1]), 4.4, 0, Math.PI * 2); ctx.fill();
+
+      // Inset Directional Phase Rosette (top-right corner)
+      const rRad = 36;
+      const rcx = w - rRad - 18, rcy = rRad + 34;
+      ctx.fillStyle = pal.dark ? 'rgba(15,23,42,0.84)' : 'rgba(255,255,255,0.88)';
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(rcx, rcy, rRad + 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      cyc.vals.forEach(frac => {
+        const ang = 2 * Math.PI * frac;
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(rcx, rcy); ctx.lineTo(rcx + rRad * 0.86 * Math.cos(ang), rcy - rRad * 0.86 * Math.sin(ang)); ctx.stroke();
+      });
+      if (cyc.zAbs > 1e-6) {
+        const norm = Math.max(1, cyc.zAbs);
+        ctx.strokeStyle = pal.red; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(rcx, rcy);
+        ctx.lineTo(rcx + (cyc.zRe / norm) * rRad * 0.92, rcy - (cyc.zIm / norm) * rRad * 0.92);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = pal.green;
+        ctx.beginPath(); ctx.arc(rcx, rcy, 3.6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+      ctx.fillText(walk.isEven ? 'Z_cyc = 0' : `|Z|=${cyc.zAbs.toFixed(2)}`, rcx - 26, rcy + rRad + 17);
+
+      // Header text (zero HTML entities!)
+      ctx.fillStyle = pal.text; ctx.font = '600 12px ui-monospace, monospace';
+      const titleTag = walk.isEven
+        ? (walk.isRegular ? `C_${2 * walk.n} Regular Star` : `Non-prime n=${walk.n} Antipodal C_2`)
+        : `Odd Ballistic Beam (|Z|=${cyc.zAbs.toFixed(3)})`;
+      ctx.fillText(`z_N^(${walk.d}) · N=${m3N} · ${titleTag}`, 14, 20);
+      ctx.fillStyle = pal.muted; ctx.font = '10.5px ui-monospace, monospace';
+      const distEnd = Math.hypot(last[0], last[1]);
+      ctx.fillText(`${t('Inicio (verde) · Fin (rojo) · |z_N| =', 'Start (green) · End (red) · |z_N| =')} ${distEnd.toFixed(2)}`, 14, h - 11);
+    }
+
+    document.querySelectorAll('#m3-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m3D = parseInt(btn.getAttribute('data-d'), 10);
+        document.getElementById('m3-d').value = String(m3D);
+        renderModel3();
+      });
+    });
+    document.getElementById('m3-d').addEventListener('input', e => { m3D = parseInt(e.target.value, 10); renderModel3(); });
+    document.getElementById('m3-n').addEventListener('input', e => { m3N = parseInt(e.target.value, 10); renderModel3(); });
+    document.querySelectorAll('#m3-korselt-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m3KorseltD = parseInt(btn.getAttribute('data-kd'), 10);
+        document.querySelectorAll('#m3-korselt-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderKorseltAudit(m3KorseltD);
+      });
+    });
+
+    /* ==================== MODEL 4: EULER-MACLAURIN ZETA(-1/d) PHASE LOCK ==================== */
+    const ZETA_REF = [
+      { d: 2, n: 3, zeta: -0.207886, regimeEs: 'Estrella regular C₆ {6/1}', regimeEn: 'Regular C₆ star {6/1}' },
+      { d: 3, n: 4, zeta: -0.277343, regimeEs: 'Haz balístico 90° (|Z|=√2)', regimeEn: 'Ballistic 90° beam (|Z|=√2)' },
+      { d: 4, n: 5, zeta: -0.320451, regimeEs: 'Estrella regular C₁₀ {10/3}', regimeEn: 'Regular C₁₀ star {10/3}' },
+      { d: 5, n: 6, zeta: -0.349666, regimeEs: 'Haz balístico 120° (|Z|=√3)', regimeEn: 'Ballistic 120° beam (|Z|=√3)' },
+      { d: 6, n: 7, zeta: -0.370738, regimeEs: 'Estrella regular C₁₄ {14/5}', regimeEn: 'Regular C₁₄ star {14/5}' },
+      { d: 7, n: 8, zeta: -0.386643, regimeEs: 'Haz balístico 135° (|Z|=√(2−√2))', regimeEn: 'Ballistic 135° beam (|Z|=√(2−√2))' },
+      { d: 8, n: 9, zeta: -0.399070, regimeEs: 'Antipodal C₂ (n=9 no primo)', regimeEn: 'Antipodal C₂ (n=9 composite)' },
+      { d: 560, n: 561, zeta: -0.498362, regimeEs: 'Regular C₁₁₂₂ (Carmichael 3·11·17)', regimeEn: 'Regular C₁₁₂₂ (Carmichael 3·11·17)' },
+      { d: Infinity, n: Infinity, zeta: -0.500000, regimeEs: 'Límite d → ∞: ζ(0) = −1/2', regimeEn: 'Limit d → ∞: ζ(0) = −1/2' }
+    ];
+
+    const PD_FORMULAS = {
+      2: 'P₂(k) = k + 1/6',
+      3: 'P₃(k) = (3/2)k² + 2k + 1/4',
+      4: 'P₄(k) = 2k³ + 4k² + 3k + 3/10',
+      5: 'P₅(k) = (5/2)k⁴ + (20/3)k³ + (15/2)k² + 4k + 1/3'
+    };
+
+    let m4D = 2;
+
+    function evalPdExact(d, k) {
+      let val = (d - 1) / (2 * (d + 1));
+      for (let m = 1; m <= d - 1; m++) {
+        val += ((d - m) / (d + 1)) * Number(combBig(d + 1, m)) * Math.pow(k, m);
+      }
+      return val;
+    }
+
+    function computeBlockErrors(d) {
+      const kMax = d === 2 ? 25 : d === 3 ? 14 : d === 4 ? 8 : 5;
+      const rows = [];
+      // k = 0 block has empty integer sum (j from 1 to 1^d - 1 = 0), so eps(0) = -P_d(0)
+      let cumEps = -evalPdExact(d, 0);
+      for (let k = 1; k <= kMax; k++) {
+        const pd = evalPdExact(d, k);
+        const lo = Math.pow(k, d);
+        const hi = Math.pow(k + 1, d);
+        let sumFrac = 0;
+        for (let j = lo; j < hi; j++) {
+          sumFrac += Math.pow(j, 1 / d) - k;
+        }
+        const eps = sumFrac - pd;
+        cumEps += eps;
+        const eb2 = (Math.pow(k + 1, 1 - d) - Math.pow(k, 1 - d)) / (12 * d);
+        const asym = -((d - 1) / (12 * d)) * Math.pow(k, -d);
+        const mEnd = k + 1;
+        const zetaEst = cumEps - Math.pow(mEnd, 1 - d) / (12 * d);
+        rows.push({ k, blockLen: hi - lo, pd, eps, eb2, asym, ratioB2: eps / eb2, zetaEst });
+      }
+      return rows;
+    }
+
+    function renderModel4() {
+      const rows = computeBlockErrors(m4D);
+      const last = rows[rows.length - 1];
+      const refObj = ZETA_REF.find(r => r.d === m4D);
+      const angleDeg = (refObj.zeta * 360).toFixed(2);
+
+      document.getElementById('m4-poly-box').innerHTML = `${PD_FORMULAS[m4D]} &nbsp;&nbsp;|&nbsp;&nbsp; ε<sub>${m4D}</sub>(k) ~ −(${m4D - 1}/${12 * m4D})·k<sup>−${m4D}</sup>`;
+
+      document.getElementById('m4-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">ε<sub>${m4D}</sub>(${last.k}) (${t('exacto en bloque', 'exact block error')})</div><div class="kpi-value mono">${last.eps.toExponential(5)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Razón ε_d / E_{B2}', 'Ratio ε_d / E_{B2}')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${last.ratioB2.toFixed(6)} ✓</div></div>
+        <div class="kpi"><div class="kpi-label">ζ(−1/${m4D}) (${t('telescopia viva', 'live telescoping')})</div><div class="kpi-value mono" style="color:var(--accent)">${last.zetaEst.toFixed(6)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Ángulo de bloqueo 2π·ζ(−1/d)', 'Lock angle 2π·ζ(−1/d)')}</div><div class="kpi-value mono">${angleDeg}°</div></div>
+      `;
+
+      // Block table
+      let bt = `<thead><tr><th>k</th><th>|block|</th><th>ε<sub>${m4D}</sub>(k)</th><th>−((d−1)/12d)k<sup>−d</sup></th><th>ε/E<sub>B2</sub></th><th>ζ̂(−1/${m4D})</th></tr></thead><tbody>`;
+      rows.forEach((r, idx) => {
+        const cls = idx === rows.length - 1 ? ' class="ok-row"' : '';
+        bt += `<tr${cls}><td>${r.k}</td><td>${r.blockLen.toLocaleString('en-US')}</td><td>${r.eps.toExponential(4)}</td><td>${r.asym.toExponential(4)}</td><td>${r.ratioB2.toFixed(5)}</td><td>${r.zetaEst.toFixed(6)}</td></tr>`;
+      });
+      bt += '</tbody>';
+      document.getElementById('m4-block-table').innerHTML = bt;
+
+      // Real-axis zeta reference table
+      let zt = `<thead><tr><th>d</th><th>ζ(−1/d)</th><th>2π·ζ(−1/d)</th><th>${t('Geometría', 'Geometry')}</th></tr></thead><tbody>`;
+      ZETA_REF.forEach(r => {
+        const cls = r.d === m4D ? ' class="ok-row"' : (r.d === 560 ? ' class="hi-row"' : '');
+        const dStr = r.d === Infinity ? '∞' : String(r.d);
+        zt += `<tr${cls}><td><strong>${dStr}</strong></td><td><strong>${r.zeta.toFixed(6)}</strong></td><td>${(r.zeta * 360).toFixed(2)}°</td><td style="font-family:inherit;font-size:0.79rem;">${t(r.regimeEs, r.regimeEn)}</td></tr>`;
+      });
+      zt += '</tbody>';
+      document.getElementById('m4-zeta-table').innerHTML = zt;
+
+      drawModel4Canvas(rows);
+    }
+
+    function drawModel4Canvas(rows) {
+      const canvas = document.getElementById('canvas-p9-em');
+      if (!canvas || activeTab !== 't4') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 56, padR = 20, padT = 36, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+
+      const minLogK = 0;
+      const maxLogK = Math.log10(rows[rows.length - 1].k + 0.5);
+      const vals = rows.flatMap(r => [Math.abs(r.eps), Math.abs(r.asym)]);
+      const minLogY = Math.floor(Math.log10(Math.min(...vals))) - 0.35;
+      const maxLogY = Math.ceil(Math.log10(Math.max(...vals))) + 0.2;
+
+      const toX = k => padL + ((Math.log10(k) - minLogK) / Math.max(0.2, maxLogK - minLogK)) * plotW;
+      const toY = v => padT + plotH * (1 - (Math.log10(Math.max(1e-12, v)) - minLogY) / (maxLogY - minLogY));
+
+      // Log Y grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let dec = Math.ceil(minLogY); dec <= Math.floor(maxLogY); dec++) {
+        const y = toY(Math.pow(10, dec));
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`10^${dec}`, 6, y + 3);
+      }
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH);
+      ctx.stroke();
+
+      // Leading asymptotic line ((d-1)/(12d)) * k^(-d) (dashed amber)
+      ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const lk = minLogK + ((maxLogK - minLogK) * i) / 60;
+        const kv = Math.pow(10, lk);
+        const av = ((m4D - 1) / (12 * m4D)) * Math.pow(kv, -m4D);
+        const px = toX(kv), py = toY(av);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Exact E_B2 curve (solid green)
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      rows.forEach((r, idx) => {
+        const px = toX(r.k), py = toY(Math.abs(r.eb2));
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Exact live block errors |eps_d(k)| (blue dots)
+      rows.forEach(r => {
+        const px = toX(r.k), py = toY(Math.abs(r.eps));
+        ctx.fillStyle = pal.blue;
+        ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // X ticks
+      const xTicks = m4D === 2 ? [1, 2, 5, 10, 25] : m4D === 3 ? [1, 2, 4, 8, 14] : m4D === 4 ? [1, 2, 4, 8] : [1, 2, 3, 4, 5];
+      xTicks.forEach(kv => {
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`k=${kv}`, toX(kv) - 8, h - 10);
+      });
+
+      ctx.fillStyle = pal.text; ctx.font = '600 11.5px ui-monospace, monospace';
+      ctx.fillText(`Log-Log |ε_${m4D}(k)| (blue) vs E_B2 (green) vs ((d-1)/12d)k^-${m4D} (dashed)`, padL, 19);
+      ctx.fillStyle = pal.amber; ctx.font = '700 10.5px ui-monospace, monospace';
+      ctx.fillText(`${t('Pendiente exacta', 'Exact slope')} = -${m4D}`, w - padR - 135, padT + 18);
+    }
+
+    document.querySelectorAll('#m4-degrees button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m4D = parseInt(btn.getAttribute('data-d'), 10);
+        document.querySelectorAll('#m4-degrees button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel4();
+      });
+    });
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') renderModel2();
+      else if (activeTab === 't3') renderModel3();
+      else if (activeTab === 't4') renderModel4();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderModel1();
+    renderModel2();
+    renderModel3();
+    renderModel4();
+  </script>
+</body>
+</html>

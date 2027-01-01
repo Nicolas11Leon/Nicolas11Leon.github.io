@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P11 Interactive Lab — Transcendence, Irrationality Measures &amp; Giant Partial Quotients of Multiplicative Fibonacci Concatenations | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Transcendence, Irrationality Measures, and Giant Partial Quotients of Multiplicative Fibonacci Concatenations' (DOI 10.5281/zenodo.25399919) by Nicolás León Parra: live (m1, m2, b) 5-regime c_D classifier, certified giant partial quotient seismograph on x_60(2,3) up to 348-digit a_3665, and Roth vs Ridout base-10 asymmetry explorer." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p11.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Transcendence, Irrationality Measures, and Giant Partial Quotients of Multiplicative Fibonacci Concatenations" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25399919" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Transcendence, Irrationality Measures, and Giant Partial Quotients of Multiplicative Fibonacci Concatenations",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25399919",
+    "url": "https://nicolas11leon.github.io/labs/p11.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end;
+      margin-bottom: 0.9rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 112px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 310px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .table-scroll tr.clickable { cursor: pointer; }
+    .table-scroll tr.clickable:hover { background: var(--accent-soft); }
+    .table-scroll tr.selected-row { background: var(--creative-bg); font-weight: 700; }
+    .verdict-box {
+      border-radius: 14px; padding: 0.95rem 1.15rem; margin-bottom: 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.roth {
+      background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text);
+    }
+    .verdict-box.ridout {
+      background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text);
+    }
+    .verdict-box.coprime {
+      background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text);
+    }
+    .verdict-box h4 { margin: 0 0 0.3rem; font-size: 0.98rem; }
+    .verdict-box p { margin: 0; font-size: 0.87rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.extinct { background: rgba(220, 38, 38, 0.13); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.4); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.theory { background: var(--theory-bg); color: var(--theory-text); border: 1px solid var(--theory-border); }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.78rem;
+      color: var(--muted); margin-top: 0.55rem; justify-content: center;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 4px; vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P11" data-en="Mathematical Observatory · P11">Observatorio Matemático · P11</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25399919" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/multiplicative-fibonacci-concatenations/verify_mult_fib.py" target="_blank" rel="noopener">verify_mult_fib.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P11 EN VIVO · 3 MODELOS EXACTOS" data-en="● LIVE P11 · 3 EXACT MODELS">● P11 EN VIVO · 3 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25399919</span>
+        <span class="badge lean" data-es="17 Certificados · 4,941 Términos CF" data-en="17 Certificates · 4,941 Certified CF Terms">17 Certificados · 4,941 Términos CF</span>
+      </div>
+      <h1>Transcendence, Irrationality Measures, and Giant Partial Quotients of Multiplicative Fibonacci Concatenations</h1>
+      <p class="lead" data-es="Concatena en base <em>b</em> la sucesión multiplicativa de Fibonacci <code>m_k = m_{k−1} m_{k−2}</code> (para <code>(2,3)</code>: <code>2, 3, 6, 18, 108, 1944…</code>). Aunque en base <code>60</code> ningún bloque termina jamás en cero, la cancelación <em>p</em>-ádica combinada con identidades telescópicas de 4 y 5 términos hace erupcionar cocientes parciales gigantes de hasta <strong>348 dígitos</strong> (<code>a_{3665}</code>) y separa con precisión quirúrgica el umbral de <strong>Roth</strong> (<code>c_D &lt; 3/(2√5)</code>) del dominio exclusivo de <strong>Ridout</strong> (<code>c_D &lt; 1</code>)." data-en="Concatenate the multiplicative Fibonacci sequence <code>m_k = m_{k−1} m_{k−2}</code> in base <em>b</em> (for <code>(2,3)</code>: <code>2, 3, 6, 18, 108, 1944…</code>). Even in base <code>60</code> — where zero trailing zeros ever appear — hidden <em>p</em>-adic denominator cancellation paired with 4- and 5-term telescoping identities triggers giant continued-fraction partial quotients up to <strong>348 digits</strong> (<code>a_{3665}</code>), drawing a razor-sharp line between <strong>Roth transcendence</strong> (<code>c_D &lt; 3/(2√5)</code>) and <strong>Ridout-only</strong> transcendence (<code>c_D &lt; 1</code>)."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25399919" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25399919</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/multiplicative-fibonacci-concatenations/verify_mult_fib.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_mult_fib.py" data-en="✓ Verifier: verify_mult_fib.py">✓ Verificador: verify_mult_fib.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Constructor Fibonacci Multiplicativo &amp; 5 Regímenes c_D" data-en="1. Multiplicative Fibonacci Builder &amp; 5-Regime c_D Classifier">1. Constructor Fibonacci Multiplicativo &amp; 5 Regímenes c_D</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Sismógrafo de Cocientes Gigantes en x₆₀(2, 3)" data-en="2. Giant Partial Quotient Seismograph on x₆₀(2, 3)">2. Sismógrafo de Cocientes Gigantes en x₆₀(2, 3)</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Roth vs Ridout &amp; Medidor de Asimetría Base 10" data-en="3. Roth vs Ridout &amp; Base-10 Asymmetry Meter">3. Roth vs Ridout &amp; Medidor de Asimetría Base 10</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: BUILDER & 5-REGIME CLASSIFIER ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Conejos multiplicativos y la trampilla secreta del denominador" data-en="Multiplying rabbits and the shrinking-denominator trapdoor">Conejos multiplicativos y la trampilla secreta</h2>
+          <p data-es="En la famosa sucesión de Fibonacci sumas los dos anteriores (<code>1, 1, 2, 3, 5…</code>). Aquí los <strong>multiplicas</strong>: empiezas con <code>2</code> y <code>3</code> y obtienes <code>2, 3, 6, 18, 108, 1944, 209952…</code>, cuyas cifras crecen al ritmo de la razón áurea <code>φ</code>. Luego pegas todos los bloques seguidos después de un punto decimal en base <code>b</code>. Aunque en base <code>60</code> <strong>ningún bloque termina en cero</strong> (porque <code>5</code> jamás divide a <code>2^a 3^b</code>), los factores de <code>2</code> y <code>3</code> del numerador tachan enormes trozos del denominador <code>60^{S_k}</code>. En el bloque <code>k = 14</code>, ¡el factor <code>3</code> desaparece por completo del denominador!" data-en="In the famous Fibonacci sequence you add the previous two numbers (<code>1, 1, 2, 3, 5…</code>). Here you <strong>multiply</strong> them: starting from <code>2</code> and <code>3</code> produces <code>2, 3, 6, 18, 108, 1944, 209952…</code>, whose digit lengths grow at the golden ratio <code>φ</code>. Glue every block end-to-end after a base-<code>b</code> point. Even in Babylonian base <code>60</code> — where <strong>no block ever ends in zero</strong> because <code>5</code> never divides <code>2^a 3^b</code> — hidden powers of <code>2</code> and <code>3</code> inside the numerators cancel massive chunks of the denominator <code>60^{S_k}</code>. By block <code>k = 14</code>, the prime <code>3</code> goes totally extinct from the denominator!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a la teoría clásica?" data-en="⚖️ What changes vs. classical theory?">⚖️ Contraste con la teoría clásica</div>
+          <h2 data-es="Ni Champernowne polinomial ni series lacunarias llenas de ceros" data-en="Neither polynomial Champernowne nor zero-filled lacunary series">Ni Champernowne ni series lacunarias</h2>
+          <p data-es="La constante clásica de Champernowne <code>C_b</code> pega enteros de crecimiento polinomial y su medida de irracionalidad crece linealmente con la base (<code>μ(C_b) = b</code>), mientras que para la concatenación de primos de Copeland–Erdős incluso la trascendencia sigue abierta. Por otro lado, series lacunarias como <code>Σ 2^{−F_k}</code> sobreviven gracias a océanos de ceros. En cambio, <code>x_b(m_1, m_2)</code> es <strong>visualmente densa</strong> (cero ceros finales cuando <code>M &gt; 1</code>), pero su tasa de crecimiento del denominador <code>c_D ∈ [φ⁻¹, 1]</code> clasifica toda terna en <strong>5 regímenes exactos de Roth</strong> con techos universales <code>μ_{−1} ≤ 3φ/√5 ≈ 2.1708</code> y <code>μ_0 ≤ 3φ/2 ≈ 2.4271</code>." data-en="Classical Champernowne constants <code>C_b</code> concatenate polynomially growing integers and have exact irrationality exponent <code>μ(C_b) = b</code> growing linearly with the base, while for the prime concatenation of Copeland–Erdős even transcendence remains open. Meanwhile, lacunary series like <code>Σ 2^{−F_k}</code> owe their rational approximations to vast oceans of zeros. By contrast, <code>x_b(m_1, m_2)</code> is <strong>visually dense</strong> (zero trailing zeros whenever <code>M &gt; 1</code>), yet its exact reduced denominator exponent <code>c_D ∈ [φ⁻¹, 1]</code> cleanly partitions triples into <strong>5 Roth-transcendental regimes</strong> capped uniformly at <code>μ_{−1} ≤ 3φ/√5 ≈ 2.1708</code> and <code>μ_0 ≤ 3φ/2 ≈ 2.4271</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 1 &amp; 3 (Deriva λ_r y 5 Regímenes)" data-en="📐 Formal Theory · Theorems 1 &amp; 3 (Drift λ_r &amp; 5-Regime Partition)">📐 Teoría Formal · Teoremas 1 &amp; 3</div>
+          <h2 data-es="Constante universal c_D(m₁, m₂; b) y cotas de irracionalidad" data-en="Universal denominator-growth constant c_D(m₁, m₂; b) &amp; bounds">Constante c<sub>D</sub> y cotas de irracionalidad</h2>
+          <div class="math-formula">
+            m<sub>k</sub> = m<sub>1</sub><sup>F<sub>k−2</sub></sup> m<sub>2</sub><sup>F<sub>k−1</sub></sup>, &nbsp; x<sub>b</sub>(m<sub>1</sub>, m<sub>2</sub>) = Σ<sub>k≥1</sub> m<sub>k</sub> b<sup>−S<sub>k</sub></sup>, &nbsp; ρ = (φ ln m<sub>1</sub> + φ² ln m<sub>2</sub>) / ln b<br/>
+            λ<sub>r</sub> = v<sub>r</sub>(b) − (v<sub>r</sub>(m<sub>1</sub>) φ<sup>−1</sup> + v<sub>r</sub>(m<sub>2</sub>)) / ρ, &nbsp;&nbsp; c<sub>D</sub> = (1 / ln b) Σ<sub>r|b</sub> max(0, λ<sub>r</sub>) ln r ∈ [φ<sup>−1</sup>, 1]<br/>
+            c<sub>D</sub> &lt; 3/(2√5) ≈ 0.67082 &nbsp;⇒&nbsp; Roth transcendental &amp; μ(x<sub>b</sub>) ≥ μ<sub>−1</sub> = 3/(√5 c<sub>D</sub>) &gt; 2 &nbsp; (μ<sub>0</sub> = 3/(2 c<sub>D</sub>))
+          </div>
+          <p data-es="Por el teorema de Gelfond–Schneider, <code>λ_r ≠ 0</code> para todo primo <code>r | b</code>: si <code>λ_r &gt; 0</code> el primo persiste; si <code>λ_r &lt; 0</code> sufre <strong>extinción total del denominador</strong> (<code>v_r(T_k) → +∞</code>)." data-en="By the Gelfond–Schneider theorem, <code>λ_r ≠ 0</code> for every prime <code>r | b</code>: when <code>λ_r &gt; 0</code> the prime persists; when <code>λ_r &lt; 0</code> it undergoes <strong>total denominator extinction</strong> (<code>v_r(T_k) → +∞</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live (m1, m2, b) Explorer & 5-Regime c_D Classifier -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Explorador en Vivo (m₁, m₂, b) &amp; Clasificador de los 5 Regímenes de c_D" data-en="Model 1 · Live (m₁, m₂, b) Explorer &amp; 5-Regime c_D Classifier">Modelo 1 · Explorador (m₁, m₂, b) &amp; Clasificador c<sub>D</sub></h3>
+            <p data-es="Elige uno de los arquetipos certificados del paper o ingresa cualquier terna (m₁, m₂, b) para calcular en vivo las derivas λ_r primo por primo, el veredicto Roth vs Ridout y la tabla de bloques de longitud Fibonacci." data-en="Pick a certified benchmark from the paper or enter any triple (m₁, m₂, b) to compute prime-by-prime drifts λ_r, the Roth vs Ridout verdict, and the exact base-b Fibonacci-length block table live."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m1-presets">
+          <button class="obs-btn mono active" data-m1="2" data-m2="3" data-b="60" data-es="(2, 3; 60) ★ Reg. 2 Arquetipo" data-en="(2, 3; 60) ★ Reg. 2 Archetype">(2, 3; 60) ★ Reg. 2</button>
+          <button class="obs-btn mono" data-m1="2" data-m2="3" data-b="36" data-es="(2, 3; 36) Reg. 1 Óptimo φ⁻¹" data-en="(2, 3; 36) Reg. 1 Optimal φ⁻¹">(2, 3; 36) Reg. 1 φ⁻¹</button>
+          <button class="obs-btn mono" data-m1="3" data-m2="125" data-b="10" data-es="(3, 125; 10) Reg. 4 Roth Base-10" data-en="(3, 125; 10) Reg. 4 Base-10 Roth">(3, 125; 10) Reg. 4</button>
+          <button class="obs-btn mono" data-m1="2" data-m2="3" data-b="10" data-es="(2, 3; 10) Solo Ridout" data-en="(2, 3; 10) Ridout-Only">(2, 3; 10) Ridout</button>
+          <button class="obs-btn mono" data-m1="2" data-m2="3" data-b="666" data-es="(2, 3; 666) Reg. 5 Espejo p-ext." data-en="(2, 3; 666) Reg. 5 Mirror p-ext.">(2, 3; 666) Reg. 5</button>
+          <button class="obs-btn mono" data-m1="2" data-m2="3" data-b="3006" data-es="(2, 3; 3006) Reg. 3 Doble Ext." data-en="(2, 3; 3006) Reg. 3 Double Ext.">(2, 3; 3006) Reg. 3</button>
+          <button class="obs-btn mono" data-m1="2" data-m2="17" data-b="17" data-es="(2, 17; 17) Reg. 4 Base Prima" data-en="(2, 17; 17) Reg. 4 Prime Base">(2, 17; 17) Reg. 4</button>
+          <button class="obs-btn mono" data-m1="3" data-m2="7" data-b="10" data-es="(3, 7; 10) Coprimo (Irrac.)" data-en="(3, 7; 10) Coprime (Irrat.)">(3, 7; 10) Coprime</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.75rem;">
+          <div class="ctrl-field">
+            <label for="m1-in-m1" data-es="Semilla m₁ (≥ 2)" data-en="Seed m₁ (≥ 2)">m₁</label>
+            <input id="m1-in-m1" class="obs-input mono" type="number" min="2" max="500" value="2" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m1-in-m2" data-es="Semilla m₂ (≥ 2)" data-en="Seed m₂ (≥ 2)">m₂</label>
+            <input id="m1-in-m2" class="obs-input mono" type="number" min="2" max="5000" value="3" />
+          </div>
+          <div class="ctrl-field">
+            <label for="m1-in-b" data-es="Base b (≥ 2)" data-en="Base b (≥ 2)">Base b</label>
+            <input id="m1-in-b" class="obs-input mono" type="number" min="2" max="50000" value="60" />
+          </div>
+          <button id="m1-run" class="obs-btn primary" data-es="Analizar terna" data-en="Analyze triple">Analizar terna</button>
+          <span id="m1-err" style="color:#ef4444;font-size:0.84rem;font-weight:600;"></span>
+        </div>
+
+        <div class="verdict-box roth" id="m1-verdict"></div>
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="canvas-frame" style="margin-bottom:1rem;">
+          <canvas id="canvas-p11-m1" height="295"></canvas>
+        </div>
+
+        <div class="lab-grid-2">
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Espectro Primo-a-Primo de Derivas λ_r (r | b)" data-en="Prime-by-Prime Drift Spectrum λ_r (r | b)">Espectro de Derivas λ<sub>r</sub></h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-lambda-table"></table>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Primeros 10 Bloques Multiplicativos en Base b" data-en="First 10 Multiplicative Fibonacci Blocks in Base b">Primeros 10 Bloques</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-blocks-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: GIANT PARTIAL QUOTIENT SEISMOGRAPH ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un sismógrafo donde cada terremoto tiene nombre y apellido algebraico" data-en="A seismograph where every earthquake has an exact algebraic name">Un sismógrafo algebraico exacto</h2>
+          <p data-es="La fracción continua de un número común es una carretera tranquila llena de pasos diminutos (<code>1, 2, 1, 3…</code>). Pero cuando conectas el sismógrafo a <code>x_{60}(2, 3)</code>, la aguja se dispara violentamente en hitos de Fibonacci exactos: salta a <code>7,407,407</code> en el paso <code>59</code>, a un gigante de <strong>15 dígitos</strong> en <code>a_{77}</code>, a <strong>122 dígitos</strong> en <code>a_{509}</code>, a <strong>199 dígitos</strong> en <code>a_{643}</code> y culmina en un megaterremoto de <strong>348 dígitos</strong> en <code>a_{3665}</code>. Lo asombroso es que <strong>ni un solo pico superior a 10,000 es aleatorio</strong>: todos son convergentes exactos cerrados." data-en="The continued fraction of a typical number is a quiet country road of tiny integers (<code>1, 2, 1, 3…</code>). Point a seismograph at <code>x_{60}(2, 3)</code> and the needle slams off the scale at precise Fibonacci checkpoints: jumping to <code>7,407,407</code> at step <code>59</code>, a <strong>15-digit</strong> spike at <code>a_{77}</code>, <strong>122 digits</strong> at <code>a_{509}</code>, <strong>199 digits</strong> at <code>a_{643}</code>, and a <strong>348-digit megathrust quake</strong> at <code>a_{3665}</code>. Best of all, <strong>not a single peak above 10,000 is accidental</strong>: every one matches an explicit closed-form rational convergent!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Contraste vs Ley de Gauss–Kuzmin y x₁₀(2, 3)" data-en="⚖️ Contrast vs Gauss–Kuzmin Law &amp; x₁₀(2, 3)">⚖️ Contraste vs Gauss–Kuzmin &amp; Base 10</div>
+          <h2 data-es="100% explicados en x₆₀(2, 3) frente a silencio total en base 10" data-en="100% accounted for in x₆₀(2, 3) vs total calm in base 10">Erupción en base 60 vs calma en base 10</h2>
+          <p data-es="En los primeros <code>4,941</code> términos certificados de <code>x_{60}(2, 3)</code> (<code>K = 20</code>, <code>S_{20} = 4,091</code> dígitos base 60), <strong>los 10 cocientes parciales mayores que 10⁴</strong> (y los 6 mayores que <code>10^{30}</code>) pertenecen a cuatro familias exactas: primarios <code>R_n</code>, complementarios (<code>R_{18}</code>), mediantes anidados de 10 términos (<code>R_{17}^*</code>, <code>R_{21}^\dagger</code>) y mediantes con signo (<code>a_{1212}</code>). Fuera de esas familias hay <strong>cero</strong> términos genéricos <code>&gt; 10^4</code>. Por contraste, en <code>x_{10}(2, 3)</code> (<code>1,049</code> términos) ningún cociente supera jamás los 4 dígitos." data-en="Across all <code>4,941</code> certified terms of <code>x_{60}(2, 3)</code> (<code>K = 20</code>, <code>S_{20} = 4,091</code> base-60 digits), <strong>all 10 partial quotients exceeding 10⁴</strong> (including all 6 above <code>10^{30}</code>) belong to four exact algebraic families: primary <code>R_n</code>, complementary (<code>R_{18}</code>), 10-term nested mediants (<code>R_{17}^*</code>, <code>R_{21}^\dagger</code>), and signed mediants (<code>a_{1212}</code>). Outside those families, there are <strong>zero</strong> generic terms <code>&gt; 10^4</code>. By contrast, across <code>1,049</code> certified terms of <code>x_{10}(2, 3)</code>, not one partial quotient ever exceeds 4 digits!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 1(2), Corolario 1 &amp; Prop. 4" data-en="📐 Formal Theory · Theorem 1(2), Corollary 1 &amp; Prop. 4">📐 Teoría Formal · Ley de Escala CF</div>
+          <h2 data-es="Cuatro pendientes teóricas exactas en el plano (log Q_n, log a_{k+1})" data-en="Four exact theoretical slope bands in the (log Q_n, log a_{k+1}) plane">Cuatro pendientes teóricas exactas</h2>
+          <div class="math-formula">
+            R<sub>n</sub> = Σ<sub>k=1..n−1</sub> T<sub>k</sub> + T<sub>n−1</sub> / (w<sub>n−1</sub> w<sub>n−2</sub> + w<sub>n−1</sub> − 1), &nbsp;&nbsp; log<sub>10</sub> a<sub>k+1</sub> ≈ (μ − 2) log<sub>10</sub> Q<sub>n</sub><br/>
+            Primario (δ<sub>n−1</sub>=δ<sub>n</sub>=0): μ<sub>0</sub>−2 ≈ 0.40185 &nbsp;|&nbsp; Primario (δ<sub>n−1</sub>=−1): μ<sub>−1</sub>−2 ≈ 0.14828<br/>
+            Complementario (δ<sub>n</sub>=−1, δ<sub>n−1</sub>=0): φ²/(2c<sub>D</sub>)−2 ≈ 0.09604 &nbsp;|&nbsp; Mediante R<sub>n</sub>*: (55−2φ)/(41c<sub>D</sub>)−2 ≈ 0.02162
+          </div>
+          <p data-es="Incluso las dos primeras erupciones satisfacen identidades aritméticas cerradas: <code>27·a_{59} = 2^9·5^8 − 11</code> y <code>27·a_{77} = 2^{19}·5^{15} − 70</code> (Observación 2 del paper)." data-en="Even the earliest giant peaks obey exact arithmetic shapes: <code>27·a_{59} = 2^9·5^8 − 11</code> and <code>27·a_{77} = 2^{19}·5^{15} − 70</code> (Remark 2 of the paper)."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Interactive CF Seismograph on x_60(2,3) -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Sismógrafo Interactivo de Cocientes Parciales Gigantes en x₆₀(2, 3) (K = 20, 4,941 términos)" data-en="Model 2 · Interactive Giant Partial Quotient Seismograph on x₆₀(2, 3) (K = 20, 4,941 certified terms)">Modelo 2 · Sismógrafo CF en x₆₀(2, 3)</h3>
+            <p data-es="Haz clic en cualquier pico del sismógrafo, en un botón de evento o en la tabla inferior para inspeccionar su origen algebraico exacto, su denominador Q_n y su posición frente a las pendientes teóricas (μ − 2) log₁₀ Q_n." data-en="Click any spike on the seismograph, any landmark button, or any table row below to inspect its exact closed-form origin, denominator Q_n, and alignment with the theoretical (μ − 2) log₁₀ Q_n scaling curves."></p>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="obs-btn active" id="m2-filt-all" data-es="Todas las familias (13)" data-en="All families (13)">Todas (13)</button>
+            <button class="obs-btn" id="m2-filt-prim" data-es="Solo Primarios R_n" data-en="Primary R_n only">Primarios R_n</button>
+            <button class="obs-btn" id="m2-filt-sec" data-es="Complementarios &amp; Mediantes" data-en="Complementary &amp; Mediants">Secundarios</button>
+            <button class="obs-btn" id="m2-toggle-b10" data-es="Comparar techo x₁₀(2,3)" data-en="Compare x₁₀(2,3) cap">Techo x₁₀(2,3)</button>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-peak-pills"></div>
+
+        <div class="kpi-grid" id="m2-kpis" style="margin-top:0.75rem;"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p11-seismo" height="315" style="cursor:pointer;"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p11-scaling" height="315" style="cursor:pointer;"></canvas>
+          </div>
+        </div>
+
+        <div class="verdict-box roth" id="m2-detail"></div>
+
+        <div class="table-scroll">
+          <table class="obs-table mono" id="m2-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: ROTH VS RIDOUT & BASE-10 ASYMMETRY ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué la escalera normal nunca llega a 2, y por qué 5 aplasta a 2 en base 10?" data-en="Why plain sums never climb past 2 — and why 5 crushes 2 in base 10">La escalera de altura 2 y la asimetría 2 vs 5</h2>
+          <p data-es="Imagina intentar saltar un muro de altura <strong>2</strong> (el umbral de Dirichlet–Roth). Si usas solo sumas parciales comunes <code>Σ_n</code>, tu escalera mide como máximo <code>φ ≈ 1.618</code>: nunca jamás cruza 2, aunque sí activa el radar <em>p</em>-ádico de <strong>Ridout</strong> (que solo pide altura &gt; 1). Solo el truco telescópico de 4/5 términos <code>R_n</code> le acopla una extensión que multiplica el alcance por <code>3/√5 ≈ 1.342</code> y rompe el muro. Y en nuestro sistema decimal <code>10 = 2 · 5</code> ocurre una paradoja: las potencias <code>5^t</code> rompen el muro de Roth (empezando en <code>x_{10}(3, 125)</code>), mientras que <code>2^t</code> choca para siempre contra una pared en <code>log_{10} 5 ≈ 0.699</code> porque el primo <code>2</code> se extingue demasiado pronto." data-en="Imagine vaulting a wall of height <strong>2</strong> (the Dirichlet–Roth barrier). Plain partial sums <code>Σ_n</code> give you a ladder at most <code>φ ≈ 1.618</code> tall: it can never clear height 2, even though it triggers <strong>Ridout's</strong> <em>p</em>-adic radar (which only needs height &gt; 1). Only the 4/5-term algebraic telescoping trick <code>R_n</code> bolts on an extension multiplying reach by <code>3/√5 ≈ 1.342</code> to clear the wall. Even wilder, in everyday decimal base <code>10 = 2 · 5</code>, powers of <code>5^t</code> break cleanly through Roth's ceiling (starting at <code>x_{10}(3, 125)</code>), while powers of <code>2^t</code> slam into an immovable wall at <code>log_{10} 5 ≈ 0.699</code> because prime <code>2</code> burns out too early!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Trascendencia de Ridout vs Explosividad de Roth" data-en="⚖️ Ridout Transcendence vs Roth CF Explosiveness">⚖️ Ridout vs Roth</div>
+          <h2 data-es="Dos mundos distintos: ser trascendente no basta para tener gigantes CF" data-en="Two distinct worlds: transcendence alone does not breed giant CFs">Trascendencia vs Gigantes CF</h2>
+          <p data-es="El Teorema 2 resuelve una aparente paradoja: tanto <code>x_{10}(2, 3)</code> como <code>x_{60}(2, 3)</code> son <strong>incondicionalmente trascendentes</strong>, pero por mecanismos completamente distintos. Porque <code>gcd(6, 10) = 2 &gt; 1</code>, <code>x_{10}(2, 3)</code> tiene <code>c_D ≈ 0.8928 &lt; 1</code> y es trascendente por el teorema <em>p</em>-ádico de Ridout (1957), pero al estar por encima de <code>3/(2√5) ≈ 0.6708</code> sus aproximantes <code>R_n</code> solo logran exponente <code>1.50 &lt; 2</code>: cero gigantes CF. En cambio, cruzar por debajo de <code>3/(2√5)</code> dispara simultáneamente la trascendencia de Roth, cotas explícitas <code>μ &gt; 2</code> y cocientes parciales que crecen exponencialmente." data-en="Theorem 2 resolves a striking paradox: both <code>x_{10}(2, 3)</code> and <code>x_{60}(2, 3)</code> are <strong>unconditionally transcendental</strong>, yet via totally different theorems. Since <code>gcd(6, 10) = 2 &gt; 1</code>, <code>x_{10}(2, 3)</code> has <code>c_D ≈ 0.8928 &lt; 1</code> and is transcendental by Ridout's <em>p</em>-adic theorem (1957), yet sitting above <code>3/(2√5) ≈ 0.6708</code> leaves its telescoping rationals stuck at exponent <code>1.50 &lt; 2</code> — zero giant partial quotients. Crossing below <code>3/(2√5)</code> simultaneously triggers Roth transcendence, explicit <code>μ &gt; 2</code> bounds, and exponentially exploding partial quotients."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 2 &amp; Régimen (4) (Asimetría Base 10)" data-en="📐 Formal Theory · Theorem 2 &amp; Regime (4) (Base-10 Asymmetry)">📐 Teoría Formal · Teorema 2 &amp; Régimen (4)</div>
+          <h2 data-es="Piso global φ⁻¹, umbral 3φ − 1 y muralla log₁₀ 5" data-en="Global floor φ⁻¹, 3φ − 1 threshold, and log₁₀ 5 wall">Piso φ<sup>−1</sup>, umbral 3φ − 1 &amp; muralla log<sub>10</sub> 5</h2>
+          <div class="math-formula">
+            Sumas parciales Σ<sub>n</sub>: &nbsp; 1/c<sub>D</sub> ≤ φ ≈ 1.61803 &lt; 2 (Ridout si c<sub>D</sub> &lt; 1; jamás supera 2)<br/>
+            Régimen (4) [gcd(m<sub>1</sub>,b)=1, rad(m<sub>2</sub>)|b]: &nbsp; Roth &nbsp;⇔&nbsp; m<sub>2</sub> &gt; m<sub>1</sub><sup>3φ − 1</sup> &nbsp; (3φ − 1 = (1+3√5)/2 ≈ 3.85410)<br/>
+            Base 10: &nbsp; φ² ln 2 ≈ 1.815 &lt; ln 10 &lt; φ² ln 5 ≈ 4.214 &nbsp;⇒&nbsp; c<sub>D</sub>(m<sub>1</sub>, 2<sup>t</sup>; 10) ≥ log<sub>10</sub> 5 ≈ 0.69897 &gt; 3/(2√5)
+          </div>
+          <p data-es="En bases primas <code>b = q</code> con <code>m_1 = 2</code>, el corte exacto es <code>2^{3φ−1} ≈ 14.4611</code>: <code>q = 13</code> falla y <code>q = 17</code> inaugura el régimen de Roth (<code>μ ≥ 2.00784</code>, con <code>a_{873}</code> de 103 dígitos)." data-en="For prime bases <code>b = q</code> with <code>m_1 = 2</code>, the razor-sharp cliff sits at <code>2^{3φ−1} ≈ 14.4611</code>: <code>q = 13</code> fails while <code>q = 17</code> enters Roth territory (<code>μ ≥ 2.00784</code>, certified 103-digit <code>a_{873}</code>)."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Parameter Sweep & Base-10 Asymmetry Meter -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Barrido Interactivo c_D(m₁, m₂; b), Escalera Σ_n vs R_n y Medidor de Asimetría Base 10" data-en="Model 3 · Interactive c_D(m₁, m₂; b) Parameter Sweep, Σ_n vs R_n Ladder &amp; Base-10 Asymmetry Meter">Modelo 3 · Barrido c<sub>D</sub> &amp; Asimetría Base 10</h3>
+            <p data-es="Alterna entre los tres experimentos en vivo: (A) barrido por bases b para (2, 3) mostrando los pisos φ⁻¹, 3/(2√5) y 1; (B) duelo directo 5^t vs 2^t en base 10; (C) acantilado en bases primas b = q." data-en="Switch between three live interactive sweeps: (A) base sweep for (2, 3) showing the global floor φ⁻¹, Roth ceiling 3/(2√5), and Ridout ceiling 1; (B) decimal 5^t vs 2^t asymmetry duel; (C) prime-base cliff b = q."></p>
+          </div>
+          <div class="pill-row" id="m3-modes" style="margin:0;">
+            <button class="obs-btn active" data-mode="bases" data-es="A. Barrido de bases b para (2, 3)" data-en="A. Base sweep b for (2, 3)">A. Barrido b (2,3)</button>
+            <button class="obs-btn" data-mode="base10" data-es="B. Asimetría Base 10 (5^t vs 2^t)" data-en="B. Base-10 Asymmetry (5^t vs 2^t)">B. Base-10 5^t vs 2^t</button>
+            <button class="obs-btn" data-mode="primes" data-es="C. Acantilado Primo x_q(2, q)" data-en="C. Prime-Base Cliff x_q(2, q)">C. Acantilado x_q(2,q)</button>
+          </div>
+        </div>
+
+        <div class="ctrl-bar" id="m3-controls">
+          <div class="slider-group" style="flex:1;min-width:210px;max-width:340px;" id="m3-ctrl-bmax">
+            <label><span data-es="Rango de bases b = 2..B" data-en="Base range b = 2..B">Rango b = 2..B</span><span class="mono" id="m3-bmax-val">B = 120</span></label>
+            <input type="range" id="m3-bmax" min="30" max="200" step="10" value="120" />
+          </div>
+          <div class="slider-group" style="flex:1;min-width:210px;max-width:340px;display:none;" id="m3-ctrl-m1">
+            <label><span data-es="Semilla coprima m₁ (gcd(m₁,10)=1)" data-en="Coprime seed m₁ (gcd(m₁,10)=1)">Semilla m₁</span><span class="mono" id="m3-m1-val">m₁ = 3</span></label>
+            <input type="range" id="m3-m1-idx" min="0" max="6" step="1" value="0" />
+          </div>
+          <div class="slider-group" style="flex:1;min-width:210px;max-width:340px;" id="m3-ctrl-inspect">
+            <label><span id="m3-inspect-lbl" data-es="Base inspeccionada en la escalera" data-en="Inspected base on the ladder">Base inspeccionada</span><span class="mono" id="m3-inspect-val">b = 60</span></label>
+            <input type="range" id="m3-inspect" min="2" max="120" step="1" value="60" />
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+
+        <div class="lab-split-7-5">
+          <div class="canvas-frame">
+            <canvas id="canvas-p11-sweep" height="330"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p11-ladder" height="330"></canvas>
+          </div>
+        </div>
+
+        <div class="step-item" id="m3-summary" style="margin-top:0.85rem;font-size:0.88rem;"></div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25399919" target="_blank" rel="noopener">10.5281/zenodo.25399919</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { gcdBig, primesUpTo } from './core/math-engine.js';
+    import { multFibAnalysis } from './core/wave2-engine.js';
+    import { factorizeInt } from './core/wave4-engine.js';
+
+    const PHI = (1 + Math.sqrt(5)) / 2;
+    const INV_PHI = 1 / PHI; // 0.6180339887...
+    const ROTH_CEIL = 3 / (2 * Math.sqrt(5)); // 0.6708203932...
+    const EXP_3PHI_M1 = 3 * PHI - 1; // 3.8541019662...
+    const LOG10_5 = Math.log10(5); // 0.6989700043...
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => (currentLang === 'es' ? es : en);
+
+    /* ==================== HELPERS: EXACT REGIME CLASSIFICATION ==================== */
+    function isPowerOfBase(m, b) {
+      let x = m;
+      while (x > 1 && x % b === 0) x /= b;
+      return x === 1;
+    }
+
+    function fmtFactors(n) {
+      const f = factorizeInt(n);
+      if (!f.length) return String(n);
+      return f.map(([p, e]) => (e === 1 ? `${p}` : `${p}^${e}`)).join(' · ');
+    }
+
+    function classifyMultFib(res) {
+      const { m1, m2, b, cD, lambdas, rothTranscendental, ridoutTranscendental } = res;
+      if (isPowerOfBase(m1, b) && isPowerOfBase(m2, b)) {
+        return {
+          code: 'degenerate',
+          boxClass: 'coprime',
+          nameEs: 'Caso degenerado (potencias de b)',
+          nameEn: 'Degenerate case (both powers of b)',
+          descEs: 'Tanto m₁ como m₂ son potencias exactas de la base b: cada bloque es 1 seguido de ceros y la serie reduce a una suma lacunaria.',
+          descEn: 'Both m₁ and m₂ are integer powers of base b: every block is 1 followed by zeros and the constant reduces to a lacunary series.'
+        };
+      }
+
+      const f1 = new Set(factorizeInt(m1).map(([p]) => p));
+      const f2 = new Set(factorizeInt(m2).map(([p]) => p));
+      const bSet = new Set(lambdas.map(x => x.r));
+      const lamMap = new Map(lambdas.map(x => [x.r, x.lam]));
+      const hasTrailingZeroFree = lambdas.some(x => !f1.has(x.r) && !f2.has(x.r));
+
+      if (!ridoutTranscendental) {
+        return {
+          code: 'coprime',
+          boxClass: 'coprime',
+          hasTrailingZeroFree,
+          nameEs: 'Coprimo con la base (c_D = 1 · Irracional)',
+          nameEn: 'Coprime to base (c_D = 1 · Irrational)',
+          descEs: 'Ningún primo de m₁ m₂ divide a b: no hay cancelación p-ádica (c_D = 1). El Teorema 1(1) prueba irracionalidad incondicional (exponente 3/√5 ≈ 1.3416 > 1).',
+          descEn: 'No prime of m₁ m₂ divides b: zero p-adic cancellation occurs (c_D = 1). Theorem 1(1) guarantees unconditional irrationality (exponent 3/√5 ≈ 1.3416 > 1).'
+        };
+      }
+
+      if (!rothTranscendental) {
+        return {
+          code: 'ridout',
+          boxClass: 'ridout',
+          hasTrailingZeroFree,
+          nameEs: 'Trascendente solo por Ridout (3/(2√5) ≤ c_D < 1)',
+          nameEn: 'Ridout-Only Transcendental (3/(2√5) ≤ c_D < 1)',
+          descEs: 'Trascendente incondicionalmente por el Teorema 2 (Ridout, 1957), porque gcd(m₁m₂, b) > 1 da c_D < 1. Sin embargo, μ_{-1} < 2 impide gigantes en la fracción continua.',
+          descEn: 'Unconditionally transcendental by Theorem 2 (Ridout, 1957), since gcd(m₁m₂, b) > 1 yields c_D < 1. Yet μ_{-1} < 2 prevents giant continued-fraction partial quotients.'
+        };
+      }
+
+      // Roth-transcendental: identify which of the 5 regimes!
+      const allM1InB = [...f1].every(p => bSet.has(p));
+      const allM2InB = [...f2].every(p => bSet.has(p));
+      const gcdM1B = gcdBig(BigInt(m1), BigInt(b)) > 1n;
+      const gcdM2B = gcdBig(BigInt(m2), BigInt(b)) > 1n;
+
+      const neg1 = [...f1].filter(p => bSet.has(p) && lamMap.get(p) < 0);
+      const neg2 = [...f2].filter(p => bSet.has(p) && lamMap.get(p) < 0);
+      const pos1 = [...f1].filter(p => bSet.has(p) && lamMap.get(p) > 0);
+      const pos2 = [...f2].filter(p => bSet.has(p) && lamMap.get(p) > 0);
+
+      if (Math.abs(cD - INV_PHI) < 1e-9) {
+        return {
+          code: 'R1',
+          boxClass: 'roth',
+          hasTrailingZeroFree,
+          nameEs: 'Régimen (1) · Cancelación Parcial Óptima (c_D = φ⁻¹)',
+          nameEn: 'Regime (1) · Optimal Partial Cancellation (c_D = φ⁻¹)',
+          descEs: 'Todos los primos de m₁ m₂ dividen a b con deriva positiva λ_r > 0: alcanzan el mínimo global exacto c_D = φ⁻¹ ≈ 0.61803 y la cota óptima μ ≥ 3φ/√5 ≈ 2.17082.',
+          descEn: 'Every prime of m₁ m₂ divides b with positive drift λ_r > 0: achieves the sharp global minimum c_D = φ⁻¹ ≈ 0.61803 and optimal lower bound μ ≥ 3φ/√5 ≈ 2.17082.'
+        };
+      }
+
+      if (!gcdM1B && allM2InB && neg2.length === 0) {
+        return {
+          code: 'R4',
+          boxClass: 'roth',
+          hasTrailingZeroFree,
+          nameEs: 'Régimen (4) · Único Factor Dividiendo a b (m₂ > m₁^{3φ−1})',
+          nameEn: 'Regime (4) · Single-Prime-Dividing-b (m₂ > m₁^{3φ−1})',
+          descEs: `Aquí gcd(m₁, b) = 1 y rad(m₂) | b con λ_r > 0, superando el umbral exacto m₂ = ${m2} > m₁^{3φ−1} ≈ ${Math.pow(m1, EXP_3PHI_M1).toFixed(2)}: trascendencia de Roth y cocientes gigantes.`,
+          descEn: `Here gcd(m₁, b) = 1 and rad(m₂) | b with λ_r > 0, clearing the exact threshold m₂ = ${m2} > m₁^{3φ−1} ≈ ${Math.pow(m1, EXP_3PHI_M1).toFixed(2)}: Roth transcendence and giant CFs.`
+        };
+      }
+
+      if (allM1InB && allM2InB && neg1.length > 0 && neg2.length > 0) {
+        return {
+          code: 'R3',
+          boxClass: 'roth',
+          hasTrailingZeroFree,
+          nameEs: 'Régimen (3) · Extinción Doble de Primos (λ_p < 0 y λ_q < 0)',
+          nameEn: 'Regime (3) · Double-Prime Extinction (λ_p < 0 & λ_q < 0)',
+          descEs: 'Tanto los primos de m₁ como los de m₂ se extinguen totalmente del denominador (v_r(T_k) → +∞), dejando c_D = ln(M)/ln(b) por debajo del umbral de Roth.',
+          descEn: 'Primes from both m₁ and m₂ undergo total denominator extinction (v_r(T_k) → +∞), leaving c_D = ln(M)/ln(b) strictly below the Roth threshold.'
+        };
+      }
+
+      if (allM1InB && allM2InB && neg2.length > 0 && pos1.length > 0) {
+        return {
+          code: 'R2',
+          boxClass: 'roth',
+          hasTrailingZeroFree,
+          nameEs: 'Régimen (2) · Extinción Simple q-extinta (λ_q < 0 < λ_p)',
+          nameEn: 'Regime (2) · q-Extinct Single-Prime Extinction (λ_q < 0 < λ_p)',
+          descEs: `El primo asociado a m₂ (${neg2.join(', ')}) sufre extinción total del denominador (v_q(T_k) → +∞) mientras m₁ (${pos1.join(', ')}) cancela parcialmente; arquetipo x₆₀(2, 3).`,
+          descEn: `The m₂ prime (${neg2.join(', ')}) undergoes total denominator extinction (v_q(T_k) → +∞) while m₁ (${pos1.join(', ')}) cancels partially; archetype x₆₀(2, 3).`
+        };
+      }
+
+      if (allM1InB && allM2InB && neg1.length > 0 && pos2.length > 0) {
+        return {
+          code: 'R5',
+          boxClass: 'roth',
+          hasTrailingZeroFree,
+          nameEs: 'Régimen (5) · Extinción Espejo p-extinta (λ_p < 0 < λ_q)',
+          nameEn: 'Regime (5) · Mirror p-Extinct Extinction (λ_p < 0 < λ_q)',
+          descEs: `Régimen espejo: el primo asociado a m₁ (${neg1.join(', ')}) se extingue totalmente del denominador mientras m₂ (${pos2.join(', ')}) persiste; arquetipo x₆₆₆(2, 3).`,
+          descEn: `Mirror regime: the m₁ prime (${neg1.join(', ')}) vanishes completely from the denominator while m₂ (${pos2.join(', ')}) persists; archetype x₆₆₆(2, 3).`
+        };
+      }
+
+      return {
+        code: 'R-gen',
+        boxClass: 'roth',
+        hasTrailingZeroFree,
+        nameEs: 'Régimen de Roth General (c_D < 3/(2√5))',
+        nameEn: 'General Roth Regime (c_D < 3/(2√5))',
+        descEs: 'Cruce verificado por debajo del umbral de Roth 3/(2√5) ≈ 0.67082: trascendencia incondicional por Roth, μ(x_b) > 2 y cocientes parciales gigantes.',
+        descEn: 'Verified below the Roth threshold 3/(2√5) ≈ 0.67082: unconditional Roth transcendence, explicit μ(x_b) > 2, and exponentially exploding partial quotients.'
+      };
+    }
+
+    /* ==================== MODEL 1: LIVE BUILDER & 5-REGIME CLASSIFIER ==================== */
+    let m1State = { m1: 2, m2: 3, b: 60 };
+    let m1LastRes = null;
+
+    function runModel1() {
+      const m1 = parseInt(document.getElementById('m1-in-m1').value, 10);
+      const m2 = parseInt(document.getElementById('m1-in-m2').value, 10);
+      const b = parseInt(document.getElementById('m1-in-b').value, 10);
+      const errEl = document.getElementById('m1-err');
+      if (!Number.isInteger(m1) || !Number.isInteger(m2) || !Number.isInteger(b) || m1 < 2 || m2 < 2 || b < 2 || m1 > 500 || m2 > 5000 || b > 50000) {
+        errEl.textContent = t('Ingresa enteros válidos: 2 ≤ m₁ ≤ 500, 2 ≤ m₂ ≤ 5000, 2 ≤ b ≤ 50000.', 'Enter valid integers: 2 ≤ m₁ ≤ 500, 2 ≤ m₂ ≤ 5000, 2 ≤ b ≤ 50000.');
+        return;
+      }
+      errEl.textContent = '';
+      m1State = { m1, m2, b };
+
+      const res = multFibAnalysis(m1, m2, b, 10);
+      m1LastRes = res;
+      const cls = classifyMultFib(res);
+
+      // Verdict banner
+      const vBox = document.getElementById('m1-verdict');
+      vBox.className = 'verdict-box ' + cls.boxClass;
+      const tzBadge = cls.hasTrailingZeroFree
+        ? `<span class="status-pill ok">${t('0 ceros finales (visualmente densa)', 'Zero trailing zeros (visually dense)')}</span>`
+        : `<span class="status-pill warn">${t('Bloques con ceros finales posibles', 'Trailing zeros may occur')}</span>`;
+      vBox.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.35rem;">
+          <h4>x<sub>${b}</sub>(${m1}, ${m2}) — ${t(cls.nameEs, cls.nameEn)}</h4>
+          ${tzBadge}
+        </div>
+        <p>${t(cls.descEs, cls.descEn)} <span class="mono" style="opacity:0.85;">[b = ${fmtFactors(b)}]</span></p>
+      `;
+
+      // KPIs
+      const muM1Str = res.cD > 0 ? res.muMinus1.toFixed(5) : '∞';
+      const mu0Str = res.cD > 0 ? res.mu0.toFixed(5) : '∞';
+      const margin = (ROTH_CEIL - res.cD);
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi">
+          <div class="kpi-label">c<sub>D</sub>(${m1}, ${m2}; ${b})</div>
+          <div class="kpi-value mono" style="color:${res.rothTranscendental ? 'var(--diff-text)' : res.ridoutTranscendental ? 'var(--creative-text)' : 'var(--theory-text)'}">${res.cD.toFixed(6)}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">${t('Margen vs Roth 3/(2√5)', 'Margin vs Roth 3/(2√5)')}</div>
+          <div class="kpi-value mono">${margin > 0 ? '−' + margin.toFixed(5) + ' (✓ < 0.67082)' : '+' + Math.abs(margin).toFixed(5) + ' (≥ 0.67082)'}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ρ = (φ ln m₁ + φ² ln m₂) / ln b</div>
+          <div class="kpi-value mono">${res.rho.toFixed(5)}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">μ<sub>−1</sub> = 3/(√5 c<sub>D</sub>)</div>
+          <div class="kpi-value mono" style="color:${res.muMinus1 > 2 ? 'var(--diff-text)' : 'inherit'}">${muM1Str}${res.muMinus1 > 2 ? ' (> 2 ✓)' : ' (< 2)'}</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">μ<sub>0</sub> = 3/(2 c<sub>D</sub>)</div>
+          <div class="kpi-value mono">${mu0Str}</div>
+        </div>
+      `;
+
+      // Prime-by-prime lambda table
+      const valP = (n, p) => { let v = 0, x = n; while (x % p === 0) { x /= p; v++; } return v; };
+      let lamHtml = `<thead><tr>
+        <th>r | b</th>
+        <th>v<sub>r</sub>(b)</th>
+        <th>v<sub>r</sub>(m₁), v<sub>r</sub>(m₂)</th>
+        <th>λ<sub>r</sub></th>
+        <th>${t('Aporte a c_D', 'c_D share')}</th>
+        <th>${t('Estado', 'Status')}</th>
+      </tr></thead><tbody>`;
+      res.lambdas.forEach(item => {
+        const v1 = valP(m1, item.r), v2 = valP(m2, item.r);
+        const share = item.lam > 0 ? (item.lam * Math.log(item.r)) / Math.log(b) : 0;
+        const pill = item.lam < 0
+          ? `<span class="status-pill extinct">${t('EXTINTO (λ < 0)', 'EXTINCT (λ < 0)')}</span>`
+          : (v1 === 0 && v2 === 0
+              ? `<span class="status-pill info">${t('Inerte (M)', 'Inert (M)')}</span>`
+              : `<span class="status-pill ok">${t('Cancela parcial', 'Partial cancel')}</span>`);
+        lamHtml += `<tr>
+          <td><strong>${item.r}</strong></td>
+          <td>${item.e}</td>
+          <td>(${v1}, ${v2})</td>
+          <td style="color:${item.lam < 0 ? '#ef4444' : 'inherit'};font-weight:700;">${item.lam >= 0 ? '+' : '−'}${Math.abs(item.lam).toFixed(5)}</td>
+          <td>${share.toFixed(5)}</td>
+          <td>${pill}</td>
+        </tr>`;
+      });
+      lamHtml += '</tbody>';
+      document.getElementById('m1-lambda-table').innerHTML = lamHtml;
+
+      // First 10 blocks table
+      const F = [1, 0, 1];
+      for (let i = 3; i <= 12; i++) F.push(F[i - 1] + F[i - 2]);
+      let blkHtml = `<thead><tr>
+        <th>k</th>
+        <th>(F<sub>k−2</sub>, F<sub>k−1</sub>)</th>
+        <th>L<sub>k</sub></th>
+        <th>S<sub>k</sub></th>
+        <th>δ<sub>k</sub></th>
+        <th>d<sub>${b}</sub>(m<sub>k</sub>)</th>
+      </tr></thead><tbody>`;
+      res.blocks.forEach((bk, idx) => {
+        const delta = idx >= 2 ? (bk.digits - res.blocks[idx - 1].digits - res.blocks[idx - 2].digits) : '—';
+        const dBadge = delta === 0
+          ? `<span class="status-pill ok">0</span>`
+          : delta === -1
+          ? `<span class="status-pill warn">−1</span>`
+          : '—';
+        blkHtml += `<tr>
+          <td><strong>${bk.k}</strong></td>
+          <td>(${F[bk.k - 1]}, ${F[bk.k]})</td>
+          <td>${bk.digits}</td>
+          <td>${bk.cumDigits}</td>
+          <td>${dBadge}</td>
+          <td style="max-width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${bk.head}</td>
+        </tr>`;
+      });
+      blkHtml += '</tbody>';
+      document.getElementById('m1-blocks-table').innerHTML = blkHtml;
+
+      drawModel1Canvas();
+    }
+
+    function drawModel1Canvas() {
+      const canvas = document.getElementById('canvas-p11-m1');
+      if (!canvas || activeTab !== 't1' || !m1LastRes) return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const res = m1LastRes;
+      const padL = 44, padR = 24;
+
+      // ---- TOP BAND: c_D Barometer (0.58 .. 1.03) ----
+      const barY = 48, barH = 26;
+      const plotW = w - padL - padR;
+      const minC = 0.58, maxC = 1.03;
+      const toX = v => padL + ((Math.max(minC, Math.min(maxC, v)) - minC) / (maxC - minC)) * plotW;
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Barómetro c_D(${res.m1}, ${res.m2}; ${res.b}) = ${res.cD.toFixed(6)}   [Piso φ⁻¹ = 0.61803 · Techo Roth = 0.67082 · Ridout = 1]`,
+        `c_D Barometer (${res.m1}, ${res.m2}; ${res.b}) = ${res.cD.toFixed(6)}   [Floor φ⁻¹ = 0.61803 · Roth = 0.67082 · Ridout = 1]`
+      ), padL, 20);
+
+      // Forbidden zone < phi^-1
+      const xPhi = toX(INV_PHI), xRoth = toX(ROTH_CEIL), xOne = toX(1.0);
+      ctx.fillStyle = pal.grid;
+      ctx.fillRect(padL, barY, xPhi - padL, barH);
+      // Roth zone [phi^-1, 3/(2 sqrt 5)]
+      ctx.fillStyle = pal.greenFill;
+      ctx.fillRect(xPhi, barY, xRoth - xPhi, barH);
+      // Ridout-only zone [3/(2 sqrt 5), 1]
+      ctx.fillStyle = pal.amberFill;
+      ctx.fillRect(xRoth, barY, xOne - xRoth, barH);
+
+      // Border
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.strokeRect(padL, barY, xOne - padL, barH);
+
+      // Vertical threshold markers
+      const marks = [
+        { x: xPhi, col: pal.green, lbl: 'φ⁻¹ (0.618)' },
+        { x: xRoth, col: pal.red, lbl: '3/(2√5) (0.671)' },
+        { x: xOne, col: pal.purple, lbl: '1.000' }
+      ];
+      marks.forEach(m => {
+        ctx.strokeStyle = m.col; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(m.x, barY - 6); ctx.lineTo(m.x, barY + barH + 6); ctx.stroke();
+        ctx.fillStyle = m.col; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(m.lbl, Math.min(w - 92, Math.max(padL, m.x - 28)), barY + barH + 19);
+      });
+
+      // Current c_D needle
+      const xCur = toX(res.cD);
+      const needleCol = res.rothTranscendental ? pal.green : (res.ridoutTranscendental ? pal.amber : pal.purple);
+      ctx.fillStyle = needleCol;
+      ctx.beginPath();
+      ctx.moveTo(xCur, barY - 2);
+      ctx.lineTo(xCur - 7, barY - 13);
+      ctx.lineTo(xCur + 7, barY - 13);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = needleCol; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(xCur, barY); ctx.lineTo(xCur, barY + barH); ctx.stroke();
+
+      // ---- BOTTOM PANEL: Prime-by-Prime Drift λ_r Bar Chart ----
+      const top2 = 124, bot2 = h - 32;
+      const chartH = bot2 - top2;
+      const maxAbsLam = Math.max(1.2, ...res.lambdas.map(l => Math.max(Math.abs(l.lam), l.e)));
+      const zeroY = top2 + chartH * 0.66;
+      const scaleY = (chartH * 0.58) / maxAbsLam;
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        'Derivas p-ádicas λ_r por primo r | b  (barra roja < 0 = extinción total del denominador)',
+        'Prime-by-prime p-adic drifts λ_r for r | b  (red bar < 0 = total denominator extinction)'
+      ), padL, top2 - 8);
+
+      // Zero line
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, zeroY); ctx.lineTo(w - padR, zeroY); ctx.stroke();
+      ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText('0', padL - 14, zeroY + 4);
+
+      const nBars = res.lambdas.length;
+      const slotW = plotW / Math.max(nBars, 1);
+      const barW = Math.min(64, Math.max(22, slotW * 0.44));
+
+      res.lambdas.forEach((item, i) => {
+        const cx = padL + (i + 0.5) * slotW;
+        // Ghost outline for v_r(b)
+        const ghostH = item.e * scaleY;
+        ctx.fillStyle = pal.grid;
+        ctx.fillRect(cx - barW / 2 - 4, zeroY - ghostH, barW + 8, ghostH);
+
+        // Actual λ_r bar
+        const bh = Math.abs(item.lam) * scaleY;
+        const isNeg = item.lam < 0;
+        ctx.fillStyle = isNeg ? pal.red : (item.lam < item.e - 1e-9 ? pal.green : pal.blue);
+        if (isNeg) {
+          ctx.fillRect(cx - barW / 2, zeroY, barW, Math.max(4, bh));
+        } else {
+          ctx.fillRect(cx - barW / 2, zeroY - Math.max(4, bh), barW, Math.max(4, bh));
+        }
+
+        // Value label
+        ctx.fillStyle = isNeg ? pal.red : pal.text;
+        ctx.font = '700 11px ui-monospace, monospace';
+        const valTxt = `${item.lam >= 0 ? '+' : '−'}${Math.abs(item.lam).toFixed(3)}`;
+        const tw = ctx.measureText(valTxt).width;
+        ctx.fillText(valTxt, cx - tw / 2, isNeg ? zeroY + Math.max(4, bh) + 14 : zeroY - Math.max(4, bh) - 6);
+
+        // Prime label
+        ctx.fillStyle = pal.muted; ctx.font = '600 11px ui-monospace, monospace';
+        const pTxt = `r=${item.r} (e=${item.e})`;
+        const pw = ctx.measureText(pTxt).width;
+        ctx.fillText(pTxt, cx - pw / 2, h - 10);
+      });
+    }
+
+    document.querySelectorAll('#m1-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#m1-presets button').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('m1-in-m1').value = btn.getAttribute('data-m1');
+        document.getElementById('m1-in-m2').value = btn.getAttribute('data-m2');
+        document.getElementById('m1-in-b').value = btn.getAttribute('data-b');
+        runModel1();
+      });
+    });
+    document.getElementById('m1-run').addEventListener('click', () => {
+      document.querySelectorAll('#m1-presets button').forEach(b => b.classList.remove('active'));
+      runModel1();
+    });
+
+    /* ==================== MODEL 2: CERTIFIED CF SEISMOGRAPH ON x_60(2,3) ==================== */
+    const X60_CD = multFibAnalysis(2, 3, 60, 6).cD; // 0.624518...
+    const X60_MU0 = 3 / (2 * X60_CD);               // 2.40185
+    const X60_MUM1 = 3 / (Math.sqrt(5) * X60_CD);   // 2.14828
+    const X60_MUCOMP = (PHI * PHI) / (2 * X60_CD);  // 2.09604
+    const X60_MUMED = (55 - 2 * PHI) / (41 * X60_CD); // 2.02162
+
+    // Exact certified landmarks from Table 2 & Section 6 of Paper 11 (verify_mult_fib.py / paper11_certificates.json)
+    const X60_PEAKS = [
+      { id: 'a27',   label: 'R₉',      k: 26,   aIdx: 27,   qDig: 16,   aDig: 2,   logA: Math.log10(36),    fam: 'prim0', exact: '36',                          noteEs: 'Primario temprano (δ₈ = δ₉ = 0). Primer anclaje de la familia R_n en los convergentes.', noteEn: 'Early primary hit (δ₈ = δ₉ = 0). First anchor of the R_n family among CF convergents.' },
+      { id: 'a41',   label: 'R₁₀',     k: 40,   aIdx: 41,   qDig: 24,   aDig: 3,   logA: Math.log10(369),   fam: 'prim0', exact: '369',                         noteEs: 'Primario (δ₉ = δ₁₀ = 0). Crecimiento pre-asintótico antes del umbral N₀ = 18.', noteEn: 'Primary (δ₉ = δ₁₀ = 0). Pre-asymptotic growth ahead of effective threshold N₀ = 18.' },
+      { id: 'a59',   label: 'R₁₁',     k: 58,   aIdx: 59,   qDig: 35,   aDig: 7,   logA: Math.log10(7407407), fam: 'prim0', exact: '7,407,407',                 noteEs: '¡Primera gran erupción! Identidad exacta 27·a₅₉ = 2⁹·5⁸ − 11 (δ₁₀ = δ₁₁ = 0).', noteEn: 'First giant eruption! Exact arithmetic identity 27·a₅₉ = 2⁹·5⁸ − 11 (δ₁₀ = δ₁₁ = 0).' },
+      { id: 'a77',   label: 'R₁₂',     k: 76,   aIdx: 77,   qDig: 53,   aDig: 15,  logA: 14.77276,          fam: 'prim0', exact: '592,592,592,592,590',         noteEs: 'Gigante de 15 dígitos con patrón repetitivo: 27·a₇₇ = 2¹⁹·5¹⁵ − 70 (δ₁₁ = δ₁₂ = 0).', noteEn: '15-digit giant with eerie repeating digits: 27·a₇₇ = 2¹⁹·5¹⁵ − 70 (δ₁₁ = δ₁₂ = 0).' },
+      { id: 'a103',  label: 'R₁₃',     k: 102,  aIdx: 103,  qDig: 82,   aDig: 2,   logA: Math.log10(61),    fam: 'comp',  exact: '61',                          noteEs: 'Paso complementario temprano (δ₁₃ = −1, δ₁₂ = 0; Corolario 1).', noteEn: 'Early complementary step (δ₁₃ = −1, δ₁₂ = 0; Corollary 1).' },
+      { id: 'a377',  label: 'R₁₅',     k: 376,  aIdx: 377,  qDig: 225,  aDig: 26,  logA: 25.33599,          fam: 'prim1', exact: '21,676,912,394,790,766,990,126,842', noteEs: 'Primario de rama simple (δ₁₄ = −1, δ₁₅ = 0), justo tras la extinción total del primo 3 en k = 14.', noteEn: 'Single-zero primary (δ₁₄ = −1, δ₁₅ = 0), immediately following total extinction of prime 3 at k = 14.' },
+      { id: 'a509',  label: 'R₁₆',     k: 508,  aIdx: 509,  qDig: 320,  aDig: 122, logA: 121.70829,         fam: 'prim0', exact: '510845705425…560530 (122d)',  noteEs: 'Doble cero (δ₁₅ = δ₁₆ = 0): alcanza μ_emp = 2.38041, acercándose a la cota superior μ₀ = 2.40185.', noteEn: 'Double-zero resonance (δ₁₅ = δ₁₆ = 0): hits μ_emp = 2.38041, climbing right up to μ₀ = 2.40185.' },
+      { id: 'a553',  label: 'R₁₇*',    k: 552,  aIdx: 553,  qDig: 463,  aDig: 8,   logA: Math.log10(13766265), fam: 'med', exact: '13,766,265',                 noteEs: 'Mediante anidado de 10 términos R₁₇* (Prop. 4): v₂(Q)=17, v₃(Q)=3, v₅(Q)=11 = S₇. ¡Coincide al último entero!', noteEn: '10-term nested mediant R₁₇* (Prop. 4): v₂(Q)=17, v₃(Q)=3, v₅(Q)=11 = S₇. Exact integer match!' },
+      { id: 'a643',  label: 'R₁₇',     k: 642,  aIdx: 643,  qDig: 515,  aDig: 199, logA: 198.24098,         fam: 'prim0', exact: '174172001069…218604 (199d)',  noteEs: 'Récord de exponente empírico (K=17..20): μ_emp = 2.38530 frente a μ₀ = 2.40185 (δ₁₆ = δ₁₇ = 0).', noteEn: 'Empirical exponent record across K=17..20: μ_emp = 2.38530 vs μ₀ = 2.40185 (δ₁₆ = δ₁₇ = 0).' },
+      { id: 'a863',  label: 'R₁₈',     k: 862,  aIdx: 863,  qDig: 828,  aDig: 72,  logA: 71.65771,          fam: 'comp',  exact: '454688485286…845537 (72d)',   noteEs: 'Convergente complementario R₁₈ (δ₁₈ = −1, δ₁₇ = 0): pendiente teórica φ²/(2c_D) − 2 ≈ 0.09604.', noteEn: 'Complementary convergent R₁₈ (δ₁₈ = −1, δ₁₇ = 0): theoretical slope φ²/(2c_D) − 2 ≈ 0.09604.' },
+      { id: 'a1212', label: 'Med±',    k: 1211, aIdx: 1212, qDig: 1083, aDig: 62,  logA: 61.5,              fam: 'med',   exact: '(62d · 59²A₁₈ − d·P₁₈)',      noteEs: 'Mediante con signo entre R₁₈ y Σ₁₈ (Obs. 3): parte suave 2²⁰⁷·3³·5¹⁴⁸ con cofactor de 916 dígitos.', noteEn: 'Signed mediant between R₁₈ and Σ₁₈ (Remark 3): smooth part 2²⁰⁷·3³·5¹⁴⁸ with a 916-digit cofactor.' },
+      { id: 'a3665', label: 'R₂₀',     k: 3664, aIdx: 3665, qDig: 2405, aDig: 348, logA: 347.04850,         fam: 'prim1', exact: '111815349557…563086 (348d)',  noteEs: '¡Megaterremoto de 348 dígitos en K = 20! Parte suave 2⁸²⁹·3³·5⁶⁰³, μ_emp = 2.14431 vs μ_{−1} = 2.14828.', noteEn: '348-digit megathrust quake at K = 20! Smooth part 2⁸²⁹·3³·5⁶⁰³, μ_emp = 2.14431 vs μ_{−1} = 2.14828.' },
+      { id: 'a4389', label: 'R₂₁†',    k: 4388, aIdx: 4389, qDig: 3123, aDig: 65,  logA: 64.45374,          fam: 'med',   exact: '284275335233…466831 (65d)',   noteEs: 'Mediante desplazado R₂₁† (ec. 19): parte suave 2⁸²·3³·5⁵⁸ (idéntica a T₁₁) + cofactor de 3,057 dígitos.', noteEn: 'Shifted nested mediant R₂₁† (eq. 19): smooth part 2⁸²·3³·5⁵⁸ (matching T₁₁) + 3,057-digit cofactor.' }
+    ];
+
+    let m2Filter = 'all';
+    let m2ShowB10 = true;
+    let m2SelId = 'a3665';
+    let m2HitBoxes = [];
+    let m2ScatterHits = [];
+
+    function getFilteredPeaks() {
+      if (m2Filter === 'prim') return X60_PEAKS.filter(p => p.fam === 'prim0' || p.fam === 'prim1');
+      if (m2Filter === 'sec') return X60_PEAKS.filter(p => p.fam === 'comp' || p.fam === 'med');
+      return X60_PEAKS;
+    }
+
+    function famLabel(fam) {
+      if (fam === 'prim0') return t('Primario (δ=0,0)', 'Primary (δ=0,0)');
+      if (fam === 'prim1') return t('Primario (δ=−1,0)', 'Primary (δ=−1,0)');
+      if (fam === 'comp') return t('Complementario', 'Complementary');
+      return t('Mediante anidado/signo', 'Nested/signed mediant');
+    }
+
+    function famColor(fam, pal) {
+      if (fam === 'prim0') return pal.green;
+      if (fam === 'prim1') return pal.blue;
+      if (fam === 'comp') return pal.purple;
+      return pal.amber;
+    }
+
+    function renderModel2() {
+      const peaks = getFilteredPeaks();
+      if (!peaks.some(p => p.id === m2SelId)) m2SelId = peaks[peaks.length - 1].id;
+      const sel = X60_PEAKS.find(p => p.id === m2SelId);
+      const muEmp = 2 + sel.logA / sel.qDig;
+
+      // Peak quick pills (all 10 giants > 10^4 highlighted)
+      const pillBox = document.getElementById('m2-peak-pills');
+      pillBox.innerHTML = '';
+      peaks.forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'obs-btn mono' + (p.id === m2SelId ? ' active' : '');
+        b.textContent = `a_${p.aIdx} (${p.aDig}d · ${p.label})`;
+        b.addEventListener('click', () => { m2SelId = p.id; renderModel2(); });
+        pillBox.appendChild(b);
+      });
+
+      // KPIs
+      const predSlope = sel.fam === 'prim0' ? (X60_MU0 - 2)
+        : sel.fam === 'prim1' ? (X60_MUM1 - 2)
+        : sel.fam === 'comp' ? (X60_MUCOMP - 2)
+        : (X60_MUMED - 2);
+      const predLogA = predSlope * sel.qDig;
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Cociente parcial seleccionado', 'Selected partial quotient')}</div><div class="kpi-value mono" style="color:var(--accent)">a<sub>${sel.aIdx}</sub> (${sel.aDig} ${t('dígitos', 'digits')})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Convergente exacto', 'Exact convergent')}</div><div class="kpi-value mono">${sel.label} = p<sub>${sel.k}</sub>/q<sub>${sel.k}</sub></div></div>
+        <div class="kpi"><div class="kpi-label">dec(q<sub>${sel.k}</sub>)</div><div class="kpi-value mono">${sel.qDig.toLocaleString('en-US')} ${t('dígitos', 'digits')}</div></div>
+        <div class="kpi"><div class="kpi-label">μ<sub>${sel.k}</sub><sup>emp</sup> = 2 + ln a / ln q</div><div class="kpi-value mono" style="color:var(--diff-text)">${muEmp.toFixed(5)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Predicción (μ−2) log₁₀ Q', 'Predicted (μ−2) log₁₀ Q')}</div><div class="kpi-value mono">≈ ${predLogA.toFixed(1)} ${t('dígitos', 'digits')}</div></div>
+      `;
+
+      document.getElementById('m2-detail').innerHTML = `
+        <h4>${sel.label} → a<sub>${sel.aIdx}</sub> = <span class="mono">${sel.exact}</span></h4>
+        <p><strong>${famLabel(sel.fam)}:</strong> ${t(sel.noteEs, sel.noteEn)}</p>
+      `;
+
+      // Table
+      let tbl = `<thead><tr>
+        <th>${t('Racional', 'Rational')}</th>
+        <th>${t('Familia', 'Family')}</th>
+        <th>k</th>
+        <th>dec(q<sub>k</sub>)</th>
+        <th>dec(a<sub>k+1</sub>)</th>
+        <th>μ<sub>k</sub><sup>emp</sup></th>
+        <th>a<sub>k+1</sub></th>
+      </tr></thead><tbody>`;
+      peaks.forEach(p => {
+        const mE = 2 + p.logA / p.qDig;
+        const isSel = p.id === m2SelId;
+        tbl += `<tr class="clickable ${isSel ? 'selected-row' : ''}" data-pid="${p.id}">
+          <td><strong>${p.label}</strong></td>
+          <td>${famLabel(p.fam)}</td>
+          <td>${p.k}</td>
+          <td>${p.qDig}</td>
+          <td><strong>${p.aDig}</strong></td>
+          <td>${mE.toFixed(4)}</td>
+          <td>${p.exact}</td>
+        </tr>`;
+      });
+      tbl += '</tbody>';
+      const tblEl = document.getElementById('m2-table');
+      tblEl.innerHTML = tbl;
+      tblEl.querySelectorAll('tr[data-pid]').forEach(tr => {
+        tr.addEventListener('click', () => { m2SelId = tr.getAttribute('data-pid'); renderModel2(); });
+      });
+
+      drawSeismograph();
+      drawScalingScatter();
+    }
+
+    function drawSeismograph() {
+      const canvas = document.getElementById('canvas-p11-seismo');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 315);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const peaks = getFilteredPeaks();
+      const padL = 48, padR = 18, padT = 34, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = 380;
+
+      // Use sqrt-compressed x-axis on CF index k so both early cluster (58..862) and K=20 (3664, 4388) read clearly!
+      const maxK = 4941;
+      const toX = k => padL + (Math.pow(k / maxK, 0.58)) * plotW;
+      const toY = d => padT + plotH * (1 - Math.min(d, maxY) / maxY);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        'Sismógrafo CF de x₆₀(2, 3): dígitos log₁₀(a_{k+1}) vs índice k (K=20)',
+        'x₆₀(2, 3) CF Seismograph: digits log₁₀(a_{k+1}) vs CF index k (K=20)'
+      ), padL, 18);
+
+      // Grid lines
+      [0, 50, 100, 150, 200, 250, 300, 350].forEach(val => {
+        const y = toY(val);
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(String(val), 8, y + 3);
+      });
+
+      // Baseline generic background tremor (Gauss-Kuzmin noise <= 4 digits)
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.beginPath();
+      const baseY = toY(0);
+      for (let i = 0; i <= 140; i++) {
+        const kk = (i / 140) * maxK;
+        const px = toX(kk);
+        const tremor = 0.5 + 2.4 * Math.abs(Math.sin(i * 1.73 + 0.4) * Math.cos(i * 0.61));
+        if (i === 0) ctx.moveTo(px, toY(tremor)); else ctx.lineTo(px, toY(tremor));
+      }
+      ctx.stroke();
+
+      // Optional Ridout-only x_10(2,3) ceiling line (4 digits across 1,049 terms)
+      if (m2ShowB10) {
+        const y4 = toY(4);
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.red; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, y4); ctx.lineTo(w - padR, y4); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.red; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(t('Techo x₁₀(2,3): max 4 dígitos (1,049 térm.)', 'x₁₀(2,3) cap: max 4 digits (1,049 terms)'), padL + 6, y4 - 5);
+      }
+
+      // Axes
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT); ctx.lineTo(padL, baseY); ctx.lineTo(w - padR, baseY);
+      ctx.stroke();
+
+      // X ticks
+      [50, 250, 600, 1200, 2500, 4500].forEach(kt => {
+        const x = toX(kt);
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(`k=${kt}`, x - 14, h - 12);
+      });
+
+      // Spikes
+      m2HitBoxes = [];
+      peaks.forEach(p => {
+        const px = toX(p.aIdx);
+        const py = toY(p.logA);
+        const col = famColor(p.fam, pal);
+        const isSel = p.id === m2SelId;
+
+        ctx.strokeStyle = isSel ? pal.red : col;
+        ctx.lineWidth = isSel ? 3.2 : 2.1;
+        ctx.beginPath(); ctx.moveTo(px, baseY); ctx.lineTo(px, py); ctx.stroke();
+
+        ctx.fillStyle = isSel ? pal.red : col;
+        ctx.beginPath(); ctx.arc(px, py, isSel ? 5.5 : 3.8, 0, Math.PI * 2); ctx.fill();
+
+        if (isSel || p.aDig >= 26 || p.aIdx === 59 || p.aIdx === 77) {
+          ctx.fillStyle = isSel ? pal.red : pal.text;
+          ctx.font = isSel ? '700 11px ui-monospace, monospace' : '600 10px ui-monospace, monospace';
+          const lbl = `a_${p.aIdx} (${p.aDig}d)`;
+          const lx = Math.min(w - padR - ctx.measureText(lbl).width, Math.max(padL + 2, px - 18));
+          ctx.fillText(lbl, lx, Math.max(padT + 10, py - 8));
+        }
+        m2HitBoxes.push({ id: p.id, x: px, y: py });
+      });
+    }
+
+    function drawScalingScatter() {
+      const canvas = document.getElementById('canvas-p11-scaling');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 315);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const peaks = getFilteredPeaks();
+      const padL = 48, padR = 18, padT = 34, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxQ = 3300, maxA = 380;
+      const toX = q => padL + (Math.min(q, maxQ) / maxQ) * plotW;
+      const toY = a => padT + plotH * (1 - Math.min(a, maxA) / maxA);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        'Ley de escala: log₁₀(a_{k+1}) vs log₁₀(Q_n) y curvas (μ − 2) log₁₀ Q',
+        'Scaling Law: log₁₀(a_{k+1}) vs log₁₀(Q_n) & (μ − 2) log₁₀ Q lines'
+      ), padL, 18);
+
+      // Grid
+      [0, 100, 200, 300].forEach(val => {
+        const y = toY(val);
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(String(val), 10, y + 3);
+      });
+
+      // Theoretical lines: y = (mu - 2) * Q
+      const lines = [
+        { slope: X60_MU0 - 2,    col: pal.green,  tag: 'μ₀−2 = 0.402 (δ=0,0)' },
+        { slope: X60_MUM1 - 2,   col: pal.blue,   tag: 'μ₋₁−2 = 0.148 (δ=−1,0)' },
+        { slope: X60_MUCOMP - 2, col: pal.purple, tag: 'Comp. = 0.096' },
+        { slope: X60_MUMED - 2,  col: pal.amber,  tag: 'Med. R* = 0.022' }
+      ];
+      lines.forEach(ln => {
+        const qEnd = Math.min(maxQ, maxA / ln.slope);
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = ln.col; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(toX(0), toY(0)); ctx.lineTo(toX(qEnd), toY(ln.slope * qEnd)); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = ln.col; ctx.font = '600 10px ui-monospace, monospace';
+        const lx = Math.min(w - padR - 115, toX(qEnd * 0.72));
+        const ly = Math.max(padT + 14, toY(ln.slope * qEnd * 0.72) - 5);
+        ctx.fillText(ln.tag, lx, ly);
+      });
+
+      // Axes
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      [0, 500, 1000, 2000, 3000].forEach(qv => {
+        const x = toX(qv);
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(String(qv), x - 10, h - 12);
+      });
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText('dec(Q_n)', w - padR - 46, h - 22);
+
+      // Points
+      m2ScatterHits = [];
+      peaks.forEach(p => {
+        const px = toX(p.qDig), py = toY(p.logA);
+        const col = famColor(p.fam, pal);
+        const isSel = p.id === m2SelId;
+        ctx.fillStyle = isSel ? pal.red : col;
+        ctx.beginPath(); ctx.arc(px, py, isSel ? 6 : 4.2, 0, Math.PI * 2); ctx.fill();
+        if (isSel || p.aDig >= 62) {
+          ctx.fillStyle = isSel ? pal.red : pal.text;
+          ctx.font = isSel ? '700 11px ui-monospace, monospace' : '600 10px ui-monospace, monospace';
+          ctx.fillText(`${p.label} (${p.aDig}d)`, Math.min(w - padR - 72, px + 7), Math.max(padT + 12, py - 4));
+        }
+        m2ScatterHits.push({ id: p.id, x: px, y: py });
+      });
+    }
+
+    function attachCanvasClick(canvasId, getHits) {
+      document.getElementById(canvasId).addEventListener('click', ev => {
+        const rect = ev.currentTarget.getBoundingClientRect();
+        const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+        let best = null, bestD = 32;
+        for (const pt of getHits()) {
+          const d = Math.hypot(pt.x - mx, pt.y - my);
+          if (d < bestD) { bestD = d; best = pt.id; }
+        }
+        if (best) { m2SelId = best; renderModel2(); }
+      });
+    }
+    attachCanvasClick('canvas-p11-seismo', () => m2HitBoxes);
+    attachCanvasClick('canvas-p11-scaling', () => m2ScatterHits);
+
+    document.getElementById('m2-filt-all').addEventListener('click', () => { m2Filter = 'all'; syncM2Filt(); renderModel2(); });
+    document.getElementById('m2-filt-prim').addEventListener('click', () => { m2Filter = 'prim'; syncM2Filt(); renderModel2(); });
+    document.getElementById('m2-filt-sec').addEventListener('click', () => { m2Filter = 'sec'; syncM2Filt(); renderModel2(); });
+    document.getElementById('m2-toggle-b10').addEventListener('click', () => {
+      m2ShowB10 = !m2ShowB10;
+      document.getElementById('m2-toggle-b10').classList.toggle('active', m2ShowB10);
+      drawSeismograph();
+    });
+    function syncM2Filt() {
+      document.getElementById('m2-filt-all').classList.toggle('active', m2Filter === 'all');
+      document.getElementById('m2-filt-prim').classList.toggle('active', m2Filter === 'prim');
+      document.getElementById('m2-filt-sec').classList.toggle('active', m2Filter === 'sec');
+    }
+
+    /* ==================== MODEL 3: ROTH vs RIDOUT SWEEP & BASE-10 ASYMMETRY ==================== */
+    const COPRIME_10 = [3, 7, 9, 11, 13, 17, 19];
+    const PRIME_BASES = primesUpTo(100).filter(p => p >= 3);
+    let m3Mode = 'bases';
+
+    function updateM3ControlVisibility() {
+      const bmaxWrap = document.getElementById('m3-ctrl-bmax');
+      const m1Wrap = document.getElementById('m3-ctrl-m1');
+      const inspSlider = document.getElementById('m3-inspect');
+      const inspLbl = document.getElementById('m3-inspect-lbl');
+
+      if (m3Mode === 'bases') {
+        bmaxWrap.style.display = 'flex';
+        m1Wrap.style.display = 'none';
+        const B = parseInt(document.getElementById('m3-bmax').value, 10);
+        inspSlider.min = 2; inspSlider.max = B;
+        if (parseInt(inspSlider.value, 10) > B) inspSlider.value = Math.min(60, B);
+        inspLbl.textContent = t('Base inspeccionada b en la escalera', 'Inspected base b on ladder');
+      } else if (m3Mode === 'base10') {
+        bmaxWrap.style.display = 'none';
+        m1Wrap.style.display = 'flex';
+        inspSlider.min = 1; inspSlider.max = 10;
+        if (parseInt(inspSlider.value, 10) > 10) inspSlider.value = 3;
+        inspLbl.textContent = t('Exponente inspeccionado t (5^t vs 2^t)', 'Inspected exponent t (5^t vs 2^t)');
+      } else {
+        bmaxWrap.style.display = 'none';
+        m1Wrap.style.display = 'none';
+        inspSlider.min = 0; inspSlider.max = PRIME_BASES.length - 1;
+        if (parseInt(inspSlider.value, 10) >= PRIME_BASES.length) inspSlider.value = 5; // q=17
+        inspLbl.textContent = t('Primo base inspeccionado q', 'Inspected prime base q');
+      }
+    }
+
+    function renderModel3() {
+      updateM3ControlVisibility();
+      const B = parseInt(document.getElementById('m3-bmax').value, 10);
+      document.getElementById('m3-bmax-val').textContent = `B = ${B}`;
+      const m1Cop = COPRIME_10[parseInt(document.getElementById('m3-m1-idx').value, 10)];
+      document.getElementById('m3-m1-val').textContent = `m₁ = ${m1Cop}`;
+
+      const inspVal = parseInt(document.getElementById('m3-inspect').value, 10);
+      let focusRes, focusLabel, secondRes = null;
+
+      if (m3Mode === 'bases') {
+        focusRes = multFibAnalysis(2, 3, inspVal, 4);
+        focusLabel = `x_${inspVal}(2, 3)`;
+        document.getElementById('m3-inspect-val').textContent = `b = ${inspVal}`;
+      } else if (m3Mode === 'base10') {
+        focusRes = multFibAnalysis(m1Cop, Math.pow(5, inspVal), 10, 4);
+        secondRes = multFibAnalysis(m1Cop, Math.pow(2, inspVal), 10, 4);
+        focusLabel = `x_10(${m1Cop}, 5^${inspVal})`;
+        document.getElementById('m3-inspect-val').textContent = `t = ${inspVal} (5^${inspVal}=${Math.pow(5, inspVal)}, 2^${inspVal}=${Math.pow(2, inspVal)})`;
+      } else {
+        const q = PRIME_BASES[inspVal];
+        focusRes = multFibAnalysis(2, q, q, 4);
+        focusLabel = `x_${q}(2, ${q})`;
+        document.getElementById('m3-inspect-val').textContent = `q = ${q}`;
+      }
+
+      const sumExp = 1 / focusRes.cD;
+      const cls = classifyMultFib(focusRes);
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Constante en foco', 'Focused constant')}</div><div class="kpi-value mono">${focusLabel}</div></div>
+        <div class="kpi"><div class="kpi-label">c<sub>D</sub></div><div class="kpi-value mono" style="color:${focusRes.rothTranscendental ? 'var(--diff-text)' : focusRes.ridoutTranscendental ? 'var(--creative-text)' : 'var(--theory-text)'}">${focusRes.cD.toFixed(6)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Suma parcial Σ_n: 1/c_D', 'Plain sum Σ_n: 1/c_D')}</div><div class="kpi-value mono">${sumExp.toFixed(5)} (≤ φ &lt; 2)</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Telescópico R_n: μ_{−1}', 'Telescoping R_n: μ_{−1}')}</div><div class="kpi-value mono" style="color:${focusRes.muMinus1 > 2 ? 'var(--diff-text)' : 'inherit'}">${focusRes.muMinus1.toFixed(5)}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Telescópico R_n: μ_0', 'Telescoping R_n: μ_0')}</div><div class="kpi-value mono">${focusRes.mu0.toFixed(5)}</div></div>
+      `;
+
+      if (m3Mode === 'base10' && secondRes) {
+        const tCrit = Math.ceil((EXP_3PHI_M1 * Math.log(m1Cop)) / Math.log(5));
+        document.getElementById('m3-summary').innerHTML = `
+          <strong>${t('Asimetría decimal 2 vs 5', 'Decimal 2-vs-5 asymmetry')}:</strong>
+          ${t(
+            `Para m₁ = ${m1Cop}, el umbral de Roth 5^t > ${m1Cop}^{3φ−1} ≈ ${Math.pow(m1Cop, EXP_3PHI_M1).toFixed(1)} se cruza en t = ${tCrit} (5^${tCrit} = ${Math.pow(5, tCrit)}). En t = ${inspVal}: x₁₀(${m1Cop}, 5^${inspVal}) da c_D = ${focusRes.cD.toFixed(5)} (${focusRes.rothTranscendental ? '✓ ROTH' : 'Ridout'}), mientras que x₁₀(${m1Cop}, 2^${inspVal}) queda atrapada en c_D = ${secondRes.cD.toFixed(5)} ≥ log₁₀ 5 ≈ 0.69897 (¡jamás cruza Roth!).`,
+            `For m₁ = ${m1Cop}, the Roth threshold 5^t > ${m1Cop}^{3φ−1} ≈ ${Math.pow(m1Cop, EXP_3PHI_M1).toFixed(1)} is cleared at t = ${tCrit} (5^${tCrit} = ${Math.pow(5, tCrit)}). At t = ${inspVal}: x₁₀(${m1Cop}, 5^${inspVal}) gives c_D = ${focusRes.cD.toFixed(5)} (${focusRes.rothTranscendental ? '✓ ROTH' : 'Ridout'}), whereas x₁₀(${m1Cop}, 2^${inspVal}) is trapped at c_D = ${secondRes.cD.toFixed(5)} ≥ log₁₀ 5 ≈ 0.69897 (can never reach Roth!).`
+          )}
+        `;
+      } else if (m3Mode === 'primes') {
+        const q = PRIME_BASES[inspVal];
+        document.getElementById('m3-summary').innerHTML = `
+          <strong>${t('Acantilado en bases primas b = q', 'Prime-base cliff b = q')}:</strong>
+          ${t(
+            `Condición de Roth: q > 2^{3φ−1} ≈ 14.4611. En q = ${q}: ${q >= 17 ? '✓ supera el acantilado (trascendente de Roth, μ ≥ ' + focusRes.muMinus1.toFixed(5) + ').' : '✗ por debajo de 14.4611 (solo Ridout, sin gigantes CF).'}`,
+            `Roth condition: q > 2^{3φ−1} ≈ 14.4611. At q = ${q}: ${q >= 17 ? '✓ clears the cliff (Roth-transcendental, μ ≥ ' + focusRes.muMinus1.toFixed(5) + ').' : '✗ below 14.4611 (Ridout-only, no giant CFs).'}`
+          )}
+        `;
+      } else {
+        document.getElementById('m3-summary').innerHTML = `
+          <strong>${focusLabel} — ${t(cls.nameEs, cls.nameEn)}:</strong>
+          ${t(
+            `Las sumas parciales Σ_n dan exponente 1/c_D = ${sumExp.toFixed(4)} ≤ φ ≈ 1.6180 < 2 (jamás superan la barrera de Dirichlet 2). Los racionales telescópicos R_n multiplican el alcance por 3/√5 (y 3/2 en doble cero), llevando el exponente a μ_{−1} = ${focusRes.muMinus1.toFixed(4)} y μ_0 = ${focusRes.mu0.toFixed(4)}.`,
+            `Plain partial sums Σ_n achieve exponent 1/c_D = ${sumExp.toFixed(4)} ≤ φ ≈ 1.6180 < 2 (universally unable to beat Dirichlet's 2). Telescoping rationals R_n boost reach by 3/√5 (and 3/2 on double-zero steps), lifting the exponent to μ_{−1} = ${focusRes.muMinus1.toFixed(4)} and μ_0 = ${focusRes.mu0.toFixed(4)}.`
+          )}
+        `;
+      }
+
+      drawModel3Sweep(B, m1Cop, inspVal);
+      drawModel3Ladder(focusRes, secondRes, focusLabel);
+    }
+
+    function drawModel3Sweep(B, m1Cop, inspVal) {
+      const canvas = document.getElementById('canvas-p11-sweep');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 330);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 52, padR = 20, padT = 36, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const minY = 0.59, maxY = 1.03;
+      const toY = v => padT + plotH * (1 - (Math.max(minY, Math.min(maxY, v)) - minY) / (maxY - minY));
+
+      // Shaded regime bands
+      const yPhi = toY(INV_PHI), yRoth = toY(ROTH_CEIL), yOne = toY(1.0);
+      ctx.fillStyle = pal.greenFill;
+      ctx.fillRect(padL, yRoth, plotW, yPhi - yRoth);
+      ctx.fillStyle = pal.amberFill;
+      ctx.fillRect(padL, yOne, plotW, yRoth - yOne);
+
+      // Horizontal reference lines
+      const refs = [
+        { y: yPhi,  col: pal.green,  txt: 'φ⁻¹ ≈ 0.6180 (global floor)' },
+        { y: yRoth, col: pal.red,    txt: '3/(2√5) ≈ 0.6708 (Roth ceiling)' },
+        { y: yOne,  col: pal.purple, txt: '1.0000 (Ridout ceiling)' }
+      ];
+      refs.forEach(rf => {
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = rf.col; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, rf.y); ctx.lineTo(w - padR, rf.y); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = rf.col; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(rf.txt, w - padR - ctx.measureText(rf.txt).width - 4, rf.y - 4);
+      });
+
+      // Y ticks
+      [0.60, 0.70, 0.80, 0.90, 1.00].forEach(yv => {
+        const y = toY(yv);
+        ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(yv.toFixed(2), 8, y + 3);
+      });
+
+      // Axes
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+
+      if (m3Mode === 'bases') {
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t(`Barrido c_D(2, 3; b) para b = 2..${B}`, `Parameter sweep c_D(2, 3; b) for b = 2..${B}`), padL, 18);
+        const toX = b => padL + ((b - 2) / Math.max(1, B - 2)) * plotW;
+
+        for (let b = 2; b <= B; b++) {
+          const r = multFibAnalysis(2, 3, b, 2);
+          const px = toX(b), py = toY(r.cD);
+          const isFocus = b === inspVal;
+          const col = r.rothTranscendental ? pal.green : (r.ridoutTranscendental ? pal.amber : pal.purple);
+          ctx.fillStyle = isFocus ? pal.red : col;
+          ctx.beginPath();
+          ctx.arc(px, py, isFocus ? 6 : (r.rothTranscendental ? 4 : 2.6), 0, Math.PI * 2);
+          ctx.fill();
+          if (isFocus || b === 6 || b === 10 || b === 36 || b === 60 || b === 84 || b === 120) {
+            ctx.fillStyle = isFocus ? pal.red : pal.text;
+            ctx.font = isFocus ? '700 11px ui-monospace, monospace' : '600 10px ui-monospace, monospace';
+            ctx.fillText(`b=${b}`, Math.min(w - padR - 36, px - 10), Math.max(padT + 12, py - 8));
+          }
+        }
+        [2, Math.round(B * 0.25), Math.round(B * 0.5), Math.round(B * 0.75), B].forEach(bt => {
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(String(bt), toX(bt) - 8, h - 12);
+        });
+      } else if (m3Mode === 'base10') {
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t(
+          `Asimetría Base 10: x₁₀(${m1Cop}, 5^t) [verde] vs x₁₀(${m1Cop}, 2^t) [azul]`,
+          `Base-10 Asymmetry: x₁₀(${m1Cop}, 5^t) [green] vs x₁₀(${m1Cop}, 2^t) [blue]`
+        ), padL, 18);
+
+        // Draw log10(5) wall!
+        const yWall = toY(LOG10_5);
+        ctx.save(); ctx.setLineDash([2, 3]); ctx.strokeStyle = pal.blue; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padL, yWall); ctx.lineTo(w - padR, yWall); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = pal.blue; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText('log₁₀ 5 ≈ 0.6990 (2^t wall)', padL + 6, yWall - 4);
+
+        const toX = k => padL + ((k - 1) / 9) * plotW;
+        const pts5 = [], pts2 = [];
+        for (let k = 1; k <= 10; k++) {
+          pts5.push({ k, y: multFibAnalysis(m1Cop, Math.pow(5, k), 10, 2).cD });
+          pts2.push({ k, y: multFibAnalysis(m1Cop, Math.pow(2, k), 10, 2).cD });
+        }
+
+        // Line 2^t
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        pts2.forEach((pt, i) => { const px = toX(pt.k), py = toY(pt.y); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+        ctx.stroke();
+
+        // Line 5^t
+        ctx.strokeStyle = pal.green; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        pts5.forEach((pt, i) => { const px = toX(pt.k), py = toY(pt.y); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+        ctx.stroke();
+
+        pts2.forEach(pt => {
+          const px = toX(pt.k), py = toY(pt.y);
+          ctx.fillStyle = pt.k === inspVal ? pal.red : pal.blue;
+          ctx.beginPath(); ctx.arc(px, py, pt.k === inspVal ? 5.5 : 3.6, 0, Math.PI * 2); ctx.fill();
+        });
+        pts5.forEach(pt => {
+          const px = toX(pt.k), py = toY(pt.y);
+          ctx.fillStyle = pt.k === inspVal ? pal.red : pal.green;
+          ctx.beginPath(); ctx.arc(px, py, pt.k === inspVal ? 6 : 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.muted; ctx.font = '10px ui-monospace, monospace';
+          ctx.fillText(`t=${pt.k}`, px - 8, h - 12);
+        });
+      } else {
+        ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+        ctx.fillText(t(
+          'Acantilado en bases primas x_q(2, q): falla q ≤ 13, éxito Roth ∀ q ≥ 17',
+          'Prime-base cliff x_q(2, q): fails q ≤ 13, Roth-transcendental ∀ q ≥ 17'
+        ), padL, 18);
+        const toX = idx => padL + (idx / Math.max(1, PRIME_BASES.length - 1)) * plotW;
+
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2;
+        ctx.beginPath();
+        PRIME_BASES.forEach((q, i) => {
+          const c = multFibAnalysis(2, q, q, 2).cD;
+          const px = toX(i), py = toY(c);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        PRIME_BASES.forEach((q, i) => {
+          const r = multFibAnalysis(2, q, q, 2);
+          const px = toX(i), py = toY(r.cD);
+          const isFocus = i === inspVal;
+          ctx.fillStyle = isFocus ? pal.red : (r.rothTranscendental ? pal.green : pal.amber);
+          ctx.beginPath(); ctx.arc(px, py, isFocus ? 6 : 3.8, 0, Math.PI * 2); ctx.fill();
+          if (isFocus || q === 3 || q === 13 || q === 17 || q === 53 || q === 97) {
+            ctx.fillStyle = isFocus ? pal.red : pal.text;
+            ctx.font = isFocus ? '700 11px ui-monospace, monospace' : '600 10px ui-monospace, monospace';
+            ctx.fillText(`q=${q}`, Math.min(w - padR - 32, px - 10), Math.max(padT + 14, py - 8));
+          }
+        });
+      }
+    }
+
+    function drawModel3Ladder(focusRes, secondRes, focusLabel) {
+      const canvas = document.getElementById('canvas-p11-ladder');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 330);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 44, padR = 18, padT = 36, padB = 50;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxExp = 2.65;
+      const toY = v => padT + plotH * (1 - Math.min(v, maxExp) / maxExp);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 12px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Escalera de exponentes: ${focusLabel}`,
+        `Exponent Ladder: ${focusLabel}`
+      ), padL, 18);
+
+      // Reference horizontal thresholds: 1 (Ridout), phi (plain sum ceiling), 2 (Dirichlet/Roth wall)
+      const walls = [
+        { v: 1.0, col: pal.purple, lbl: '1.00 Ridout' },
+        { v: PHI, col: pal.amber,  lbl: 'φ ≈ 1.62 (max Σ_n)' },
+        { v: 2.0, col: pal.red,    lbl: '2.00 Dirichlet / Roth' }
+      ];
+      walls.forEach(wl => {
+        const y = toY(wl.v);
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = wl.col; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = wl.col; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(wl.lbl, w - padR - ctx.measureText(wl.lbl).width - 2, y - 4);
+      });
+
+      const bars = [
+        { lbl: 'Σ_n (1/c_D)', val: 1 / focusRes.cD, col: pal.amber },
+        { lbl: 'R_n (μ₋₁)',   val: focusRes.muMinus1, col: focusRes.muMinus1 > 2 ? pal.green : pal.blue },
+        { lbl: 'R_n (μ₀)',    val: focusRes.mu0,      col: focusRes.mu0 > 2 ? pal.green : pal.blue }
+      ];
+      if (secondRes) {
+        bars.push({ lbl: '2^t (μ₋₁)', val: secondRes.muMinus1, col: pal.red });
+      }
+
+      const baseY = toY(0);
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, baseY); ctx.lineTo(w - padR, baseY); ctx.stroke();
+
+      const slot = plotW / bars.length;
+      const bw = Math.min(54, slot * 0.56);
+      bars.forEach((b, i) => {
+        const cx = padL + (i + 0.5) * slot;
+        const yTop = toY(b.val);
+        ctx.fillStyle = b.col;
+        ctx.fillRect(cx - bw / 2, yTop, bw, baseY - yTop);
+        ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+        const vt = b.val.toFixed(3);
+        ctx.fillText(vt, cx - ctx.measureText(vt).width / 2, yTop - 6);
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(b.lbl, cx - ctx.measureText(b.lbl).width / 2, h - 18);
+      });
+    }
+
+    document.querySelectorAll('#m3-modes button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m3Mode = btn.getAttribute('data-mode');
+        document.querySelectorAll('#m3-modes button').forEach(b => b.classList.toggle('active', b === btn));
+        if (m3Mode === 'bases') document.getElementById('m3-inspect').value = 60;
+        else if (m3Mode === 'base10') document.getElementById('m3-inspect').value = 3;
+        else document.getElementById('m3-inspect').value = PRIME_BASES.indexOf(17);
+        renderModel3();
+      });
+    });
+    document.getElementById('m3-bmax').addEventListener('input', renderModel3);
+    document.getElementById('m3-m1-idx').addEventListener('input', renderModel3);
+    document.getElementById('m3-inspect').addEventListener('input', renderModel3);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') { runModel1(); }
+      else if (activeTab === 't2') { renderModel2(); }
+      else if (activeTab === 't3') { renderModel3(); }
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+    document.getElementById('m2-toggle-b10').classList.add('active');
+    runModel1();
+    renderModel2();
+    renderModel3();
+  </script>
+</body>
+</html>

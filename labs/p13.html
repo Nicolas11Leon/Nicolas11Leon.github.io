@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P13 Interactive Lab — Prime-Product Carry Phase-Locking &amp; Square-Freezing Dichotomies | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Carry Phase-Locking in Consecutive Prime-Product Root Chains and Square-Freezing Dichotomies on Powerful and Achilles Numbers' (DOI 10.5281/zenodo.25389880) by Nicolás León Parra: live slip counter Z(N) = ceil(sum eps_k) vs W2(N), certified 10^8-prime census, triple-product null control, Powerful vs Achilles square-freezing dichotomy, and the 8a^2 trap capping consecutive powerful squares at run length 3." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p13.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Carry Phase-Locking in Consecutive Prime-Product Root Chains and Square-Freezing Dichotomies on Powerful and Achilles Numbers" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25389880" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Carry Phase-Locking in Consecutive Prime-Product Root Chains and Square-Freezing Dichotomies on Powerful and Achilles Numbers",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25389880",
+    "url": "https://nicolas11leon.github.io/labs/p13.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end;
+      margin-bottom: 0.9rem;
+    }
+    .table-scroll {
+      max-height: 290px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .table-scroll tr.clickable { cursor: pointer; }
+    .table-scroll tr.clickable:hover { background: var(--accent-soft); }
+    .table-scroll tr.selected-row { background: var(--creative-bg); font-weight: 700; }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.52rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.14); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.42); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.theory { background: var(--theory-bg); color: var(--theory-text); border: 1px solid var(--theory-border); }
+    .legend-row {
+      display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.78rem; color: var(--muted);
+      margin-top: 0.55rem; justify-content: center;
+    }
+    .legend-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+      margin-right: 4px; vertical-align: middle;
+    }
+    .verdict-box {
+      border-radius: 14px; padding: 0.9rem 1.1rem; margin: 0.75rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.lock { background: var(--diff-bg); border-color: var(--diff-border); }
+    .verdict-box.trap { background: var(--creative-bg); border-color: var(--creative-border); }
+    .verdict-box h4 { margin: 0 0 0.25rem; font-size: 0.95rem; color: var(--text); }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P13" data-en="Mathematical Observatory · P13">Observatorio Matemático · P13</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25389880" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/prime-gap-root-carry-locking/verify_root_carry_locking.py" target="_blank" rel="noopener">verify_root_carry_locking.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P13 EN VIVO · 3 MODELOS EXACTOS" data-en="● LIVE P13 · 3 EXACT MODELS">● P13 EN VIVO · 3 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25389880</span>
+        <span class="badge lean" data-es="Censo Certificado 10⁸ Primos" data-en="10⁸-Prime Certified Census">Censo Certificado 10⁸ Primos</span>
+      </div>
+      <h1>Carry Phase-Locking in Consecutive Prime-Product Root Chains and Square-Freezing Dichotomies on Powerful and Achilles Numbers</h1>
+      <p class="lead" data-es="Dos regímenes de frontera opuestos en cadenas acopladas de acarreos de raíces cuadradas <code>r_k + c_k = r_{k−1} + {√a_k}</code>: en productos de primos consecutivos <code>√(p_k p_{k+1})</code> la parte fraccionaria colapsa hacia <code>1⁻</code>, provocando <strong>bloqueo de fase al 100%</strong> con rarísimos deslizamientos logarítmicos <code>Z(N) = ⌈Σ ε_k⌉</code> (solo <strong>48 en 10⁸ primos</strong>); en los <strong>números poderosos</strong>, los cuadrados perfectos congelan el resto (<code>{√n} = 0</code>), reduciendo el acarreo a <code>(1 − δ_□)/2 ≈ 0.2699</code> con racha máxima de cuadrados estrictamente <strong>3</strong> por la trampa <code>8a²</code>, mientras que al filtrar las potencias perfectas los <strong>números de Aquiles</strong> recuperan equidistribución total y acarreo <code>1/2</code>." data-en="Two opposite boundary-collapse regimes in coupled square-root carry chains <code>r_k + c_k = r_{k−1} + {√a_k}</code>: on consecutive prime products <code>√(p_k p_{k+1})</code> the fractional part collapses toward <code>1⁻</code>, inducing <strong>100% asymptotic carry phase-locking</strong> punctuated by rare logarithmic phase slips <code>Z(N) = ⌈Σ ε_k⌉</code> (only <strong>48 slips across 10⁸ primes</strong>); on <strong>powerful numbers</strong>, perfect squares freeze the remainder (<code>{√n} = 0</code>), slashing the carry rate to <code>(1 − δ_□)/2 ≈ 0.2699</code> with consecutive square runs capped strictly at <strong>3</strong> by the <code>8a²</code> trap, whereas removing perfect powers yields <strong>Achilles numbers</strong> that unconditionally recover uniform distribution mod 1 and carry rate <code>1/2</code>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25389880" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25389880</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/prime-gap-root-carry-locking/verify_root_carry_locking.py" target="_blank" rel="noopener" data-es="✓ Verificador: papers/prime-gap-root-carry-locking/verify_root_carry_locking.py" data-en="✓ Verifier: papers/prime-gap-root-carry-locking/verify_root_carry_locking.py">✓ Verificador: verify_root_carry_locking.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Bloqueo de Fase en Primos &amp; Contador Z(N)" data-en="1. Prime-Product Carry Phase-Locking &amp; Slip Counter Z(N)">1. Bloqueo de Fase en Primos &amp; Contador Z(N)</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Dicotomía Poderosos vs Aquiles" data-en="2. Powerful vs Achilles Square-Freezing Dichotomy">2. Dicotomía Poderosos vs Aquiles</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. La Trampa 8a²: Racha Máxima = 3" data-en="3. The 8a² Trap: Max Consecutive-Square Run = 3">3. La Trampa 8a²: Racha Máxima = 3</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: PRIME-PRODUCT PHASE-LOCKING ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="Un odómetro pegado en 1 que solo tropieza cuando los primos dan un gran salto" data-en="An odometer locked on 1 that only slips when consecutive primes leap apart">Un odómetro pegado en 1 que casi nunca tropieza</h2>
+          <p data-es="Toma dos primos seguidos como <code>101</code> y <code>103</code>. Su punto medio es <code>102</code>, así que <code>101 × 103 = 102² − 1²</code>. Su raíz cuadrada es <code>101.9951…</code>: ¡casi un entero, a una pizca por debajo! Al sumar esos decimales <code>0.9951…</code> a un resto acumulado, el contador casi siempre rebosa <code>1</code> y dispara un acarreo <code>c_k = 1</code>. Solo cuando las diminutas pérdidas <code>ε_k = 1 − {√(p_k p_{k+1})}</code> suman por fin una unidad entera ocurre un <strong>deslizamiento de fase</strong> (<code>c_k = 0</code>). ¡En <strong>100 millones de primos</strong>, el odómetro solo tropieza <strong>48 veces</strong>!" data-en="Pick two consecutive primes like <code>101</code> and <code>103</code>. Their midpoint is <code>102</code>, so <code>101 × 103 = 102² − 1²</code>. Its square root is <code>101.9951…</code> — just a hair below an integer! Whenever you add <code>0.9951…</code> to a running remainder, the sum almost always crosses <code>1</code> and fires a carry <code>c_k = 1</code>. Only after the tiny deficits <code>ε_k = 1 − {√(p_k p_{k+1})}</code> quietly pile up to a full <code>1.0</code> does the odometer miss a beat (<code>c_k = 0</code> — a <strong>phase slip</strong>). Across <strong>100 million primes</strong>, it slips just <strong>48 times</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Contraste vs Teoría Clásica &amp; Control Nulo Triple" data-en="⚖️ Contrast vs Classical Theory &amp; Triple-Product Null Control">⚖️ Contraste vs Teoría Clásica</div>
+          <h2 data-es="Un observable sin huecos de W₂(N) — y por qué √(p_k p_{k+1} p_{k+2}) rompe el hechizo" data-en="A gap-free observable of W₂(N) — and why √(p_k p_{k+1} p_{k+2}) breaks the spell">Observable sin huecos vs control nulo triple</h2>
+          <p data-es="En teoría analítica clásica, los segundos momentos de brechas primas <code>W₂(N) = Σ g_k² / (8p_k)</code> exigen medir directamente cada brecha <code>g_k = p_{k+1} − p_k</code>. Aquí la identidad exacta <code>Z(N) = ⌈Σ ε_k⌉</code> convierte el conteo entero de acarreos nulos en un <strong>observable libre de brechas</strong> que sigue a <code>W₂(N)</code> a distancia constante <code>C_slip ≈ +0.279015</code>. Como control nulo: si multiplicas <em>tres</em> primos seguidos <code>√(p_k p_{k+1} p_{k+2})</code>, desaparece la simetría <code>m² − h²</code>, la fracción se reparte uniformemente y el acarreo cae de inmediato a <strong>0.500</strong>." data-en="In classical analytic number theory, weighted prime-gap second moments <code>W₂(N) = Σ g_k² / (8p_k)</code> must be computed directly from gaps <code>g_k = p_{k+1} − p_k</code>. Here the exact telescoping identity <code>Z(N) = ⌈Σ ε_k⌉</code> turns the integer count of zero carries into a <strong>gap-free observable</strong> tracking <code>W₂(N)</code> up to the convergent shift <code>C_slip ≈ +0.279015</code>. As a sharp null control, multiplying <em>three</em> consecutive primes <code>√(p_k p_{k+1} p_{k+2})</code> destroys the <code>m² − h²</code> midpoint collapse, restoring uniform fractions and generic carry rate <strong>0.500</strong>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 2.1–2.3, 3.1 &amp; 3.2" data-en="📐 Formal Theory · Theorems 2.1–2.3, 3.1 &amp; 3.2">📐 Teoría Formal · Teoremas 3.1 &amp; 3.2</div>
+          <h2 data-es="Identidad telescópica exacta, cotas de Cramér y FC de gemelos/primos" data-en="Exact telescoping slip law, Cramér bounds, and twin/cousin CFs">Identidad exacta Z(N) y cotas de brechas</h2>
+          <div class="math-formula">
+            p<sub>k</sub> p<sub>k+1</sub> = m<sub>k</sub><sup>2</sup> − h<sub>k</sub><sup>2</sup>, &nbsp; ε<sub>k</sub> = 1 − {√(p<sub>k</sub> p<sub>k+1</sub>)} &lt; g<sub>k</sub><sup>2</sup> / (8p<sub>k</sub>) &nbsp; (k ≥ 2)<br/>
+            Z(N) := #{1 ≤ k ≤ N : c<sub>k</sub> = 0} = ⌈Σ<sub>k=1..N</sub> ε<sub>k</sub>⌉, &nbsp; c̄<sub>N</sub> = 1 − Z(N)/N → 1<br/>
+            (1/16 − o(1))(log p<sub>N</sub>)<sup>2</sup> ≤ Z(N) ≤ ⌈ε<sub>1</sub> + W<sub>2</sub>(N)⌉, &nbsp; W<sub>2</sub>(N) := Σ<sub>k=2..N</sub> g<sub>k</sub><sup>2</sup>/(8p<sub>k</sub>)
+          </div>
+          <p data-es="La irracionalidad de Besicovitch asegura <code>Σ ε_k ∉ ℚ</code>, evitando empates exactos. Bajo la conjetura de Cramér–Gallagher–Heath-Brown, <code>Z(N) ~ W₂(N) ~ (1/8)(log p_N)²</code>; además todo par gemelo cumple <code>√(p(p+2)) = [p; 1, 2p]</code> (periodo 2) y todo par primo-primo (<code>g = 4</code>) tiene FC de periodo exacto 6." data-en="Besicovitch linear independence guarantees <code>Σ ε_k ∉ ℚ</code>, ruling out exact integer ties. Under the Cramér–Gallagher–Heath-Brown second-moment asymptotic, <code>Z(N) ~ W₂(N) ~ (1/8)(log p_N)²</code>; moreover every twin pair satisfies <code>√(p(p+2)) = [p; 1, 2p]</code> (period 2) and every cousin pair (<code>g = 4</code>) obeys a universal period-6 CF law."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live Prime-Product Phase-Locking & Slip Counter -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Contador en Vivo de Deslizamientos Z(N) vs W₂(N) &amp; Control Nulo Triple" data-en="Model 1 · Live Slip Counter Z(N) vs W₂(N) &amp; Triple-Product Null Control">Modelo 1 · Contador en Vivo Z(N) vs W₂(N)</h3>
+            <p data-es="Ajusta el número de pasos N (50..500) para graficar la escalera Z(k) = ⌈Σ ε_j⌉ frente al segundo momento ponderado W₂(k), observar los rarísimos c_k = 0 en la cinta de acarreos y contrastarlo en vivo con √(p_k p_{k+1} p_{k+2})." data-en="Adjust step horizon N (50..500) to plot the staircase Z(k) = ⌈Σ ε_j⌉ against the weighted second moment W₂(k), inspect the rare c_k = 0 phase slips on the carry tape, and compare live against the triple-product null control √(p_k p_{k+1} p_{k+2})."></p>
+          </div>
+          <div class="pill-row" id="m1-presets" style="margin:0;">
+            <button class="obs-btn mono" data-n="50">N = 50</button>
+            <button class="obs-btn mono" data-n="150">N = 150</button>
+            <button class="obs-btn mono active" data-n="400">N = 400</button>
+            <button class="obs-btn mono" data-n="500">N = 500</button>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="slider-group" style="flex:1;min-width:240px;max-width:460px;">
+            <label>
+              <span data-es="Horizonte de pares primos N" data-en="Consecutive prime-pair horizon N">Horizonte de pares primos N</span>
+              <span class="mono" id="m1-n-val">N = 400</span>
+            </label>
+            <input type="range" id="m1-n" min="50" max="500" step="5" value="400" />
+          </div>
+          <button id="m1-toggle-triple" class="obs-btn active" data-es="✓ Mostrar Control Triple √(p_k p_{k+1} p_{k+2})" data-en="✓ Show Triple-Product Control √(p_k p_{k+1} p_{k+2})">✓ Mostrar Control Triple</button>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+
+        <div class="canvas-frame">
+          <canvas id="canvas-p13-m1" height="330"></canvas>
+        </div>
+        <div class="legend-row">
+          <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="Escalera Z(k) = ⌈Σ ε_j⌉" data-en="Staircase Z(k) = ⌈Σ ε_j⌉">Escalera Z(k)</span></span>
+          <span><i class="legend-dot" style="background:#059669"></i><span data-es="Momento W₂(k) = Σ g_j²/(8p_j)" data-en="Second moment W₂(k) = Σ g_j²/(8p_j)">W₂(k)</span></span>
+          <span><i class="legend-dot" style="background:#dc2626"></i><span data-es="Deslizamiento de fase (c_k = 0)" data-en="Phase slip (c_k = 0)">Deslizamiento (c_k = 0)</span></span>
+          <span><i class="legend-dot" style="background:#d97706"></i><span data-es="Referencia Cramér (ln p_k)²/8" data-en="Cramér guide (ln p_k)²/8">Cramér (ln p_k)²/8</span></span>
+        </div>
+
+        <div class="lab-grid-2" style="margin-top:1rem;">
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Instantes exactos de deslizamiento (c_k = 0) en 1..N" data-en="Exact phase-slip events (c_k = 0) across 1..N">Instantes exactos de deslizamiento</h4>
+            <div class="term-chips" id="m1-slip-chips"></div>
+            <div class="step-item" id="m1-triple-box" style="margin-top:0.65rem;"></div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Censo Certificado hasta 10⁸ Primos (Tabla tab:phase-slip-ext)" data-en="Certified 10⁸-Prime Census Table (Table tab:phase-slip-ext)">Censo Certificado 10⁸ Primos</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m1-census-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: POWERFUL VS ACHILLES ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Cubos de hielo congelados frente a agua uniforme derretida" data-en="Frozen ice cubes versus melted uniform water">Cubos de hielo vs agua uniforme</h2>
+          <p data-es="Los <strong>números poderosos</strong> (<code>p|n ⇒ p²|n</code>: <code>4, 8, 9, 16, 25, 27, 32, 36…</code>) contienen a todos los cuadrados perfectos. Cada vez que la cadena cae en un cuadrado perfecto, <code>{√n} = 0</code>: el resto <strong>se congela</strong> (<code>r_k = r_{k−1}</code>) y el acarreo es obligatoriamente <code>0</code>! Como el <strong>46.01%</strong> de los poderosos son cuadrados, la tasa de acarreo cae de <code>50%</code> a <code>26.99%</code>. Si ahora eliminamos todas las potencias perfectas nacen los <strong>números de Aquiles</strong> (<code>72, 108, 200, 288…</code>, poderosos pero imperfectos): todos los cubos de hielo se derriten, <code>{√n}</code> se vuelve plano en <code>[0, 1)</code> y el acarreo salta de vuelta a <strong>50.00%</strong>." data-en="<strong>Powerful numbers</strong> (<code>p|n ⇒ p²|n</code>: <code>4, 8, 9, 16, 25, 27, 32, 36…</code>) contain every perfect square. Whenever the chain hits a square, <code>{√n} = 0</code>: the remainder <strong>freezes in place</strong> (<code>r_k = r_{k−1}</code>) and the carry is forced to <code>0</code>! Since <strong>46.01%</strong> of all powerful numbers are squares, the carry rate plunges from <code>50%</code> to <code>26.99%</code>. Strip out all perfect powers to obtain <strong>Achilles numbers</strong> (<code>72, 108, 200, 288…</code> — powerful yet imperfect): every ice cube vanishes, <code>{√n}</code> melts into flat uniform water on <code>[0, 1)</code>, and the carry rate snaps straight back to <strong>50.00%</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Contraste vs Cota Ingenua &amp; Bateman–Grosswald" data-en="⚖️ Contrast vs Naive Bound &amp; Bateman–Grosswald Law">⚖️ Contraste vs Cota Ingenua</div>
+          <h2 data-es="De una cota trivial c̄ ≤ 0.54 a un límite incondicional exacto vía Weyl" data-en="From the trivial bound c̄ ≤ 0.54 to an unconditional exact limit via Weyl">De cota ingenua a dicotomía exacta</h2>
+          <p data-es="Sabiendo solo que los cuadrados tienen densidad <code>δ_□ = ζ(3)/ζ(3/2) ≈ 0.4601</code>, la cota ingenua solo dice <code>c̄ ≤ 1 − δ_□ ≈ 0.5399</code>. Usando la representación única <code>n = a²b³</code> (con <code>b ≥ 2</code> libre de cuadrados, <code>√n = a·b^{3/2}</code> lineal en <code>a</code> y <code>b^{3/2} ∉ ℚ</code>), el criterio de Weyl demuestra <strong>incondicionalmente</strong> que los poderosos no cuadrados son equidistribuidos mod 1, fijando el límite exacto <code>(1 − δ_□)/2 ≈ 0.26993</code> con convergencia lenta <code>O(N^{−1/3})</code> (Bateman–Grosswald), mientras que quitar <code>O(x^{1/3})</code> potencias perfectas deja a los Aquiles 100% equidistribuidos." data-en="Knowing merely that squares have density <code>δ_□ = ζ(3)/ζ(3/2) ≈ 0.4601</code> yields only the crude bound <code>c̄ ≤ 1 − δ_□ ≈ 0.5399</code>. Exploiting the unique factorization <code>n = a²b³</code> (squarefree <code>b ≥ 2</code>, so <code>√n = a·b^{3/2}</code> is linear in <code>a</code> with irrational slope <code>b^{3/2}</code>), Weyl's criterion proves <strong>unconditionally</strong> that non-square powerful roots are uniformly distributed mod 1, locking the exact limit <code>(1 − δ_□)/2 ≈ 0.26993</code> with slow <code>O(N^{−1/3})</code> Bateman–Grosswald convergence, while removing <code>O(x^{1/3})</code> perfect powers preserves full equidistribution on Achilles numbers."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 4.1 (Dicotomía Poderosos vs Aquiles)" data-en="📐 Formal Theory · Theorem 4.1 (Powerful vs Achilles Dichotomy)">📐 Teoría Formal · Teorema 4.1</div>
+          <h2 data-es="Ley mixta Dirac–Lebesgue y tasa exacta de convergencia" data-en="Mixed Dirac–Lebesgue law and exact convergence rate">Ley mixta Dirac–Lebesgue</h2>
+          <div class="math-formula">
+            δ<sub>□</sub> = ζ(3) / ζ(3/2) ≈ 0.46013943, &nbsp; μ<sub>pow</sub> = δ<sub>□</sub> δ<sub>0</sub> + (1 − δ<sub>□</sub>) λ<sub>[0,1)</sub>, &nbsp; μ<sub>Ach</sub> = λ<sub>[0,1)</sub><br/>
+            c̄<sub>N</sub><sup>pow</sup> → (1 − δ<sub>□</sub>)/2 ≈ 0.269930 &nbsp; (Model A), &nbsp;&nbsp; c̄<sub>N</sub><sup>Ach</sup> → 1/2 = 0.500000 &nbsp; (unconditional)<br/>
+            δ<sub>□</sub>(N) = δ<sub>□</sub> + c<sub>1</sub> N<sup>−1/3</sup> + O(N<sup>−2/3</sup>), &nbsp; c<sub>1</sub> = −(ζ(2/3)/ζ(2)) / (ζ(3/2)/ζ(3))<sup>5/3</sup> ≈ +0.40808
+          </div>
+          <p data-es="En Modelo B (base <code>b = 2</code>), los límites exactos pasan a <code>1 − δ_□/2 ≈ 0.769930</code> en poderosos frente a <code>1.000000</code> en números de Aquiles." data-en="In Model B (base <code>b = 2</code>), the exact carry limits become <code>1 − δ_□/2 ≈ 0.769930</code> on powerful numbers versus <code>1.000000</code> on Achilles numbers."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Powerful vs Achilles Live Simulator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Simulador Comparativo Poderosos vs Aquiles (límite 500..6000)" data-en="Model 2 · Live Powerful vs Achilles Simulator (limit 500..6000)">Modelo 2 · Simulador Poderosos vs Aquiles</h3>
+            <p data-es="Desliza el techo numérico para generar en vivo todos los números poderosos y de Aquiles ≤ límite, graficar el histograma de {√a} (con el pico de Dirac en 0) y comparar las tasas de acarreo frente a los límites teóricos." data-en="Slide the upper limit to generate all powerful and Achilles numbers ≤ limit live, plot the {√a} distribution (exposing the Dirac spike at 0), and compare carry-1 rates against exact asymptotic and second-order laws."></p>
+          </div>
+          <div class="pill-row" id="m2-presets" style="margin:0;">
+            <button class="obs-btn mono" data-lim="1000">≤ 1,000</button>
+            <button class="obs-btn mono active" data-lim="3000">≤ 3,000</button>
+            <button class="obs-btn mono" data-lim="4500">≤ 4,500</button>
+            <button class="obs-btn mono" data-lim="6000">≤ 6,000</button>
+          </div>
+        </div>
+
+        <div class="slider-group" style="max-width:460px;margin-bottom:0.9rem;">
+          <label>
+            <span data-es="Techo numérico (limit)" data-en="Upper bound (limit)">Techo numérico (limit)</span>
+            <span class="mono" id="m2-lim-val">limit = 3,000</span>
+          </label>
+          <input type="range" id="m2-lim" min="500" max="6000" step="100" value="3000" />
+        </div>
+
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div class="lab-grid-2">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p13-m2-hist" height="295"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#d97706"></i><span data-es="Poderosos: masa δ_□ en x = 0 (cuadrados)" data-en="Powerful: δ_□ point mass at x = 0 (squares)">Poderosos x = 0</span></span>
+              <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="Poderosos no cuadrados {√a}" data-en="Non-square powerful {√a}">Poderosos no cuadrados</span></span>
+              <span><i class="legend-dot" style="background:#059669"></i><span data-es="Aquiles: uniforme λ_{[0,1)}" data-en="Achilles: uniform λ_{[0,1)}">Aquiles uniforme</span></span>
+            </div>
+          </div>
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p13-m2-bars" height="295"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="Tasa empírica Poderosos" data-en="Empirical Powerful carry rate">Empírico Poderosos</span></span>
+              <span><i class="legend-dot" style="background:#059669"></i><span data-es="Tasa empírica Aquiles" data-en="Empirical Achilles carry rate">Empírico Aquiles</span></span>
+              <span><i class="legend-dot" style="background:#7c3aed"></i><span data-es="Predicciones teóricas" data-en="Theoretical predictions">Teoría</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-top:1rem;">
+          <div>
+            <h4 style="margin:0 0 0.4rem;" data-es="Primeros términos generados (cuadrados resaltados en ámbar)" data-en="Leading generated terms (squares highlighted in amber)">Primeros términos generados</h4>
+            <div class="step-item" style="margin-bottom:0.5rem;">
+              <strong data-es="Poderosos (a²b³):" data-en="Powerful (a²b³):">Poderosos:</strong>
+              <div class="term-chips" id="m2-pow-chips"></div>
+            </div>
+            <div class="step-item">
+              <strong data-es="Aquiles (poderosos, no potencias perfectas):" data-en="Achilles (powerful, non-perfect-power):">Aquiles:</strong>
+              <div class="term-chips" id="m2-ach-chips"></div>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.4rem;" data-es="Tabla de Convergencia Bateman–Grosswald (N ≤ 50,000, verificado)" data-en="Bateman–Grosswald Convergence Table (N ≤ 50,000, verified)">Tabla Bateman–Grosswald (N ≤ 50,000)</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m2-bg-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: THE 8a^2 TRAP ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué jamás pueden alinearse 4 cuadrados seguidos entre los poderosos?" data-en="Why can 4 consecutive squares NEVER line up inside the powerful numbers?">¿Por qué la racha máxima de cuadrados es 3?</h2>
+          <p data-es="Imagina cuatro cuadrados consecutivos <code>m², (m+1)², (m+2)², (m+3)²</code>. En la recta de raíces cuadradas ocupan una ventana de ancho exactamente <strong>3</strong>: <code>(m, m + 3)</code>. Ahora coloca encima una regla con marcas cada <code>√8 = 2√2 ≈ 2.8284</code> (que corresponden a los poderosos no cuadrados <code>8a² = 2³·a²</code>). Como la separación <code>2.8284</code> es <strong>estrictamente menor que 3</strong>, ¡es físicamente imposible encajar una ventana de largo 3 sin atrapar al menos una marca <code>a√8</code>! Al elevar al cuadrado, <code>m² &lt; 8a² &lt; (m+3)²</code> mete siempre una cuña no cuadrada antes del cuarto cuadrado." data-en="Picture four consecutive squares <code>m², (m+1)², (m+2)², (m+3)²</code>. On the square-root line they span an open window of width exactly <strong>3</strong>: <code>(m, m + 3)</code>. Now lay down a ruler with tick marks spaced by <code>√8 = 2√2 ≈ 2.8284</code> (the non-square powerful numbers <code>8a² = 2³·a²</code>). Because the tick spacing <code>2.8284</code> is <strong>strictly less than 3</strong>, it is geometrically impossible to place a length-3 window without trapping at least one tick <code>a√8</code> inside! Squaring gives <code>m² &lt; 8a² &lt; (m+3)²</code> — an unavoidable non-square wedge breaking every run before it can reach 4!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Contraste vs Congelación Aleatoria (Corte Exacto en Lag 4)" data-en="⚖️ Contrast vs Random Freezing (Exact Lag-4 Cutoff)">⚖️ Corte Exacto en Lag 4</div>
+          <h2 data-es="De cola geométrica infinita δ_□^h a cero absoluto desde h ≥ 4" data-en="From infinite geometric tail δ_□^h to exact zero for all h ≥ 4">De cola infinita a cero exacto en h ≥ 4</h2>
+          <p data-es="Si congelaras una cadena al azar tirando una moneda independiente con probabilidad <code>δ_□ ≈ 0.4601</code>, habría rachas arbitrariamente largas y la autocorrelación de restos decaería lentamente como <code>δ_□^h &gt; 0</code> para todo <code>h</code>. En los números poderosos, la trampa determinista <code>8a²</code> aniquila todas las rachas de largo <code>≥ 4</code> (<code>p_{1111} = 0</code>), haciendo que la autocorrelación de restos del modelo puente congelado caiga a <strong>cero exacto para todo h ≥ 4</strong> (<code>ρ_h(r) = p_{1^h} = 0</code>) y los puentes de acarreo <code>q_h</code> a cero para todo <code>h ≥ 5</code>!" data-en="If you froze a chain by flipping an independent coin with probability <code>δ_□ ≈ 0.4601</code>, arbitrarily long frozen runs would occur and the remainder autocorrelation would decay smoothly as <code>δ_□^h &gt; 0</code> for all lags <code>h</code>. On powerful numbers, the deterministic <code>8a²</code> trap annihilates every run of length <code>≥ 4</code> (<code>p_{1111} = 0</code>), causing the freeze-bridge remainder autocorrelation <code>ρ_h(r) = p_{1^h}</code> to drop to <strong>exact zero for all h ≥ 4</strong> and active-flanked freeze bridges <code>q_h</code> to vanish identically for all <code>h ≥ 5</code>!"></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 4.2 &amp; Proposición 4.3" data-en="📐 Formal Theory · Theorem 4.2 &amp; Proposition 4.3">📐 Teoría Formal · Teorema 4.2 &amp; Prop. 4.3</div>
+          <h2 data-es="Trampa 8a², productos infinitos Besicovitch–Weyl y cortes de puente" data-en="8a² trap, Besicovitch–Weyl infinite products, and freeze-bridge cutoffs">Trampa 8a² &amp; productos de Besicovitch–Weyl</h2>
+          <div class="math-formula">
+            ∀ m ≥ 1, &nbsp; (m+3)/√8 − m/√8 = 3√2/4 ≈ 1.06066 &gt; 1 &nbsp; ⇒ &nbsp; ∃ a ≥ 1 : m<sup>2</sup> &lt; 8a<sup>2</sup> &lt; (m+3)<sup>2</sup><br/>
+            p<sub>1^{h+1}</sub><sup>∞</sup> = (ζ(3)/ζ(3/2)) · ∏<sub>b≥2, μ²(b)=1</sub> (1 − h / b<sup>3/2</sup>) &nbsp; (h = 0, 1, 2), &nbsp;&nbsp; p<sub>1^{h+1}</sub><sup>∞</sup> = 0 &nbsp; (h ≥ 3)<br/>
+            ρ<sub>h</sub><sup>freeze</sup>(r<sup>(b)</sup>) = p<sub>1^h</sub> / b<sup>h</sup> = 0 &nbsp; (∀ h ≥ 4), &nbsp;&nbsp; q<sub>h</sub> = 0 &nbsp; (∀ h ≥ 5)
+          </div>
+          <p data-es="Valores exactos: <code>p₁^∞ ≈ 0.460139</code>, <code>p₁₁^∞ ≈ 0.126983</code>, <code>p₁₁₁^∞ ≈ 0.022651</code>, <code>p₁₁₁₁^∞ = 0</code>. Primer trío consecutivo: <code>(9, 16, 25)</code>; segundo: <code>(36, 49, 64)</code>. Verificado sobre los <code>95,313</code> poderosos <code>≤ 2 × 10⁹</code> (0 rachas ≥ 4)." data-en="Exact values: <code>p₁^∞ ≈ 0.460139</code>, <code>p₁₁^∞ ≈ 0.126983</code>, <code>p₁₁₁^∞ ≈ 0.022651</code>, <code>p₁₁₁₁^∞ = 0</code>. First 3-run: <code>(9, 16, 25)</code>; second: <code>(36, 49, 64)</code>. Verified across all <code>95,313</code> powerful numbers <code>≤ 2 × 10⁹</code> (0 runs ≥ 4)."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Interactive 8a^2 Trap Explorer & Freeze-Bridge Cutoffs -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Explorador Interactivo de la Trampa 8a² &amp; Cortes de Autocorrelación" data-en="Model 3 · Interactive 8a² Trap Explorer &amp; Freeze-Bridge Lag Cutoffs">Modelo 3 · Explorador de la Trampa 8a²</h3>
+            <p data-es="Elige cualquier entero m ≥ 1 (o salta directo a un trío consecutivo de cuadrados poderosos) para ver el entero a atrapado con m² &lt; 8a² &lt; (m+3)², todos los poderosos en la ventana y el corte exacto ρ_h(r) = 0 en h ≥ 4." data-en="Choose any integer m ≥ 1 (or jump straight to a consecutive 3-run of powerful squares) to witness the trapped integer a satisfying m² &lt; 8a² &lt; (m+3)², every powerful number in the window, and the exact ρ_h(r) = 0 cutoff for h ≥ 4."></p>
+          </div>
+          <div class="pill-row" id="m3-presets" style="margin:0;">
+            <button class="obs-btn mono active" data-m="3">★ (9, 16, 25)</button>
+            <button class="obs-btn mono" data-m="6">★ (36, 49, 64)</button>
+            <button class="obs-btn mono" data-m="12">★ (144, 169, 196)</button>
+            <button class="obs-btn mono" data-m="23">★ (529, 576, 625)</button>
+            <button class="obs-btn mono" id="m3-next-run3" data-es="Siguiente trío →" data-en="Next 3-run →">Siguiente trío →</button>
+          </div>
+        </div>
+
+        <div class="slider-group" style="max-width:460px;margin-bottom:0.9rem;">
+          <label>
+            <span data-es="Raíz inicial del cuadrado m (ventana [m², (m+3)²])" data-en="Starting square root m (window [m², (m+3)²])">Raíz inicial m</span>
+            <span class="mono" id="m3-m-val">m = 3 · [9, 36]</span>
+          </label>
+          <input type="range" id="m3-m" min="1" max="120" step="1" value="3" />
+        </div>
+
+        <div class="kpi-grid" id="m3-kpis"></div>
+        <div class="verdict-box trap" id="m3-verdict"></div>
+
+        <div class="lab-grid-2">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p13-m3-trap" height="295"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="Cuadrados m²..(m+3)²" data-en="Squares m²..(m+3)²">Cuadrados</span></span>
+              <span><i class="legend-dot" style="background:#d97706"></i><span data-es="Trampa 8a² (siempre ≥ 1 en (m, m+3))" data-en="8a² trap (always ≥ 1 in (m, m+3))">Trampa 8a²</span></span>
+              <span><i class="legend-dot" style="background:#7c3aed"></i><span data-es="Otros poderosos a²b³ (b ≥ 3)" data-en="Other powerful a²b³ (b ≥ 3)">Otros a²b³</span></span>
+            </div>
+          </div>
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-p13-m3-ac" height="295"></canvas>
+            </div>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#2563eb"></i><span data-es="Empírico Poderosos (N = 50k)" data-en="Empirical Powerful (N = 50k)">Empírico 50k</span></span>
+              <span><i class="legend-dot" style="background:#059669"></i><span data-es="Teoría Puente Congelado (corte h ≥ 4)" data-en="Freeze-Bridge Theory (cutoff h ≥ 4)">Puente Congelado</span></span>
+              <span><i class="legend-dot" style="background:#94a3b8"></i><span data-es="Nulo geométrico i.i.d. δ_□^h" data-en="Geometric i.i.d. null δ_□^h">Nulo δ_□^h</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-grid-2" style="margin-top:1rem;">
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Todos los números poderosos dentro de [m², (m+3)²]" data-en="All powerful numbers inside [m², (m+3)²]">Poderosos dentro de [m², (m+3)²]</h4>
+            <div class="term-chips" id="m3-window-chips"></div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 0.45rem;" data-es="Catálogo en vivo de los primeros tríos consecutivos de cuadrados (clic para inspeccionar)" data-en="Live catalog of the first consecutive 3-runs of powerful squares (click to inspect)">Primeros tríos consecutivos de cuadrados</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m3-run3-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · <a href="index.html" data-es="Volver al Observatorio (31 Papers)" data-en="Back to Observatory (31 Papers)">Volver al Observatorio</a></div>
+      <div>DOI: <a href="https://doi.org/10.5281/zenodo.25389880" target="_blank" rel="noopener">10.5281/zenodo.25389880</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, getCanvasPalette, setupHiDPICanvas } from './core/lab-shell.js';
+    import { primesUpTo } from './core/math-engine.js';
+    import {
+      primeProductPhaseSlips,
+      powerfulVsAchillesSim,
+      isPowerful,
+      isAchilles,
+    } from './core/wave2-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => currentLang === 'es' ? es : en;
+    const fmtInt = (n) => Number(n).toLocaleString('en-US');
+
+    /* ==================== VERIFIED REFERENCE DATA (paper13_certificates.json) ==================== */
+    const CENSUS_1E8 = [
+      { N: 100000,    label: '10⁵', pN: 1299709,    Z: 20, sumEps: 19.5368, W2: 19.2578, zLog2: 0.10092, zCram: 0.8073, cSlip: '+0.279060', cBar: '0.99980' },
+      { N: 1000000,   label: '10⁶', pN: 15485863,   Z: 28, sumEps: 27.5688, W2: 27.2898, zLog2: 0.10216, zCram: 0.8173, cSlip: '+0.279020', cBar: '0.99997' },
+      { N: 10000000,  label: '10⁷', pN: 179424673,  Z: 37, sumEps: 36.9625, W2: 36.6835, zLog2: 0.10244, zCram: 0.8195, cSlip: '+0.279015', cBar: '0.999996' },
+      { N: 100000000, label: '10⁸', pN: 2038074743, Z: 48, sumEps: 47.7299, W2: 47.4509, zLog2: 0.10447, zCram: 0.8357, cSlip: '+0.279015', cBar: '0.9999995' }
+    ];
+
+    const DELTA_SQ = 0.46013943;
+    const CARRY_POW_INF = 0.5 * (1 - DELTA_SQ); // 0.269930285
+    const BG_C1 = 0.40808; // -beta / alpha^(5/3)
+
+    const BG_TABLE = [
+      { N: '2,000',  aN: '974,700',     sqEmp: '0.49300', sqBg: '0.49253', cEmp: '0.25200', cPred: '0.25374', ac1: '+0.47174' },
+      { N: '5,000',  aN: '5,886,125',   sqEmp: '0.48500', sqBg: '0.48400', cEmp: '0.25680', cPred: '0.25800', ac1: '+0.46110' },
+      { N: '10,000', aN: '23,005,125',  sqEmp: '0.47950', sqBg: '0.47908', cEmp: '0.25930', cPred: '0.26046', ac1: '+0.46389' },
+      { N: '20,000', aN: '90,516,196',  sqEmp: '0.47565', sqBg: '0.47517', cEmp: '0.26130', cPred: '0.26241', ac1: '+0.46788' },
+      { N: '50,000', aN: '555,544,900', sqEmp: '0.47138', sqBg: '0.47122', cEmp: '0.26312', cPred: '0.26439', ac1: '+0.46982' },
+      { N: '∞',      aN: '—',           sqEmp: '0.46014', sqBg: '0.46014', cEmp: '0.26993', cPred: '0.26993', ac1: '+0.46014' }
+    ];
+
+    const FREEZE_AC_DATA = [
+      { lag: 1, emp: 0.46982, freezeInf: 0.460139, freeze50k: 0.47138, geom: Math.pow(DELTA_SQ, 1) },
+      { lag: 2, emp: 0.13864, freezeInf: 0.126983, freeze50k: 0.13660, geom: Math.pow(DELTA_SQ, 2) },
+      { lag: 3, emp: 0.01714, freezeInf: 0.022651, freeze50k: 0.02560, geom: Math.pow(DELTA_SQ, 3) },
+      { lag: 4, emp: -0.00172, freezeInf: 0.0,     freeze50k: 0.0,     geom: Math.pow(DELTA_SQ, 4) },
+      { lag: 5, emp: -0.00107, freezeInf: 0.0,     freeze50k: 0.0,     geom: Math.pow(DELTA_SQ, 5) },
+      { lag: 6, emp: 0.00041, freezeInf: 0.0,      freeze50k: 0.0,     geom: Math.pow(DELTA_SQ, 6) }
+    ];
+
+    const PRIMES_POOL = primesUpTo(6000);
+
+    /* ==================== MODEL 1: PRIME-PRODUCT PHASE-LOCKING ==================== */
+    let showTriple = true;
+
+    function computeFullPrimeTrace(N) {
+      const eng = primeProductPhaseSlips(N);
+      let r2 = 0, r3 = 0, sumEps = 0, W2 = 0, slips = 0, c3Ones = 0;
+      const trace = [];
+      const slipEvents = [];
+      let curRun = 0, maxRun = 0;
+
+      for (let k = 0; k < N; k++) {
+        const p1 = PRIMES_POOL[k], p2 = PRIMES_POOL[k + 1], p3 = PRIMES_POOL[k + 2];
+        const rt2 = Math.sqrt(p1 * p2);
+        const x2 = rt2 - Math.floor(rt2);
+        const eps = 1 - x2;
+        sumEps += eps;
+        if (k >= 1) W2 += ((p2 - p1) ** 2) / (8 * p1);
+        const s2 = r2 + x2;
+        const c2 = Math.floor(s2);
+        r2 = s2 - c2;
+        if (c2 === 0) {
+          slips++;
+          slipEvents.push({ k: k + 1, p1, p2, g: p2 - p1, eps, sumEps });
+          curRun = 0;
+        } else {
+          curRun++;
+          if (curRun > maxRun) maxRun = curRun;
+        }
+
+        // Triple-product null control: sqrt(p_k * p_{k+1} * p_{k+2})
+        const rt3 = Math.sqrt(p1 * p2 * p3);
+        const x3 = rt3 - Math.floor(rt3);
+        const s3 = r3 + x3;
+        const c3 = Math.floor(s3);
+        r3 = s3 - c3;
+        c3Ones += c3;
+
+        const lp = Math.log(p1);
+        trace.push({
+          k: k + 1, p1, p2, c2, c3, slips, sumEps, W2,
+          cramer: (lp * lp) / 8,
+          lower16: (lp * lp) / 16
+        });
+      }
+      return { eng, trace, slipEvents, maxRun, c3Rate: c3Ones / N };
+    }
+
+    function renderModel1() {
+      const N = parseInt(document.getElementById('m1-n').value, 10);
+      document.getElementById('m1-n-val').textContent = `N = ${N}`;
+      document.querySelectorAll('#m1-presets button').forEach(b => {
+        b.classList.toggle('active', parseInt(b.getAttribute('data-n'), 10) === N);
+      });
+
+      const { eng, trace, slipEvents, maxRun, c3Rate } = computeFullPrimeTrace(N);
+      const cBar = 1 - eng.slips / N;
+      const cSlipPartial = eng.sumEps - eng.W2;
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Deslizamientos Z(N) = ⌈Σ ε_k⌉', 'Phase Slips Z(N) = ⌈Σ ε_k⌉')}</div><div class="kpi-value mono" style="color:var(--accent)">${eng.slips} <span style="font-size:0.78rem;color:var(--muted);">(⌈${eng.sumEps.toFixed(4)}⌉)</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Bloqueo c̄_N = 1 − Z(N)/N', 'Carry Lock c̄_N = 1 − Z(N)/N')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${(cBar * 100).toFixed(2)}% <span style="font-size:0.76rem;color:var(--muted);">(${t('racha máx', 'max run')} ${maxRun})</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Momento W₂(N) &amp; C_slip(N)', 'Moment W₂(N) &amp; C_slip(N)')}</div><div class="kpi-value mono">${eng.W2.toFixed(4)} <span style="font-size:0.76rem;color:var(--muted);">(${cSlipPartial >= 0 ? '+' : ''}${cSlipPartial.toFixed(4)})</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Control Triple √(p_k p_{k+1} p_{k+2})', 'Triple Control √(p_k p_{k+1} p_{k+2})')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${(c3Rate * 100).toFixed(2)}% <span style="font-size:0.76rem;color:var(--muted);">(${t('sin bloqueo', 'no lock')})</span></div></div>
+      `;
+
+      document.getElementById('m1-slip-chips').innerHTML = slipEvents.map(ev =>
+        `<span class="term-chip err">k=${ev.k} (${ev.p1}·${ev.p2}, g=${ev.g})</span>`
+      ).join('');
+
+      document.getElementById('m1-triple-box').innerHTML = `
+        <strong>${t('Control Nulo Triple √(p_k p_{k+1} p_{k+2}):', 'Triple-Product Null Control √(p_k p_{k+1} p_{k+2}):')}</strong>
+        ${t(
+          `En los mismos N = ${N} pasos, el producto doble bloquea ${(cBar * 100).toFixed(2)}% de acarreos (solo ${eng.slips} ceros), mientras que el producto triple oscila al ${(c3Rate * 100).toFixed(2)}% (N = 20,000 certificado: c̄ = 0.4995, KS(x) ≈ 0.004).`,
+          `Across the exact same N = ${N} steps, consecutive double products lock ${(cBar * 100).toFixed(2)}% of carries (just ${eng.slips} zeros), whereas triple products oscillate at ${(c3Rate * 100).toFixed(2)}% (certified at N = 20,000: c̄ = 0.4995, KS(x) ≈ 0.004).`
+        )}
+      `;
+
+      // Certified 10^8 census table
+      document.getElementById('m1-census-table').innerHTML = `
+        <thead>
+          <tr>
+            <th>N</th><th>p<sub>N</sub></th><th>Z(N)</th><th>Σ ε<sub>k</sub></th><th>W<sub>2</sub>(N)</th><th>Z / Cramér</th><th>C<sub>slip</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${CENSUS_1E8.map(r => `
+            <tr>
+              <td><strong>${r.label}</strong></td>
+              <td>${fmtInt(r.pN)}</td>
+              <td style="color:var(--accent);font-weight:700;">${r.Z}</td>
+              <td>${r.sumEps.toFixed(4)}</td>
+              <td>${r.W2.toFixed(4)}</td>
+              <td>${r.zCram.toFixed(4)}</td>
+              <td>${r.cSlip}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      drawModel1Canvas(trace, slipEvents);
+    }
+
+    function drawModel1Canvas(trace, slipEvents) {
+      const canvas = document.getElementById('canvas-p13-m1');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 330);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const N = trace.length;
+      const padL = 48, padR = 18, padT = 26;
+      const tapeH = showTriple ? 64 : 38;
+      const plotH = h - padT - tapeH - 28;
+      const plotW = w - padL - padR;
+
+      const maxY = Math.max(
+        trace[N - 1].slips + 1,
+        trace[N - 1].W2 + 1,
+        trace[N - 1].cramer + 0.6
+      );
+      const toX = k => padL + ((k - 1) / Math.max(1, N - 1)) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      // Grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      const ySteps = Math.min(8, Math.ceil(maxY));
+      for (let i = 0; i <= ySteps; i++) {
+        const val = (maxY * i) / ySteps;
+        const y = toY(val);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(val.toFixed(1), 6, y + 3);
+      }
+
+      // Title
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(
+        t(`Escalera Z(k) = ⌈Σ ε_j⌉ vs W₂(k) y Cramér (N = ${N})`, `Staircase Z(k) = ⌈Σ ε_j⌉ vs W₂(k) & Cramér guide (N = ${N})`),
+        padL, 16
+      );
+
+      // Cramér reference (ln p)^2 / 8 (amber dashed) and lower (ln p)^2 / 16 (muted dotted)
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      trace.forEach((pt, idx) => {
+        const x = toX(pt.k), y = toY(pt.cramer);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.setLineDash([2, 3]);
+      ctx.strokeStyle = pal.muted; ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      trace.forEach((pt, idx) => {
+        const x = toX(pt.k), y = toY(pt.lower16);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.restore();
+
+      // W2(k) curve (green)
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      trace.forEach((pt, idx) => {
+        const x = toX(pt.k), y = toY(pt.W2);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Smooth sumEps (purple)
+      ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      trace.forEach((pt, idx) => {
+        const x = toX(pt.k), y = toY(pt.sumEps);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Staircase Z(k) (blue)
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      trace.forEach((pt, idx) => {
+        const x = toX(pt.k), y = toY(pt.slips);
+        if (idx === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, toY(trace[idx - 1].slips));
+          ctx.lineTo(x, y);
+        }
+      });
+      ctx.stroke();
+
+      // Red dots at exact phase slips
+      slipEvents.forEach(ev => {
+        const x = toX(ev.k);
+        const y = toY(trace[ev.k - 1].slips);
+        ctx.fillStyle = pal.red;
+        ctx.beginPath(); ctx.arc(x, y, 4.2, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Axis baseline
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT + plotH); ctx.lineTo(w - padR, padT + plotH); ctx.stroke();
+
+      // Synchronized Carry Tape(s) below main plot
+      const tapeY1 = padT + plotH + 18;
+      const barW = Math.max(1, plotW / N);
+      ctx.fillStyle = pal.muted; ctx.font = '700 9.5px ui-monospace, monospace';
+      ctx.fillText('p·q', 10, tapeY1 + 12);
+      for (let i = 0; i < N; i++) {
+        const x = padL + (i / N) * plotW;
+        if (trace[i].c2 === 1) {
+          ctx.fillStyle = pal.green;
+          ctx.fillRect(x, tapeY1 + 2, Math.max(1, barW + 0.4), 12);
+        } else {
+          ctx.fillStyle = pal.red;
+          ctx.fillRect(x - 0.8, tapeY1 - 2, Math.max(2.6, barW + 1.2), 18);
+        }
+      }
+
+      if (showTriple) {
+        const tapeY2 = tapeY1 + 26;
+        ctx.fillStyle = pal.muted; ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.fillText('p·q·r', 6, tapeY2 + 11);
+        for (let i = 0; i < N; i++) {
+          const x = padL + (i / N) * plotW;
+          ctx.fillStyle = trace[i].c3 === 1 ? pal.amber : pal.grid;
+          ctx.fillRect(x, tapeY2 + 2, Math.max(1, barW + 0.2), 12);
+        }
+      }
+    }
+
+    document.getElementById('m1-n').addEventListener('input', renderModel1);
+    document.querySelectorAll('#m1-presets button').forEach(b => {
+      b.addEventListener('click', () => {
+        document.getElementById('m1-n').value = b.getAttribute('data-n');
+        renderModel1();
+      });
+    });
+    document.getElementById('m1-toggle-triple').addEventListener('click', () => {
+      showTriple = !showTriple;
+      const btn = document.getElementById('m1-toggle-triple');
+      btn.classList.toggle('active', showTriple);
+      btn.textContent = showTriple
+        ? t('✓ Mostrar Control Triple √(p_k p_{k+1} p_{k+2})', '✓ Show Triple-Product Control √(p_k p_{k+1} p_{k+2})')
+        : t('○ Mostrar Control Triple √(p_k p_{k+1} p_{k+2})', '○ Show Triple-Product Control √(p_k p_{k+1} p_{k+2})');
+      renderModel1();
+    });
+
+    /* ==================== MODEL 2: POWERFUL VS ACHILLES ==================== */
+    function renderModel2() {
+      const limit = parseInt(document.getElementById('m2-lim').value, 10);
+      document.getElementById('m2-lim-val').textContent = `limit = ${fmtInt(limit)}`;
+      document.querySelectorAll('#m2-presets button').forEach(b => {
+        b.classList.toggle('active', parseInt(b.getAttribute('data-lim'), 10) === limit);
+      });
+
+      const sim = powerfulVsAchillesSim(limit);
+      const powList = [];
+      const achList = [];
+      for (let n = 1; n <= limit; n++) {
+        if (isPowerful(n)) powList.push(n);
+        if (isAchilles(n)) achList.push(n);
+      }
+
+      const sqCount = powList.filter(v => { const r = Math.round(Math.sqrt(v)); return r * r === v; }).length;
+      const empDelta = sqCount / powList.length;
+      const bgDelta = DELTA_SQ + BG_C1 * Math.pow(powList.length, -1 / 3);
+      const bgCarryPred = 0.5 * (1 - bgDelta);
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Poderosos ≤ límite &amp; δ_□(N)', 'Powerful ≤ limit &amp; δ_□(N)')}</div><div class="kpi-value mono">${powList.length} <span style="font-size:0.78rem;color:var(--muted);">(${(empDelta * 100).toFixed(2)}% □)</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Acarreo Poderosos c̄_pow', 'Powerful Carry c̄_pow')}</div><div class="kpi-value mono" style="color:var(--accent)">${sim.powerful.carryRate.toFixed(4)} <span style="font-size:0.75rem;color:var(--muted);">(∞: ${CARRY_POW_INF.toFixed(4)})</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Aquiles ≤ límite (0 cuadrados)', 'Achilles ≤ limit (0 squares)')}</div><div class="kpi-value mono">${achList.length} <span style="font-size:0.78rem;color:var(--diff-text);">(maxSqRun = ${sim.achilles.maxSqRun})</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Acarreo Aquiles c̄_Ach', 'Achilles Carry c̄_Ach')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${sim.achilles.carryRate.toFixed(4)} <span style="font-size:0.75rem;color:var(--muted);">(∞: 0.5000)</span></div></div>
+      `;
+
+      document.getElementById('m2-pow-chips').innerHTML = sim.samplePow.map(v => {
+        const r = Math.round(Math.sqrt(v));
+        const isSq = r * r === v;
+        return `<span class="term-chip ${isSq ? 'hi' : ''}">${v}${isSq ? ' = ' + r + '²' : ''}</span>`;
+      }).join('');
+
+      document.getElementById('m2-ach-chips').innerHTML = sim.sampleAch.map(v =>
+        `<span class="term-chip ok">${v}</span>`
+      ).join('');
+
+      document.getElementById('m2-bg-table').innerHTML = `
+        <thead>
+          <tr><th>N</th><th>a<sub>N</sub></th><th>δ<sub>□</sub>(N)</th><th>BG 2nd</th><th>c̄<sub>pow</sub></th><th>(1−BG)/2</th><th>ρ<sub>1</sub>(r)</th></tr>
+        </thead>
+        <tbody>
+          ${BG_TABLE.map(r => `
+            <tr${r.N === '∞' ? ' style="font-weight:700;background:var(--accent-soft);"' : ''}>
+              <td>${r.N}</td><td>${r.aN}</td><td>${r.sqEmp}</td><td>${r.sqBg}</td><td>${r.cEmp}</td><td>${r.cPred}</td><td>${r.ac1}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      drawModel2Hist(powList, achList, empDelta);
+      drawModel2Bars(sim.powerful.carryRate, bgCarryPred, sim.achilles.carryRate, powList.length, achList.length);
+    }
+
+    function drawModel2Hist(powList, achList, empDelta) {
+      const canvas = document.getElementById('canvas-p13-m2-hist');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const BINS = 10;
+      const powBins = new Array(BINS).fill(0);
+      const achBins = new Array(BINS).fill(0);
+      let powZero = 0;
+
+      powList.forEach(n => {
+        const r = Math.round(Math.sqrt(n));
+        if (r * r === n) powZero++;
+        else {
+          const frac = Math.sqrt(n) - Math.floor(Math.sqrt(n));
+          powBins[Math.min(BINS - 1, Math.floor(frac * BINS))]++;
+        }
+      });
+      achList.forEach(n => {
+        const frac = Math.sqrt(n) - Math.floor(Math.sqrt(n));
+        achBins[Math.min(BINS - 1, Math.floor(frac * BINS))]++;
+      });
+
+      const powZeroFrac = powZero / powList.length;
+      const powFracs = powBins.map(c => c / powList.length);
+      const achFracs = achBins.map(c => c / Math.max(1, achList.length));
+      const maxVal = Math.max(powZeroFrac, ...powFracs, ...achFracs, 0.55);
+
+      const padL = 44, padR = 14, padT = 28, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const toY = v => padT + plotH * (1 - v / maxVal);
+
+      // Grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const v = (maxVal * i) / 5;
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText((v * 100).toFixed(0) + '%', 4, y + 3);
+      }
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(
+        t('Distribución de {√a} en [0, 1): Masa δ_□ vs Uniforme', '{√a} distribution on [0, 1): δ_□ Dirac mass vs Uniform'),
+        padL, 17
+      );
+
+      // 11 slots: slot 0 = exact x=0 Dirac spike, slots 1..10 = bins (0, 0.1]..[0.9, 1)
+      const slots = BINS + 1;
+      const slotW = plotW / slots;
+
+      // Uniform reference lines: 1/BINS for Achilles, (1 - empDelta)/BINS for non-square powerful
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(padL + slotW, toY(1 / BINS)); ctx.lineTo(w - padR, toY(1 / BINS)); ctx.stroke();
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(padL + slotW, toY((1 - empDelta) / BINS)); ctx.lineTo(w - padR, toY((1 - empDelta) / BINS)); ctx.stroke();
+      ctx.restore();
+
+      // Slot 0: Dirac mass at x = 0 (squares in powerful)
+      const x0 = padL + 4;
+      const bw0 = Math.max(10, slotW - 8);
+      const y0 = toY(powZeroFrac);
+      ctx.fillStyle = pal.amber;
+      ctx.fillRect(x0, y0, bw0, toY(0) - y0);
+      ctx.fillStyle = pal.text; ctx.font = '700 9.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText((powZeroFrac * 100).toFixed(1) + '%', x0 + bw0 / 2, y0 - 4);
+      ctx.fillStyle = pal.amber;
+      ctx.fillText('x=0', x0 + bw0 / 2, h - 12);
+
+      // Slots 1..10: paired bars (blue = non-sq powerful, green = Achilles)
+      for (let b = 0; b < BINS; b++) {
+        const sx = padL + (b + 1) * slotW + 2;
+        const halfW = Math.max(4, (slotW - 6) / 2);
+
+        const yP = toY(powFracs[b]);
+        ctx.fillStyle = pal.blue;
+        ctx.fillRect(sx, yP, halfW, toY(0) - yP);
+
+        const yA = toY(achFracs[b]);
+        ctx.fillStyle = pal.green;
+        ctx.fillRect(sx + halfW + 1, yA, halfW, toY(0) - yA);
+
+        ctx.fillStyle = pal.muted; ctx.font = '600 9px ui-monospace, monospace';
+        ctx.fillText(`.${b}`, sx + halfW, h - 12);
+      }
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+    }
+
+    function drawModel2Bars(powRate, bgPred, achRate, powN, achN) {
+      const canvas = document.getElementById('canvas-p13-m2-bars');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 44, padR = 16, padT = 30, padB = 46;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = 0.62;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let v = 0; v <= 0.601; v += 0.1) {
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(v.toFixed(1), 8, y + 3);
+      }
+
+      // Dashed theoretical horizontal ceilings
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.purple; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, toY(CARRY_POW_INF)); ctx.lineTo(w - padR, toY(CARRY_POW_INF)); ctx.stroke();
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0.5)); ctx.lineTo(w - padR, toY(0.5)); ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(
+        t('Dicotomía de Tasa de Acarreo Modelo A (c_k = 1)', 'Model A Carry-1 Rate Dichotomy'),
+        padL, 17
+      );
+
+      const bars = [
+        { lbl: t(`Pow emp\n(N=${powN})`, `Pow emp\n(N=${powN})`), val: powRate, col: pal.blue },
+        { lbl: 'BG 2nd\n(1−δ(N))/2', val: bgPred, col: pal.amber },
+        { lbl: 'Pow ∞\n(1−δ□)/2', val: CARRY_POW_INF, col: pal.purple },
+        { lbl: t(`Ach emp\n(N=${achN})`, `Ach emp\n(N=${achN})`), val: achRate, col: pal.green },
+        { lbl: 'Ach ∞\n1/2', val: 0.5, col: pal.purple }
+      ];
+
+      const step = plotW / bars.length;
+      const bw = Math.min(54, step * 0.62);
+      bars.forEach((b, i) => {
+        const cx = padL + i * step + step / 2;
+        const y = toY(b.val);
+        ctx.fillStyle = b.col;
+        ctx.fillRect(cx - bw / 2, y, bw, toY(0) - y);
+        ctx.fillStyle = pal.text; ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.val.toFixed(4), cx, y - 5);
+        const lines = b.lbl.split('\n');
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(lines[0], cx, h - 24);
+        if (lines[1]) ctx.fillText(lines[1], cx, h - 11);
+      });
+      ctx.textAlign = 'left';
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+    }
+
+    document.getElementById('m2-lim').addEventListener('input', renderModel2);
+    document.querySelectorAll('#m2-presets button').forEach(b => {
+      b.addEventListener('click', () => {
+        document.getElementById('m2-lim').value = b.getAttribute('data-lim');
+        renderModel2();
+      });
+    });
+
+    /* ==================== MODEL 3: THE 8a^2 TRAP & FREEZE-BRIDGE CUTOFFS ==================== */
+    function powerfulInRange(lo, hi) {
+      // Exact generation via a^2 * b^3 (b squarefree)
+      const set = new Map();
+      const bMax = Math.ceil(Math.cbrt(hi)) + 2;
+      const isSqf = new Uint8Array(bMax + 1).fill(1);
+      isSqf[0] = 0;
+      for (let p = 2; p * p <= bMax; p++) {
+        const p2 = p * p;
+        for (let k = p2; k <= bMax; k += p2) isSqf[k] = 0;
+      }
+      for (let b = 1; b <= bMax; b++) {
+        if (!isSqf[b]) continue;
+        const b3 = b * b * b;
+        if (b3 > hi) break;
+        const aLo = Math.max(1, Math.ceil(Math.sqrt(lo / b3)));
+        const aHi = Math.floor(Math.sqrt(hi / b3));
+        for (let a = aLo; a <= aHi; a++) {
+          const val = a * a * b3;
+          if (val >= lo && val <= hi) {
+            set.set(val, { val, a, b, isSq: b === 1, is8a2: b === 2 });
+          }
+        }
+      }
+      return Array.from(set.values()).sort((u, v) => u.val - v.val);
+    }
+
+    // Precompute the first 12 consecutive 3-runs of powerful squares for the live catalog
+    const RUN3_CATALOG = [];
+    {
+      for (let m = 1; m <= 250 && RUN3_CATALOG.length < 12; m++) {
+        const items = powerfulInRange(m * m, (m + 3) * (m + 3));
+        const idx0 = items.findIndex(it => it.val === m * m);
+        if (idx0 >= 0 && idx0 + 2 < items.length &&
+            items[idx0 + 1].val === (m + 1) * (m + 1) &&
+            items[idx0 + 2].val === (m + 2) * (m + 2)) {
+          const stopper = items[idx0 + 3];
+          RUN3_CATALOG.push({ m, triple: [m * m, (m + 1) * (m + 1), (m + 2) * (m + 2)], stopper });
+        }
+      }
+    }
+
+    function renderModel3() {
+      const m = parseInt(document.getElementById('m3-m').value, 10);
+      const lo = m * m;
+      const hi = (m + 3) * (m + 3);
+      document.getElementById('m3-m-val').textContent = `m = ${m} · [${fmtInt(lo)}, ${fmtInt(hi)}]`;
+
+      document.querySelectorAll('#m3-presets button[data-m]').forEach(b => {
+        b.classList.toggle('active', parseInt(b.getAttribute('data-m'), 10) === m);
+      });
+
+      const items = powerfulInRange(lo, hi);
+      const sqrt8 = Math.SQRT2 * 2;
+      const aMin = Math.floor(m / sqrt8) + 1;
+      const aMax = Math.ceil((m + 3) / sqrt8) - 1;
+      const trappedA = [];
+      for (let a = aMin; a <= aMax; a++) {
+        const v = 8 * a * a;
+        if (v > lo && v < hi) trappedA.push({ a, v });
+      }
+
+      // Count how many consecutive squares start at m^2 inside items
+      let runLen = 0;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].isSq) runLen++;
+        else break;
+      }
+
+      document.getElementById('m3-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Ventana de 4 cuadrados', '4-Square Window')}</div><div class="kpi-value mono">[${fmtInt(lo)}, ${fmtInt(hi)}]</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Intervalo (m/√8, (m+3)/√8)', 'Interval (m/√8, (m+3)/√8)')}</div><div class="kpi-value mono">(${(m / sqrt8).toFixed(2)}, ${((m + 3) / sqrt8).toFixed(2)})</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Cuña atrapada 8a² (siempre ≥ 1)', 'Trapped 8a² wedge (always ≥ 1)')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${trappedA.map(x => `8·${x.a}²=${fmtInt(x.v)}`).join(', ')}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Racha de cuadrados desde m²', 'Square run from m²')}</div><div class="kpi-value mono" style="color:${runLen === 3 ? 'var(--diff-text)' : 'var(--accent)'}">${runLen} / 3 max</div></div>
+      `;
+
+      const vBox = document.getElementById('m3-verdict');
+      vBox.className = 'verdict-box ' + (runLen === 3 ? 'lock' : 'trap');
+      const trapStr = trappedA.map(x => `8 × ${x.a}² = ${fmtInt(x.v)}`).join(t(' y ', ' and '));
+      vBox.innerHTML = runLen === 3
+        ? `<h4>★ ${t(`¡Trío consecutivo exacto (${fmtInt(lo)}, ${fmtInt((m + 1) ** 2)}, ${fmtInt((m + 2) ** 2)})!`, `Exact 3-run attained: (${fmtInt(lo)}, ${fmtInt((m + 1) ** 2)}, ${fmtInt((m + 2) ** 2)})!`)}</h4>
+           <p>${t(`Entre ${fmtInt((m + 2) ** 2)} y el cuarto cuadrado ${fmtInt(hi)}, la trampa 8a² inserta obligatoriamente ${trapStr} (v₂ impar ⇒ no cuadrado), impidiendo alcanzar racha 4.`, `Between ${fmtInt((m + 2) ** 2)} and the fourth square ${fmtInt(hi)}, the 8a² trap inevitably injects ${trapStr} (odd 2-adic valuation ⇒ non-square), blocking any run of length 4.`)}</p>`
+        : `<h4>${t(`Racha bloqueada en longitud ${runLen} dentro de [${fmtInt(lo)}, ${fmtInt(hi)}]`, `Run blocked at length ${runLen} inside [${fmtInt(lo)}, ${fmtInt(hi)}]`)}</h4>
+           <p>${t(`El intervalo (m/√8, (m+3)/√8) mide siempre 3√2/4 ≈ 1.0607 > 1, atrapando ${trapStr}. Además hay ${items.length - 4} poderosos no cuadrados en total dentro de la ventana.`, `The interval (m/√8, (m+3)/√8) always has width 3√2/4 ≈ 1.0607 > 1, trapping ${trapStr}. Overall ${items.length - 4} non-square powerful numbers fall strictly inside the window.`)}</p>`;
+
+      document.getElementById('m3-window-chips').innerHTML = items.map(it => {
+        if (it.isSq) return `<span class="term-chip ok">${fmtInt(it.val)} = ${it.a}²</span>`;
+        if (it.is8a2) return `<span class="term-chip hi">${fmtInt(it.val)} = 8·${it.a}² ★</span>`;
+        return `<span class="term-chip">${fmtInt(it.val)} = ${it.a}²·${it.b}³</span>`;
+      }).join('');
+
+      document.getElementById('m3-run3-table').innerHTML = `
+        <thead>
+          <tr><th>#</th><th>m</th><th>${t('Trío de cuadrados', 'Consecutive 3-run')}</th><th>${t('Tope inmediato', 'Immediate stopper')}</th></tr>
+        </thead>
+        <tbody>
+          ${RUN3_CATALOG.map((row, idx) => `
+            <tr class="clickable${row.m === m ? ' selected-row' : ''}" data-run-m="${row.m}">
+              <td>${idx + 1}</td>
+              <td>${row.m}</td>
+              <td>(${row.triple.map(fmtInt).join(', ')})</td>
+              <td><span class="status-pill ${row.stopper.is8a2 ? 'warn' : 'theory'}">${fmtInt(row.stopper.val)} = ${row.stopper.is8a2 ? `8·${row.stopper.a}²` : `${row.stopper.a}²·${row.stopper.b}³`}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      document.querySelectorAll('#m3-run3-table tr[data-run-m]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          document.getElementById('m3-m').value = tr.getAttribute('data-run-m');
+          renderModel3();
+        });
+      });
+
+      drawModel3Trap(m, items, trappedA);
+      drawModel3AC();
+    }
+
+    function drawModel3Trap(m, items, trappedA) {
+      const canvas = document.getElementById('canvas-p13-m3-trap');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 26, padR = 26;
+      const span = 3.5; // [m - 0.25, m + 3.25]
+      const xMin = m - 0.25;
+      const toX = r => padL + ((r - xMin) / span) * (w - padL - padR);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(
+        t(`Escala √x en [m, m+3] = [${m}, ${m + 3}] · paso de trampa √8 ≈ 2.8284 < 3`, `√x-scale on [m, m+3] = [${m}, ${m + 3}] · trap spacing √8 ≈ 2.8284 < 3`),
+        16, 18
+      );
+
+      // Highlight open window (m, m+3)
+      const wx1 = toX(m), wx2 = toX(m + 3);
+      ctx.fillStyle = pal.blueFill;
+      ctx.fillRect(wx1, 42, wx2 - wx1, 130);
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 1.4;
+      ctx.strokeRect(wx1, 42, wx2 - wx1, 130);
+
+      // Track 1: Squares m, m+1, m+2, m+3
+      const ySq = 80;
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padL, ySq); ctx.lineTo(w - padR, ySq); ctx.stroke();
+
+      for (let j = 0; j <= 3; j++) {
+        const x = toX(m + j);
+        ctx.fillStyle = pal.blue;
+        ctx.beginPath(); ctx.arc(x, ySq, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.text; ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${m + j}`, x, ySq - 13);
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(`${fmtInt((m + j) ** 2)}`, x, ySq + 18);
+      }
+
+      // Track 2: 8a^2 ruler (spacing 2*sqrt(2)) and other a*b^(3/2)
+      const yTr = 140;
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(padL, yTr); ctx.lineTo(w - padR, yTr); ctx.stroke();
+
+      const sqrt8 = 2 * Math.SQRT2;
+      const aStart = Math.max(1, Math.floor(xMin / sqrt8));
+      const aEnd = Math.ceil((xMin + span) / sqrt8);
+      for (let a = aStart; a <= aEnd; a++) {
+        const r = a * sqrt8;
+        if (r < xMin || r > xMin + span) continue;
+        const x = toX(r);
+        const inside = r > m && r < m + 3;
+        ctx.fillStyle = inside ? pal.amber : pal.muted;
+        ctx.beginPath(); ctx.arc(x, yTr, inside ? 7.5 : 4.5, 0, Math.PI * 2); ctx.fill();
+        if (inside) {
+          ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(x, ySq + 6); ctx.lineTo(x, yTr - 7); ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = pal.amber; ctx.font = '700 10.5px ui-monospace, monospace';
+          ctx.fillText(`8·${a}²=${fmtInt(8 * a * a)}`, x, yTr + 20);
+        }
+      }
+
+      // Other non-square powerful a^2*b^3 (b >= 3)
+      items.filter(it => !it.isSq && !it.is8a2).forEach(it => {
+        const x = toX(Math.sqrt(it.val));
+        ctx.fillStyle = pal.purple;
+        ctx.beginPath(); ctx.arc(x, yTr, 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Track 3: Ruler comparison graphic at bottom (width 3 vs spacing 2*sqrt(2))
+      const yComp = 218;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = pal.text; ctx.font = '700 10.5px ui-monospace, monospace';
+      ctx.fillText(t('Comparación de anchos en escala √x:', 'Width comparison on the √x line:'), 18, yComp - 14);
+
+      const barMaxW = w - 165;
+      // Width 3 bar
+      ctx.fillStyle = pal.blue;
+      ctx.fillRect(18, yComp, barMaxW, 16);
+      ctx.fillStyle = '#ffffff'; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText(t('Ventana de 4 cuadrados = 3.0000', '4-square window = 3.0000'), 26, yComp + 11.5);
+
+      // Spacing 2*sqrt(2) bar
+      const w8 = barMaxW * (sqrt8 / 3);
+      ctx.fillStyle = pal.amber;
+      ctx.fillRect(18, yComp + 24, w8, 16);
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText('√8 = 2√2 = 2.8284 < 3', 26, yComp + 35.5);
+
+      ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillText(`Δ = +${(3 - sqrt8).toFixed(4)}`, 24 + w8, yComp + 35.5);
+    }
+
+    function drawModel3AC() {
+      const canvas = document.getElementById('canvas-p13-m3-ac');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 16, padT = 30, padB = 36;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const minY = -0.05, maxY = 0.54;
+      const toY = v => padT + plotH * (1 - (v - minY) / (maxY - minY));
+
+      // Grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let v = 0; v <= 0.501; v += 0.1) {
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillText(v.toFixed(1), 10, y + 3);
+      }
+
+      // Highlight h >= 4 zero cutoff zone
+      const step = plotW / FREEZE_AC_DATA.length;
+      const cutX = padL + 3 * step;
+      ctx.fillStyle = pal.greenFill;
+      ctx.fillRect(cutX, padT, w - padR - cutX, toY(0) - padT);
+      ctx.fillStyle = pal.green; ctx.font = '700 10px ui-monospace, monospace';
+      ctx.fillText(t('CORTE EXACTO: ρ_h(r) = 0 (h ≥ 4)', 'EXACT CUTOFF: ρ_h(r) = 0 (h ≥ 4)'), cutX + 6, padT + 14);
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillText(t('Autocorrelación de restos ρ_h(r): Corte en lag 4', 'Remainder autocorrelation ρ_h(r): Lag-4 cutoff'), padL, 17);
+
+      const yZero = toY(0);
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(w - padR, yZero); ctx.stroke();
+
+      // Grouped bars per lag h = 1..6
+      const bw = Math.max(7, Math.min(16, (step - 12) / 3));
+      FREEZE_AC_DATA.forEach((d, idx) => {
+        const gx = padL + idx * step + (step - 3 * bw - 4) / 2;
+        const drawBar = (x, val, col) => {
+          const y = toY(val);
+          ctx.fillStyle = col;
+          if (val >= 0) ctx.fillRect(x, y, bw, yZero - y);
+          else ctx.fillRect(x, yZero, bw, y - yZero);
+        };
+        drawBar(gx, d.emp, pal.blue);
+        drawBar(gx + bw + 2, d.freezeInf, pal.green);
+        drawBar(gx + 2 * bw + 4, d.geom, pal.muted);
+
+        ctx.fillStyle = d.lag >= 4 ? pal.green : pal.text;
+        ctx.font = '700 10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`h=${d.lag}`, padL + idx * step + step / 2, h - 12);
+      });
+      ctx.textAlign = 'left';
+    }
+
+    document.getElementById('m3-m').addEventListener('input', renderModel3);
+    document.querySelectorAll('#m3-presets button[data-m]').forEach(b => {
+      b.addEventListener('click', () => {
+        document.getElementById('m3-m').value = b.getAttribute('data-m');
+        renderModel3();
+      });
+    });
+    document.getElementById('m3-next-run3').addEventListener('click', () => {
+      const curM = parseInt(document.getElementById('m3-m').value, 10);
+      const next = RUN3_CATALOG.find(r => r.m > curM && r.m <= 120) || RUN3_CATALOG[0];
+      document.getElementById('m3-m').value = String(next.m);
+      renderModel3();
+    });
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') renderModel2();
+      else if (activeTab === 't3') renderModel3();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        const tBtn = document.getElementById('m1-toggle-triple');
+        tBtn.textContent = showTriple
+          ? t('✓ Mostrar Control Triple √(p_k p_{k+1} p_{k+2})', '✓ Show Triple-Product Control √(p_k p_{k+1} p_{k+2})')
+          : t('○ Mostrar Control Triple √(p_k p_{k+1} p_{k+2})', '○ Show Triple-Product Control √(p_k p_{k+1} p_{k+2})');
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderModel1();
+    renderModel2();
+    renderModel3();
+  </script>
+</body>
+</html>

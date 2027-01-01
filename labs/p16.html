@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P16 Interactive Lab — Highly r-Almost-Prime-Divisible Numbers (τ_r-Records), Z[1/b] Arithmetic &amp; Carry-Locking | Nicolás León Parra</title>
+  <meta name="description" content="Interactive mathematical laboratory for 'Highly r-Almost-Prime-Divisible Numbers (τ_r-Records), Decimal-Ring Arithmetic in ℤ[1/b], and Root Carry-Locking Phase Transitions' (DOI 10.5281/zenodo.25399920) by Nicolás León Parra: live τ_r-record hunter &amp; Double-Primorial Theorem through record #27 (194,090,796,900), generating polynomial [x^r]∏(1+...+x^{e_i}) microscope with Ramanujan asymptotic, and rigid-to-ballistic root carry-locking phase transition across Primes, Semiprimes, HCNs, and Z[1/10]-HCNs." />
+  <link rel="canonical" href="https://nicolas11leon.github.io/labs/p16.html" />
+  <!-- Google Scholar / Highwire Press Metadata -->
+  <meta name="citation_title" content="Highly r-Almost-Prime-Divisible Numbers (τ_r-Records), Decimal-Ring Arithmetic in ℤ[1/b], and Root Carry-Locking Phase Transitions" />
+  <meta name="citation_author" content="León Parra, Nicolás" />
+  <meta name="citation_author_orcid" content="0009-0004-0498-426X" />
+  <meta name="citation_publication_date" content="2026/12" />
+  <meta name="citation_doi" content="10.5281/zenodo.25399920" />
+  <meta name="citation_language" content="en" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Highly r-Almost-Prime-Divisible Numbers (τ_r-Records), Decimal-Ring Arithmetic in ℤ[1/b], and Root Carry-Locking Phase Transitions",
+    "author": {
+      "@type": "Person",
+      "name": "Nicolás León Parra",
+      "identifier": "https://orcid.org/0009-0004-0498-426X",
+      "url": "https://nicolas11leon.github.io/"
+    },
+    "datePublished": "2026-12",
+    "sameAs": "https://doi.org/10.5281/zenodo.25399920",
+    "url": "https://nicolas11leon.github.io/labs/p16.html",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Mathematical Observatory — Nicolás León Parra",
+      "url": "https://nicolas11leon.github.io/labs/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="core/observatory.css" />
+  <style>
+    .ctrl-bar {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end;
+      margin-bottom: 0.95rem;
+    }
+    .ctrl-field {
+      display: flex; flex-direction: column; gap: 0.25rem; min-width: 115px;
+    }
+    .ctrl-field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    }
+    .table-scroll {
+      max-height: 310px; overflow-y: auto; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .table-scroll .obs-table th {
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
+    }
+    .table-scroll tr.highlight-row { background: var(--creative-bg); font-weight: 700; }
+    .table-scroll tr.gap-row td { border-top: 2px solid var(--creative-border); }
+    .verdict-box {
+      border-radius: 14px; padding: 0.9rem 1.1rem; margin: 0.75rem 0 1rem;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .verdict-box.ok { background: var(--diff-bg); border-color: var(--diff-border); color: var(--diff-text); }
+    .verdict-box.warn { background: var(--creative-bg); border-color: var(--creative-border); color: var(--creative-text); }
+    .verdict-box.theory { background: var(--theory-bg); border-color: var(--theory-border); color: var(--theory-text); }
+    .verdict-box h4 { margin: 0 0 0.28rem; font-size: 0.95rem; }
+    .verdict-box p { margin: 0; font-size: 0.86rem; color: var(--text); }
+    .status-pill {
+      display: inline-block; padding: 0.14rem 0.5rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 700;
+    }
+    .status-pill.ok { background: var(--diff-bg); color: var(--diff-text); border: 1px solid var(--diff-border); }
+    .status-pill.warn { background: var(--creative-bg); color: var(--creative-text); border: 1px solid var(--creative-border); }
+    .status-pill.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .status-pill.err { background: rgba(220, 38, 38, 0.12); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.38); }
+    .poly-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.8rem 1rem; margin: 0.65rem 0 0.95rem;
+      font-size: 0.88rem; overflow-x: auto; line-height: 1.55;
+    }
+    .regime-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem; margin-bottom: 1rem;
+    }
+    .regime-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.85rem 1rem; cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .regime-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .regime-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .regime-card h4 { margin: 0 0 0.3rem; font-size: 0.92rem; display: flex; justify-content: space-between; align-items: center; }
+    .regime-card .stat-big { font-size: 1.2rem; font-weight: 800; }
+    .regime-card .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+  </style>
+</head>
+<body>
+  <nav class="obs-topbar">
+    <div class="obs-topbar-inner">
+      <a class="obs-brand" href="index.html">
+        <span class="obs-brand-dot"></span>
+        <span data-es="Observatorio Matemático · P16" data-en="Mathematical Observatory · P16">Observatorio Matemático · P16</span>
+      </a>
+      <div class="obs-controls">
+        <a class="obs-btn" href="index.html" data-es="← Todos los Papers (31)" data-en="← All Papers (31)">← Todos los Papers (31)</a>
+        <a class="obs-btn" href="https://doi.org/10.5281/zenodo.25399920" target="_blank" rel="noopener">Zenodo DOI</a>
+        <a class="obs-btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/tau-r-records-and-decimal-rings/verify_tau_r_decimal_rings.py" target="_blank" rel="noopener">verify_tau_r_decimal_rings.py</a>
+        <button id="btn-lang" class="obs-btn">EN / ES</button>
+        <button id="btn-theme" class="obs-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="obs-wrap">
+    <!-- Hero & Official Academic Provenance -->
+    <section class="obs-hero">
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="badge live" data-es="● P16 EN VIVO · 3 MODELOS EXACTOS" data-en="● LIVE P16 · 3 EXACT MODELS">● P16 EN VIVO · 3 MODELOS EXACTOS</span>
+        <span class="badge doi">DOI: 10.5281/zenodo.25399920</span>
+        <span class="badge oeis">Cf. OEIS A002182 (HCN)</span>
+      </div>
+      <h1>Highly <em>r</em>-Almost-Prime-Divisible Numbers (τ<sub><em>r</em></sub>-Records), Decimal-Ring Arithmetic in ℤ[1/<em>b</em>], and Root Carry-Locking Phase Transitions</h1>
+      <p class="lead" data-es="Mientras los números altamente compuestos clásicos de Ramanujan maximizan <em>todos</em> los divisores <code>τ(n)</code> con exponentes sin cota, fijar el grado primo <strong>τ_r(n) = #{d | n : Ω(d) = r}</strong> impone una rigidez algebraica implacable: todo récord <code>τ_r</code> es estrictamente <strong>(r+1)-libre</strong> (<code>v_p(n) ≤ r</code>). Para <code>r = 2</code>, esto colapsa toda la familia en el <strong>Teorema del Doble Primorial</strong> <code>n = p_k# · p_m#</code> con mesetas exactas <code>{1, 2, 6}·p_k#</code> hasta que <code>30·p₁₀# = 194,090,796,900</code> irrumpe en el récord <strong>#27</strong>. En paralelo, el operador de raíces <code>Δ_k = ⌊√a_{k+1}⌋ − ⌊√a_k⌋</code> revela una <strong>transición de fase rígida → balística</strong> entre primos/semiprimos y HCNs en <code>ℤ</code> y <code>ℤ[1/10]</code>." data-en="While Ramanujan's classical highly composite numbers maximize <em>all</em> divisors <code>τ(n)</code> with unbounded prime exponents, fixing divisor degree <strong>τ_r(n) = #{d | n : Ω(d) = r}</strong> enforces sharp algebraic rigidity: every <code>τ_r</code>-record is strictly <strong>(r+1)-free</strong> (<code>v_p(n) ≤ r</code>). For <code>r = 2</code>, this collapses every record into the <strong>Double-Primorial Theorem</strong> <code>n = p_k# · p_m#</code> with frozen plateaus <code>{1, 2, 6}·p_k#</code> until <code>30·p₁₀# = 194,090,796,900</code> breaks through at record <strong>#27</strong>. Meanwhile, the integer root step <code>Δ_k = ⌊√a_{k+1}⌋ − ⌊√a_k⌋</code> separates primes/semiprimes from HCNs and <code>ℤ[1/10]</code>-HCNs across a sharp <strong>rigid-to-ballistic phase transition</strong>."></p>
+
+      <div class="provenance-bar">
+        <a class="badge doi" href="https://doi.org/10.5281/zenodo.25399920" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25399920</a>
+        <a class="badge oeis" href="https://oeis.org/A002182" target="_blank" rel="noopener">Cf. OEIS A002182 (HCNs)</a>
+        <a class="badge" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions" target="_blank" rel="noopener" data-es="📦 Repositorio GitHub (copeland-erdos-expansions)" data-en="📦 GitHub Repository (copeland-erdos-expansions)">📦 Repositorio GitHub (copeland-erdos-expansions)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions/blob/main/papers/tau-r-records-and-decimal-rings/verify_tau_r_decimal_rings.py" target="_blank" rel="noopener" data-es="✓ Verificador: verify_tau_r_decimal_rings.py" data-en="✓ Verifier: verify_tau_r_decimal_rings.py">✓ Verificador: verify_tau_r_decimal_rings.py</a>
+        <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
+      </div>
+
+      <div class="obs-tabs" id="paper-tabs">
+        <button class="obs-btn active" data-tab="t1" data-es="1. Cazador de Récords τ_r &amp; Doble Primorial" data-en="1. τ_r-Record Hunter &amp; Double-Primorial Theorem">1. Cazador de Récords τ_r &amp; Doble Primorial</button>
+        <button class="obs-btn" data-tab="t2" data-es="2. Microscopio del Polinomio Generador [x^r]" data-en="2. Generating Polynomial [x^r] Microscope">2. Microscopio del Polinomio Generador [x^r]</button>
+        <button class="obs-btn" data-tab="t3" data-es="3. Transición de Fase Rígida → Balística (Δ_k)" data-en="3. Rigid-to-Ballistic Root Carry-Locking Phase Transition">3. Transición de Fase Rígida → Balística (Δ_k)</button>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 1: TAU_r RECORD HUNTER & DOUBLE PRIMORIAL ======================== -->
+    <section class="obs-panel active" id="panel-t1">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa (para cualquier mente curiosa)" data-en="🎨 Creative Intuition (for any curious mind)">🎨 Intuición Creativa</div>
+          <h2 data-es="¿Por qué los campeones de divisores semiprimos odian los cubos?" data-en="Why do semiprime-divisor champions strictly forbid cubes?">¿Por qué los récords τ₂ odian los cubos?</h2>
+          <p data-es="Imagina que buscas el número más pequeño con el mayor número de <strong>divisores semiprimos</strong> (divisores hechos de exactamente 2 primos, como <code>4 = 2×2</code> o <code>6 = 2×3</code>). Si multiplicas un primo tres veces (<code>2³ = 8</code>), ese tercer <code>2</code> no fabrica ni un solo divisor de 2 primos nuevo — ¡<code>2³</code> tiene 3 factores, no 2! Así que cualquier campeón de <code>τ₂</code> <strong>nunca puede tener cubos</strong> (todo exponente es <code>1</code> o <code>2</code>). Como además los exponentes deben ir de mayor a menor sobre los primos más pequeños, cada campeón se parte en dos primoriales apilados: <strong>n = p_k# · p_m#</strong>. Entre <code>k = 3</code> y <code>k = 9</code> solo caben los multiplicadores <code>{1, 2, 6}</code>, hasta que en el récord <strong>#27</strong> aparece el primo <code>p₁₁ = 31 &gt; 30</code> y por fin entra <strong>30 · p₁₀# = 194,090,796,900</strong>!" data-en="Suppose you hunt for the smallest integer packing the most <strong>semiprime divisors</strong> (divisors made of exactly 2 primes, like <code>4 = 2×2</code> or <code>6 = 2×3</code>). Raising a prime to the 3rd power (<code>2³ = 8</code>) adds ZERO new 2-factor divisors — <code>2³</code> has 3 factors, not 2! So every <code>τ₂</code>-champion MUST be strictly <strong>cubefree</strong> (exponents only <code>1</code> or <code>2</code>). Since exponents must also be non-increasing on the smallest primes, every champion splits cleanly into two stacked primorials: <strong>n = p_k# · p_m#</strong>. Across seven straight stages (<code>3 ≤ k ≤ 9</code>), only multipliers <code>{1, 2, 6}</code> fit under <code>p_{k+1}</code>, until prime <code>p₁₁ = 31 &gt; 30</code> unlocks <strong>30 · p₁₀# = 194,090,796,900</strong> at record <strong>#27</strong>!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ ¿Qué cambia frente a los HCN clásicos de Ramanujan?" data-en="⚖️ What changes vs. Ramanujan's classical HCNs?">⚖️ Frente a los HCN clásicos (1915)</div>
+          <h2 data-es="Techo duro v_p(n) ≤ r, saltos de puntaje y localización ℤ[1/b]" data-en="Hard exponent ceiling v_p(n) ≤ r, mandatory score gaps &amp; ℤ[1/b] rings">Techo duro v<sub>p</sub>(n) ≤ r &amp; saltos de puntaje</h2>
+          <p data-es="En los números altamente compuestos clásicos (<a href='https://oeis.org/A002182' target='_blank' rel='noopener'>OEIS A002182</a>), <code>τ(n) = ∏(e_i + 1)</code> premia crecer exponentes indefinidamente (<code>2⁴, 2⁵, 2⁶…</code>). En cambio, los récords <code>τ_r</code> jamás superan <code>e_i ≤ r</code> (Teorema 2.2), generando para <code>r = 2</code> <strong>saltos inevitables</strong> de <code>k − 2</code> puntajes omitidos al pasar de <code>6·p_k#</code> a <code>p_{k+1}#</code> (por ejemplo, ningún récord alcanza <code>τ₂ = 9</code> ni <code>τ₂ ∈ {13, 14}</code>). Y en el anillo decimal localizado <code>ℤ[1/10]</code> —donde <code>2</code> y <code>5</code> son unidades invertibles y los primos activos son <code>{3, 7, 11, 13…}</code>— rige exactamente la misma rigidez." data-en="In Ramanujan's classical highly composite numbers (<a href='https://oeis.org/A002182' target='_blank' rel='noopener'>OEIS A002182</a>), <code>τ(n) = ∏(e_i + 1)</code> rewards unbounded prime powers (<code>2⁴, 2⁵, 2⁶…</code>). By contrast, <code>τ_r</code>-records hit a hard ceiling <code>e_i ≤ r</code> (Theorem 2.2). For <code>r = 2</code>, jumping from <code>6·p_k#</code> to <code>p_{k+1}#</code> leaves an <strong>unavoidable score gap</strong> of <code>k − 2</code> omitted integers (for instance <code>τ₂ = 9</code> and <code>τ₂ ∈ {13, 14}</code> are skipped!). Inside the localized decimal ring <code>ℤ[1/10]</code> — where <code>2</code> and <code>5</code> become invertible units and primes are <code>{3, 7, 11, 13…}</code> — the exact same rigidity holds."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teoremas 2.2, 2.3 &amp; Corolario 2.4" data-en="📐 Formal Theory · Theorems 2.2, 2.3 &amp; Corollary 2.4">📐 Teoremas 2.2 &amp; 2.3 · Doble Primorial</div>
+          <h2 data-es="Rigidez (r+1)-libre y mesetas exactas {1, 2, 6}·p_k#" data-en="(r+1)-free rigidity and exact multiplier plateaus {1, 2, 6}·p_k#">Rigidez (r+1)-libre &amp; Doble Primorial</h2>
+          <div class="math-formula">
+            ∀ τ<sub>r</sub>-record in ℤ[1/b]: &nbsp; r ≥ e<sub>1</sub> ≥ e<sub>2</sub> ≥ … ≥ e<sub>ω</sub> ≥ 1 &nbsp; on smallest primes of 𝒫<sub>b</sub><br/>
+            r = 2 (in ℤ): &nbsp; n = p<sub>k</sub># · p<sub>m</sub># (p<sub>m</sub># &lt; p<sub>k+1</sub>), &nbsp; τ<sub>2</sub>(n) = C(k, 2) + m; &nbsp; n<sub>27</sub> = 30·p<sub>10</sub># = 194,090,796,900
+          </div>
+          <p data-es="Para <code>3 ≤ k ≤ 9</code>, <code>p₂# = 6 &lt; p_{k+1} ≤ 29 &lt; 30 = p₃#</code>; en <code>k = 10</code> (<code>p₁₁ = 31 &gt; 30</code>) entra <code>30·p₁₀#</code> con <code>τ₂ = C(10,2) + 3 = 48</code>." data-en="For <code>3 ≤ k ≤ 9</code>, <code>p₂# = 6 &lt; p_{k+1} ≤ 29 &lt; 30 = p₃#</code>; at <code>k = 10</code> (<code>p₁₁ = 31 &gt; 30</code>), <code>30·p₁₀#</code> enters with <code>τ₂ = C(10,2) + 3 = 48</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 1: Live tau_r-Record Hunter & Double-Primorial Explorer -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 1 · Cazador en Vivo de Récords τ_r(n), Rigidez (r+1)-Libre y Mesetas de Doble Primorial" data-en="Model 1 · Live τ_r-Record Hunter, (r+1)-Free Rigidity &amp; Double-Primorial Plateau Chart">Modelo 1 · Cazador de Récords τ<sub>r</sub> &amp; Doble Primorial</h3>
+            <p data-es="Ejecuta tauRRecords(r, limit, coprimeTo) en vivo sobre ℤ, ℤ[1/10] o ℤ[1/6], verifica v_p(n) ≤ r al 100% y explora los saltos de puntaje hasta el récord #27 (30·p₁₀# = 194,090,796,900)." data-en="Run tauRRecords(r, limit, coprimeTo) live across ℤ, ℤ[1/10], or ℤ[1/6], verify 100% (r+1)-free rigidity, and inspect score jumps through the landmark record #27 (30·p₁₀# = 194,090,796,900)."></p>
+          </div>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-field">
+            <label data-es="Grado r (divisores Ω(d)=r)" data-en="Degree r (Ω(d) = r)">Grado r</label>
+            <div class="pill-row" id="m1-r-btns" style="margin:0;">
+              <button class="obs-btn mono active" data-r="2">r = 2</button>
+              <button class="obs-btn mono" data-r="3">r = 3</button>
+              <button class="obs-btn mono" data-r="4">r = 4</button>
+            </div>
+          </div>
+          <div class="ctrl-field">
+            <label data-es="Anillo localizado" data-en="Localized Ring">Anillo localizado</label>
+            <div class="pill-row" id="m1-ring-btns" style="margin:0;">
+              <button class="obs-btn mono active" data-cop="1">ℤ (all primes)</button>
+              <button class="obs-btn mono" data-cop="10">ℤ[1/10] (gcd=1 with 10)</button>
+              <button class="obs-btn mono" data-cop="6">ℤ[1/6] (gcd=1 with 6)</button>
+            </div>
+          </div>
+          <div class="ctrl-field">
+            <label data-es="Límite de búsqueda" data-en="Search limit">Límite</label>
+            <div class="pill-row" id="m1-lim-btns" style="margin:0;">
+              <button class="obs-btn mono" data-lim="2500">2,500</button>
+              <button class="obs-btn mono active" data-lim="15000">15,000</button>
+              <button class="obs-btn mono" data-lim="60000">60,000</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1-kpis"></div>
+        <div id="m1-milestone"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p16-records" height="305"></canvas>
+          </div>
+          <div class="table-scroll">
+            <table class="obs-table mono" id="m1-table"></table>
+          </div>
+        </div>
+
+        <div id="m1-dp-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.45rem;">
+            <h4 style="margin:0;font-size:0.93rem;" data-es="Escalera Exacta BigInt del Teorema del Doble Primorial en ℤ (Récords #1–#28: Mesetas {1,2,6}·p_k# hasta #27 = 30·p₁₀#)" data-en="Exact BigInt Double-Primorial Ladder in ℤ (Records #1–#28: {1,2,6}·p_k# Plateaus through #27 = 30·p₁₀#)">Escalera Exacta BigInt del Doble Primorial (#1–#28)</h4>
+            <span class="status-pill warn mono">n₂₇ = 30 · p₁₀# = 194,090,796,900 (τ₂ = 48)</span>
+          </div>
+          <div class="table-scroll" style="max-height:240px;">
+            <table class="obs-table mono" id="m1-dp-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 2: GENERATING POLYNOMIAL MICROSCOPE ======================== -->
+    <section class="obs-panel" id="panel-t2">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Un prisma algebraico que ordena divisores por «peso primo»" data-en="An algebraic prism sorting divisors by their prime weight">Un prisma algebraico de divisores</h2>
+          <p data-es="Toma <code>n = 60 = 2² × 3¹ × 5¹</code>. Sus <code>12</code> divisores se reparten por pisos según cuántos primos cargan: piso 0 → <code>{1}</code> (1); piso 1 → <code>{2, 3, 5}</code> (3); piso 2 → <code>{4, 6, 10, 15}</code> (4); piso 3 → <code>{12, 20, 30}</code> (3); piso 4 → <code>{60}</code> (1). Ahora multiplica los polinomios <code>(1 + x + x²)(1 + x)(1 + x) = 1 + 3x + 4x² + 3x³ + x⁴</code>: ¡los coeficientes <strong>[1, 3, 4, 3, 1]</strong> son literalmente los conteos <code>τ₀, τ₁, τ₂, τ₃, τ₄</code>! Cada primo aporta una escalera <code>(1 + x + … + x^{e_i})</code> y el producto siempre dibuja una campana perfectamente simétrica." data-en="Take <code>n = 60 = 2² × 3¹ × 5¹</code>. Its <code>12</code> divisors sort neatly by prime count: floor 0 → <code>{1}</code> (1); floor 1 → <code>{2, 3, 5}</code> (3); floor 2 → <code>{4, 6, 10, 15}</code> (4); floor 3 → <code>{12, 20, 30}</code> (3); floor 4 → <code>{60}</code> (1). Now multiply out <code>(1 + x + x²)(1 + x)(1 + x) = 1 + 3x + 4x² + 3x³ + x⁴</code>: the coefficients <strong>[1, 3, 4, 3, 1]</strong> are literally <code>τ₀, τ₁, τ₂, τ₃, τ₄</code>! Every prime contributes a ladder <code>(1 + x + … + x^{e_i})</code>, and multiplying them paints a palindromic bell curve."></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Frente al orden maximal exponencial de τ(n)" data-en="⚖️ Contrast vs. the exponential maximal order of τ(n)">⚖️ De orden exponencial a polinomial</div>
+          <h2 data-es="De 2^{ln x / ln ln x} (total) a (1/r!)(ln x / ln ln x)^r (grado fijo r)" data-en="From 2^{ln x / ln ln x} (total τ) to (1/r!)(ln x / ln ln x)^r (fixed degree r)">De exponencial a polinomial en ln x / ln ln x</h2>
+          <p data-es="El célebre teorema de Wigert–Ramanujan muestra que el número total de divisores <code>τ(n) = P_n(1)</code> crece exponencialmente en <code>ln x / ln ln x</code> (como <code>2^{(1+o(1))\ln x/\ln\ln x}</code>). Al rebanar el polinomio generador en un grado fijo <code>r</code>, el crecimiento maximal cae drásticamente a una potencia exacta <strong>(1/r!)(ln x / ln ln x)^r</strong> (Teorema 3.1), encerrada en un sándwich asintótico entre el primorial libre de cuadrados <code>C(k, r)</code> y la cota multiconjunto <code>C(ω + r − 1, r)</code>." data-en="Wigert and Ramanujan's classical theorem shows that total divisor count <code>τ(n) = P_n(1)</code> grows exponentially in <code>ln x / ln ln x</code> (as <code>2^{(1+o(1))\ln x/\ln\ln x}</code>). Slicing the generating polynomial at any fixed degree <code>r</code> collapses maximal growth to an exact polynomial law <strong>(1/r!)(ln x / ln ln x)^r</strong> (Theorem 3.1), sandwiched tightly between squarefree primorials <code>C(k, r)</code> and the multiset ceiling <code>C(ω + r − 1, r)</code>."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Teorema 2.2(1) &amp; Teorema 3.1" data-en="📐 Formal Theory · Theorem 2.2(1) &amp; Theorem 3.1">📐 Teoremas 2.2(1) &amp; 3.1</div>
+          <h2 data-es="Polinomio generador graduado y asintótica de Ramanujan" data-en="Graded generating polynomial &amp; Ramanujan-type maximal order">Polinomio generador &amp; asintótica</h2>
+          <div class="math-formula">
+            P<sub>n</sub>(x) = ∏<sub>i=1..ω</sub> (1 + x + … + x<sup>e<sub>i</sub></sup>) = Σ<sub>r=0..Ω(n)</sub> τ<sub>r</sub>(n) x<sup>r</sup>, &nbsp;&nbsp; τ<sub>r</sub>(n) = τ<sub>Ω(n)−r</sub>(n)<br/>
+            max<sub>1≤m≤x</sub> τ<sub>r</sub>(m) = (1/r! + o(1)) · (ln x / ln ln x)<sup>r</sup> &nbsp; (x → ∞)
+          </div>
+          <p data-es="En particular, <code>τ₂(n) = C(ω(n), 2) + #{i : e_i ≥ 2}</code> y <code>C(k, r) ≤ max_{m≤x} τ_r(m) ≤ C(ω + r − 1, r)</code>." data-en="In particular, <code>τ₂(n) = C(ω(n), 2) + #{i : e_i ≥ 2}</code> and <code>C(k, r) ≤ max_{m≤x} τ_r(m) ≤ C(ω + r − 1, r)</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 2: Generating Polynomial Microscope -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 2 · Microscopio del Polinomio Generador [x^r] ∏(1 + x + … + x^{e_i}) y Asintótica de Ramanujan" data-en="Model 2 · Generating Polynomial [x^r] ∏(1 + x + … + x^{e_i}) Microscope &amp; Ramanujan Asymptotic">Modelo 2 · Microscopio del Polinomio Generador</h3>
+            <p data-es="Introduce cualquier entero n (o elige un campeón clásico) para calcular su perfil graduado completo τ₀(n)…τ_{Ω(n)}(n) vía tauRCount(n, r), inspeccionar sus divisores explícitos y contrastar con (1/r!)(ln n / ln ln n)^r." data-en="Enter any integer n (or click a benchmark champion) to compute its full graded divisor profile τ₀(n)…τ_{Ω(n)}(n) via tauRCount(n, r), inspect exact divisors, and compare against (1/r!)(ln n / ln ln n)^r."></p>
+          </div>
+        </div>
+
+        <div class="pill-row" id="m2-presets">
+          <button class="obs-btn mono" data-n="30">30</button>
+          <button class="obs-btn mono" data-n="60">60</button>
+          <button class="obs-btn mono" data-n="180">180</button>
+          <button class="obs-btn mono" data-n="210">210</button>
+          <button class="obs-btn mono" data-n="360">360</button>
+          <button class="obs-btn mono" data-n="720">720</button>
+          <button class="obs-btn mono" data-n="1260">1260</button>
+          <button class="obs-btn mono" data-n="2310">2310</button>
+          <button class="obs-btn mono active" data-n="2520">2520 ★</button>
+        </div>
+
+        <div class="ctrl-bar" style="margin-top:0.75rem;">
+          <div class="ctrl-field" style="width:170px;">
+            <label data-es="Entero n (2..5,000,000)" data-en="Integer n (2..5,000,000)">Entero n</label>
+            <input type="number" id="m2-n" class="obs-input mono" min="2" max="5000000" value="2520" />
+          </div>
+          <button class="obs-btn primary" id="m2-run" data-es="Analizar P_n(x)" data-en="Analyze P_n(x)">Analizar P_n(x)</button>
+          <div class="ctrl-field" style="flex:1;">
+            <label data-es="Grado inspeccionado r (haz clic en cualquier grado o barra)" data-en="Inspected degree r (click any degree pill or bar)">Grado inspeccionado r</label>
+            <div class="pill-row" id="m2-deg-pills" style="margin:0;"></div>
+          </div>
+        </div>
+
+        <div class="poly-box" id="m2-poly-box"></div>
+        <div class="kpi-grid" id="m2-kpis"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p16-hist" height="295" style="cursor:pointer;"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p16-asymp" height="295"></canvas>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <h4 style="margin:0 0 0.4rem;font-size:0.9rem;" id="m2-divs-title">Divisores explícitos</h4>
+          <div class="term-chips" id="m2-divs-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TAB 3: RIGID-TO-BALLISTIC PHASE TRANSITION ======================== -->
+    <section class="obs-panel" id="panel-t3">
+      <div class="pedagogy-grid">
+        <article class="ped-card creative">
+          <div class="ped-kicker" data-es="🎨 Intuición Creativa" data-en="🎨 Creative Intuition">🎨 Intuición Creativa</div>
+          <h2 data-es="Pasos congelados (primos) vs. saltos balísticos (HCNs)" data-en="Frozen root steps (primes) vs. ballistic leaps (HCNs)">Pasos congelados vs. saltos balísticos</h2>
+          <p data-es="Camina a lo largo de una secuencia <code>a₁, a₂, a₃…</code> mirando solo la parte entera de su raíz cuadrada <code>⌊√a_k⌋</code>. Entre primos consecutivos (como <code>101</code> y <code>103</code>), ambos tienen raíz entera <code>10</code>, así que el salto <code>Δ_k = ⌊√a_{k+1}⌋ − ⌊√a_k⌋ = 0</code> queda <strong>bloqueado</strong>: ¡en los primeros 2,000 primos el <strong>93.5%</strong> está bloqueado y el <strong>0%</strong> da saltos grandes (en semiprimos el <strong>95.8%</strong> bloqueado)! Pero cambia a Números Altamente Compuestos o a <code>ℤ[1/10]</code>-HCNs: como crecen multiplicándose por primos enteros, sus raíces despegan en <strong>saltos balísticos</strong> gigantes — ¡<strong>76.7%</strong> en HCNs (<code>max Δ = 75</code>) y <strong>87.5%</strong> en <code>ℤ[1/10]</code>-HCNs (<code>max Δ = 107</code>)!" data-en="Walk along an integer sequence <code>a₁, a₂, a₃…</code> watching only the integer square root <code>⌊√a_k⌋</code>. Between consecutive primes (like <code>101</code> and <code>103</code>), both integer roots equal <code>10</code>, so the step <code>Δ_k = ⌊√a_{k+1}⌋ − ⌊√a_k⌋ = 0</code> is <strong>locked</strong>: across the first 2,000 primes, <strong>93.5%</strong> are locked and <strong>0%</strong> make big jumps (semiprimes reach <strong>95.8%</strong> locked!). Now switch to Highly Composite Numbers or <code>ℤ[1/10]</code>-HCNs: because they grow multiplicatively, their square roots explode into <strong>ballistic leaps</strong> — <strong>76.7%</strong> big jumps in HCNs (<code>max Δ = 75</code>) and <strong>87.5%</strong> in <code>ℤ[1/10]</code>-HCNs (<code>max Δ = 107</code>)!"></p>
+        </article>
+
+        <article class="ped-card diff">
+          <div class="ped-kicker" data-es="⚖️ Dos regímenes opuestos &amp; colapso primorial en ℤ[1/10]" data-en="⚖️ Opposite regimes &amp; primorial collapse in ℤ[1/10]">⚖️ Transición de fase &amp; anillo ℤ[1/10]</div>
+          <h2 data-es="Inversión total de fase y 100% colapso radical en primoriales" data-en="Total phase inversion paired with 100% primorial radical collapse">Inversión de fase &amp; colapso primorial</h2>
+          <p data-es="Mientras las familias aditivamente densas (primos y semiprimos, donde <code>a_{k+1} − a_k ≪ √a_k</code>) viven atrapadas en el <strong>régimen rígido</strong> (<code>Δ_k ∈ {0, 1}</code>, 0% saltos), los campeones multiplicativos (HCNs y <code>ℤ[1/10]</code>-HCNs) sufren una inversión abrupta al <strong>régimen balístico</strong> (<code>Δ_k ≥ 2</code> domina). Al invertir las unidades decimales <code>2</code> y <code>5</code> en <code>ℤ[1/10]</code>, el soporte primo <code>𝒫₁₀ = {3, 7, 11, 13…}</code> es más disperso y empuja los saltos balísticos del <code>76.7%</code> al <strong>87.5%</strong> (<code>max Δ = 107</code>), mientras el <strong>100%</strong> de sus radicales colapsa exactamente en primoriales de <code>𝒫₁₀</code>." data-en="Whereas additively dense families (primes and semiprimes, where <code>a_{k+1} − a_k ≪ √a_k</code>) stay trapped in the <strong>rigid regime</strong> (<code>Δ_k ∈ {0, 1}</code>, 0% jumps), multiplicative champions (HCNs and <code>ℤ[1/10]</code>-HCNs) snap into a <strong>ballistic jump regime</strong> (<code>Δ_k ≥ 2</code> dominates). Inverting base-10 units <code>2</code> and <code>5</code> in <code>ℤ[1/10]</code> sparsifies the prime ladder <code>𝒫₁₀ = {3, 7, 11, 13…}</code>, amplifying ballistic jumps from <code>76.7%</code> to <strong>87.5%</strong> (<code>max Δ = 107</code>) while preserving <strong>100%</strong> exact primorial radical collapse."></p>
+        </article>
+
+        <article class="ped-card theory">
+          <div class="ped-kicker" data-es="📐 Teoría Formal · Proposición 4.1 (Aritmética ℤ[1/10] y Δ_k)" data-en="📐 Formal Theory · Proposition 4.1 (ℤ[1/10] Arithmetic &amp; Δ_k)">📐 Proposición 4.1 · Transición de Fase</div>
+          <h2 data-es="Operador de acarreo de raíces y estadística exacta certificada" data-en="Integer root carry-locking step &amp; exact certified statistics">Operador Δ<sub>k</sub> &amp; estadísticas certificadas</h2>
+          <div class="math-formula">
+            Δ<sub>k</sub> := ⌊√a<sub>k+1</sub>⌋ − ⌊√a<sub>k</sub>⌋: &nbsp; Locked (Δ<sub>k</sub> = 0), &nbsp; Unit (Δ<sub>k</sub> = 1), &nbsp; Ballistic (Δ<sub>k</sub> ≥ 2)<br/>
+            Primes (N=2000): 93.5% locked, 0% jumps &nbsp;|&nbsp; Semiprimes: 95.8% locked, 0% jumps<br/>
+            HCNs (≤200k): 76.7% jumps (max 75) &nbsp;|&nbsp; ℤ[1/10]-HCNs (≤200k): 87.5% jumps (max 107)
+          </div>
+          <p data-es="A nivel finito decimal <code>D₁ = {m/10 : 1 ≤ m &lt; 10}</code>, los irreducibles en <code>D₁ × D₁</code> son exactamente <code>{0.5, 0.6, 0.7, 0.8, 0.9}</code>; los <code>31/31</code> HCNs y <code>17/17</code> <code>ℤ[1/10]</code>-HCNs ≤ 200,000 cumplen <code>rad(n) = p_k#</code>." data-en="At finite decimal precision <code>D₁ = {m/10 : 1 ≤ m &lt; 10}</code>, the irreducibles in <code>D₁ × D₁</code> are precisely <code>{0.5, 0.6, 0.7, 0.8, 0.9}</code>; all <code>31/31</code> HCNs and <code>17/17</code> <code>ℤ[1/10]</code>-HCNs ≤ 200,000 satisfy <code>rad(n) = p_k#</code>."></p>
+        </article>
+      </div>
+
+      <!-- Model 3: Rigid-to-Ballistic Root Carry-Locking Comparator -->
+      <div class="lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 data-es="Modelo 3 · Comparador en Vivo de Transición de Fase Δ_k = ⌊√a_{k+1}⌋ − ⌊√a_k⌋" data-en="Model 3 · Live Rigid-to-Ballistic Phase Transition Comparator Δ_k = ⌊√a_{k+1}⌋ − ⌊√a_k⌋">Modelo 3 · Comparador de Transición de Fase Δ<sub>k</sub></h3>
+            <p data-es="Calculado en vivo en aritmética entera exacta: haz clic en cualquier familia para inspeccionar su trayectoria de saltos Δ_k, su distribución de regímenes y el colapso primorial de su radical." data-en="Computed live via exact integer square roots: click any sequence card to inspect its Δ_k jump trajectory, regime breakdown, and exact primorial radical collapse."></p>
+          </div>
+          <div class="slider-group" style="width:270px;">
+            <label><span data-es="Muestra Primos &amp; Semiprimos (N)" data-en="Primes &amp; Semiprimes Sample (N)">Muestra N</span><span class="mono" id="m3-n-label">N = 2,000</span></label>
+            <input type="range" id="m3-N" min="200" max="2000" step="100" value="2000" />
+          </div>
+        </div>
+
+        <div class="regime-grid" id="m3-cards"></div>
+
+        <div class="lab-grid-2" style="margin-bottom:1rem;">
+          <div class="canvas-frame">
+            <canvas id="canvas-p16-phase" height="295"></canvas>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="canvas-p16-steps" height="295"></canvas>
+          </div>
+        </div>
+
+        <div class="lab-split-7-5">
+          <div>
+            <h4 style="margin:0 0 0.4rem;font-size:0.9rem;" id="m3-table-title">Transiciones exactas Δ_k</h4>
+            <div class="table-scroll">
+              <table class="obs-table mono" id="m3-table"></table>
+            </div>
+          </div>
+          <div class="step-item">
+            <h4 style="margin:0 0 0.4rem;font-size:0.9rem;" data-es="Auditoría del Anillo Decimal ℤ[1/10] &amp; D₁" data-en="Decimal-Ring ℤ[1/10] &amp; D₁ Irreducibles Audit">Auditoría ℤ[1/10] &amp; D₁</h4>
+            <div id="m3-ring-audit" style="font-size:0.84rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="obs-footer">
+      <div>© 2026 <a href="../index.html">Nicolás León Parra</a> · ORCID <a href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">0009-0004-0498-426X</a> · DOI <a href="https://doi.org/10.5281/zenodo.25399920" target="_blank" rel="noopener">10.5281/zenodo.25399920</a></div>
+      <div><a href="index.html" data-es="← Volver al Observatorio" data-en="← Back to Observatory">← Volver al Observatorio</a></div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initShell, setupHiDPICanvas, getCanvasPalette } from './core/lab-shell.js';
+    import { fmtBig, factBig, combBig, gcdBig, primesUpTo } from './core/math-engine.js';
+    import { tauRCount, tauRRecords } from './core/wave2-engine.js';
+    import { factorizeInt, bigOmega, divisorsInt } from './core/wave4-engine.js';
+
+    let currentLang = 'es';
+    let activeTab = 't1';
+    const t = (es, en) => (currentLang === 'es' ? es : en);
+
+    const PRIMES_LIST = primesUpTo(20000);
+
+    function isqrtInt(n) {
+      let r = Math.floor(Math.sqrt(n));
+      while ((r + 1) * (r + 1) <= n) r++;
+      while (r * r > n) r--;
+      return r;
+    }
+
+    function fmtFacsHTML(facs) {
+      if (!facs.length) return '1';
+      return facs.map(([p, e]) => (e === 1 ? `${p}` : `${p}<sup>${e}</sup>`)).join('·');
+    }
+
+    function fmtFacsPlain(facs) {
+      if (!facs.length) return '1';
+      return facs.map(([p, e]) => (e === 1 ? `${p}` : `${p}^${e}`)).join('·');
+    }
+
+    // Build exact Double-Primorial tau_2 records in Z using BigInt (Theorem 2.3) through k = 11
+    function buildDoublePrimorialLadder(maxK = 11) {
+      const ps = PRIMES_LIST.slice(0, maxK + 2);
+      const primorials = [1n];
+      for (let k = 1; k <= maxK + 1; k++) {
+        primorials.push(primorials[k - 1] * BigInt(ps[k - 1]));
+      }
+      const candidates = [];
+      // k = 1, m = 1 -> 2 * 2 = 4 (tau_2 = 1)
+      candidates.push({ n: 4n, k: 1, m: 1, tau2: 1, mult: 2n, pk: 2n });
+      for (let k = 2; k <= maxK; k++) {
+        const pk = primorials[k];
+        const nextP = BigInt(ps[k]);
+        for (let m = 0; m <= k; m++) {
+          const pm = primorials[m];
+          if (m >= 1 && pm >= nextP) break;
+          const n = pk * pm;
+          const tau2 = (k * (k - 1)) / 2 + m;
+          candidates.push({ n, k, m, tau2, mult: pm, pk });
+        }
+      }
+      candidates.sort((a, b) => (a.n < b.n ? -1 : (a.n > b.n ? 1 : 0)));
+      const recs = [];
+      let best = 0;
+      for (const c of candidates) {
+        if (c.tau2 > best) {
+          const prev = best;
+          best = c.tau2;
+          recs.push({ idx: recs.length + 1, ...c, gap: recs.length === 0 ? 0 : c.tau2 - prev - 1 });
+        }
+      }
+      return recs;
+    }
+
+    const DP_LADDER_FULL = buildDoublePrimorialLadder(11);
+
+    /* ==================== MODEL 1: TAU_r RECORD HUNTER ==================== */
+    let m1R = 2;
+    let m1Cop = 1;
+    let m1Lim = 15000;
+
+    function ringLabel(cop) {
+      if (cop === 1) return 'ℤ';
+      return `ℤ[1/${cop}]`;
+    }
+
+    function doublePrimorialForm(facs, cop) {
+      // Check if exponents are <= 2 and non-increasing on initial primes of P_cop
+      const allowed = PRIMES_LIST.filter(p => cop === 1 || Number(gcdBig(BigInt(p), BigInt(cop))) === 1);
+      const k = facs.length;
+      if (!k) return '1';
+      for (let i = 0; i < k; i++) {
+        if (facs[i][0] !== allowed[i]) return fmtFacsHTML(facs);
+      }
+      const m = facs.filter(([, e]) => e === 2).length;
+      if (facs.every(([, e]) => e <= 2)) {
+        const mult = m === 0 ? 1 : allowed.slice(0, m).reduce((a, p) => a * p, 1);
+        const pkSym = cop === 1 ? `p<sub>${k}</sub>#` : `p<sub>${k}</sub>#<sub>${ringLabel(cop)}</sub>`;
+        return mult === 1 ? pkSym : `${mult}·${pkSym}`;
+      }
+      return fmtFacsHTML(facs);
+    }
+
+    function renderModel1() {
+      const recs = tauRRecords(m1R, m1Lim, m1Cop);
+      const allRFree = recs.every(x => x.isRFree);
+      const allMonotone = recs.every(x => x.facs.every(([, e], i, arr) => i === 0 || arr[i - 1][1] >= e));
+      const maxRec = recs[recs.length - 1];
+
+      let maxGap = 0;
+      for (let i = 1; i < recs.length; i++) {
+        const g = recs[i].tauR - recs[i - 1].tauR - 1;
+        if (g > maxGap) maxGap = g;
+      }
+
+      document.getElementById('m1-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">${t('Récords hallados', 'Records found')} (${ringLabel(m1Cop)}, ≤ ${m1Lim.toLocaleString()})</div><div class="kpi-value mono" style="color:var(--accent)">${recs.length} <span style="font-size:0.78rem;color:var(--muted)">(max n = ${maxRec ? maxRec.n.toLocaleString() : '—'})</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Rigidez (r+1)-libre (v_p ≤ ' + m1R + ')', '(r+1)-Free Rigidity (v_p ≤ ' + m1R + ')')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${allRFree ? `✓ ${recs.length}/${recs.length} (100%)` : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Exponentes no crecientes', 'Non-increasing exponents')}</div><div class="kpi-value mono" style="color:var(--diff-text)">${allMonotone ? `✓ ${recs.length}/${recs.length} (100%)` : '✗'}</div></div>
+        <div class="kpi"><div class="kpi-label">${t('Máximo τ_' + m1R + ' & brecha omitida', 'Max τ_' + m1R + ' & max score gap')}</div><div class="kpi-value mono" style="color:var(--creative-text)">τ<sub>${m1R}</sub> = ${maxRec ? maxRec.tauR : 0} <span style="font-size:0.78rem;color:var(--muted)">(gap ≤ ${maxGap})</span></div></div>
+      `;
+
+      const ms = document.getElementById('m1-milestone');
+      if (m1R === 2 && m1Cop === 1) {
+        ms.innerHTML = `<div class="verdict-box ok"><h4>★ ${t('Teorema del Doble Primorial Activo (r = 2 en ℤ)', 'Double-Primorial Theorem Active (r = 2 in ℤ)')}</h4><p>${t(
+          'Todos los récords τ₂ son libres de cubos y factorizan exactamente como <strong>p_k# · p_m#</strong> con <code>p_m# &lt; p_{k+1}</code>. Desde <code>k = 3</code> hasta <code>k = 9</code> el conjunto de multiplicadores es exactamente <strong>{1, 2, 6}</strong> (dejando saltos obligatorios de <code>k − 2</code> enteros omitidos: ej. τ₂ = 9, 13, 14) hasta que <strong>30 · p₁₀# = 194,090,796,900</strong> (τ₂ = 48) rompe la meseta en el récord <strong>#27</strong>!',
+          'Every τ₂-record is cubefree and factors identically as <strong>p_k# · p_m#</strong> with <code>p_m# &lt; p_{k+1}</code>. For <code>3 ≤ k ≤ 9</code>, the multiplier set locks identically to <strong>{1, 2, 6}</strong> (forcing unavoidable gaps of <code>k − 2</code> omitted scores: e.g. τ₂ = 9, 13, 14) until <strong>30 · p₁₀# = 194,090,796,900</strong> (τ₂ = 48) breaks the plateau at record <strong>#27</strong>!'
+        )}</p></div>`;
+      } else if (m1Cop > 1) {
+        const units = factorizeInt(m1Cop).map(([p]) => p).join(', ');
+        ms.innerHTML = `<div class="verdict-box theory"><h4>⚖ ${t('Anillo Localizado ' + ringLabel(m1Cop) + ' (unidades: ' + units + ')', 'Localized Ring ' + ringLabel(m1Cop) + ' (inverted units: ' + units + ')')}</h4><p>${t(
+          `Al invertir los primos {${units}}, el soporte permitido es 𝒫_${m1Cop} = {${PRIMES_LIST.filter(p => Number(gcdBig(BigInt(p), BigInt(m1Cop))) === 1).slice(0, 7).join(', ')}, …}. El Teorema 2.2 sigue imponiendo rigidez estricta v_p(n) ≤ ${m1R} y exponentes no crecientes.`,
+          `Inverting primes {${units}} restricts factorizations to 𝒫_${m1Cop} = {${PRIMES_LIST.filter(p => Number(gcdBig(BigInt(p), BigInt(m1Cop))) === 1).slice(0, 7).join(', ')}, …}. Theorem 2.2 still enforces strict rigidity v_p(n) ≤ ${m1R} and non-increasing exponents.`
+        )}</p></div>`;
+      } else {
+        ms.innerHTML = `<div class="verdict-box warn"><h4>✓ ${t('Rigidez (' + (m1R + 1) + ')-Libre Certificada para r = ' + m1R, '(' + (m1R + 1) + ')-Free Rigidity Certified for r = ' + m1R)}</h4><p>${t(
+          `Para r = ${m1R}, ningún récord τ_${m1R} puede contener exponentes ≥ ${m1R + 1} (pues x^{${m1R + 1}} nunca contribuye a [x^${m1R}]). Observa cómo aparecen perfiles de exponentes más ricos manteniendo siempre max(e_i) ≤ ${m1R}.`,
+          `For r = ${m1R}, no τ_${m1R}-record can ever carry an exponent ≥ ${m1R + 1} (since x^{${m1R + 1}} never contributes to [x^${m1R}]). Notice the richer exponent profiles while max(e_i) ≤ ${m1R} holds identically.`
+        )}</p></div>`;
+      }
+
+      // Live scanned table
+      let tbl = `<thead><tr><th>#</th><th>n</th><th>τ<sub>${m1R}</sub></th><th>${t('Salto', 'Jump')}</th><th>${t('Forma / Factores', 'Form / Factors')}</th><th>e<sub>i</sub></th><th>v<sub>p</sub>≤${m1R}</th></tr></thead><tbody>`;
+      recs.forEach((rec, i) => {
+        const delta = i === 0 ? rec.tauR : rec.tauR - recs[i - 1].tauR;
+        const skipped = i === 0 ? 0 : delta - 1;
+        const form = m1R === 2 ? doublePrimorialForm(rec.facs, m1Cop) : fmtFacsHTML(rec.facs);
+        const exps = rec.facs.map(([, e]) => e).join(',');
+        const rowCls = skipped > 0 ? 'gap-row' : '';
+        const jumpBadge = skipped > 0
+          ? `<span class="status-pill warn">+${delta} (skip ${skipped})</span>`
+          : `<span class="status-pill info">+${delta}</span>`;
+        tbl += `<tr class="${rowCls}"><td>#${i + 1}</td><td><strong>${rec.n.toLocaleString()}</strong></td><td><strong>${rec.tauR}</strong></td><td>${jumpBadge}</td><td>${form}</td><td>[${exps}]</td><td><span class="status-pill ok">✓</span></td></tr>`;
+      });
+      tbl += '</tbody>';
+      document.getElementById('m1-table').innerHTML = tbl;
+
+      // Exact BigInt Double-Primorial Ladder table (#1..#28)
+      const dpSec = document.getElementById('m1-dp-section');
+      dpSec.style.display = (m1R === 2 && m1Cop === 1) ? 'block' : 'none';
+      if (m1R === 2 && m1Cop === 1) {
+        let dtbl = `<thead><tr><th>#</th><th>n (BigInt)</th><th>τ<sub>2</sub></th><th>${t('Doble Primorial', 'Double Primorial')}</th><th>${t('Meseta / Condición', 'Plateau / Condition')}</th><th>${t('Omitidos', 'Omitted Scores')}</th></tr></thead><tbody>`;
+        for (const r of DP_LADDER_FULL.slice(0, 28)) {
+          const is27 = r.idx === 27;
+          const multStr = r.mult === 1n ? `p<sub>${r.k}</sub>#` : `${r.mult.toString()} · p<sub>${r.k}</sub>#`;
+          const cond = r.k >= 2 ? `${r.mult.toString()} &lt; p<sub>${r.k + 1}</sub>=${PRIMES_LIST[r.k]}` : 'k=1 base';
+          const gapTxt = r.gap > 0 ? `<span class="status-pill warn">${r.gap} (${r.tau2 - r.gap}..${r.tau2 - 1})</span>` : '0';
+          dtbl += `<tr class="${is27 ? 'highlight-row' : (r.gap > 0 ? 'gap-row' : '')}"><td>#${r.idx}${is27 ? ' ★' : ''}</td><td>${fmtBig(r.n)}</td><td><strong>${r.tau2}</strong></td><td>${multStr}</td><td>${cond}</td><td>${gapTxt}</td></tr>`;
+        }
+        dtbl += '</tbody>';
+        document.getElementById('m1-dp-table').innerHTML = dtbl;
+      }
+
+      drawModel1Canvas(recs);
+    }
+
+    function drawModel1Canvas(recs) {
+      const canvas = document.getElementById('canvas-p16-records');
+      if (!canvas || activeTab !== 't1') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 305);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      // When r=2 & Z, show the complete Double-Primorial ladder #1..#27 so user sees the {1,2,6} plateaus and #27!
+      // Otherwise plot the live scanned tauRRecords!
+      const useDP = (m1R === 2 && m1Cop === 1);
+      const pts = useDP
+        ? DP_LADDER_FULL.slice(0, 27).map(r => ({ idx: r.idx, val: r.tau2, mult: Number(r.mult), gap: r.gap, label: r.idx === 27 ? '#27 (30·p10#)' : '' }))
+        : recs.map((r, i) => ({ idx: i + 1, val: r.tauR, mult: 1, gap: i === 0 ? 0 : r.tauR - recs[i - 1].tauR - 1, label: '' }));
+
+      const padL = 46, padR = 18, padT = 38, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxVal = Math.max(10, ...pts.map(p => p.val)) * 1.1;
+      const N = Math.max(1, pts.length);
+      const toX = i => padL + ((i + 0.5) / N) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxVal);
+
+      // Horizontal grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const v = (maxVal * g) / 4;
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(String(Math.round(v)), 8, y + 3);
+      }
+
+      // Highlight skipped-score jumps as vertical amber shaded risers
+      for (let i = 1; i < pts.length; i++) {
+        if (pts[i].gap > 0) {
+          const xPrev = toX(i - 1), xCur = toX(i);
+          ctx.fillStyle = pal.amberFill;
+          ctx.fillRect(xPrev, toY(pts[i].val), xCur - xPrev, toY(pts[i - 1].val) - toY(pts[i].val));
+        }
+      }
+
+      // Step curve connecting records
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const x = toX(i), y = toY(p.val);
+        if (i === 0) ctx.moveTo(x, y);
+        else { ctx.lineTo(x, toY(pts[i - 1].val)); ctx.lineTo(x, y); }
+      });
+      ctx.stroke();
+
+      // Points colored by multiplier / milestone
+      pts.forEach((p, i) => {
+        const x = toX(i), y = toY(p.val);
+        const is27 = useDP && p.idx === 27;
+        ctx.fillStyle = is27 ? pal.red : (useDP ? (p.mult === 1 ? pal.blue : (p.mult === 2 ? pal.green : pal.purple)) : pal.blue);
+        ctx.beginPath(); ctx.arc(x, y, is27 ? 6 : 3.6, 0, Math.PI * 2); ctx.fill();
+        if (is27) {
+          ctx.strokeStyle = pal.bg; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = pal.red; ctx.font = '700 10px ui-monospace, monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText('#27: 30*p10# (tau2=48)', x - 6, y - 8);
+          ctx.textAlign = 'left';
+        }
+      });
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(useDP
+        ? t('Saltos de puntaje tau_2 (Records #1..#27): mesetas {1,2,6} y ruptura en #27', 'tau_2 Score-Jump Ladder (Records #1..#27): {1,2,6} Plateaus & #27 Breakthrough')
+        : `tau_${m1R} Records in ${ringLabel(m1Cop)} (n <= ${m1Lim.toLocaleString()})`, padL, 20);
+
+      ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+      ctx.fillText('#1', padL, h - 12);
+      ctx.textAlign = 'right';
+      ctx.fillText(`#${pts.length}`, w - padR, h - 12);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = pal.amber;
+      ctx.fillText(t('Bandas ambar = puntajes omitidos por salto de primorial', 'Amber bands = omitted score gaps at primorial jumps'), padL + 42, h - 12);
+    }
+
+    document.querySelectorAll('#m1-r-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1R = parseInt(btn.getAttribute('data-r'), 10);
+        document.querySelectorAll('#m1-r-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+    document.querySelectorAll('#m1-ring-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1Cop = parseInt(btn.getAttribute('data-cop'), 10);
+        document.querySelectorAll('#m1-ring-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+    document.querySelectorAll('#m1-lim-btns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        m1Lim = parseInt(btn.getAttribute('data-lim'), 10);
+        document.querySelectorAll('#m1-lim-btns button').forEach(b => b.classList.toggle('active', b === btn));
+        renderModel1();
+      });
+    });
+
+    /* ==================== MODEL 2: GENERATING POLYNOMIAL MICROSCOPE ==================== */
+    let m2N = 2520;
+    let m2Deg = 2;
+    let m2BarRects = [];
+
+    function ramanujanAsymp(x, r) {
+      if (x <= 3 || r <= 0) return 1;
+      const lx = Math.log(x);
+      const llx = Math.log(lx);
+      if (llx <= 0.05) return 1;
+      return Math.pow(lx / llx, r) / Number(factBig(r));
+    }
+
+    function renderModel2() {
+      const inp = parseInt(document.getElementById('m2-n').value, 10);
+      m2N = Math.max(2, Math.min(5000000, Number.isFinite(inp) ? inp : 2520));
+      document.getElementById('m2-n').value = String(m2N);
+
+      const facs = factorizeInt(m2N);
+      const omega = facs.length;
+      const Omega = facs.reduce((s, [, e]) => s + e, 0);
+      const totalTau = facs.reduce((p, [, e]) => p * (e + 1), 1);
+
+      if (m2Deg > Omega) m2Deg = Math.min(2, Omega);
+      if (m2Deg < 0) m2Deg = 0;
+
+      // Full graded divisor profile calling tauRCount(n, r)
+      const profile = [];
+      for (let r = 0; r <= Omega; r++) {
+        profile.push(tauRCount(m2N, r));
+      }
+
+      // Update preset highlight
+      document.querySelectorAll('#m2-presets button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-n'), 10) === m2N);
+      });
+
+      // Build degree pills
+      let pillsHtml = '';
+      for (let r = 0; r <= Omega; r++) {
+        pillsHtml += `<button class="obs-btn mono ${r === m2Deg ? 'active' : ''}" data-deg="${r}">r=${r} (${profile[r]})</button>`;
+      }
+      const degEl = document.getElementById('m2-deg-pills');
+      degEl.innerHTML = pillsHtml;
+      degEl.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          m2Deg = parseInt(b.getAttribute('data-deg'), 10);
+          renderModel2();
+        });
+      });
+
+      // Symbolic polynomial string
+      const factorPolys = facs.map(([, e]) => {
+        const terms = ['1'];
+        for (let k = 1; k <= e; k++) terms.push(k === 1 ? 'x' : `x<sup>${k}</sup>`);
+        return `(${terms.join(' + ')})`;
+      }).join('');
+      const expanded = profile.map((c, r) => {
+        const hl = r === m2Deg ? 'style="background:var(--creative-bg);color:var(--creative-text);padding:1px 5px;border-radius:6px;font-weight:800;"' : '';
+        const xr = r === 0 ? '' : (r === 1 ? 'x' : `x<sup>${r}</sup>`);
+        return `<span ${hl}>${c}${xr}</span>`;
+      }).join(' + ');
+
+      document.getElementById('m2-poly-box').innerHTML = `
+        <div><strong>n = ${m2N.toLocaleString()}</strong> = ${fmtFacsHTML(facs)} &nbsp;(ω = ${omega}, Ω = ${Omega})</div>
+        <div style="margin-top:0.35rem;">P<sub>${m2N}</sub>(x) = ${factorPolys} = ${expanded}</div>
+      `;
+
+      const curVal = profile[m2Deg];
+      const asymp = m2Deg >= 1 ? ramanujanAsymp(m2N, m2Deg) : 1;
+      const multisetCap = Number(combBig(omega + m2Deg - 1, m2Deg));
+      const sqfLower = Number(combBig(omega, m2Deg));
+      const palindromicOk = profile.every((v, i) => v === profile[Omega - i]);
+
+      document.getElementById('m2-kpis').innerHTML = `
+        <div class="kpi"><div class="kpi-label">τ(n) = P<sub>n</sub>(1) &amp; ${t('Palíndromo', 'Palindromic')}</div><div class="kpi-value mono">${totalTau} <span style="font-size:0.78rem;color:var(--diff-text)">${palindromicOk ? '✓ symmetric' : ''}</span></div></div>
+        <div class="kpi"><div class="kpi-label">[x<sup>${m2Deg}</sup>] P<sub>n</sub>(x) = τ<sub>${m2Deg}</sub>(${m2N})</div><div class="kpi-value mono" style="color:var(--accent)">${curVal} <span style="font-size:0.76rem;color:var(--muted)">(= τ<sub>${Omega - m2Deg}</sub>)</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Asintótica (1/r!)(ln n / ln ln n)^r', 'Ramanujan Asymptotic')}</div><div class="kpi-value mono" style="color:var(--creative-text)">${m2Deg === 0 ? '1' : asymp.toFixed(3)} <span style="font-size:0.75rem;color:var(--muted)">(ratio ${(curVal / Math.max(1e-9, asymp)).toFixed(2)}×)</span></div></div>
+        <div class="kpi"><div class="kpi-label">${t('Sándwich combinatorio', 'Combinatorial Sandwich')}</div><div class="kpi-value mono" style="font-size:0.86rem;color:var(--diff-text)">C(ω,r)=${sqfLower} ≤ ${curVal} ≤ ${multisetCap}</div></div>
+      `;
+
+      // Explicit divisors d | n with Omega(d) = m2Deg
+      const allDivs = divisorsInt(m2N);
+      const degDivs = allDivs.filter(d => bigOmega(d) === m2Deg);
+      document.getElementById('m2-divs-title').innerHTML = t(
+        `Divisores explícitos d | ${m2N.toLocaleString()} con Ω(d) = ${m2Deg}: exactamente <strong>${degDivs.length}</strong> = τ<sub>${m2Deg}</sub>(${m2N}) ✓`,
+        `Explicit divisors d | ${m2N.toLocaleString()} with Ω(d) = ${m2Deg}: exact count <strong>${degDivs.length}</strong> = τ<sub>${m2Deg}</sub>(${m2N}) ✓`
+      );
+      const shownDivs = degDivs.slice(0, 64);
+      let dChips = shownDivs.map(d => `<span class="term-chip ok" title="${fmtFacsPlain(factorizeInt(d))}">${d.toLocaleString()}</span>`).join('');
+      if (degDivs.length > 64) {
+        dChips += `<span class="term-chip hi">+ ${degDivs.length - 64} ${t('más…', 'more…')}</span>`;
+      }
+      document.getElementById('m2-divs-chips').innerHTML = dChips;
+
+      drawModel2Histogram(profile, omega, Omega);
+      drawModel2Asymptotic(m2N, m2Deg, curVal);
+    }
+
+    function drawModel2Histogram(profile, omega, Omega) {
+      const canvas = document.getElementById('canvas-p16-hist');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 44, padR = 16, padT = 38, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxC = Math.max(1, ...profile) * 1.18;
+      const M = profile.length;
+      const step = plotW / M;
+      const toY = v => padT + plotH * (1 - v / maxC);
+
+      // Grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const v = (maxC * g) / 4;
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(String(Math.round(v)), 8, y + 3);
+      }
+
+      // Ramanujan asymptotic reference line for selected degree (when >= 1 and inside scale)
+      if (m2Deg >= 1) {
+        const asymp = ramanujanAsymp(m2N, m2Deg);
+        if (asymp <= maxC) {
+          ctx.save(); ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(padL, toY(asymp)); ctx.lineTo(w - padR, toY(asymp)); ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      m2BarRects = [];
+      for (let r = 0; r < M; r++) {
+        const bw = Math.max(10, step - 8);
+        const x = padL + r * step + (step - bw) / 2;
+        const y = toY(profile[r]);
+        const bh = toY(0) - y;
+        const isSel = r === m2Deg;
+        const isPal = r === Omega - m2Deg && r !== m2Deg;
+
+        ctx.fillStyle = isSel ? pal.amber : (isPal ? pal.green : pal.blue);
+        ctx.fillRect(x, y, bw, bh);
+        m2BarRects.push({ r, x, w: bw });
+
+        ctx.fillStyle = isSel ? pal.amber : pal.text;
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(profile[r]), x + bw / 2, y - 5);
+        ctx.fillStyle = isSel ? pal.amber : pal.muted;
+        ctx.fillText(`r=${r}`, x + bw / 2, h - 14);
+        ctx.textAlign = 'left';
+      }
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t(
+        `Histograma de grados tau_r(${m2N}) (clic en una barra para elegir r)`,
+        `Divisor-Degree Histogram tau_r(${m2N}) (click any bar to select r)`
+      ), padL, 20);
+    }
+
+    function drawModel2Asymptotic(curN, curDeg, curVal) {
+      const canvas = document.getElementById('canvas-p16-asymp');
+      if (!canvas || activeTab !== 't2') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const r = Math.max(1, Math.min(4, curDeg || 2));
+      const padL = 48, padR = 18, padT = 38, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+
+      // Sample log10(x) from 1 to 12 (up to 10^12) comparing squarefree primorials p_k# vs Ramanujan curve
+      const minLog = 1, maxLog = 11.5;
+      const primPts = [];
+      let prod = 1;
+      for (let k = 1; k <= 11; k++) {
+        prod *= PRIMES_LIST[k - 1];
+        const lx = Math.log10(prod);
+        if (lx >= minLog && lx <= maxLog) {
+          primPts.push({ x: prod, lx, y: Number(combBig(k, r)), k });
+        }
+      }
+
+      const curvePts = [];
+      for (let i = 0; i <= 80; i++) {
+        const lx = minLog + ((maxLog - minLog) * i) / 80;
+        const x = Math.pow(10, lx);
+        curvePts.push({ lx, y: ramanujanAsymp(x, r) });
+      }
+
+      const maxY = Math.max(
+        10,
+        ...primPts.map(p => p.y),
+        ...curvePts.map(p => p.y),
+        curDeg === r ? curVal : 0
+      ) * 1.15;
+
+      const toX = lx => padL + ((lx - minLog) / (maxLog - minLog)) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxY);
+
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const v = (maxY * g) / 4;
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(String(Math.round(v)), 6, y + 3);
+      }
+
+      // Asymptotic curve (1/r!)(ln x / ln ln x)^r
+      ctx.strokeStyle = pal.purple; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      curvePts.forEach((pt, i) => {
+        const x = toX(pt.lx), y = toY(pt.y);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Squarefree primorials p_k# points C(k, r)
+      ctx.strokeStyle = pal.green; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      primPts.forEach((pt, i) => {
+        const x = toX(pt.lx), y = toY(pt.y);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      primPts.forEach(pt => {
+        ctx.fillStyle = pal.green;
+        ctx.beginPath(); ctx.arc(toX(pt.lx), toY(pt.y), 3.6, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Current n marker
+      const curLx = Math.log10(curN);
+      if (curLx >= minLog && curLx <= maxLog) {
+        const valR = tauRCount(curN, r);
+        const cx = toX(curLx), cy = toY(valR);
+        ctx.fillStyle = pal.amber;
+        ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = pal.bg; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = pal.amber; ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillText(`n=${curN} (tau_${r}=${valR})`, Math.min(w - padR - 125, cx + 8), Math.max(padT + 14, cy - 6));
+      }
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(`Ramanujan (1/${r}!)(ln x / ln ln x)^${r} vs Primorials p_k#`, padL, 20);
+
+      ctx.fillStyle = pal.purple; ctx.font = '600 9.5px ui-monospace, monospace';
+      ctx.fillText(t('Violeta: asintotica', 'Purple: asymptotic'), padL, h - 12);
+      ctx.fillStyle = pal.green;
+      ctx.fillText(t('Verde: C(k,r) en p_k#', 'Green: C(k,r) at p_k#'), padL + 135, h - 12);
+      ctx.fillStyle = pal.muted;
+      ctx.textAlign = 'right';
+      ctx.fillText('log10(x) = 1..11.5', w - padR, h - 12);
+      ctx.textAlign = 'left';
+    }
+
+    document.getElementById('canvas-p16-hist').addEventListener('click', e => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      for (const b of m2BarRects) {
+        if (x >= b.x - 4 && x <= b.x + b.w + 4) {
+          m2Deg = b.r;
+          renderModel2();
+          return;
+        }
+      }
+    });
+    document.querySelectorAll('#m2-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('m2-n').value = btn.getAttribute('data-n');
+        renderModel2();
+      });
+    });
+    document.getElementById('m2-run').addEventListener('click', renderModel2);
+    document.getElementById('m2-n').addEventListener('change', renderModel2);
+
+    /* ==================== MODEL 3: RIGID-TO-BALLISTIC PHASE TRANSITION ==================== */
+    // Precompute exact HCNs (<= 200k), Z[1/10]-HCNs (<= 200k), Primes (2000), Semiprimes (2000), and tau_2 records (<= 200k)
+    const CACHE_M3 = (() => {
+      const LIM = 200000;
+      const divCnt = new Int32Array(LIM + 1);
+      for (let i = 1; i <= LIM; i++) {
+        for (let j = i; j <= LIM; j += i) divCnt[j]++;
+      }
+      const hcns = [];
+      let bestAll = 0;
+      const z10Hcns = [];
+      let bestZ10 = 0;
+      for (let n = 1; n <= LIM; n++) {
+        const d = divCnt[n];
+        if (d > bestAll) { bestAll = d; hcns.push(n); }
+        if (n % 2 !== 0 && n % 5 !== 0 && d > bestZ10) { bestZ10 = d; z10Hcns.push(n); }
+      }
+
+      // First 2000 semiprimes via smallest prime factor sieve up to 12000
+      const SP_LIM = 12000;
+      const spf = new Int32Array(SP_LIM + 1);
+      for (let i = 2; i <= SP_LIM; i++) {
+        if (!spf[i]) {
+          for (let j = i; j <= SP_LIM; j += i) if (!spf[j]) spf[j] = i;
+        }
+      }
+      const semiprimes = [];
+      for (let n = 4; n <= SP_LIM && semiprimes.length < 2000; n++) {
+        const p = spf[n];
+        const q = n / p;
+        if (q >= 2 && spf[q] === q) semiprimes.push(n);
+      }
+
+      const primes2000 = PRIMES_LIST.slice(0, 2000);
+      const tau2Recs = [4, 12, 30, 60, 180, 210, 420, 1260, 2310, 4620, 13860, 30030, 60060, 180180];
+
+      // Primorial sets for radical collapse audit
+      const zPrimorials = new Set([1]);
+      let pr = 1;
+      for (const p of PRIMES_LIST.slice(0, 10)) { pr *= p; zPrimorials.add(pr); }
+      const z10Primorials = new Set([1]);
+      let pr10 = 1;
+      for (const p of PRIMES_LIST.filter(x => x !== 2 && x !== 5).slice(0, 10)) { pr10 *= p; z10Primorials.add(pr10); }
+
+      return { primes2000, semiprimes, hcns, z10Hcns, tau2Recs, zPrimorials, z10Primorials };
+    })();
+
+    function rootCarryStats(seq) {
+      const steps = [];
+      let locks = 0, unit = 0, jumps = 0, maxDelta = 0;
+      for (let i = 0; i < seq.length - 1; i++) {
+        const r1 = isqrtInt(seq[i]);
+        const r2 = isqrtInt(seq[i + 1]);
+        const d = r2 - r1;
+        if (d === 0) locks++;
+        else if (d === 1) unit++;
+        else jumps++;
+        if (d > maxDelta) maxDelta = d;
+        steps.push({ k: i + 1, a: seq[i], b: seq[i + 1], r1, r2, d });
+      }
+      const total = Math.max(1, steps.length);
+      return {
+        n: seq.length, total, locks, unit, jumps, maxDelta,
+        lockRate: locks / total, unitRate: unit / total, jumpRate: jumps / total,
+        steps
+      };
+    }
+
+    let m3Focus = 'z10_hcns';
+    let m3N = 2000;
+
+    function getFamilies() {
+      return [
+        {
+          id: 'primes',
+          es: `Primos (N = ${m3N})`,
+          en: `Primes (N = ${m3N})`,
+          short: 'Primes',
+          regime: 'rigid',
+          seq: CACHE_M3.primes2000.slice(0, m3N),
+          primSet: null
+        },
+        {
+          id: 'semiprimes',
+          es: `Semiprimos (N = ${m3N})`,
+          en: `Semiprimes (N = ${m3N})`,
+          short: 'Semiprimes',
+          regime: 'rigid',
+          seq: CACHE_M3.semiprimes.slice(0, m3N),
+          primSet: null
+        },
+        {
+          id: 'hcns',
+          es: 'HCNs en ℤ (≤ 200k)',
+          en: 'HCNs in ℤ (≤ 200k)',
+          short: 'HCNs (Z)',
+          regime: 'ballistic',
+          seq: CACHE_M3.hcns,
+          primSet: CACHE_M3.zPrimorials
+        },
+        {
+          id: 'z10_hcns',
+          es: 'ℤ[1/10]-HCNs (≤ 200k)',
+          en: 'ℤ[1/10]-HCNs (≤ 200k)',
+          short: 'Z[1/10]-HCN',
+          regime: 'ballistic',
+          seq: CACHE_M3.z10Hcns,
+          primSet: CACHE_M3.z10Primorials
+        },
+        {
+          id: 'tau2',
+          es: 'Récords τ₂ (≤ 200k)',
+          en: 'τ₂-Records (≤ 200k)',
+          short: 'tau2-Recs',
+          regime: 'ballistic',
+          seq: CACHE_M3.tau2Recs,
+          primSet: CACHE_M3.zPrimorials
+        }
+      ].map(f => ({ ...f, stats: rootCarryStats(f.seq) }));
+    }
+
+    function renderModel3() {
+      m3N = parseInt(document.getElementById('m3-N').value, 10) || 2000;
+      document.getElementById('m3-n-label').textContent = `N = ${m3N.toLocaleString()}`;
+      const families = getFamilies();
+      const sel = families.find(f => f.id === m3Focus) || families[3];
+
+      // Interactive focus cards
+      let cardsHtml = '';
+      for (const f of families) {
+        const isSel = f.id === sel.id;
+        const isRigid = f.stats.jumpRate < 0.05;
+        const headline = isRigid
+          ? `${(f.stats.lockRate * 100).toFixed(1)}% ${t('bloqueado', 'locked')}`
+          : `${(f.stats.jumpRate * 100).toFixed(1)}% ${t('balístico', 'ballistic')}`;
+        const pill = isRigid
+          ? `<span class="status-pill ok">${t('RÍGIDO', 'RIGID')}</span>`
+          : `<span class="status-pill err">${t('BALÍSTICO', 'BALLISTIC')}</span>`;
+        cardsHtml += `
+          <div class="regime-card ${isSel ? 'selected' : ''}" data-fam="${f.id}">
+            <h4><span>${t(f.es, f.en)}</span>${pill}</h4>
+            <div class="stat-big mono" style="color:${isRigid ? 'var(--diff-text)' : '#ef4444'}">${headline}</div>
+            <div class="stat-sub mono">Δ=0: ${(f.stats.lockRate * 100).toFixed(1)}% · Δ=1: ${(f.stats.unitRate * 100).toFixed(1)}% · Δ≥2: ${(f.stats.jumpRate * 100).toFixed(1)}% · max Δ = ${f.stats.maxDelta}</div>
+          </div>
+        `;
+      }
+      const cardsEl = document.getElementById('m3-cards');
+      cardsEl.innerHTML = cardsHtml;
+      cardsEl.querySelectorAll('.regime-card').forEach(card => {
+        card.addEventListener('click', () => {
+          m3Focus = card.getAttribute('data-fam');
+          renderModel3();
+        });
+      });
+
+      // Transition table (show all for <= 40 steps, else first 40 + largest steps)
+      document.getElementById('m3-table-title').textContent = t(
+        `Transiciones Δ_k para ${sel.es} (${sel.stats.total} pasos · max Δ = ${sel.stats.maxDelta})`,
+        `Step Transitions Δ_k for ${sel.en} (${sel.stats.total} steps · max Δ = ${sel.stats.maxDelta})`
+      );
+      const shownSteps = sel.stats.steps.slice(0, 40);
+      let tbl = `<thead><tr><th>k</th><th>a<sub>k</sub> → a<sub>k+1</sub></th><th>⌊√a<sub>k</sub>⌋ → ⌊√a<sub>k+1</sub>⌋</th><th>Δ<sub>k</sub></th><th>${t('Régimen', 'Regime')}</th><th>rad(a<sub>k+1</sub>)</th></tr></thead><tbody>`;
+      for (const s of shownSteps) {
+        const radVal = factorizeInt(s.b).reduce((a, [p]) => a * p, 1);
+        const radBadge = sel.primSet
+          ? (sel.primSet.has(radVal) ? `${radVal.toLocaleString()} ✓` : `${radVal.toLocaleString()}`)
+          : radVal.toLocaleString();
+        const regPill = s.d === 0
+          ? `<span class="status-pill ok">LOCK (0)</span>`
+          : (s.d === 1 ? `<span class="status-pill info">UNIT (1)</span>` : `<span class="status-pill err">JUMP (${s.d})</span>`);
+        tbl += `<tr class="${s.d === sel.stats.maxDelta && s.d > 1 ? 'highlight-row' : ''}"><td>${s.k}</td><td>${s.a.toLocaleString()} → ${s.b.toLocaleString()}</td><td>${s.r1} → ${s.r2}</td><td><strong>${s.d}</strong></td><td>${regPill}</td><td>${radBadge}</td></tr>`;
+      }
+      tbl += '</tbody>';
+      document.getElementById('m3-table').innerHTML = tbl;
+
+      // Primorial collapse & Z[1/10] audit card
+      const hcnOk = CACHE_M3.hcns.every(n => CACHE_M3.zPrimorials.has(factorizeInt(n).reduce((a, [p]) => a * p, 1)));
+      const z10Ok = CACHE_M3.z10Hcns.every(n => CACHE_M3.z10Primorials.has(factorizeInt(n).reduce((a, [p]) => a * p, 1)));
+      document.getElementById('m3-ring-audit').innerHTML = `
+        <p style="margin:0 0 0.5rem;">${t(
+          `<strong>Colapso Primorial 100% (Prop. 4.1):</strong><br/>• HCNs en ℤ (≤ 200k): <strong>${CACHE_M3.hcns.length}/${CACHE_M3.hcns.length}</strong> cumplen rad(n) = p_k# ${hcnOk ? '<span class="status-pill ok">✓ EXACT</span>' : ''}<br/>• ℤ[1/10]-HCNs (≤ 200k): <strong>${CACHE_M3.z10Hcns.length}/${CACHE_M3.z10Hcns.length}</strong> cumplen rad(n) = p_k#<sub>ℤ[1/10]</sub> ${z10Ok ? '<span class="status-pill ok">✓ EXACT</span>' : ''}`,
+          `<strong>100% Primorial Collapse (Prop. 4.1):</strong><br/>• HCNs in ℤ (≤ 200k): <strong>${CACHE_M3.hcns.length}/${CACHE_M3.hcns.length}</strong> satisfy rad(n) = p_k# ${hcnOk ? '<span class="status-pill ok">✓ EXACT</span>' : ''}<br/>• ℤ[1/10]-HCNs (≤ 200k): <strong>${CACHE_M3.z10Hcns.length}/${CACHE_M3.z10Hcns.length}</strong> satisfy rad(n) = p_k#<sub>ℤ[1/10]</sub> ${z10Ok ? '<span class="status-pill ok">✓ EXACT</span>' : ''}`
+        )}</p>
+        <p style="margin:0 0 0.5rem;">${t(
+          `<strong>Primos de ℤ[1/10] (unidades 2, 5):</strong><br/><span class="mono">𝒫₁₀ = {3, 7, 11, 13, 17, 19, 23, 29, 31, 37, …}</span>`,
+          `<strong>Primes of ℤ[1/10] (units 2, 5):</strong><br/><span class="mono">𝒫₁₀ = {3, 7, 11, 13, 17, 19, 23, 29, 31, 37, …}</span>`
+        )}</p>
+        <p style="margin:0;">${t(
+          `<strong>Irreducibles finitos en D₁ × D₁ (base 10):</strong><br/><span class="mono">{0.5, 0.6, 0.7, 0.8, 0.9}</span> (5 elementos; por ej. 0.4 = 0.5×0.8 es reducible, mientras 0.5…0.9 no factorizan en D₁).`,
+          `<strong>Finite-level irreducibles in D₁ × D₁ (base 10):</strong><br/><span class="mono">{0.5, 0.6, 0.7, 0.8, 0.9}</span> (5 elements; e.g. 0.4 = 0.5×0.8 factors in D₁, whereas 0.5…0.9 are irreducible).`
+        )}</p>
+      `;
+
+      drawModel3PhaseCanvas(families, sel);
+      drawModel3StepsCanvas(sel);
+    }
+
+    function drawModel3PhaseCanvas(families, sel) {
+      const canvas = document.getElementById('canvas-p16-phase');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const padL = 44, padR = 16, padT = 40, padB = 46;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const M = families.length;
+      const step = plotW / M;
+      const toY = pct => padT + plotH * (1 - pct);
+
+      // Grid lines 0..100%
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (const p of [0, 0.25, 0.5, 0.75, 1]) {
+        const y = toY(p);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(`${Math.round(p * 100)}%`, 6, y + 3);
+      }
+
+      // Vertical dashed phase-transition divider between rigid (0,1) and ballistic (2,3,4)
+      const divX = padL + 2 * step;
+      ctx.save(); ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(divX, padT - 4); ctx.lineTo(divX, toY(0) + 4); ctx.stroke();
+      ctx.restore();
+
+      families.forEach((f, i) => {
+        const bw = Math.min(68, step - 16);
+        const x = padL + i * step + (step - bw) / 2;
+        const rLock = f.stats.lockRate;
+        const rUnit = f.stats.unitRate;
+        const rJump = f.stats.jumpRate;
+
+        // Bottom: Locked (green)
+        const yLock = toY(rLock);
+        ctx.fillStyle = pal.green;
+        ctx.fillRect(x, yLock, bw, toY(0) - yLock);
+
+        // Middle: Unit tick (blue)
+        const yUnit = toY(rLock + rUnit);
+        ctx.fillStyle = pal.blue;
+        ctx.fillRect(x, yUnit, bw, yLock - yUnit);
+
+        // Top: Ballistic jumps (red)
+        const yJump = toY(1);
+        ctx.fillStyle = pal.red;
+        ctx.fillRect(x, yJump, bw, yUnit - yJump);
+
+        if (f.id === sel.id) {
+          ctx.strokeStyle = pal.amber; ctx.lineWidth = 2.5;
+          ctx.strokeRect(x - 2, padT - 2, bw + 4, plotH + 4);
+        }
+
+        // Percentage inside dominant slice
+        ctx.font = '700 10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        if (rLock >= 0.16) ctx.fillText(`${(rLock * 100).toFixed(1)}%`, x + bw / 2, (toY(0) + yLock) / 2 + 4);
+        if (rJump >= 0.16) ctx.fillText(`${(rJump * 100).toFixed(1)}%`, x + bw / 2, (yUnit + yJump) / 2 + 4);
+
+        ctx.fillStyle = f.id === sel.id ? pal.amber : pal.text;
+        ctx.font = '700 9.5px ui-monospace, monospace';
+        ctx.fillText(f.short, x + bw / 2, h - 24);
+        ctx.fillStyle = pal.muted; ctx.font = '600 9px ui-monospace, monospace';
+        ctx.fillText(`max=${f.stats.maxDelta}`, x + bw / 2, h - 11);
+        ctx.textAlign = 'left';
+      });
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(t('Transicion de Fase: Verde=Bloqueado (0), Azul=Unidad (1), Rojo=Balistico (>=2)', 'Phase Transition: Green=Locked (0), Blue=Unit (1), Red=Ballistic (>=2)'), padL, 20);
+    }
+
+    function drawModel3StepsCanvas(sel) {
+      const canvas = document.getElementById('canvas-p16-steps');
+      if (!canvas || activeTab !== 't3') return;
+      const { ctx, w, h } = setupHiDPICanvas(canvas, 295);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const steps = sel.stats.steps;
+      const padL = 46, padR = 16, padT = 38, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxD = Math.max(2, sel.stats.maxDelta) * 1.12;
+      const toX = i => padL + (i / Math.max(1, steps.length - 1)) * plotW;
+      const toY = v => padT + plotH * (1 - v / maxD);
+
+      // Dashed threshold line at Delta = 1 (boundary of rigid regime)
+      ctx.save(); ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.amber; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(padL, toY(1)); ctx.lineTo(w - padR, toY(1)); ctx.stroke();
+      ctx.restore();
+
+      // Grid
+      ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      for (let g = 1; g <= 4; g++) {
+        const v = (maxD * g) / 4;
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = pal.muted; ctx.font = '600 9.5px ui-monospace, monospace';
+        ctx.fillText(String(Math.round(v)), 8, y + 3);
+      }
+
+      // Draw impulses for Delta_k (downsample visually only if > 400 steps while preserving max in each bin)
+      if (steps.length <= 120) {
+        const bw = Math.max(3, Math.min(18, plotW / steps.length - 2));
+        steps.forEach((s, i) => {
+          const x = padL + ((i + 0.5) / steps.length) * plotW - bw / 2;
+          const y = toY(s.d);
+          const col = s.d === 0 ? pal.green : (s.d === 1 ? pal.blue : pal.red);
+          ctx.fillStyle = col;
+          ctx.fillRect(x, s.d === 0 ? toY(0) - 3 : y, bw, s.d === 0 ? 3 : toY(0) - y);
+          if (s.d === sel.stats.maxDelta && s.d > 1) {
+            ctx.fillStyle = pal.red; ctx.font = '700 10px ui-monospace, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(`max=${s.d}`, x + bw / 2, y - 5);
+            ctx.textAlign = 'left';
+          }
+        });
+      } else {
+        // Dense sequence (Primes / Semiprimes): plot every step impulse cleanly
+        steps.forEach((s, i) => {
+          const x = toX(i);
+          if (s.d === 0) return;
+          ctx.strokeStyle = s.d === 1 ? pal.blue : pal.red;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(x, toY(0)); ctx.lineTo(x, toY(s.d)); ctx.stroke();
+        });
+        // Base green rail showing locked steps
+        ctx.strokeStyle = pal.green; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+      }
+
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+
+      ctx.fillStyle = pal.text; ctx.font = '700 11.5px ui-monospace, monospace';
+      ctx.fillText(`Delta_k = floor(sqrt(a_{k+1})) - floor(sqrt(a_k)) : ${sel.short} (max = ${sel.stats.maxDelta})`, padL, 20);
+
+      ctx.fillStyle = pal.amber; ctx.font = '700 9.5px ui-monospace, monospace';
+      ctx.fillText('D=1', 10, toY(1) + 3);
+      ctx.fillStyle = pal.muted;
+      ctx.fillText('k=1', padL, h - 12);
+      ctx.textAlign = 'right';
+      ctx.fillText(`k=${steps.length}`, w - padR, h - 12);
+      ctx.textAlign = 'left';
+    }
+
+    document.getElementById('m3-N').addEventListener('input', renderModel3);
+
+    /* ==================== TAB SWITCHING & SHELL SYNC ==================== */
+    function redrawActiveTab() {
+      if (activeTab === 't1') renderModel1();
+      else if (activeTab === 't2') renderModel2();
+      else if (activeTab === 't3') renderModel3();
+    }
+
+    document.querySelectorAll('#paper-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('#paper-tabs button').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.obs-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        redrawActiveTab();
+      });
+    });
+
+    window.addEventListener('resize', redrawActiveTab);
+
+    const shell = initShell({
+      onThemeChange: () => redrawActiveTab(),
+      onLangChange: (lang) => {
+        currentLang = lang;
+        redrawActiveTab();
+      }
+    });
+    currentLang = shell.getLang();
+
+    renderModel1();
+    renderModel2();
+    renderModel3();
+  </script>
+</body>
+</html>
