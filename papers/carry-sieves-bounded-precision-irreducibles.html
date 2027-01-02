@@ -30,7 +30,9 @@
     "sameAs": [
       "https://orcid.org/0009-0004-0498-426X",
       "https://www.wikidata.org/wiki/Q143495948",
-      "https://scholar.google.com/citations?user=mi3siSQAAAAJ"
+      "https://scholar.google.com/citations?user=mi3siSQAAAAJ",
+      "https://www.researchgate.net/profile/Nicolas-Leon-Parra",
+      "https://dev.to/nicolas11leon"
     ]
   },
   "datePublished": "2027-01-01",
@@ -115,6 +117,7 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
         <a class="btn" href="carry-sieves-bounded-precision-irreducibles.pdf">Download PDF (30 pages)</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.25873496">Zenodo DOI: 10.5281/zenodo.25873496</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.25873495">Concept DOI: 10.5281/zenodo.25873495</a>
+        <a class="btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean/blob/main/docs/PAPERS_ABC_COVERAGE.md">Lean 4: 19 Theorems (CI Verified)</a>
       </div>
     </header>
 
@@ -156,6 +159,16 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
         (cross-checked via independent rational barycentric triangulation of 5,307 simplices for <em>k</em> = 2, …, 5),
         exact 60-digit verification of all 12 dyadic ladder rows parsed directly from the LaTeX source, and archived Rust benchmark logs.
         All scripts pass with exit status 0 under both <code>python3 -B</code> and <code>python3 -B -O</code>.
+      </p>
+      <p>
+        <strong>Lean 4 Formal Verification (19 Theorems in CI):</strong> In
+        <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Nicolas11Leon/nicolian-theory-lean</a> (Lean v4.37.1, zero <code>sorry</code>, zero <code>native_decide</code>, standard axioms only),
+        pure-core Wave 7 (<code>W7A.1</code>–<code>W7A.8</code>) together with Waves 1–3 (<code>W1.1</code>–<code>W1.3</code>, <code>W1.7</code>–<code>W1.8</code>, <code>W2.1</code>–<code>W2.4</code>, <code>W3.1</code>, <code>W3.5</code>)
+        machine-check the Split Lemma and exact integer-base extension (<code>W7A.1</code>), the giant ninth CF partial quotient of binary mirror concatenations (<code>W7A.2</code>),
+        the Carry Lemma, non-convexity of <em>P</em><sub>3</sub>, and exact rational polytope layers (<code>W7A.3</code>), the alternating dyadic ladder Ω ≥ 3 extinction and semiprime triangle collapse ∩<em>T<sub>d</sub></em> = {(1/3, 1/3)} (<code>W7A.4</code>),
+        first-kind jump discontinuities at <em>p</em><sup>1/<em>k</em></sup> (<code>W7A.5</code>), bilateral prime-power and <em>b</em> = <em>p</em><sup>α</sup><em>q</em><sup>β</sup> swap criteria (<code>W7A.6</code>),
+        integer-base additive/multiplicative structure and AM–GM walls (<code>W7A.7</code>), and metallic Lucas &amp; hyperbolic extinction (<code>W7A.8</code>).
+        Full theorem-by-theorem mapping: <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean/blob/main/docs/PAPERS_ABC_COVERAGE.md"><code>docs/PAPERS_ABC_COVERAGE.md</code></a>.
       </p>
     </section>
 

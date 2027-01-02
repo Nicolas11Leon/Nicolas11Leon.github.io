@@ -30,7 +30,9 @@
     "sameAs": [
       "https://orcid.org/0009-0004-0498-426X",
       "https://www.wikidata.org/wiki/Q143495948",
-      "https://scholar.google.com/citations?user=mi3siSQAAAAJ"
+      "https://scholar.google.com/citations?user=mi3siSQAAAAJ",
+      "https://www.researchgate.net/profile/Nicolas-Leon-Parra",
+      "https://dev.to/nicolas11leon"
     ]
   },
   "datePublished": "2027-01-01",
@@ -115,7 +117,7 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
         <a class="btn" href="d-dimensional-knight-balls.pdf">Download PDF (15 pages)</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.25873621">Zenodo DOI: 10.5281/zenodo.25873621</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.25802374">Concept DOI: 10.5281/zenodo.25802374</a>
-        <a class="btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Lean 4 Formalization (CI Verified)</a>
+        <a class="btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean/blob/main/docs/PAPERS_ABC_COVERAGE.md">Lean 4: 15 Theorems (CI Verified)</a>
       </div>
     </header>
 
@@ -156,10 +158,13 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
         <a href="https://doi.org/10.5281/zenodo.25802374">10.5281/zenodo.25802374</a>) includes the standalone Python standard-library verifier <code>verify_paperC.py</code>
         (zero external dependencies, parsing Tables 2, 4, and 5 directly from the LaTeX source, ungrouped full-lattice BFS across ℤ<sup>3</sup>–ℤ<sup>5</sup>,
         Hall-criterion verification across 35,352 layer endpoints, direct layer-5 witness checks, and the (2, 4) non-coprime control; exit status 0 under both
-        <code>python3 -B</code> and <code>python3 -B -O</code>). In Lean 4 (v4.37.1, zero <code>sorry</code>, standard axioms only,
-        <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Nicolas11Leon/nicolian-theory-lean</a>), Wave 4 machine-checks the move invariants (<code>W4.1</code>),
-        all 13 explicit base decompositions (<code>W4.2</code>), the universal constructive inductive reduction for all <em>d</em> ≥ 3 and <em>n</em> ≥ 3 (<code>W4.3</code>),
-        and the arithmetic/algebraic kernels of saturation, pairwise tip disjointness, the 3D polynomial identity, and the volume-ratio peak at <em>d</em> = 6 (<code>W4.4</code>–<code>W4.7</code>).
+        <code>python3 -B</code> and <code>python3 -B -O</code>). In Lean 4 (v4.37.1, zero <code>sorry</code>, zero <code>native_decide</code>, standard axioms only,
+        <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Nicolas11Leon/nicolian-theory-lean</a>), Waves 4 and 5 (<strong>15 audited theorems</strong>: <code>W4.1</code>–<code>W4.7</code> + pure-core <code>W5C.1</code>–<code>W5C.8</code>)
+        machine-check the walk necessity invariants and step-2 characterization (<code>W4.1</code>, <code>W5C.1</code>), all 13 base-<em>n</em> = 2 orbits and their exhaustiveness (<code>W4.2</code>, <code>W5C.2</code>),
+        the universal constructive inductive reduction, exact sumsets <em>nM<sub>d</sub></em>, balls <em>B<sub>d</sub></em>(<em>n</em>), and closed-form distance formula dist<sub><em>d</em></sub>(<em>x</em>) across all <em>d</em> ≥ 3 (<code>W4.3</code>, <code>W5C.3</code>, <code>W5C.4</code>),
+        saturation, pairwise tip disjointness, exact shortfall Δ<sub><em>d</em></sub>, and <em>d</em> = 3..7 polynomials (<code>W4.4</code>–<code>W4.6</code>, <code>W5C.5</code>),
+        the unique volume peak at <em>d</em> = 6 and polytope extreme points (<code>W4.7</code>, <code>W5C.8</code>), and the Hall-matching characterization and quantitative uniqueness of (1, 2) among coprime (<em>a</em>, <em>c</em>)-leapers (<code>W5C.6</code>, <code>W5C.7</code>).
+        Full theorem-by-theorem mapping: <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean/blob/main/docs/PAPERS_ABC_COVERAGE.md"><code>docs/PAPERS_ABC_COVERAGE.md</code></a>.
       </p>
     </section>
 

@@ -105,7 +105,7 @@
     <section class="obs-hero">
       <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
         <span class="badge live" data-es="PAPER #1 EN VIVO · 6 MODELOS EXACTOS" data-en="LIVE PAPER #1 · 6 EXACT MODELS">PAPER #1 EN VIVO · 6 MODELOS EXACTOS</span>
-        <span class="badge lean">Lean 4: W4.1–W4.7 (7/7 CI)</span>
+        <span class="badge lean">Lean 4: W4.1–W4.7 + W5C.1–W5C.8 (15/15 CI)</span>
         <span class="badge oeis">Cf. OEIS A018836, A018842</span>
       </div>
       <h1>Exact Word-Metric Balls, Distance Formula, and Growth Polynomials of the <em>d</em>-Dimensional Knight in ℤ<sup><em>d</em></sup></h1>
@@ -115,7 +115,7 @@
         <a class="badge doi" href="https://doi.org/10.5281/zenodo.25873621" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25873621</a>
         <a class="badge" href="../papers/d-dimensional-knight-balls.pdf" target="_blank" rel="noopener" data-es="Descargar Paper Formal (PDF, 15 pp.)" data-en="Download Formal Paper (PDF, 15 pp.)">Descargar Paper Formal (PDF, 15 pp.)</a>
         <a class="badge" href="../papers/d-dimensional-knight-balls.html" data-es="Ficha Académica &amp; BibTeX" data-en="Academic Summary &amp; Citation">Ficha Académica &amp; BibTeX</a>
-        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean" target="_blank" rel="noopener" data-es="✓ Verificado en Lean 4 (sin sorry)" data-en="✓ Lean 4 Kernel-Verified (zero sorry)">✓ Verificado en Lean 4 (sin sorry)</a>
+        <a class="badge lean" href="https://github.com/Nicolas11Leon/nicolian-theory-lean/blob/main/docs/PAPERS_ABC_COVERAGE.md" target="_blank" rel="noopener" data-es="✓ Verificado en Lean 4 (15 teoremas, sin sorry)" data-en="✓ Lean 4 Kernel-Verified (15 theorems, zero sorry)">✓ Verificado en Lean 4 (15 teoremas, sin sorry)</a>
         <a class="badge oeis" href="https://oeis.org/A018836" target="_blank" rel="noopener">OEIS A018836 (2D)</a>
         <a class="badge oeis" href="https://oeis.org/A018842" target="_blank" rel="noopener">OEIS A018842</a>
         <a class="badge" href="https://orcid.org/0009-0004-0498-426X" target="_blank" rel="noopener">ORCID 0009-0004-0498-426X</a>
@@ -441,8 +441,8 @@
       <div class="lab-card">
         <div class="lab-header">
           <div>
-            <h3 data-es="Mapa de Auditoría Formal (Lean 4 Wave 4) &amp; Preguntas Clave de Referato" data-en="Formal Verification Map (Lean 4 Wave 4) &amp; Key Referee Questions">Mapa de Auditoría Formal &amp; Preguntas de Referato</h3>
-            <p data-es="Cada afirmación clave del artículo está respaldada tanto por pruebas constructivas humanas como por verificación automática en Lean 4 (v4.37.1, 0 sorry, CI en verde)." data-en="Every core claim of the paper is backed by both direct human proofs and machine-checked Lean 4 verification (v4.37.1, zero sorry, green CI)."></p>
+            <h3 data-es="Mapa de Auditoría Formal (Lean 4 Waves 4–5 · 15 Teoremas) &amp; Preguntas Clave de Referato" data-en="Formal Verification Map (Lean 4 Waves 4–5 · 15 Theorems) &amp; Key Referee Questions">Mapa de Auditoría Formal &amp; Preguntas de Referato</h3>
+            <p data-es="Cada afirmación clave del artículo está respaldada tanto por pruebas constructivas humanas como por verificación automática en Lean 4 (v4.37.1, 0 sorry, 15 teoremas W4.1–W4.7 + W5C.1–W5C.8, CI en verde)." data-en="Every core claim of the paper is backed by both direct human proofs and machine-checked Lean 4 verification (v4.37.1, zero sorry, 15 theorems W4.1–W4.7 + W5C.1–W5C.8, green CI)."></p>
           </div>
         </div>
         <div class="qa-grid">
@@ -459,8 +459,8 @@
             <p data-es="En la fórmula cerrada de |E_n|, todos los argumentos superiores 3n+d−j y n+d−1−j son enteros ≥ 1 para todo n ≥ 0, donde el polinomio factorial descendente coincide exactamente con C(X, d)." data-en="In the closed formula for |E_n|, every upper argument 3n+d−j and n+d−1−j is an integer ≥ 1 for all n ≥ 0, where the falling factorial polynomial coincides identically with C(X, d)."></p>
           </div>
           <div class="qa-card">
-            <h4 data-es="¿Qué prueba exactamente cada teorema Lean 4 W4.1–W4.7?" data-en="What does each Lean 4 theorem W4.1–W4.7 verify?">¿Qué verifica Lean 4 W4.1–W4.7?</h4>
-            <p data-es="W4.1 y W4.3 prueban de forma completa los invariantes de salto y la reducción inductiva universal (∀ d ≥ 3, n ≥ 3). W4.2 comprueba las 13 descomposiciones base. W4.4–W4.7 verifican los núcleos aritméticos y algebraicos de saturación, puntas disjuntas, identidad polinomial 3D y desigualdad de cociente V_d/V_{d−1} (el conteo binomial completo se verifica además con verify_paperC.py)." data-en="W4.1 and W4.3 fully formalize the move invariants and universal inductive reduction (∀ d ≥ 3, n ≥ 3). W4.2 checks all 13 base decompositions. W4.4–W4.7 machine-check the arithmetic and algebraic kernels of saturation, tip disjointness, the 3D polynomial identity, and the volume-ratio inequality V_d/V_{d−1} (the full binomial enumeration is cross-checked by verify_paperC.py)."></p>
+            <h4 data-es="¿Qué prueba exactamente cada teorema Lean 4 (W4.1–W4.7 + W5C.1–W5C.8)?" data-en="What do the 15 Lean 4 theorems (W4.1–W4.7 + W5C.1–W5C.8) verify?">¿Qué verifican los 15 teoremas en Lean 4?</h4>
+            <p data-es="Wave 4 (W4.1–W4.7) y Wave 5 en núcleo puro (W5C.1–W5C.8) formalizan por completo las condiciones necesarias por inducción, la exhaustividad de las 13 órbitas en n = 2, los sumsets exactos nM_d, bolas B_d(n) y fórmula cerrada dist_d(x) para todo d ≥ 3, la saturación, disjunción de las 2d puntas, déficit exacto Δ_d y polinomios d = 3..7, el máximo único de volumen en d = 6, la caracterización por emparejamiento de Hall de los saltadores (a, c) y la unicidad cuantitativa del caballo (1, 2)." data-en="Wave 4 (W4.1–W4.7) and pure-core Wave 5 (W5C.1–W5C.8) completely formalize the walk invariants, exhaustiveness of all 13 base-n = 2 orbits, exact sumsets nM_d, balls B_d(n), and closed distance formula dist_d(x) for all d ≥ 3, saturation, tip disjointness, exact shortfall Δ_d and d = 3..7 polynomials, the unique volume peak at d = 6, the Hall-matching characterization of (a, c)-leapers, and quantitative uniqueness of the (1, 2)-knight."></p>
           </div>
         </div>
       </div>

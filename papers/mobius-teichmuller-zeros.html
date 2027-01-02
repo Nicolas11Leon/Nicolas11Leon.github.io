@@ -30,7 +30,9 @@
     "sameAs": [
       "https://orcid.org/0009-0004-0498-426X",
       "https://www.wikidata.org/wiki/Q143495948",
-      "https://scholar.google.com/citations?user=mi3siSQAAAAJ"
+      "https://scholar.google.com/citations?user=mi3siSQAAAAJ",
+      "https://www.researchgate.net/profile/Nicolas-Leon-Parra",
+      "https://dev.to/nicolas11leon"
     ]
   },
   "datePublished": "2027-01-01",
@@ -115,6 +117,7 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
         <a class="btn" href="mobius-teichmuller-zeros.pdf">Download PDF (20 pages)</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.25873505">Zenodo DOI: 10.5281/zenodo.25873505</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.25873504">Concept DOI: 10.5281/zenodo.25873504</a>
+        <a class="btn" href="https://github.com/Nicolas11Leon/nicolian-theory-lean/blob/main/docs/PAPERS_ABC_COVERAGE.md">Lean 4: 13 Theorems (CI Verified)</a>
       </div>
     </header>
 
@@ -151,6 +154,16 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
         <code>verify_paperB.py</code> (including the zero-float audit verifier <code>verify_paperB_v5.py</code> parsing all 23 rows of Table 3 directly from the LaTeX source),
         the archived SHA-256 manifest <code>base2_10e14_manifest.json</code> of the 16-partition 10<sup>14</sup> base-2 campaign with live tamper-detection tests,
         and five standalone Rust census programs with logs. All scripts pass with exit status 0 under both <code>python3 -B</code> and <code>python3 -B -O</code>.
+      </p>
+      <p>
+        <strong>Lean 4 Formal Verification (13 Theorems in CI):</strong> In
+        <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean">Nicolas11Leon/nicolian-theory-lean</a> (Lean v4.37.1, zero <code>sorry</code>, zero <code>native_decide</code>, standard axioms only),
+        pure-core Wave 6 (<code>W6B.1</code>–<code>W6B.10</code>) together with Wave 3 (<code>W3.2</code>, <code>W3.6</code>, <code>W3.7</code>) machine-check
+        the universal distinct-semiprime criterion (<code>W6B.1</code>), straddling closure in both branches (<code>W6B.2</code>), regular zero obstructions and twin-prime impossibility (<code>W6B.3</code>),
+        2-adic valuation transfer and mod-8 obstructions (<code>W6B.4</code>), the ℤ[√2] knight norm form and Pell ladder (<code>W6B.5</code>), exact <em>p</em>-adic digits via LTE/Hensel lifting (<code>W6B.6</code>),
+        base-3/2 shifted Fermat-quotient law (<code>W6B.7</code>), bidirectional characterization and parametrization of the hereditary class <em>H</em> via λ(<em>n</em>) | <em>n</em> and shifted-prime transfer (<code>W6B.8</code>),
+        Novák–Carmichael divisibility of every highly composite number and τ<sub><em>r</em></sub>-record counterexample mechanism (<code>W6B.9</code>), and all five Gaussian/Penney/matrix-lift appendix theorems (<code>W6B.10</code>).
+        Full theorem-by-theorem mapping: <a href="https://github.com/Nicolas11Leon/nicolian-theory-lean/blob/main/docs/PAPERS_ABC_COVERAGE.md"><code>docs/PAPERS_ABC_COVERAGE.md</code></a>.
       </p>
     </section>
 
