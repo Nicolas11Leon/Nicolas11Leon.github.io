@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ceexp: Interval-Certified Expansions of Concatenation-Normal Constants — Nicolás León Parra</title>
-  <meta name="description" content="Rust and Python open-source engine for interval-certified Engel, Pierce, Lüroth, greedy Egyptian, and continued-fraction expansions of concatenation-normal constants (Concept DOI 10.5281/zenodo.24693622)." />
+  <title>ceexp (v4.2.1): Certified Arbitrary-Precision Mathematics Engine for Python &amp; Rust — Nicolás León Parra</title>
+  <meta name="description" content="ceexp (v4.2.1): certified arbitrary-precision mathematics engine for Python and Rust featuring the zero-dependency ceexp-bigint crate, x86_64/aarch64 assembly kernels, 4 SHA-256 bit-identical backends scaling beyond 10M digits, and OEIS A403095 (Concept DOI 10.5281/zenodo.24693622)." />
   <link rel="canonical" href="https://nicolas11leon.github.io/papers/ceexp.html" />
   <meta name="citation_title" content="ceexp: Interval-Certified Expansions and Precision Benchmarks of Concatenation-Normal Constants" />
   <meta name="citation_author" content="León Parra, Nicolás" />
@@ -121,14 +121,16 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
   <main class="container">
     <p><a href="../index.html">← Back to Nicolás León Parra</a></p>
     <header>
-      <h1>ceexp: Interval-Certified Expansions of Concatenation-Normal Constants</h1>
+      <h1>ceexp (v4.2.1): Certified Arbitrary-Precision Mathematics Engine for Python &amp; Rust</h1>
       <div class="subtitle">
-        <strong>Nicolás León Parra</strong> (<a href="https://orcid.org/0009-0004-0498-426X">ORCID 0009-0004-0498-426X</a>)
+        <strong>Nicolás León Parra</strong> (<a href="https://orcid.org/0009-0004-0498-426X">ORCID 0009-0004-0498-426X</a>) · Pontificia Universidad Javeriana, Bogotá
       </div>
       <div class="btn-row">
-        <a class="btn primary" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions">GitHub Repository</a>
+        <a class="btn primary" href="https://ceexp.rogerdevs.site/">Official Portal (ceexp.rogerdevs.site)</a>
+        <a class="btn" href="https://github.com/Nicolas11Leon/copeland-erdos-expansions">GitHub Repository</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.24693622">Zenodo Concept DOI: 10.5281/zenodo.24693622</a>
         <a class="btn" href="https://pypi.org/project/ceexp/">PyPI Package</a>
+        <a class="btn" href="https://crates.io/crates/ceexp-bigint">crates.io: ceexp-bigint</a>
         <a class="btn" href="https://www.wikidata.org/wiki/Q143497509">Wikidata: Q143497509</a>
         <a class="btn" href="https://oeis.org/A403095">OEIS A403095</a>
       </div>
@@ -137,9 +139,13 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--bord
     <section>
       <h2>Overview</h2>
       <p>
-        <code>ceexp</code> (v4.2.1) is a verified Rust and Python library for exact interval-certified computation of classical unit-fraction and continued-fraction expansions
-        (Engel, Pierce, Lüroth, greedy Egyptian, and regular continued fractions) of concatenation-normal constants such as the Copeland–Erdős constant,
-        together with cryptographic certificate verification, multi-ISA native kernels, and reproducible benchmarks for the accompanying 25-preprint research series.
+        <code>ceexp</code> (v4.2.1) is a certified arbitrary-precision mathematics engine for Python and Rust designed to eliminate silent floating-point drift.
+        It integrates an in-house zero-dependency Rust big-integer engine (<code>ceexp-bigint</code> on <code>crates.io</code>), hand-tuned x86_64 and aarch64 assembly kernels
+        (<code>ceexp-core</code>, <code>#![forbid(unsafe_code)]</code> for safe ball arithmetic), exact rational intervals (<code>ExactInterval</code>), lazy real arithmetic (<code>NLPReal</code>),
+        <code>zeta_interval</code>, Sturm root isolation, Merkle-verified <code>.ceexp</code> v3 binary containers, and four SHA-256 bit-identical backends scaling beyond 10 million digits.
+      </p>
+      <p lang="es">
+        <strong>Resumen en español:</strong> <code>ceexp</code> (v4.2.1), creado por Nicolás León Parra, es un motor matemático de precisión arbitraria certificada para Python y Rust con kernels en ensamblador (x86_64/aarch64), cuatro motores idénticos bit a bit bajo SHA-256, más de 1,100 pruebas, 43 flujos de integración continua y respaldo a la secuencia arbitrada <strong>OEIS A403095</strong> y 28 DOIs en Zenodo.
       </p>
     </section>
 
